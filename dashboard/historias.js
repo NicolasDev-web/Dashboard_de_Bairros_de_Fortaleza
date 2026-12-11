@@ -45,20 +45,20 @@
   const UFU_MESSEJANA = F("Cadernos de História (UFU): a Câmara da Vila de Índios de Messejana", "https://seer.ufu.br/index.php/cdhis/article/view/52158");
 
   window.MARCOS = {
-    centro: { arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado Central", rotulo: "Catedral · Praça do Ferreira · Mercado", lat: -3.7252, lng: -38.5255, altura: 21 },
-    aeroporto: { arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Internacional Pinto Martins", rotulo: "Aeroporto Pinto Martins", lat: -3.7761, lng: -38.5355, altura: 16 },
-    castelao: { arquivo: "arena-castelao.glb", nome: "Arena Castelão", lat: -3.8067, lng: -38.5217, altura: 12 },
-    cambeba: { arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba", rotulo: "Centro Administrativo", lat: -3.8122, lng: -38.4875, altura: 7 },
-    messejana: { arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa de Messejana e Igreja Matriz", rotulo: "Lagoa e Matriz", lat: -3.8295, lng: -38.4945, altura: 14 },
+    centro: { arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado Central", rotulo: "Catedral · Praça do Ferreira · Mercado", lat: -3.7252, lng: -38.5255, altura: 23 },
+    aeroporto: { arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Internacional Pinto Martins", rotulo: "Aeroporto Pinto Martins", lat: -3.7761, lng: -38.5355, altura: 19 },
+    castelao: { arquivo: "arena-castelao.glb", nome: "Arena Castelão", lat: -3.8067, lng: -38.5217, altura: 15 },
+    cambeba: { arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba", rotulo: "Centro Administrativo", lat: -3.8122, lng: -38.4875, altura: 11 },
+    messejana: { arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa de Messejana e Igreja Matriz", rotulo: "Lagoa e Matriz", lat: -3.8295, lng: -38.4945, altura: 17 },
     northShopping: { arquivo: "north-shopping-fortaleza.glb", nome: "North Shopping Fortaleza", rotulo: "North Shopping", lat: -3.7349, lng: -38.566, altura: 13 },
-    riomarFortaleza: { arquivo: "riomar-fortaleza.glb", nome: "Shopping RioMar Fortaleza", rotulo: "RioMar Fortaleza", lat: -3.7411, lng: -38.4726, altura: 22 },
-    riomarKennedy: { arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy", lat: -3.7266, lng: -38.5679, altura: 15 },
-    unifor: { arquivo: "unifor.glb", nome: "Universidade de Fortaleza (Unifor)", rotulo: "Unifor", lat: -3.7687, lng: -38.4777, altura: 9 },
-    iguatemi: { arquivo: "shopping-iguatemi.glb", nome: "Shopping Iguatemi Bosque", rotulo: "Iguatemi Bosque", lat: -3.7554, lng: -38.4888, altura: 8 },
-    praiaIracema: { arquivo: "praia-de-iracema.glb", nome: "Ponte dos Ingleses e Iracema Guardiã", rotulo: "Ponte dos Ingleses", lat: -3.7181, lng: -38.5168, altura: 7 },
-    praiaFuturo: { arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro", lat: -3.732, lng: -38.4572, altura: 6 },
+    riomarFortaleza: { arquivo: "riomar-fortaleza.glb", nome: "Shopping RioMar Fortaleza", rotulo: "RioMar Fortaleza", lat: -3.7411, lng: -38.4726, altura: 24 },
+    riomarKennedy: { arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy", lat: -3.7266, lng: -38.5679, altura: 16 },
+    unifor: { arquivo: "unifor.glb", nome: "Universidade de Fortaleza (Unifor)", rotulo: "Unifor", lat: -3.7687, lng: -38.4777, altura: 12 },
+    iguatemi: { arquivo: "shopping-iguatemi.glb", nome: "Shopping Iguatemi Bosque", rotulo: "Iguatemi Bosque", lat: -3.7554, lng: -38.4888, altura: 9 },
+    praiaIracema: { arquivo: "praia-de-iracema.glb", nome: "Ponte dos Ingleses e Iracema Guardiã", rotulo: "Ponte dos Ingleses", lat: -3.7181, lng: -38.5168, altura: 11 },
+    praiaFuturo: { arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro", lat: -3.732, lng: -38.4572, altura: 7 },
     terminalAntonioBezerra: { arquivo: "terminal-antonio-bezerra.glb", nome: "Terminal de Integração Antônio Bezerra", rotulo: "Terminal Antônio Bezerra", lat: -3.7376, lng: -38.5839, altura: 5 },
-    forteAssuncao: { arquivo: "fortaleza-nossa-senhora-da-assuncao.glb", nome: "Fortaleza de Nossa Senhora da Assunção (10ª Região Militar)", rotulo: "Fortaleza da Assunção", lat: -3.7227618, lng: -38.525034, altura: 12 },
+    forteAssuncao: { arquivo: "fortaleza-nossa-senhora-da-assuncao.glb", nome: "Fortaleza de Nossa Senhora da Assunção (10ª Região Militar)", rotulo: "Fortaleza da Assunção", lat: -3.7227618, lng: -38.525034, altura: 17 },
     dragaoDoMar: { arquivo: "centro-dragao-do-mar.glb", nome: "Centro Dragão do Mar de Arte e Cultura", rotulo: "Dragão do Mar", lat: -3.7216677, lng: -38.5201742, altura: 16 },
     passeioPublico: { arquivo: "passeio-publico.glb", nome: "Passeio Público (Praça dos Mártires)", rotulo: "Passeio Público", lat: -3.7226365, lng: -38.5263038, altura: 11 },
     theatroJoseDeAlencar: { arquivo: "theatro-jose-de-alencar.glb", nome: "Theatro José de Alencar", rotulo: "Theatro José de Alencar", lat: -3.727786, lng: -38.5317064, altura: 18 },
@@ -69,12 +69,12 @@
     palacioAbolicao: { arquivo: "palacio-da-abolicao.glb", nome: "Palácio da Abolição", lat: -3.7281783, lng: -38.5038238, altura: 14 },
     iracemaMartim: { arquivo: "iracema-e-martim-mucuripe.glb", nome: "Monumento a Iracema e Martim (Mucuripe)", rotulo: "Iracema e Martim", lat: -3.7230553, lng: -38.4843485, altura: 19 },
     marcoZero: { arquivo: "marco-zero-barra-do-ceara.glb", nome: "Marco Zero de Fortaleza (Praça do Santiago)", rotulo: "Marco Zero", lat: -3.6940003, lng: -38.5862496, altura: 18 },
-    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 20 },
-    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 18 },
-    casaAlencar: { arquivo: "casa-de-jose-de-alencar.glb", nome: "Casa de José de Alencar", lat: -3.8124, lng: -38.4774, altura: 11 },
+    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 25 },
+    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 23 },
+    casaAlencar: { arquivo: "casa-de-jose-de-alencar.glb", nome: "Casa de José de Alencar", lat: -3.8124, lng: -38.4774, altura: 14 },
     mercadoAerolandia: { arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia", lat: -3.7685259, lng: -38.5170066, altura: 13 },
-    centroEventos: { arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará", rotulo: "Centro de Eventos", lat: -3.764532, lng: -38.4804211, altura: 13 },
-    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 10 },
+    centroEventos: { arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará", rotulo: "Centro de Eventos", lat: -3.764532, lng: -38.4804211, altura: 10 },
+    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 12 },
   };
 
   window.HISTORIAS = {
@@ -208,12 +208,12 @@
       marco("iguatemi", "Shopping Iguatemi Bosque", [
         "Aberto em 1982, foi um dos primeiros shoppings do Ceará, num terreno que até então era conhecido como “deserto de sal” das antigas salinas da foz do Cocó. Em 2022, nos 40 anos, passou a se chamar Iguatemi Bosque. A mata do Parque do Cocó encosta no prédio ao norte e a leste.",
       ], [IGUATEMI40, IP(11)]),
-      marco("unifor", "Universidade de Fortaleza", [
-        "A Unifor foi inaugurada em 21 de março de 1973, com aula inaugural de Edson Queiroz, mantida pela fundação que leva o nome dele. O bairro cresceu em volta do campus, entre moradias populares, condomínios e áreas de preservação.",
-      ], UNIFOR),
       marco("centroEventos", "Centro de Eventos do Ceará", [
         "Na mesma avenida, o Centro de Eventos do Ceará recebe as grandes feiras e congressos da cidade.",
       ], [IP(57), OSM]),
+      marco("unifor", "Universidade de Fortaleza", [
+        "A Unifor foi inaugurada em 21 de março de 1973, com aula inaugural de Edson Queiroz, mantida pela fundação que leva o nome dele. O bairro cresceu em volta do campus, entre moradias populares, condomínios e áreas de preservação.",
+      ], UNIFOR),
     ] },
     40: { capitulos: [
       bairro("Do Bairro Vermelho a Antônio Bezerra", [

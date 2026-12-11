@@ -25,17 +25,17 @@ export interface Marco {
 }
 
 export const marcos: Record<string, Marco> = {
-  castelao: { Modelo: Castelao, altura: 12, arquivo: "arena-castelao.glb", nome: "Arena Castelão" },
-  aeroporto: { Modelo: Aeroporto, altura: 16, arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Pinto Martins" },
+  castelao: { Modelo: Castelao, altura: 15, arquivo: "arena-castelao.glb", nome: "Arena Castelão" },
+  aeroporto: { Modelo: Aeroporto, altura: 19, arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Pinto Martins" },
   iguatemi: { Modelo: Iguatemi, altura: 9, arquivo: "shopping-iguatemi.glb", nome: "Shopping Iguatemi Bosque" },
-  messejana: { Modelo: Messejana, altura: 14, arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa e Matriz de Messejana" },
+  messejana: { Modelo: Messejana, altura: 17, arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa e Matriz de Messejana" },
   northShopping: { Modelo: NorthShopping, altura: 13, arquivo: "north-shopping-fortaleza.glb", nome: "North Shopping Fortaleza" },
-  riomarFortaleza: { Modelo: RioMarFortaleza, altura: 22, arquivo: "riomar-fortaleza.glb", nome: "RioMar Fortaleza" },
-  riomarKennedy: { Modelo: RioMarKennedy, altura: 15, arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy" },
-  unifor: { Modelo: Unifor, altura: 7, arquivo: "unifor.glb", nome: "Unifor" },
-  praiaIracema: { Modelo: PraiaDeIracema, altura: 7, arquivo: "praia-de-iracema.glb", nome: "Praia de Iracema" },
-  praiaFuturo: { Modelo: PraiaDoFuturo, altura: 6, arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro" },
-  centro: { Modelo: Centro, altura: 19, arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado" },
+  riomarFortaleza: { Modelo: RioMarFortaleza, altura: 24, arquivo: "riomar-fortaleza.glb", nome: "RioMar Fortaleza" },
+  riomarKennedy: { Modelo: RioMarKennedy, altura: 16, arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy" },
+  unifor: { Modelo: Unifor, altura: 12, arquivo: "unifor.glb", nome: "Unifor" },
+  praiaIracema: { Modelo: PraiaDeIracema, altura: 11, arquivo: "praia-de-iracema.glb", nome: "Praia de Iracema" },
+  praiaFuturo: { Modelo: PraiaDoFuturo, altura: 7, arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro" },
+  centro: { Modelo: Centro, altura: 23, arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado" },
   terminalAntonioBezerra: { Modelo: TerminalAntonioBezerra, altura: 5, arquivo: "terminal-antonio-bezerra.glb", nome: "Terminal Antônio Bezerra" },
-  cambeba: { Modelo: Cambeba, altura: 7, arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba" },
+  cambeba: { Modelo: Cambeba, altura: 11, arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba" },
 };

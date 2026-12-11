@@ -324,10 +324,10 @@ function montarBairro(f) {
 }
 
 /** O marco real costuma ficar na beira do bairro (avenida de divisa): procura, para cada um, o ponto mais perto do
-    real onde a base redonda de raio r cabe sobre a laje sem encostar nas outras. Testa as ordens possíveis (são no
-    máximo dois ou três marcos) e fica com a de menor deslocamento total, para os marcos não trocarem de lado. */
-function assentar(reais, anel, r) {
-  if (!reais.length) return [];
+    real onde a base redonda de raio r cabe sobre a laje sem encostar nas outras. Em bairros estreitos, reduz r para
+    caber na largura útil do polígono. Testa as ordens possíveis e preserva a orientação relativa entre marcos. */
+function assentar(reais, anel, rInicial) {
+  if (!reais.length) return { posicoes: [], r: rInicial };
   const dentro = (x, z) => {
     let c = false;
     for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
@@ -346,14 +346,22 @@ function assentar(reais, anel, r) {
     }
     return d;
   };
-  const celulas = [];
+  const pontos = [];
   const passo = S / 50;
+  let folgaMax = 0;
   for (let x = -S * 0.6; x <= S * 0.6; x += passo) {
     for (let z = -S * 0.6; z <= S * 0.6; z += passo) {
-      if (dentro(x, z)) celulas.push({ x, z, falta: Math.max(0, r * 0.92 - folga(x, z)) });
+      if (dentro(x, z)) {
+        const f = folga(x, z);
+        if (f > folgaMax) folgaMax = f;
+        pontos.push({ x, z, f });
+      }
     }
   }
-  if (!celulas.length) return reais;
+  if (!pontos.length) return { posicoes: reais, r: rInicial };
+  // em bairros estreitos (ex.: Praia do Futuro II), encolhe a base para não sobrar fora da laje
+  const r = folgaMax > 0 ? Math.min(rInicial, folgaMax * 1.02) : rInicial;
+  const celulas = pontos.map(({ x, z, f }) => ({ x, z, falta: Math.max(0, r * 0.94 - f) }));
   const ordens = (n) => (n <= 1 ? [[0]] : ordens(n - 1).flatMap((o) => o.map((_, i) => [...o.slice(0, i), n - 1, ...o.slice(i)]).concat([[...o, n - 1]])));
   let melhor = null, menor = Infinity;
   // até 5 marcos testa todas as ordens (120); acima disso, encaixa na ordem dada
@@ -364,7 +372,7 @@ function assentar(reais, anel, r) {
       const [x0, z0] = reais[k];
       let esc = celulas[0], nota = Infinity;
       for (const c of celulas) {
-        const encosta = postos.reduce((s, o) => s + Math.max(0, 2.1 * r - Math.hypot(o[0] - c.x, o[1] - c.z)), 0);
+        const encosta = postos.reduce((s, o) => s + Math.max(0, 2.18 * r - Math.hypot(o[0] - c.x, o[1] - c.z)), 0);
         const n = Math.hypot(c.x - x0, c.z - z0) + 12 * c.falta + 12 * encosta;
         if (n < nota) { nota = n; esc = c; }
       }
@@ -372,14 +380,20 @@ function assentar(reais, anel, r) {
       saida[k] = [esc.x, esc.z];
       total += nota;
     }
-    // um par de marcos que troca de lado entre si (o de oeste indo para leste) custa caro
+    // preserva o rumo relativo entre pares de marcos (não deixa um trocar de lado ou inverter norte/sul)
     for (let i = 0; i < reais.length; i++) for (let j = i + 1; j < reais.length; j++) {
       const dx = reais[j][0] - reais[i][0], dz = reais[j][1] - reais[i][1];
-      if (dx * (saida[j][0] - saida[i][0]) + dz * (saida[j][1] - saida[i][1]) < 0) total += S;
+      const sx = saida[j][0] - saida[i][0], sz = saida[j][1] - saida[i][1];
+      const lr = Math.hypot(dx, dz), ls = Math.hypot(sx, sz);
+      if (lr > 1e-3 && ls > 1e-3) {
+        const cos = (dx * sx + dz * sz) / (lr * ls);
+        if (cos < 0) total += S * 1.4;
+        else if (cos < 0.45) total += (0.45 - cos) * S * 0.9;
+      }
     }
     if (total < menor) { menor = total; melhor = saida; }
   }
-  return melhor;
+  return { posicoes: melhor, r };
 }
 
 function pino(THREE) {
@@ -483,11 +497,13 @@ function montarMaquete(f) {
   // alvos de câmera e etiquetas: um por capítulo
   const marcos = marcosDoBairro(estado.caps);
   // diâmetro da base de cada miniatura, em fração do bairro: encolhe com a quantidade (o Centro tem 5)
-  const frac = Math.max(0.15, 0.33 / Math.sqrt(Math.max(1, marcos.length)) * (marcos.length > 1 ? 1.15 : 1));
+  const fracBase = Math.max(0.15, 0.33 / Math.sqrt(Math.max(1, marcos.length)) * (marcos.length > 1 ? 1.15 : 1));
   const posMarco = new Map();
   const anel = f.geometry.coordinates[0].map(([lon, lat]) => b.pr.xz(lon, lat));
   const reais = marcos.map((c) => b.pr.xz(c.lng ?? M[c.marco].lng, c.lat ?? M[c.marco].lat));
-  assentar(reais, anel, (frac * S) / 2).forEach(([x, z], k) => posMarco.set(marcos[k].marco, new THREE.Vector3(x, ALT, z)));
+  const { posicoes, r: raioEfetivo } = assentar(reais, anel, (fracBase * S) / 2);
+  const frac = (raioEfetivo * 2) / S;
+  posicoes.forEach(([x, z], k) => posMarco.set(marcos[k].marco, new THREE.Vector3(x, ALT, z)));
   const pinos = new Map();
   let ordem = 0;
   estado.caps.forEach((c, i) => {
