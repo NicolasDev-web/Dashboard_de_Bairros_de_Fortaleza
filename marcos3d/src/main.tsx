@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { StrictMode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -81,12 +81,21 @@ function Luzes() {
   );
 }
 
+function SinalMontado({ aoMontar }: { aoMontar: () => void }) {
+  useLayoutEffect(() => {
+    const t = requestAnimationFrame(() => aoMontar());
+    return () => cancelAnimationFrame(t);
+  }, [aoMontar]);
+  return null;
+}
+
 function Peca() {
   const m = todos[id];
   const raiz = useRef<THREE.Group>(null);
   const fab = useMemo(criarFabrica, []);
   const [glb, setGlb] = useState<THREE.Object3D | null>(null);
   const [montado, setMontado] = useState(false);
+  const marcarMontado = useCallback(() => setMontado(true), []);
 
   useEffect(() => {
     if (!m) { window.__erro = `marco "${id}" não existe`; return; }
@@ -96,9 +105,6 @@ function Peca() {
         g.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
         setGlb(g.scene);
       }).catch((e) => { window.__erro = `não carregou ${m.arquivo}: ${e}`; });
-    } else {
-      // dá um quadro para os useLayoutEffect dos instanced meshes rodarem
-      requestAnimationFrame(() => setMontado(true));
     }
   }, []);
 
@@ -135,7 +141,10 @@ function Peca() {
         <>
           <Pedestal />
           <group name="Modelo" position-y={ALTURA_PEDESTAL}>
-            <m.Modelo fab={fab} />
+            <Suspense fallback={null}>
+              <m.Modelo fab={fab} />
+              <SinalMontado aoMontar={marcarMontado} />
+            </Suspense>
           </group>
         </>
       )}

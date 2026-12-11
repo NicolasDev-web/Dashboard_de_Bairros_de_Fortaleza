@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "blender": "for f in blender/*.py; do blender --background --python \"$f\"; done",
     "render": "node scripts/render.mjs",
     "exportar": "node scripts/exportar.mjs",
     "checar": "node scripts/checar.mjs"

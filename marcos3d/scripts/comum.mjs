@@ -31,8 +31,13 @@ export function escolher(ids) {
   return todos.filter((m) => pedidos.includes(m.id));
 }
 
-const CHROME = [
+export const CHROME = [
   process.env.CHROME,
+  "/home/usuario/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].filter(Boolean).find((c) => existsSync(c));
@@ -42,12 +47,14 @@ export async function abrirOficina(porta = 5300, largura = 1200, altura = 900) {
   // cada porta com o seu cache do Vite: dois agentes rodando ao mesmo tempo não disputam a mesma pasta
   const servidor = await createServer({ root: RAIZ, configFile: path.join(RAIZ, "vite.config.js"), cacheDir: path.join(RAIZ, "node_modules", `.vite-${porta}`), logLevel: "error", server: { port: +porta, strictPort: true } });
   await servidor.listen();
+  const dirPerfil = path.join(os.tmpdir(), `oficina-chrome-${porta}-${process.pid}`);
   const navegador = await puppeteer.launch({
     executablePath: CHROME,
     headless: true,
     // perfil próprio por porta e processo: vários agentes abrindo o Chrome ao mesmo tempo não colidem
-    userDataDir: path.join(os.tmpdir(), `oficina-chrome-${porta}-${process.pid}`),
-    args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", `--window-size=${largura},${altura}`],
+    userDataDir: dirPerfil,
+    env: { ...process.env, HOME: dirPerfil, XDG_CONFIG_HOME: dirPerfil, XDG_CACHE_HOME: dirPerfil },
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-crash-reporter", "--disable-breakpad", "--no-first-run", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", `--window-size=${largura},${altura}`],
     defaultViewport: { width: largura, height: altura },
   });
   const base = `http://localhost:${porta}/`;
@@ -60,7 +67,7 @@ export async function abrirOficina(porta = 5300, largura = 1200, altura = 900) {
       const erros = [];
       pagina.on("pageerror", (e) => erros.push(String(e)));
       pagina.on("console", (m) => { if (m.type() === "error") erros.push(m.text()); });
-      await pagina.goto(base + "?" + new URLSearchParams(query), { waitUntil: "load" });
+      await pagina.goto(base + "?" + new URLSearchParams(query), { waitUntil: "load", timeout: tempo });
       await pagina.waitForFunction("window.__pronto === true || !!window.__erro", { timeout: tempo });
       const erro = await pagina.evaluate("window.__erro");
       if (erro) erros.unshift(erro);

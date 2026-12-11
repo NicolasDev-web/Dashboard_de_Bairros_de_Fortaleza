@@ -1,0 +1,61 @@
+== casaAlencar: 308 vias com tags, 53 nós com tags (x=leste, y=norte em metros)
+way/183988544 15.8m centro=[-8.4, 13.4] 371.7x284.8m rumo=129° {"addr:city": "Fortaleza", "addr:housenumber": "6055", "addr:postcode": "60830-005", "addr:street": "Avenida Washington Soares", "addr:suburb": "José de Alencar", "amenity": "community_centre", "community_centre": "cultural_centre", "contact:instagram": "casajosedealencaroficial", "name": "Casa de José de Alencar", "name:de": "José de Alencars Haus", "name:en": "José de Alencar's House", "name:es": "Casa de José de Alencar", "name:fr": "Maison de José de Alencar", "name:it": "Casa di José de Alencar", "name:nl": "Het huis van José de Alencar", "old_name": "Sítio Alagadiço Novo", "opening_hours": "Mo-Sa 08:00-17:00", "operator": "Universidade Federal do Ceará", "operator:type": "university", "phone": "+55 85 3366 9276", "short_name": "CJA", "website": "https://casajosedealencar.ufc.br/", "wikidata": "Q1029128", "wikipedia": "pt:Casa de José de Alencar"}
+way/1161507795 66.1m centro=[-62.1, -22.5] 8.7x6.7m rumo=38° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "253268"}
+way/414830427 73.9m centro=[-43.5, 59.8] 34.3x19.7m rumo=7° {"historic": "archaeological_site", "name": "Primeiro Engenho à Vapor do Estado"}
+way/1161503531 82.9m centro=[-55.7, -61.4] 39.6x23.3m rumo=129° {"building:levels": "2", "building:part": "yes", "height": "4.8", "pmfsefin:idedif": "253270"}
+way/1161507797 85.6m centro=[-35.7, -77.8] 21.9x11.5m rumo=39° {"building": "yes", "building:levels": "3", "height": "7.8", "pmfsefin:idedif": "253271"}
+way/1161507796 89.9m centro=[-83.5, -33.4] 107.2x32.6m rumo=129° {"building": "yes", "building:levels": "2", "height": "5.8"}
+way/1161503532 94.8m centro=[-91.9, -23.4] 83.2x32.6m rumo=129° {"building:levels": "2", "building:part": "yes", "height": "5.8", "pmfsefin:idedif": "253269"}
+way/1161506936 101.3m centro=[-64.9, -77.8] 6.0x3.6m rumo=132° {"building": "yes", "building:levels": "3", "height": "8.8", "pmfsefin:idedif": "208744"}
+way/1161510060 103.6m centro=[-15.6, -102.4] 47.0x10.7m rumo=129° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "253272"}
+way/284839037 105.2m centro=[-71.2, -77.5] 299.1x12.8m rumo=129° {"highway": "residential", "name": "Rua Antônio Gentil Gomes"}
+way/1161506937 106.5m centro=[-46.0, -96.1] 9.1x5.9m rumo=38° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "208743"}
+way/1161506938 108.5m centro=[-42.2, -100.0] 8.2x5.5m rumo=38° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "208742"}
+way/1161506939 120.2m centro=[-21.4, -118.3] 3.5x3.0m rumo=133° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "208741"}
+way/414829909 132.9m centro=[-104.6, 82.0] 10.3x11.3m rumo=6° {"building": "house", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "253267", "start_date": "1826"}
+way/1161504601 141.7m centro=[-126.8, -63.3] 21.6x10.8m rumo=39° {"building:levels": "1", "building:part": "yes", "height": "4.1", "pmfsefin:idedif": "208724"}
+way/1161506930 142.2m centro=[107.1, -93.6] 7.9x6.4m rumo=39° {"building": "yes", "building:levels": "2", "height": "6.2", "pmfsefin:idedif": "208751"}
+way/1161506928 142.5m centro=[111.3, -89.0] 7.1x4.2m rumo=131° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208753"}
+way/1161506929 142.7m centro=[114.9, -84.6] 8.4x7.7m rumo=39° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "208752"}
+way/1161504598 142.8m centro=[100.5, -101.5] 9.1x6.6m rumo=39° {"building": "yes", "building:levels": "1", "height": "2.9", "pmfsefin:idedif": "208750"}
+way/1161506921 145.6m centro=[123.9, -76.4] 17.6x9.7m rumo=85° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "208764"}
+way/1161507972 148.9m centro=[-131.4, -70.1] 36.4x10.9m rumo=39° {"building": "yes", "building:levels": "1", "height": "4.1"}
+way/1161506940 150.3m centro=[17.4, -149.3] 7.2x5.1m rumo=45° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "208740"}
+way/1161506931 150.5m centro=[106.5, -106.4] 7.7x5.7m rumo=38° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "208749"}
+way/1161506932 151.8m centro=[101.1, -113.2] 5.3x4.1m rumo=129° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "208748"}
+way/1161506927 153.7m centro=[117.2, -99.4] 12.2x7.0m rumo=12° {"building": "yes", "building:levels": "2", "height": "6.5", "pmfsefin:idedif": "208754"}
+way/1161506933 155.8m centro=[77.7, -135.0] 9.8x7.6m rumo=39° {"building": "yes", "building:levels": "1", "height": "2.9", "pmfsefin:idedif": "208747"}
+way/1161506941 157.8m centro=[23.6, -156.0] 5.3x4.0m rumo=42° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208739"}
+way/1161506934 159.4m centro=[62.6, -146.6] 7.0x3.0m rumo=38° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208746"}
+way/1161506926 159.8m centro=[124.5, -100.1] 10.8x9.2m rumo=12° {"building": "yes", "building:levels": "1", "height": "3.5", "pmfsefin:idedif": "208755"}
+way/1161504602 160.3m centro=[-139.8, -78.5] 14.8x10.2m rumo=39° {"building:levels": "1", "building:part": "yes", "height": "3.6", "pmfsefin:idedif": "208723"}
+way/1161506925 161.9m centro=[120.9, -107.7] 5.8x4.3m rumo=10° {"building": "yes", "building:levels": "2", "height": "6.2", "pmfsefin:idedif": "208756"}
+way/1161506943 162.3m centro=[30.5, -159.4] 8.9x3.1m rumo=40° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "208737"}
+way/1161506942 166.1m centro=[31.2, -163.1] 4.1x2.7m rumo=40° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208738"}
+way/1161504595 166.2m centro=[150.6, -70.3] 14.2x8.0m rumo=86° {"building": "yes", "building:levels": "1", "height": "3.0", "pmfsefin:idedif": "208763"}
+way/1161506984 166.5m centro=[148.2, -75.8] 17.9x2.8m rumo=86° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "208577"}
+way/1161507479 166.5m centro=[165.8, 15.6] 9.1x6.9m rumo=175° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "205785"}
+way/1161509258 168.0m centro=[166.1, 25.1] 8.3x6.1m rumo=175° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "205777"}
+way/1161508756 169.3m centro=[163.7, 43.0] 22.3x7.0m rumo=175° {"addr:city": "Fortaleza", "addr:housenumber": "2650", "addr:postcode": "60830-612", "addr:street": "Rua Professor Francisco Uchoa de Albuquerque", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "1", "height": "4.1", "pmfsefin:idedif": "205776"}
+way/1161471232 169.6m centro=[72.7, 153.2] 8.2x5.5m rumo=175° {"building:levels": "1", "building:part": "yes", "height": "3.2", "pmfsefin:idedif": "254685"}
+way/1161506935 169.6m centro=[55.9, -160.1] 12.6x8.0m rumo=42° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "208745"}
+way/1161504596 170.0m centro=[150.8, -78.4] 12.8x2.9m rumo=86° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208762"}
+way/1161508046 170.4m centro=[4.7, -170.3] 7.3x3.5m rumo=39° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "208736"}
+way/912547835 172.7m centro=[149.4, 86.6] 228.9x2.9m rumo=174° {"highway": "residential", "name": "Rua Elizeu Oriá"}
+way/1161507386 172.8m centro=[151.3, -83.5] 12.3x7.2m rumo=86° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "208761"}
+way/1161506924 173.6m centro=[137.8, -105.6] 14.8x6.6m rumo=87° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "208757"}
+way/1161507483 176.3m centro=[170.8, 43.5] 27.5x7.1m rumo=175° {"addr:city": "Fortaleza", "addr:housenumber": "2640", "addr:postcode": "60830-612", "addr:street": "Rua Professor Francisco Uchoa de Albuquerque", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "205775"}
+way/1161508047 179.1m centro=[14.5, -178.5] 18.8x7.2m rumo=129° {"addr:city": "Fortaleza", "addr:housenumber": "116", "addr:postcode": "60830-345", "addr:street": "Rua Manuel Teixeira", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "1", "height": "3.9", "pmfsefin:idedif": "208735"}
+way/1161504597 180.1m centro=[151.4, -97.6] 16.3x6.9m rumo=86° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "208760"}
+way/1161509266 182.1m centro=[177.2, 42.1] 16.4x5.6m rumo=175° {"addr:city": "Fortaleza", "addr:housenumber": "2550", "addr:postcode": "60830-612", "addr:street": "Rua Professor Francisco Uchoa de Albuquerque", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "3", "height": "7.6", "pmfsefin:idedif": "205774"}
+way/1161509257 182.8m centro=[181.0, 25.9] 19.1x8.0m rumo=86° {"addr:city": "Fortaleza", "addr:housenumber": "2695", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "6.9", "pmfsefin:idedif": "205778"}
+way/1161507478 183.0m centro=[182.2, 16.8] 14.5x7.8m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2705", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.1", "pmfsefin:idedif": "205779"}
+way/1161509660 183.5m centro=[9.9, -183.2] 18.9x7.2m rumo=129° {"addr:city": "Fortaleza", "addr:housenumber": "124", "addr:postcode": "60830-345", "addr:street": "Rua Manuel Teixeira", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "208734"}
+way/1161507476 183.7m centro=[183.7, -1.4] 14.5x7.9m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2725", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.2", "pmfsefin:idedif": "205781"}
+way/1161507477 184.7m centro=[184.4, -10.4] 14.7x8.0m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2735", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.1", "pmfsefin:idedif": "205782"}
+way/1161509728 184.8m centro=[184.6, 7.8] 17.8x8.0m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2715", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.0", "pmfsefin:idedif": "205780"}
+way/1161506923 184.9m centro=[152.5, -104.6] 10.9x7.1m rumo=87° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "208758"}
+way/1165500804 184.9m centro=[103.6, 153.1] 78.8x68.7m rumo=175° {"addr:city": "Fortaleza", "addr:housenumber": "250", "addr:postcode": "60830-605", "addr:street": "Rua Egídio de Oliveira", "addr:suburb": "José de Alencar", "alt_name": "EEFM Iracema", "amenity": "school", "education": "school", "name": "Escola Iracema", "operator": "Secretaria da Educação do Estado do Ceará", "operator:type": "government", "operator:wikidata": "Q10369267", "phone": "+55 85 31012068", "source": "Fortaleza em Mapas"}
+way/1161508845 186.2m centro=[185.2, -19.5] 14.5x7.8m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2745", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.1", "pmfsefin:idedif": "205783"}
+way/912547836 188.1m centro=[168.5, -83.6] 9.3x0.0m rumo=85° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1161509267 188.2m centro=[186.0, -28.6] 14.6x7.9m rumo=85° {"addr:city": "Fortaleza", "addr:housenumber": "2755", "addr:postcode": "60830-035", "addr:street": "Rua Elizeu Oriá", "addr:suburb": "José de Alencar", "building": "yes", "building:levels": "2", "height": "7.3", "pmfsefin:idedif": "205784"}

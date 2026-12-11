@@ -1,0 +1,63 @@
+== messejana: 1649 vias com tags, 1101 nós com tags (x=leste, y=norte em metros)
+way/770090760 20.7m centro=[17.7, -10.8] 129.9x0.0m rumo=100° {"alt_name": "Rua Joaquim Felício", "highway": "residential", "name": "Rua Joaquim Bento", "oneway": "no", "surface": "asphalt"}
+way/1169135807 22.7m centro=[0.4, -22.7] 17.4x19.7m rumo=101° {"building:levels": "1", "building:part": "yes", "height": "3.4", "pmfsefin:idedif": "1016952"}
+way/1169135806 25.1m centro=[-14.0, -20.8] 20.5x14.4m rumo=10° {"building:levels": "1", "building:part": "yes", "height": "3.6", "pmfsefin:idedif": "1016953"}
+way/1169135808 27.1m centro=[6.3, -26.4] 8.2x4.9m rumo=11° {"building:levels": "2", "building:part": "yes", "height": "6.4", "pmfsefin:idedif": "1016951"}
+way/1485628408 36.1m centro=[26.2, 24.9] 123.5x2.3m rumo=99° {"highway": "residential", "name": "Travessa Capitão Afrânio"}
+way/1169135778 37.6m centro=[27.5, -25.6] 36.6x15.9m rumo=101° {"building:levels": "2", "building:part": "yes", "height": "6.6", "pmfsefin:idedif": "1017187"}
+way/255870860 38.9m centro=[26.3, -28.7] 95.8x26.3m rumo=101° {"building": "commercial", "building:levels": "3", "height": "9.0", "name": "Panificadora Nogueira", "shop": "bakery"}
+way/1110154389 45.8m centro=[10.2, 44.7] 85.3x26.1m rumo=99° {"natural": "scrub"}
+way/1169159591 46.3m centro=[-17.4, -42.9] 9.7x6.6m rumo=6° {"building": "yes", "building:levels": "1", "height": "2.7", "pmfsefin:idedif": "1016955"}
+way/1169151690 51.9m centro=[-35.5, -37.8] 21.7x4.8m rumo=98° {"building": "yes", "building:levels": "1", "height": "3.9", "pmfsefin:idedif": "1016954"}
+way/1169135779 53.5m centro=[37.3, -38.4] 18.2x6.1m rumo=100° {"building:levels": "2", "building:part": "yes", "height": "5.7", "pmfsefin:idedif": "1017186"}
+way/1169135780 58.6m centro=[38.5, -44.2] 13.6x5.3m rumo=100° {"building:levels": "3", "building:part": "yes", "height": "7.5", "pmfsefin:idedif": "1017185"}
+way/1110150052 58.7m centro=[42.2, 40.8] 33.6x9.8m rumo=130° {"barrier": "wall"}
+way/1169135792 63.0m centro=[54.5, 31.6] 12.9x4.9m rumo=8° {"building:levels": "1", "building:part": "yes", "height": "3.7", "pmfsefin:idedif": "1017152"}
+way/1169135846 65.5m centro=[60.3, 25.7] 8.9x3.2m rumo=100° {"building:levels": "2", "building:part": "yes", "height": "4.7", "pmfsefin:idedif": "1016596"}
+way/1169135781 65.6m centro=[4.7, -65.4] 41.4x8.9m rumo=99° {"building:levels": "3", "building:part": "yes", "height": "7.9", "pmfsefin:idedif": "1017180"}
+way/1169135777 66.5m centro=[59.4, -30.0] 27.8x11.6m rumo=101° {"building:levels": "3", "building:part": "yes", "height": "9.0", "pmfsefin:idedif": "1017188"}
+way/1110147348 68.5m centro=[24.9, 63.8] 115.1x81.8m rumo=99° {"barrier": "wall"}
+way/1485628407 69.9m centro=[-65.7, -24.0] 30.4x14.1m rumo=35° {"landuse": "grass"}
+way/1169135809 72.2m centro=[59.8, -40.5] 6.8x2.6m rumo=100° {"building:levels": "2", "building:part": "yes", "height": "6.5", "pmfsefin:idedif": "1016950"}
+way/1110154393 72.3m centro=[65.4, 30.8] 13.2x27.2m rumo=8° {"building": "yes", "building:levels": "2", "height": "5.2"}
+way/495261183 73.2m centro=[25.8, -68.5] 83.9x9.6m rumo=99° {"addr:city": "Fortaleza", "addr:street": "Rua Padre Pedro de Alencar", "addr:suburb": "Messejana", "building": "yes", "building:levels": "3", "height": "8.4", "name": "Shopping Mapel", "opening_hours": "sunrise-sunset", "shop": "mall"}
+way/1110154388 73.3m centro=[-71.1, -17.7] 48.2x25.0m rumo=22° {"footway": "sidewalk", "highway": "footway"}
+way/1110150051 73.9m centro=[-33.7, 65.8] 235.5x49.8m rumo=42° {"natural": "wetland", "wetland": "wet_meadow"}
+way/1169135791 74.5m centro=[67.9, 30.6] 22.6x10.2m rumo=99° {"building:levels": "2", "building:part": "yes", "height": "5.2", "pmfsefin:idedif": "1017153"}
+way/1110154396 74.8m centro=[68.6, 29.7] 33.9x11.8m rumo=99° {"name": "Casa das portas", "shop": "doors"}
+way/1169135776 74.9m centro=[64.3, -38.4] 15.5x3.4m rumo=99° {"building:levels": "2", "building:part": "yes", "height": "6.6", "pmfsefin:idedif": "1017189"}
+way/1169159592 76.4m centro=[56.2, -51.8] 28.4x4.6m rumo=98° {"building": "yes", "building:levels": "1", "height": "4.0", "pmfsefin:idedif": "1017184"}
+way/1110154394 77.0m centro=[47.9, 60.3] 30.5x15.9m rumo=99° {"building": "yes", "building:levels": "3", "height": "7.8", "pmfsefin:idedif": "1017155"}
+way/1110154386 79.0m centro=[-77.3, -16.5] 36.0x6.5m rumo=30° {"landuse": "grass"}
+way/1110154392 79.6m centro=[67.4, 42.4] 27.2x13.2m rumo=100° {"building": "yes", "building:levels": "4", "height": "11.2", "pmfsefin:idedif": "1017154"}
+way/1169136125 80.2m centro=[47.4, -64.7] 41.8x5.0m rumo=98° {"building": "yes", "building:levels": "2", "height": "4.6", "pmfsefin:idedif": "1017181"}
+way/1169155699 80.3m centro=[52.2, -61.0] 33.6x4.6m rumo=99° {"building": "yes", "building:levels": "1", "height": "4.6", "pmfsefin:idedif": "1017182"}
+way/1169158363 81.5m centro=[58.2, -57.0] 22.9x5.4m rumo=99° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "1017183"}
+way/1169159606 83.1m centro=[66.7, -49.5] 8.0x3.9m rumo=99° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "1016514"}
+way/1110154398 84.5m centro=[61.0, 58.5] 57.7x16.0m rumo=99° {"leisure": "fitness_centre", "name": "Tribo Academia"}
+way/1169135782 85.2m centro=[46.2, -71.6] 42.6x9.4m rumo=99° {"building:levels": "3", "building:part": "yes", "height": "8.4", "pmfsefin:idedif": "1017179"}
+way/1169136185 86.0m centro=[27.6, -81.5] 76.2x17.1m rumo=98° {"building": "yes", "building:levels": "3", "height": "8.6", "pmfsefin:idedif": "1017178"}
+way/1329600084 88.3m centro=[87.1, 14.3] 301.1x1.5m rumo=8° {"alt_name": "Avenida Frei Cirilo", "highway": "primary", "lanes": "2", "maxspeed": "50", "name": "Rua Padre Pedro de Alencar", "oneway": "yes", "surface": "asphalt"}
+way/1169136163 90.2m centro=[-5.2, -90.1] 16.2x9.5m rumo=98° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "1017176"}
+way/1169156296 93.1m centro=[-20.5, -90.8] 5.9x3.5m rumo=100° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "1016597"}
+way/1110154385 94.4m centro=[-81.0, -48.5] 37.3x22.7m rumo=32° {"landuse": "grass"}
+way/1110154391 95.2m centro=[85.3, 42.3] 40.9x8.5m rumo=7° {"amenity": "parking"}
+way/1169156295 96.2m centro=[-46.0, -84.5] 17.6x7.7m rumo=99° {"building": "yes", "building:levels": "1", "height": "3.5", "pmfsefin:idedif": "1017175"}
+way/1169135784 97.6m centro=[-7.2, -97.3] 17.1x5.7m rumo=98° {"building:levels": "1", "building:part": "yes", "height": "3.6", "pmfsefin:idedif": "1017172"}
+way/1169146039 97.8m centro=[96.6, 15.2] 24.5x4.6m rumo=8° {"building:levels": "1", "building:part": "yes", "height": "3.4", "pmfsefin:idedif": "1017125"}
+way/1169154237 98.5m centro=[-29.1, -94.1] 61.3x6.1m rumo=98° {"building": "yes", "building:levels": "3", "height": "7.5"}
+way/1169135783 99.0m centro=[-31.8, -93.8] 32.7x5.9m rumo=98° {"building:levels": "3", "building:part": "yes", "height": "7.5", "pmfsefin:idedif": "1017173"}
+way/1110154403 102.1m centro=[74.5, 69.8] 19.9x11.9m rumo=99° {"building": "yes", "building:levels": "3", "height": "7.7", "name": "Arca Mania", "pmfsefin:idedif": "1017156", "shop": "variety_store"}
+way/1169154254 102.7m centro=[101.6, -15.1] 22.7x7.8m rumo=100° {"building": "yes", "building:levels": "1", "height": "4.3", "pmfsefin:idedif": "1017137"}
+way/1169155591 102.9m centro=[96.8, -34.9] 15.0x5.9m rumo=101° {"building": "yes", "building:levels": "1", "height": "4.1", "pmfsefin:idedif": "1016956"}
+way/1110154387 103.3m centro=[-79.9, -65.5] 21.5x12.6m rumo=92° {"footway": "sidewalk", "highway": "footway"}
+way/1169146029 103.3m centro=[98.7, 30.5] 6.7x4.6m rumo=10° {"building:levels": "1", "building:part": "yes", "height": "3.1", "pmfsefin:idedif": "1017141"}
+way/1169135788 103.7m centro=[36.8, 96.9] 54.2x19.6m rumo=99° {"building:levels": "1", "building:part": "yes", "height": "3.1", "pmfsefin:idedif": "1017159"}
+way/1169146019 103.9m centro=[31.9, -98.9] 41.0x8.7m rumo=98° {"building": "yes", "building:levels": "1", "height": "13.4", "pmfsefin:idedif": "1017177"}
+way/1169135785 104.6m centro=[-14.4, -103.6] 52.3x9.1m rumo=99° {"building:levels": "1", "building:part": "yes", "height": "2.9", "pmfsefin:idedif": "1017171"}
+way/1110154402 105.0m centro=[84.2, 62.8] 6.0x0.0m rumo=106° {"barrier": "wall"}
+way/1169146020 105.3m centro=[-53.6, -90.6] 11.7x6.0m rumo=98° {"building:levels": "2", "building:part": "yes", "height": "5.1", "pmfsefin:idedif": "1017174"}
+way/255870872 105.9m centro=[46.1, 95.3] 73.2x19.7m rumo=99° {"amenity": "bank", "atm": "yes", "brand": "Itaú Unibanco", "brand:wikidata": "Q1424293", "building": "commercial", "building:levels": "3", "height": "10.3", "name": "Itaú", "operator": "Itaú", "website": "https://www.itau.com.br/", "wheelchair": "yes"}
+way/1169136122 106.1m centro=[8.4, -105.8] 98.4x9.0m rumo=98° {"building": "yes", "building:levels": "1", "height": "3.7"}
+node/2615861504 [-69.03, -362.62] {"bus": "yes", "highway": "bus_stop", "name": "Auto Escola Cidade/Fort Motos", "public_transport": "platform"}
+node/4715938697 [109.22, 313.77] {"name": "Messejana", "place": "suburb", "source": "Portal de Dados Abertos de Fortaleza"}

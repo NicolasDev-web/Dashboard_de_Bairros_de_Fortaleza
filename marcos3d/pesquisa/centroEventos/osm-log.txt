@@ -1,0 +1,61 @@
+== centroEventos: 361 vias com tags, 221 nós com tags (x=leste, y=norte em metros)
+way/1168115951 0.5m centro=[0.0, -0.5] 91.2x117.7m rumo=108° {"building:levels": "5", "building:part": "yes", "height": "15.2", "pmfsefin:idedif": "11156"}
+way/1168115616 71.3m centro=[-71.0, -6.9] 161.7x258.9m rumo=99° {"building:levels": "7", "building:part": "yes", "height": "20.9", "pmfsefin:idedif": "11154"}
+way/1168115880 71.3m centro=[71.0, 6.4] 153.0x263.3m rumo=73° {"building:levels": "8", "building:part": "yes", "height": "22.5", "pmfsefin:idedif": "11155"}
+way/243508954 80.9m centro=[80.0, 11.9] 111.1x282.4m rumo=75° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1168115788 84.4m centro=[-3.6, 84.3] 52.2x50.6m rumo=107° {"building:levels": "1", "building:part": "yes", "height": "2.8", "pmfsefin:idedif": "11157"}
+way/235078505 107.4m centro=[-54.6, -92.5] 350.6x196.4m rumo=86° {"destination:ref": "CE-040", "highway": "trunk_link", "IBGE:CD_ADMINIS": "estadual", "lanes": "1", "name": "Rua Desembargador Manuel Sales Andrade", "oneway": "yes", "ref": "CE-568"}
+way/243508949 121.8m centro=[-120.7, -16.4] 282.3x50.2m rumo=165° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/584211116 130.7m centro=[-21.9, 128.9] 64.5x5.7m rumo=96° {"highway": "service", "layer": "1", "oneway": "yes", "service": "driveway"}
+way/1284435211 132.8m centro=[-132.4, -10.2] 22.8x0.1m rumo=85° {"highway": "footway", "layer": "1"}
+way/243508950 141.8m centro=[26.5, -139.3] 223.7x60.7m rumo=99° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1284435215 145.4m centro=[-145.0, -11.2] 2.5x0.0m rumo=85° {"highway": "footway"}
+way/243508951 146.0m centro=[146.0, 3.7] 296.6x67.8m rumo=166° {"highway": "service", "oneway": "yes", "service": "parking_aisle"}
+way/839496085 152.7m centro=[-15.4, 151.9] 50.6x0.3m rumo=177° {"highway": "service", "service": "driveway"}
+way/243508947 153.1m centro=[-42.2, 147.2] 20.4x13.8m rumo=88° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/594331088 153.8m centro=[-74.1, -134.8] 335.8x126.9m rumo=85° {"destination": "Centro de Eventos do Ceará", "highway": "trunk_link", "IBGE:CD_ADMINIS": "estadual", "lanes": "1", "layer": "-5", "name": "Túnel Deputado Edson Queiroz Filho", "oneway": "yes", "ref": "CE-568", "tunnel": "yes"}
+way/1284435210 154.6m centro=[-154.1, -12.0] 15.8x0.1m rumo=85° {"crossing": "uncontrolled", "crossing:markings": "yes", "footway": "crossing", "highway": "footway", "surface": "asphalt"}
+way/1184100981 156.2m centro=[-5.7, 156.1] 43.9x0.1m rumo=176° {"highway": "service", "lanes": "3", "service": "driveway"}
+way/1184100960 159.4m centro=[-65.3, 145.4] 68.6x21.0m rumo=98° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184265260 160.1m centro=[-151.3, -52.5] 51.9x5.9m rumo=172° {"landuse": "grass"}
+way/664945353 160.9m centro=[157.5, -32.7] 226.7x60.1m rumo=172° {"highway": "service", "service": "parking_aisle"}
+way/1184100979 161.4m centro=[-159.4, 25.2] 44.8x5.7m rumo=178° {"landuse": "grass"}
+way/1184100963 162.4m centro=[-32.0, 159.2] 9.5x0.0m rumo=3° {"highway": "service", "oneway": "yes"}
+way/1184100959 162.5m centro=[-66.1, 148.5] 66.0x16.1m rumo=98° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184100957 162.8m centro=[-76.1, 143.9] 48.3x1.2m rumo=98° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184100958 163.8m centro=[-66.1, 149.9] 66.0x16.1m rumo=98° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/584211117 164.1m centro=[-91.4, 136.3] 75.0x1.0m rumo=97° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184265242 164.9m centro=[-53.2, -156.1] 64.3x14.5m rumo=75° {"highway": "service", "lanes": "4", "oneway": "yes", "service": "driveway"}
+way/1284435209 166.6m centro=[-8.3, -166.4] 28.0x0.2m rumo=121° {"highway": "service", "lanes": "3", "oneway": "yes", "service": "driveway"}
+way/839495136 172.0m centro=[-154.1, 76.3] 155.5x13.4m rumo=6° {"highway": "service", "oneway": "yes", "service": "parking_aisle"}
+way/243508948 172.7m centro=[55.7, 163.5] 91.4x39.9m rumo=73° {"highway": "service", "lanes": "4", "oneway": "yes", "service": "driveway"}
+way/1184100962 172.8m centro=[-31.7, 169.9] 11.8x0.0m rumo=1° {"highway": "service", "oneway": "yes"}
+way/1184249842 173.2m centro=[-51.6, -165.3] 54.8x20.8m rumo=67° {"landuse": "grass"}
+way/1184265259 173.2m centro=[-164.4, -54.4] 53.5x10.2m rumo=172° {"landuse": "grass"}
+way/827457470 173.8m centro=[80.6, -154.0] 112.3x39.4m rumo=101° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184100924 174.4m centro=[-172.6, 24.7] 46.0x10.2m rumo=178° {"landuse": "grass"}
+way/839495142 174.6m centro=[-144.9, -97.4] 149.3x7.5m rumo=166° {"highway": "service", "oneway": "yes", "service": "parking_aisle"}
+way/1184100929 176.0m centro=[-76.3, 158.6] 66.9x15.3m rumo=86° {"landuse": "grass"}
+way/839495140 178.0m centro=[-161.4, 75.0] 161.5x84.6m rumo=5° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/839495145 179.1m centro=[-177.1, -26.9] 58.4x2.1m rumo=82° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/1184265262 180.7m centro=[-171.3, -57.4] 62.9x0.2m rumo=173° {"highway": "service", "service": "parking_aisle"}
+way/1184265267 182.2m centro=[-132.0, -125.6] 83.9x14.4m rumo=166° {"landuse": "grass"}
+way/1184100956 183.5m centro=[-121.9, 137.1] 39.8x30.1m rumo=99° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/913915759 184.4m centro=[22.3, 183.0] 108.8x1.2m rumo=82° {"destination": "Centro de Eventos do Ceará", "highway": "tertiary", "IBGE:CD_ADMINIS": "estadual", "lanes": "3", "name": "Rua Firmino Rocha Aguiar", "oneway": "yes", "ref": "CE-567"}
+way/243508943 186.7m centro=[164.4, 88.4] 150.3x76.1m rumo=170° {"amenity": "parking"}
+way/552618840 186.8m centro=[-180.3, 49.0] 63.6x0.8m rumo=92° {"crossing": "uncontrolled", "crossing:markings": "zebra", "footway": "crossing", "highway": "footway"}
+way/664945351 186.9m centro=[186.5, 11.5] 153.9x80.4m rumo=173° {"highway": "service", "service": "parking_aisle"}
+way/664945354 187.2m centro=[167.7, 83.2] 59.9x1.0m rumo=79° {"highway": "service", "service": "driveway"}
+way/839495139 188.1m centro=[-180.2, 54.0] 55.2x0.3m rumo=92° {"highway": "service"}
+way/1184265258 188.5m centro=[-179.9, -56.3] 55.0x10.3m rumo=172° {"landuse": "grass"}
+way/839495141 189.0m centro=[-169.2, -84.3] 58.5x0.3m rumo=81° {"highway": "service", "service": "driveway"}
+way/839495137 189.5m centro=[-174.3, 74.4] 152.1x8.1m rumo=6° {"highway": "service", "service": "parking_aisle"}
+way/235200016 190.9m centro=[66.8, -178.8] 123.4x7.1m rumo=74° {"destination": "Avenida Washington Soares;Messejana", "destination:ref": "CE-040", "highway": "trunk_link", "lanes": "1", "oneway": "yes"}
+way/827457475 191.8m centro=[182.5, -59.0] 124.0x20.7m rumo=0° {"highway": "service", "service": "parking_aisle"}
+way/1184100964 192.2m centro=[-139.1, 132.6] 10.9x0.0m rumo=139° {"crossing": "uncontrolled", "crossing:markings": "yes", "footway": "crossing", "highway": "footway"}
+way/235078498 192.8m centro=[-50.0, 186.2] 40.5x7.4m rumo=84° {"highway": "tertiary", "IBGE:CD_ADMINIS": "estadual", "lanes": "1", "name": "Túnel Olga Barroso", "oneway": "yes", "ref": "CE-567"}
+way/243933538 193.5m centro=[193.5, 4.3] 84.9x27.2m rumo=112° {"highway": "service", "oneway": "yes", "service": "driveway"}
+way/552618848 193.6m centro=[-193.1, -14.5] 62.4x0.4m rumo=87° {"highway": "footway"}
+way/837478920 194.7m centro=[-194.2, -14.4] 64.0x16.1m rumo=86° {"highway": "footway", "surface": "wood"}
+way/1184265261 195.7m centro=[-186.5, -59.4] 63.7x0.4m rumo=173° {"highway": "service", "service": "parking_aisle"}
+way/180340471 196.3m centro=[-38.5, 192.5] 428.6x29.0m rumo=86° {"destination": "Aldeota", "highway": "tertiary", "IBGE:CD_ADMINIS": "estadual", "lanes": "2", "name": "Rua Firmino Rocha Aguiar", "oneway": "yes", "ref": "CE-567"}

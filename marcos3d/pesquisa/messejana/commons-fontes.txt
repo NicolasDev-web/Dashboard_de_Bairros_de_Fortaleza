@@ -1,0 +1,5 @@
+ref-1.jpg: File:Estátua de Iracema de Messejana 2.JPG | https://commons.wikimedia.org/wiki/File:Est%C3%A1tua_de_Iracema_de_Messejana_2.JPG
+ref-2.jpg: File:Estátua de Iracema de Messejana 1.JPG | https://commons.wikimedia.org/wiki/File:Est%C3%A1tua_de_Iracema_de_Messejana_1.JPG
+ref-3.jpg: File:Estátua de Iracema de Messejana 5.JPG | https://commons.wikimedia.org/wiki/File:Est%C3%A1tua_de_Iracema_de_Messejana_5.JPG
+ref-4.jpg: File:Estátua de Iracema de Messejana 4.JPG | https://commons.wikimedia.org/wiki/File:Est%C3%A1tua_de_Iracema_de_Messejana_4.JPG
+ref-5.jpg: File:Igreja Nossa Senhora da Conceição de Messejana 3.JPG | https://commons.wikimedia.org/wiki/File:Igreja_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Messejana_3.JPG

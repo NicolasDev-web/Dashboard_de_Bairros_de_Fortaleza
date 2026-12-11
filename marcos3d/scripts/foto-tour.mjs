@@ -5,7 +5,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import puppeteer from "puppeteer-core";
-import { RAIZ, argumentos } from "./comum.mjs";
+import { CHROME, RAIZ, argumentos } from "./comum.mjs";
 
 const a = argumentos();
 const url = a.url || "http://127.0.0.1:8765/index.html";
@@ -14,11 +14,14 @@ const caps = String(a.caps || "0").split(",").map(Number);
 const saida = path.resolve(RAIZ, a.saida || "renders/tour");
 const prefixo = a.prefixo || "";
 mkdirSync(saida, { recursive: true });
+const dirPerfilTour = path.join(os.tmpdir(), `oficina-tour-${process.pid}`);
+mkdirSync(dirPerfilTour, { recursive: true });
 const navegador = await puppeteer.launch({
-  executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  executablePath: CHROME,
   headless: true,
-  userDataDir: path.join(os.tmpdir(), `oficina-tour-${process.pid}`),
-  args: ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
+  userDataDir: dirPerfilTour,
+  env: { ...process.env, HOME: dirPerfilTour, XDG_CONFIG_HOME: dirPerfilTour, XDG_CACHE_HOME: dirPerfilTour },
+  args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-crash-reporter", "--disable-breakpad", "--no-first-run", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
   defaultViewport: { width: +(a.largura || 1440), height: +(a.altura || 860), deviceScaleFactor: 1 },
 });
 const erros = [];

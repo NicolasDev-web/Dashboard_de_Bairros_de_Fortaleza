@@ -1,0 +1,10 @@
+ref-1.jpg: File:Central Market,Fortaleza, Brazil 1.jpg | https://commons.wikimedia.org/wiki/File:Central_Market,Fortaleza,_Brazil_1.jpg
+ref-2.jpg: File:Antiga Coluna da Hora - panoramio.jpg | https://commons.wikimedia.org/wiki/File:Antiga_Coluna_da_Hora_-_panoramio.jpg
+ref-3.jpg: File:Igreja com o Espirito Santo sobre em Fortaleza-CE.jpg | https://commons.wikimedia.org/wiki/File:Igreja_com_o_Espirito_Santo_sobre_em_Fortaleza-CE.jpg
+ref-4.jpg: File:As diferença do Antigo e o Novo - panoramio.jpg | https://commons.wikimedia.org/wiki/File:As_diferen%C3%A7a_do_Antigo_e_o_Novo_-_panoramio.jpg
+ref-5.png: File:Praça do Ferreira com coreto 1920.PNG | https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Ferreira_com_coreto_1920.PNG
+ref-wiki-Praça_do_Ferreira.jpg: pt.wikipedia Praça do Ferreira | https://upload.wikimedia.org/wikipedia/commons/e/ed/Pra%C3%A7a_do_Ferreira%2C_em_Fortaleza.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled
+ref-wiki-Catedral_Metropolitana_de_Fo.jpg: pt.wikipedia Catedral Metropolitana de Fortaleza | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Igreja_Matriz_-_Fortaleza-CE_%288433951864%29.jpg/1280px-Igreja_Matriz_-_Fortaleza-CE_%288433951864%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail
+ref-wiki-Cineteatro_São_Luiz.jpg: pt.wikipedia Cineteatro São Luiz | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Cine_S%C3%A3o_Luiz_%28Fortaleza%29_-_Vista_frontal.jpg/1280px-Cine_S%C3%A3o_Luiz_%28Fortaleza%29_-_Vista_frontal.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail
+ref-wiki-Mercado_Central_de_Fortaleza.jpg: pt.wikipedia Mercado Central de Fortaleza | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Mercado_Central_de_Fortaleza_2025.jpg/1280px-Mercado_Central_de_Fortaleza_2025.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail
+ref-wiki-Praça_do_Ferreira.jpg: pt.wikipedia Praça do Ferreira | https://upload.wikimedia.org/wikipedia/commons/e/ed/Pra%C3%A7a_do_Ferreira%2C_em_Fortaleza.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled
