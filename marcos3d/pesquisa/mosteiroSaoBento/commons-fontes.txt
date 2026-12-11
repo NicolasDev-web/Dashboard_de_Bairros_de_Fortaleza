@@ -1,0 +1,4 @@
+ref-1.jpg: File:São Bento, Fortaleza - CE, Brazil - panoramio.jpg | https://commons.wikimedia.org/wiki/File:S%C3%A3o_Bento,_Fortaleza_-_CE,_Brazil_-_panoramio.jpg
+ref-2.jpg: File:Mosteiro de Sao Bento de Maragogi (51710849239).jpg | https://commons.wikimedia.org/wiki/File:Mosteiro_de_Sao_Bento_de_Maragogi_(51710849239).jpg
+ref-3.jpg: File:Mosteiro de Sao Bento de Maragogi-4 (51711054420).jpg | https://commons.wikimedia.org/wiki/File:Mosteiro_de_Sao_Bento_de_Maragogi-4_(51711054420).jpg
+ref-4.jpg: File:Mosteiro de Sao Bento de Maragogi-3 (51710171491).jpg | https://commons.wikimedia.org/wiki/File:Mosteiro_de_Sao_Bento_de_Maragogi-3_(51710171491).jpg

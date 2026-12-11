@@ -1,0 +1,62 @@
+== ccbj: 1629 vias com tags, 351 nós com tags (x=leste, y=norte em metros)
+way/713578535 1.8m centro=[-1.5, 1.0] 65.1x69.5m rumo=107° {"addr:city": "Fortaleza", "addr:housenumber": "400", "addr:postcode": "60540-441", "addr:street": "Rua Três Corações", "addr:suburb": "Bom Jardim", "amenity": "arts_centre", "name": "Centro Cultural Bom Jardim", "opening_hours": "Mo-Fr 08:00-21:30", "short_name": "CCBJ", "website": "https://ccbj.org.br/"}
+way/1169892734 5.2m centro=[-4.7, 2.2] 58.9x57.5m rumo=95° {"building": "yes", "building:levels": "6", "height": "16.8", "pmfsefin:idedif": "833795"}
+way/770380870 24.3m centro=[23.6, 5.8] 26.8x14.8m rumo=20° {"access": "private", "amenity": "parking"}
+way/770377708 33.3m centro=[8.5, -32.2] 15.9x11.7m rumo=106° {"description": "Praça parcialmente coberta do Centro Cultural do Bom Jardim", "leisure": "park", "name": "Praça Centro Cultural do Bom Jardim"}
+way/1169892733 36.9m centro=[-14.2, 34.1] 5.4x3.8m rumo=114° {"building": "yes", "building:levels": "1", "height": "2.5", "pmfsefin:idedif": "833794"}
+way/1169890234 44.0m centro=[43.3, -8.0] 17.5x14.3m rumo=111° {"building": "yes", "building:levels": "1", "height": "3.4", "pmfsefin:idedif": "592033"}
+way/1169872694 45.1m centro=[40.4, -20.0] 12.2x4.6m rumo=110° {"building": "yes", "building:levels": "3", "height": "10.1", "pmfsefin:idedif": "593078"}
+way/631652862 46.2m centro=[-43.3, 16.1] 49.2x30.5m rumo=19° {"building:levels": "2", "building:part": "yes", "height": "6.8", "leisure": "sports_centre", "pmfsefin:idedif": "833796", "sport": "multi"}
+way/1169872691 46.2m centro=[34.1, -31.1] 8.9x4.3m rumo=110° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "593081"}
+way/1169872927 46.4m centro=[2.0, -46.4] 18.6x5.3m rumo=109° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "590144"}
+way/1169872717 47.0m centro=[43.9, -16.9] 18.2x4.0m rumo=111° {"building": "yes", "building:levels": "2", "height": "6.5", "pmfsefin:idedif": "592032"}
+way/383487722 47.9m centro=[42.7, 21.6] 18.7x0.1m rumo=140° {"layer": "-1", "source": "image (Yahoo)", "tunnel": "culvert", "waterway": "stream"}
+way/1169872688 48.4m centro=[30.0, -38.0] 11.3x7.5m rumo=18° {"building": "yes", "building:levels": "3", "height": "8.4", "pmfsefin:idedif": "593084"}
+way/1169872693 48.7m centro=[41.7, -25.2] 18.0x4.5m rumo=110° {"building": "yes", "building:levels": "1", "height": "3.7", "pmfsefin:idedif": "593079"}
+way/1169872692 49.8m centro=[40.4, -29.1] 20.9x4.1m rumo=110° {"building": "yes", "building:levels": "2", "height": "7.3", "pmfsefin:idedif": "593080"}
+way/1169873946 51.5m centro=[-1.7, -51.5] 3.7x1.4m rumo=18° {"building:levels": "1", "building:part": "yes", "height": "3.3", "pmfsefin:idedif": "588094"}
+way/1169872928 52.4m centro=[3.8, -52.3] 11.0x5.5m rumo=107° {"building:levels": "2", "building:part": "yes", "height": "6.8", "pmfsefin:idedif": "590143"}
+way/1169892287 52.4m centro=[3.2, -52.3] 11.2x5.5m rumo=107° {"building": "yes", "building:levels": "2", "height": "6.8"}
+way/1169872689 53.4m centro=[35.4, -40.0] 11.8x4.2m rumo=19° {"building": "yes", "building:levels": "3", "height": "8.5", "pmfsefin:idedif": "593083"}
+way/1169889933 53.8m centro=[-12.8, -52.3] 19.9x6.0m rumo=20° {"building": "yes", "building:levels": "2", "height": "7.3", "pmfsefin:idedif": "590145"}
+way/1169872690 57.9m centro=[40.0, -41.9] 12.6x5.9m rumo=19° {"building": "yes", "building:levels": "3", "height": "8.4", "pmfsefin:idedif": "593082"}
+way/1169872718 61.0m centro=[45.0, -41.2] 15.5x3.9m rumo=19° {"building": "yes", "building:levels": "2", "height": "7.3", "pmfsefin:idedif": "592031"}
+way/1169872687 61.6m centro=[53.1, -31.3] 4.6x2.7m rumo=110° {"building": "yes", "building:levels": "2", "height": "7.0", "pmfsefin:idedif": "593085"}
+way/1169891967 62.1m centro=[-42.0, -45.7] 16.6x7.2m rumo=19° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "590150"}
+way/1169873877 64.1m centro=[39.2, 50.7] 3.6x2.2m rumo=139° {"building": "yes", "building:levels": "2", "height": "6.4", "pmfsefin:idedif": "588190"}
+way/1169872719 64.3m centro=[49.7, -40.8] 17.3x4.5m rumo=19° {"building": "yes", "building:levels": "1", "height": "3.6", "pmfsefin:idedif": "592030"}
+way/1169873944 65.1m centro=[-12.7, -63.9] 2.7x2.2m rumo=18° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "588096"}
+way/1169873875 65.3m centro=[33.1, 56.3] 5.4x4.1m rumo=141° {"building": "yes", "building:levels": "1", "height": "3.1", "pmfsefin:idedif": "588192"}
+way/1169877396 65.3m centro=[28.5, -58.7] 17.5x3.4m rumo=110° {"building:levels": "1", "building:part": "yes", "height": "3.4", "pmfsefin:idedif": "530596"}
+way/1169872685 65.4m centro=[57.8, -30.6] 7.9x3.8m rumo=19° {"building": "yes", "building:levels": "2", "height": "6.4", "pmfsefin:idedif": "593087"}
+way/1169873876 65.4m centro=[36.7, 54.1] 6.5x6.1m rumo=131° {"building": "yes", "building:levels": "2", "height": "6.1", "pmfsefin:idedif": "588191"}
+way/1169886134 65.4m centro=[28.8, -58.7] 17.5x5.3m rumo=110° {"building": "yes", "building:levels": "1", "height": "3.9"}
+way/1169890859 66.9m centro=[26.5, -61.4] 18.8x3.0m rumo=110° {"building": "yes", "building:levels": "1", "height": "3.4", "pmfsefin:idedif": "530598"}
+way/1169874124 67.1m centro=[42.7, 51.7] 8.2x7.7m rumo=108° {"building": "yes", "building:levels": "2", "height": "6.2", "pmfsefin:idedif": "587802"}
+way/1169872686 67.5m centro=[54.7, -39.5] 11.0x3.9m rumo=19° {"building": "yes", "building:levels": "3", "height": "10.0", "pmfsefin:idedif": "593086"}
+way/1169873874 68.0m centro=[32.1, 60.0] 2.0x1.4m rumo=42° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "588193"}
+way/1169873945 68.0m centro=[-4.3, -67.9] 16.5x5.2m rumo=108° {"building": "yes", "building:levels": "2", "height": "6.9", "pmfsefin:idedif": "588095"}
+way/631652865 68.3m centro=[-60.0, 32.7] 35.7x16.3m rumo=19° {"building:levels": "3", "building:part": "yes", "height": "7.9", "pmfsefin:idedif": "833798"}
+way/1169877395 68.5m centro=[35.6, -58.5] 4.2x2.1m rumo=111° {"building:levels": "1", "building:part": "yes", "height": "2.7", "pmfsefin:idedif": "530597"}
+way/1169882788 68.6m centro=[0.7, 68.6] 4.0x2.5m rumo=111° {"building": "yes", "building:levels": "1", "height": "2.4", "pmfsefin:idedif": "588125"}
+way/1169876265 69.0m centro=[34.0, -60.0] 2.3x1.8m rumo=110° {"building:levels": "1", "building:part": "yes", "height": "3.9", "pmfsefin:idedif": "553357"}
+way/1169884957 69.6m centro=[26.2, -64.5] 20.3x3.2m rumo=110° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "530599"}
+way/1169873943 70.2m centro=[-13.8, -68.8] 2.5x2.1m rumo=18° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "588097"}
+way/1169872684 70.5m centro=[51.8, -47.8] 6.6x3.9m rumo=19° {"building": "yes", "building:levels": "2", "height": "6.4", "pmfsefin:idedif": "593088"}
+way/1170052849 70.5m centro=[-68.8, 15.4] 11.5x2.9m rumo=109° {"building:levels": "2", "building:part": "yes", "height": "6.6", "pmfsefin:idedif": "833797"}
+way/1169885605 70.9m centro=[23.8, -66.8] 17.5x3.5m rumo=109° {"building": "yes", "building:levels": "1", "height": "3.5", "pmfsefin:idedif": "530600"}
+way/1169872683 71.6m centro=[58.1, -41.9] 20.4x4.3m rumo=18° {"building": "yes", "building:levels": "1", "height": "3.5", "pmfsefin:idedif": "593089"}
+way/1169874123 71.7m centro=[40.8, 58.9] 17.1x5.9m rumo=109° {"building": "yes", "building:levels": "1", "height": "3.9", "pmfsefin:idedif": "587803"}
+way/1169873853 73.1m centro=[18.0, 70.9] 6.5x4.4m rumo=111° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "588214"}
+way/1169872929 73.2m centro=[-7.5, -72.8] 17.7x5.6m rumo=108° {"building": "yes", "building:levels": "2", "height": "6.7", "pmfsefin:idedif": "590142"}
+way/1169873852 73.7m centro=[12.8, 72.6] 4.8x3.0m rumo=114° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "588215"}
+way/1169873873 73.7m centro=[36.2, 64.2] 2.4x0.8m rumo=107° {"building": "yes", "building:levels": "1", "height": "2.8", "pmfsefin:idedif": "588194"}
+way/1169873872 73.8m centro=[30.0, 67.4] 7.4x3.3m rumo=108° {"building": "yes", "building:levels": "1", "height": "2.7", "pmfsefin:idedif": "588195"}
+way/1169890779 74.4m centro=[24.3, -70.3] 20.4x3.3m rumo=111° {"building": "yes", "building:levels": "1", "height": "3.3", "pmfsefin:idedif": "531190"}
+way/1169062204 74.5m centro=[64.7, 37.0] 19.2x15.4m rumo=107° {"building:levels": "1", "building:part": "yes", "height": "4.2", "pmfsefin:idedif": "592086"}
+way/1169874132 75.0m centro=[7.3, 74.6] 7.5x3.1m rumo=106° {"building": "yes", "building:levels": "1", "height": "3.2", "pmfsefin:idedif": "587794"}
+way/383487721 75.1m centro=[-36.4, 65.7] 163.3x13.6m rumo=112° {"source": "image (Yahoo)", "waterway": "stream"}
+way/1169072951 75.4m centro=[66.9, 34.7] 25.8x16.9m rumo=107° {"building": "yes", "building:levels": "2", "height": "7.1"}
+way/1169889525 75.6m centro=[-56.2, -50.5] 20.8x17.0m rumo=18° {"building": "yes", "building:levels": "1", "height": "3.8", "pmfsefin:idedif": "588092"}
+way/1170052709 76.0m centro=[-72.6, 22.5] 96.9x54.8m rumo=109° {"building": "yes", "building:levels": "3", "height": "7.9"}
+node/8511492842 [-9.25, -31.45] {"amenity": "bicycle_rental", "brand": "Bicicletar", "brand:wikidata": "Q20052795", "capacity": "12", "description": "Rua José Martins oposto ao n 2133. Em frente ao centro cultural Bom Jardim", "name": "Centro Cultural Bom Jardim", "network": "Bicicletar", "operator": "Prefeitura Municipal de Fortaleza", "operator:type": "government", "operator:wikidata": "Q53930902", "ref": "192"}

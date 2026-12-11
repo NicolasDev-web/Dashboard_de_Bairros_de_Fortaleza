@@ -1,0 +1,4 @@
+ref-1.jpg: File:Igreja de Fátima em Fortaleza.JPG | https://commons.wikimedia.org/wiki/File:Igreja_de_F%C3%A1tima_em_Fortaleza.JPG
+ref-2.jpg: File:Igreja de Fátima - panoramio.jpg | https://commons.wikimedia.org/wiki/File:Igreja_de_F%C3%A1tima_-_panoramio.jpg
+ref-3.jpg: File:Na manhã de 13 de maio de 2008 - panoramio.jpg | https://commons.wikimedia.org/wiki/File:Na_manh%C3%A3_de_13_de_maio_de_2008_-_panoramio.jpg
+ref-4.jpg: File:Embarque da Imagem de Nossa Senhora do Monte destinada aos militares madeirenses da 2ª companhia mobilizada para a Índia no paquete Quanza, Funchal, 2 de fevereiro de 1958 - Image 241550.jpg | https://commons.wikimedia.org/wiki/File:Embarque_da_Imagem_de_Nossa_Senhora_do_Monte_destinada_aos_militares_madeirenses_da_2%C2%AA_companhia_mobilizada_para_a_%C3%8Dndia_no_paquete_Quanza,_Funchal,_2_de_fevereiro_de_1958_-_Image_241550.jpg

@@ -1,0 +1,61 @@
+== mercadoAerolandia: 786 vias com tags, 310 nós com tags (x=leste, y=norte em metros)
+way/546683529 2.9m centro=[0.6, -2.8] 40.5x21.5m rumo=167° {"addr:housenumber": "5823", "addr:postcode": "60851-025", "addr:street": "Rodovia BR-116", "amenity": "marketplace", "building": "yes", "building:levels": "1", "height": "10.2", "historic": "building", "name": "Mercado da Aerolândia"}
+way/1128460436 7.2m centro=[7.2, -0.7] 79.6x48.1m rumo=75° {"footway": "sidewalk", "highway": "footway"}
+way/869208598 20.4m centro=[-18.2, -9.2] 43.2x19.4m rumo=168° {"amenity": "parking", "operator": "Prefeitura de Fortaleza"}
+way/1109812743 21.4m centro=[13.0, 17.0] 12.3x3.8m rumo=168° {"building": "yes", "building:levels": "1", "height": "3.1"}
+way/274801924 28.6m centro=[13.7, -25.1] 83.8x0.3m rumo=77° {"highway": "residential", "name": "Travessa Vasconcelos", "surface": "asphalt"}
+way/1128460438 30.0m centro=[8.8, 28.7] 10.0x0.0m rumo=168° {"crossing": "marked", "footway": "crossing", "highway": "footway"}
+way/1128460435 32.5m centro=[23.5, -22.5] 6.2x0.0m rumo=169° {"crossing": "marked", "footway": "crossing", "highway": "footway"}
+way/556191871 33.7m centro=[33.3, 5.4] 42.2x23.8m rumo=170° {"leisure": "pitch", "lit": "yes", "sport": "basketball;five-a-side", "surface": "concrete"}
+way/1109811772 34.2m centro=[6.8, -33.5] 19.2x8.3m rumo=78° {"building:levels": "3", "building:part": "yes", "height": "7.8", "pmfsefin:idedif": "118666"}
+way/1109814704 34.9m centro=[0.2, -34.9] 32.6x8.9m rumo=78° {"addr:city": "Fortaleza", "addr:housenumber": "26", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "3", "height": "8.1"}
+way/1109809426 37.1m centro=[4.3, 36.8] 10.1x4.3m rumo=78° {"building:levels": "1", "building:part": "yes", "height": "3.0", "pmfsefin:idedif": "131207"}
+way/1109811143 37.9m centro=[9.1, -36.8] 5.0x1.5m rumo=78° {"building:levels": "2", "building:part": "yes", "height": "6.5", "pmfsefin:idedif": "121943"}
+way/1109811767 37.9m centro=[-9.2, -36.8] 13.4x8.0m rumo=81° {"building:levels": "3", "building:part": "yes", "height": "8.1", "pmfsefin:idedif": "118673"}
+way/1109809315 38.6m centro=[18.5, -33.9] 9.1x4.0m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "25", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.2", "pmfsefin:idedif": "118669"}
+way/1109809887 38.6m centro=[-0.9, -38.6] 2.5x1.3m rumo=80° {"building:levels": "2", "building:part": "yes", "height": "6.4", "pmfsefin:idedif": "130167"}
+way/1109815222 39.3m centro=[20.5, -33.5] 9.1x8.1m rumo=169° {"building": "yes", "building:levels": "1", "height": "3.2"}
+way/1109809316 40.2m centro=[22.4, -33.4] 9.1x4.1m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "23", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.2", "pmfsefin:idedif": "118669"}
+way/1109814794 42.3m centro=[27.6, -32.1] 9.1x6.9m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "21", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "3.3"}
+way/1109809424 42.9m centro=[15.9, 39.8] 5.4x4.7m rumo=78° {"building:levels": "1", "building:part": "yes", "height": "3.5", "pmfsefin:idedif": "131209"}
+way/1109809807 44.4m centro=[6.0, 44.0] 11.1x4.6m rumo=169° {"building:levels": "2", "building:part": "yes", "height": "6.5", "pmfsefin:idedif": "130309"}
+way/1109809425 44.5m centro=[0.6, 44.5] 11.2x6.1m rumo=168° {"building:levels": "1", "building:part": "yes", "height": "4.0", "pmfsefin:idedif": "131208"}
+way/1109815158 44.8m centro=[3.0, 44.7] 19.3x10.8m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "49", "addr:postcode": "60851-030", "addr:street": "Rua Tenente Roma", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "2", "height": "6.5"}
+way/1109809318 45.3m centro=[32.9, -31.1] 9.1x3.6m rumo=170° {"addr:city": "Fortaleza", "addr:housenumber": "17", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.3", "pmfsefin:idedif": "118656"}
+way/1109814816 46.3m centro=[34.7, -30.7] 9.2x7.3m rumo=170° {"building": "yes", "building:levels": "1", "height": "3.3"}
+way/1109809317 47.6m centro=[36.4, -30.6] 9.2x3.7m rumo=170° {"addr:city": "Fortaleza", "addr:housenumber": "15", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.3", "pmfsefin:idedif": "118656"}
+way/1109815150 48.4m centro=[12.6, 46.7] 19.2x9.4m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "53", "addr:postcode": "60851-030", "addr:street": "Rua Tenente Roma", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "3", "height": "8.2"}
+way/1128460434 49.2m centro=[18.0, -45.8] 73.9x37.5m rumo=78° {"footway": "sidewalk", "highway": "footway"}
+way/1109809423 49.5m centro=[12.1, 48.0] 15.9x9.4m rumo=169° {"building:levels": "3", "building:part": "yes", "height": "8.2", "pmfsefin:idedif": "131210"}
+way/767885952 49.6m centro=[-22.4, 44.3] 38.4x33.7m rumo=79° {"leisure": "park"}
+way/1109809320 49.9m centro=[40.0, -29.9] 9.1x3.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "13", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.9", "pmfsefin:idedif": "118652"}
+way/1109813349 51.0m centro=[41.6, -29.5] 9.3x7.2m rumo=170° {"building": "yes", "building:levels": "1", "height": "3.9"}
+way/1109812850 51.4m centro=[-1.4, -51.4] 22.3x8.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "33", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "2", "height": "6.7"}
+way/1109809319 52.2m centro=[43.3, -29.2] 9.2x3.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "11", "addr:postcode": "60851-010", "addr:street": "Travessa Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building:levels": "1", "building:part": "yes", "height": "3.9", "pmfsefin:idedif": "118652"}
+way/1109809427 52.2m centro=[4.2, 52.0] 5.4x5.1m rumo=169° {"building:levels": "1", "building:part": "yes", "height": "3.4", "pmfsefin:idedif": "131206"}
+way/1128470159 53.8m centro=[40.7, 35.2] 10.2x0.0m rumo=171° {"crossing": "unmarked", "footway": "crossing", "highway": "footway"}
+way/1109815176 54.2m centro=[8.8, -53.5] 21.7x11.2m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "43", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "4", "height": "10.6"}
+way/1109813665 55.0m centro=[27.6, -47.6] 20.8x5.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "57", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "3", "height": "7.8"}
+way/1109813878 55.0m centro=[23.1, -49.9] 23.4x5.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "55", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "4.0"}
+way/1109812923 55.2m centro=[22.5, 50.4] 16.3x8.4m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "63", "addr:postcode": "60851-030", "addr:street": "Rua Tenente Roma", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "4.1"}
+way/1109815197 55.2m centro=[48.0, -27.3] 11.0x6.3m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "790", "addr:postcode": "60851-225", "addr:street": "Rua Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "3.6"}
+way/1128460437 55.3m centro=[54.4, -9.7] 10.2x0.0m rumo=78° {"crossing": "unmarked", "footway": "crossing", "highway": "footway"}
+way/444737846 55.6m centro=[54.5, -11.0] 683.7x1.8m rumo=170° {"highway": "residential", "lanes": "2", "maxspeed": "20", "name": "Rua Capitão Vasconcelos", "oneway": "yes", "surface": "asphalt"}
+way/1109812719 55.7m centro=[-10.7, -54.7] 27.3x10.7m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "5447", "addr:postcode": "60851-025", "addr:street": "Rodovia BR-116", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "7.1"}
+way/1128470160 56.2m centro=[47.5, 30.1] 10.6x0.0m rumo=81° {"crossing": "unmarked", "footway": "crossing", "highway": "footway"}
+way/1109811191 59.9m centro=[30.9, 51.3] 16.4x10.9m rumo=169° {"building:levels": "2", "building:part": "yes", "height": "4.6", "pmfsefin:idedif": "121836"}
+way/1109813238 60.5m centro=[30.9, 52.0] 16.5x11.0m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "67", "addr:postcode": "60851-030", "addr:street": "Rua Tenente Roma", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "2", "height": "7.0"}
+way/1109815456 60.7m centro=[38.6, -46.9] 23.3x5.6m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "69", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "2", "height": "6.9"}
+way/1128460440 60.7m centro=[24.4, 55.6] 37.8x34.5m rumo=168° {"footway": "sidewalk", "highway": "footway"}
+way/1128460443 61.3m centro=[60.1, -12.1] 7.1x0.1m rumo=169° {"crossing": "unmarked", "footway": "crossing", "highway": "footway"}
+way/1109809421 61.4m centro=[9.1, 60.7] 9.9x5.3m rumo=169° {"building:levels": "3", "building:part": "yes", "height": "7.6", "pmfsefin:idedif": "131212"}
+way/1109813190 61.4m centro=[33.8, -51.2] 16.3x5.5m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "67", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "3", "height": "7.7"}
+way/1109812293 62.5m centro=[62.5, 1.1] 13.6x6.7m rumo=170° {"building:levels": "2", "building:part": "yes", "height": "6.9", "pmfsefin:idedif": "114439"}
+way/1109813768 62.8m centro=[2.1, 62.8] 16.2x8.2m rumo=169° {"building": "yes", "building:levels": "1", "height": "4.2"}
+way/1109812296 63.0m centro=[62.5, 7.6] 4.1x1.6m rumo=79° {"building:levels": "1", "building:part": "yes", "height": "3.0", "pmfsefin:idedif": "114434"}
+way/1128470158 63.0m centro=[45.6, 43.4] 9.3x0.1m rumo=80° {"crossing": "unmarked", "footway": "crossing", "highway": "footway"}
+way/1109815146 63.3m centro=[44.0, -45.5] 23.2x5.8m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "77", "addr:postcode": "60851-000", "addr:street": "Rua Capitão Clóvis Maia", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "1", "height": "3.8"}
+way/1109815380 64.2m centro=[9.9, 63.4] 15.5x8.6m rumo=169° {"building": "yes", "building:levels": "3", "height": "7.6"}
+way/1109809461 64.4m centro=[64.0, -7.1] 6.8x3.9m rumo=78° {"building:levels": "1", "building:part": "yes", "height": "3.8", "pmfsefin:idedif": "131144"}
+way/1109814329 64.9m centro=[64.9, -0.0] 17.7x11.0m rumo=170° {"addr:city": "Fortaleza", "addr:housenumber": "751", "addr:postcode": "60851-225", "addr:street": "Rua Capitão Vasconcelos", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "2", "height": "6.9"}
+way/1109813385 65.4m centro=[62.4, 19.6] 22.4x12.1m rumo=169° {"addr:city": "Fortaleza", "addr:housenumber": "108", "addr:postcode": "60851-030", "addr:street": "Rua Tenente Roma", "addr:suburb": "Alto da Balança", "building": "yes", "building:levels": "4", "height": "10.7"}

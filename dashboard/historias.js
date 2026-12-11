@@ -69,12 +69,12 @@
     palacioAbolicao: { arquivo: "palacio-da-abolicao.glb", nome: "Palácio da Abolição", lat: -3.7281783, lng: -38.5038238, altura: 14 },
     iracemaMartim: { arquivo: "iracema-e-martim-mucuripe.glb", nome: "Monumento a Iracema e Martim (Mucuripe)", rotulo: "Iracema e Martim", lat: -3.7230553, lng: -38.4843485, altura: 19 },
     marcoZero: { arquivo: "marco-zero-barra-do-ceara.glb", nome: "Marco Zero de Fortaleza (Praça do Santiago)", rotulo: "Marco Zero", lat: -3.6940003, lng: -38.5862496, altura: 18 },
-    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 25 },
-    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 23 },
+    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 30 },
+    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 24 },
     casaAlencar: { arquivo: "casa-de-jose-de-alencar.glb", nome: "Casa de José de Alencar", lat: -3.8124, lng: -38.4774, altura: 14 },
-    mercadoAerolandia: { arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia", lat: -3.7685259, lng: -38.5170066, altura: 13 },
+    mercadoAerolandia: { arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia", lat: -3.7685259, lng: -38.5170066, altura: 14 },
     centroEventos: { arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará", rotulo: "Centro de Eventos", lat: -3.764532, lng: -38.4804211, altura: 10 },
-    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 12 },
+    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 16 },
   };
 
   window.HISTORIAS = {

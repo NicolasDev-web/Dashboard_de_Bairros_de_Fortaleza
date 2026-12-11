@@ -1,0 +1,72 @@
+== igrejaFatima: 971 vias com tags, 307 nós com tags (x=leste, y=norte em metros)
+way/1161528726 5.2m centro=[5.2, 0.2] 44.4x34.7m rumo=41° {"building:levels": "4", "building:part": "yes", "height": "13.1", "pmfsefin:idedif": "253520"}
+way/1161529959 5.2m centro=[5.2, 0.2] 45.0x34.7m rumo=41° {"addr:city": "Fortaleza", "addr:housename": "Igreja Nossa Senhora de Fátima", "addr:housenumber": "200", "addr:postcode": "60040-530", "addr:street": "Avenida 13 de Maio", "addr:suburb": "Fátima", "amenity": "place_of_worship", "building": "yes", "building:levels": "8", "check_date": "2025-10-01", "denomination": "catholic", "height": "24.9", "name": "Igreja de Fátima", "religion": "christian", "wheelchair": "limited"}
+way/1161528821 14.9m centro=[-10.2, -10.9] 23.0x8.6m rumo=131° {"building:levels": "2", "building:part": "yes", "height": "5.2", "pmfsefin:idedif": "252231"}
+way/688744106 17.2m centro=[3.3, -16.9] 82.3x134.0m rumo=130° {"bicycle": "yes", "footway": "sidewalk", "highway": "footway", "motor_vehicle": "destination", "surface": "paved"}
+way/701219639 23.7m centro=[-8.9, 22.0] 36.8x45.3m rumo=129° {"access": "yes", "area": "yes", "fee": "no", "foot": "yes"}
+way/908231549 24.6m centro=[-16.4, 18.3] 18.6x13.8m rumo=40° {"highway": "footway"}
+way/1161528727 25.4m centro=[19.6, 16.1] 6.5x5.4m rumo=42° {"building:levels": "8", "building:part": "yes", "height": "24.9", "pmfsefin:idedif": "253519"}
+way/908231553 27.7m centro=[27.3, -4.7] 14.8x0.1m rumo=42° {"highway": "footway"}
+way/1161535349 28.8m centro=[-26.8, 10.6] 11.9x4.4m rumo=131° {"building": "yes", "building:levels": "1", "height": "3.4", "pmfsefin:idedif": "253355"}
+way/1161528822 29.1m centro=[6.2, -28.4] 33.8x24.4m rumo=130° {"building:levels": "3", "building:part": "yes", "height": "7.5", "pmfsefin:idedif": "252230"}
+way/908231554 32.3m centro=[28.4, -15.4] 15.8x0.1m rumo=130° {"highway": "footway"}
+way/1161529599 32.4m centro=[-19.3, -26.0] 58.3x75.1m rumo=40° {"building": "yes", "building:levels": "4", "height": "11.9"}
+way/1161535348 33.4m centro=[3.0, 33.3] 1.8x1.7m rumo=41° {"building": "yes", "building:levels": "1", "height": "2.9", "pmfsefin:idedif": "252242"}
+way/908231548 34.1m centro=[-25.6, 22.5] 6.1x0.0m rumo=130° {"highway": "footway"}
+way/723890592 34.4m centro=[33.8, -6.5] 29.8x29.4m rumo=40° {"access": "yes", "area": "yes", "fee": "no", "foot": "yes"}
+way/723894059 35.0m centro=[24.6, -24.9] 7.8x2.9m rumo=124° {"access": "yes", "grass": "yes", "landuse": "grass"}
+way/1161528892 36.3m centro=[-35.5, -7.7] 40.9x27.8m rumo=40° {"building:levels": "4", "building:part": "yes", "height": "11.9", "pmfsefin:idedif": "251272"}
+way/908231552 38.2m centro=[38.0, -4.2] 15.3x0.1m rumo=130° {"highway": "footway"}
+way/595604680 40.3m centro=[-23.5, -32.7] 80.4x53.6m rumo=129° {"addr:housenumber": "750", "addr:street": "Rua Mário Mamede", "amenity": "school", "name": "Colégio Santo Tomás de Aquino", "website": "https://www.tomasdeaquino.com.br/"}
+way/908231551 40.7m centro=[36.4, -18.1] 23.4x0.1m rumo=40° {"highway": "footway"}
+way/1161528759 40.8m centro=[-24.6, -32.5] 22.2x34.9m rumo=40° {"building:levels": "3", "building:part": "yes", "height": "10.3", "pmfsefin:idedif": "253105"}
+way/1161528818 41.4m centro=[11.9, -39.7] 14.6x11.1m rumo=41° {"building:levels": "4", "building:part": "yes", "height": "11.1", "pmfsefin:idedif": "252238"}
+way/595604679 42.2m centro=[-24.2, -34.6] 33.6x23.0m rumo=131° {"addr:housenumber": "750", "addr:street": "Rua Mário Mamede", "leisure": "pitch", "sport": "multi"}
+way/1161528820 42.2m centro=[-42.1, 2.8] 25.4x3.1m rumo=40° {"building:levels": "1", "building:part": "yes", "height": "4.4", "pmfsefin:idedif": "252232"}
+way/1035398549 42.3m centro=[-33.3, 26.1] 143.8x1.2m rumo=41° {"highway": "residential", "name": "Avenida Deputado Oswaldo Studart", "oneway": "yes", "surface": "asphalt"}
+way/908231550 42.5m centro=[31.1, -28.9] 5.6x0.0m rumo=129° {"highway": "footway"}
+way/1161528817 45.4m centro=[20.5, -40.5] 24.6x4.6m rumo=40° {"building:levels": "1", "building:part": "yes", "height": "4.3", "pmfsefin:idedif": "252239"}
+way/1161528891 46.5m centro=[-43.3, -16.9] 36.3x16.2m rumo=40° {"building:levels": "2", "building:part": "yes", "height": "7.2", "pmfsefin:idedif": "251273"}
+way/688744107 48.2m centro=[33.9, 34.2] 81.5x34.8m rumo=130° {"access": "yes", "amenity": "parking", "fee": "no", "foot": "yes", "operator": "Igreja de Fátima", "parking": "surface", "surface": "asphalt"}
+way/507124537 50.7m centro=[37.4, -34.3] 142.1x0.9m rumo=41° {"highway": "residential", "name": "Rua Paula Rodrigues", "oneway": "yes", "surface": "asphalt"}
+way/1161530034 53.4m centro=[4.4, -53.2] 60.6x16.4m rumo=40° {"building": "yes", "building:levels": "4", "height": "12.7"}
+way/1161528814 54.1m centro=[10.9, -53.0] 5.1x3.0m rumo=40° {"building:levels": "1", "building:part": "yes", "height": "2.8", "pmfsefin:idedif": "252246"}
+way/1161528819 55.7m centro=[-3.4, -55.6] 37.2x13.3m rumo=40° {"building:levels": "3", "building:part": "yes", "height": "8.9", "pmfsefin:idedif": "252234"}
+way/1436470122 56.8m centro=[53.7, 18.5] 28.9x12.7m rumo=40° {"highway": "service", "service": "parking_aisle"}
+way/1161532461 57.7m centro=[-53.1, 22.6] 8.0x2.6m rumo=131° {"building:levels": "1", "building:part": "yes", "height": "3.1", "pmfsefin:idedif": "138708"}
+way/829860466 58.4m centro=[33.9, 47.5] 82.2x36.5m rumo=130° {"bicycle": "yes", "footway": "sidewalk", "highway": "footway", "motor_vehicle": "destination", "surface": "paved"}
+way/1161528760 59.0m centro=[-57.0, -15.3] 15.4x2.9m rumo=40° {"building:levels": "3", "building:part": "yes", "height": "10.0", "pmfsefin:idedif": "253104"}
+way/1161528761 59.4m centro=[-40.2, -43.7] 59.1x9.2m rumo=130° {"building:levels": "3", "building:part": "yes", "height": "8.0", "pmfsefin:idedif": "253103"}
+way/1161532495 59.6m centro=[-56.7, 18.3] 8.5x8.2m rumo=40° {"building:levels": "2", "building:part": "yes", "height": "4.8", "pmfsefin:idedif": "138606"}
+way/1161534154 60.4m centro=[-46.8, 38.2] 13.0x19.4m rumo=40° {"addr:city": "Fortaleza", "addr:housenumber": "68", "addr:postcode": "60411-250", "addr:street": "Rua Escolar", "addr:suburb": "Fátima", "building": "yes", "building:levels": "2", "height": "4.7", "pmfsefin:idedif": "136004"}
+way/1161535038 60.4m centro=[-36.6, 48.0] 13.7x21.3m rumo=42° {"addr:city": "Fortaleza", "addr:housenumber": "62", "addr:postcode": "60411-250", "addr:street": "Rua Escolar", "addr:suburb": "Fátima", "building": "yes", "building:levels": "2", "height": "4.7", "pmfsefin:idedif": "133350"}
+way/1161536152 60.9m centro=[36.3, -48.9] 8.1x5.2m rumo=39° {"building": "yes", "building:levels": "2", "height": "5.7", "pmfsefin:idedif": "133400"}
+way/1161528815 62.0m centro=[0.9, -62.0] 6.2x3.3m rumo=40° {"building:levels": "4", "building:part": "yes", "height": "12.7", "pmfsefin:idedif": "252241"}
+way/1161529116 62.6m centro=[-16.6, 60.4] 6.8x5.4m rumo=131° {"building:levels": "2", "building:part": "yes", "height": "5.6", "pmfsefin:idedif": "138614"}
+way/1161529118 63.3m centro=[-19.2, 60.3] 8.1x6.4m rumo=129° {"building:levels": "2", "building:part": "yes", "height": "5.6", "pmfsefin:idedif": "138612"}
+way/1161528757 65.5m centro=[49.6, -42.8] 13.9x10.7m rumo=39° {"building:levels": "2", "building:part": "yes", "height": "7.0", "pmfsefin:idedif": "253288"}
+way/1161535347 65.8m centro=[14.0, 64.3] 5.8x3.9m rumo=76° {"building": "yes", "building:levels": "1", "height": "2.9", "pmfsefin:idedif": "138499"}
+way/1161532402 68.2m centro=[-65.5, 19.0] 3.4x2.0m rumo=130° {"building:levels": "1", "building:part": "yes", "height": "3.1", "pmfsefin:idedif": "138822"}
+way/1161529117 68.8m centro=[-23.3, 64.7] 6.9x6.5m rumo=129° {"building:levels": "1", "building:part": "yes", "height": "4.2", "pmfsefin:idedif": "138613"}
+way/1161532401 70.2m centro=[-69.9, 6.0] 4.6x4.2m rumo=130° {"building:levels": "1", "building:part": "yes", "height": "2.8", "pmfsefin:idedif": "138823"}
+way/1436470123 70.3m centro=[60.5, 35.8] 5.9x0.0m rumo=40° {"highway": "service", "service": "driveway"}
+way/1161529283 70.6m centro=[60.0, -37.3] 24.6x13.5m rumo=131° {"building:levels": "1", "building:part": "yes", "height": "4.2", "pmfsefin:idedif": "133394"}
+way/1161529856 70.6m centro=[60.0, -37.3] 24.6x13.5m rumo=131° {"addr:city": "Fortaleza", "addr:housenumber": "45", "addr:postcode": "60411-270", "addr:street": "Rua Paula Rodrigues", "addr:suburb": "Fátima", "building": "yes", "building:levels": "2", "height": "4.5"}
+way/1161532815 70.8m centro=[-69.3, 14.6] 10.0x20.8m rumo=39° {"building:levels": "2", "building:part": "yes", "height": "4.6", "pmfsefin:idedif": "136030"}
+way/1161533524 70.8m centro=[-69.3, 14.6] 11.8x20.8m rumo=39° {"addr:city": "Fortaleza", "addr:housenumber": "88", "addr:postcode": "60411-260", "addr:street": "Avenida Deputado Oswaldo Studart", "addr:suburb": "Fátima", "building": "yes", "building:levels": "2", "height": "6.5"}
+way/1161532460 71.2m centro=[-65.3, 28.5] 20.3x11.3m rumo=130° {"building:levels": "2", "building:part": "yes", "height": "7.1", "pmfsefin:idedif": "138709"}
+way/1161533285 71.4m centro=[53.5, -47.3] 21.2x14.0m rumo=128° {"addr:city": "Fortaleza", "addr:housenumber": "55", "addr:postcode": "60411-270", "addr:street": "Rua Paula Rodrigues", "addr:suburb": "Fátima", "building": "yes", "building:levels": "2", "height": "7.0"}
+way/1161528816 72.6m centro=[-15.2, -71.0] 12.8x3.9m rumo=130° {"building:levels": "2", "building:part": "yes", "height": "4.6", "pmfsefin:idedif": "252240"}
+way/1161529069 73.1m centro=[-14.0, 71.7] 16.1x12.0m rumo=41° {"building:levels": "2", "building:part": "yes", "height": "5.4", "pmfsefin:idedif": "138702"}
+way/1161529913 73.7m centro=[-12.5, 72.6] 33.0x15.2m rumo=41° {"building": "yes", "building:levels": "2", "height": "6.5"}
+node/253412122 [343.23, -131.4] {"distance": "0", "highway": "milestone", "name": "Marco Zero BR-116", "note": "Esse ponto é o Marco Zero da rodovia BR-116"}
+node/990222735 [53.8, 38.82] {"bench": "yes", "bin": "no", "bus": "yes", "highway": "bus_stop", "lit": "yes", "name": "Santuário de Nossa Senhora de Fátima", "public_transport": "platform", "shelter": "yes"}
+node/990505383 [-125.56, 192.75] {"bench": "no", "bin": "no", "bus": "yes", "highway": "bus_stop", "lit": "yes", "name": "Farmácia Extrafarma", "public_transport": "platform", "shelter": "no"}
+node/2507317277 [-66.39, 165.48] {"bench": "no", "bin": "no", "bus": "yes", "highway": "bus_stop", "lit": "yes", "name": "Farmácia Pague Menos", "public_transport": "platform", "shelter": "no"}
+node/3199960693 [-13.62, 70.88] {"addr:city": "Fortaleza", "addr:housenumber": "38", "addr:postcode": "60411-260", "addr:street": "Avenida Deputado Oswaldo Studart", "addr:suburb": "Fátima", "amenity": "fast_food", "brand": "Subway", "brand:wikidata": "Q244457", "cuisine": "sandwich", "name": "Subway", "operator": "sub", "takeaway": "yes", "wheelchair": "yes"}
+node/3833597238 [44.25, 72.76] {"amenity": "bicycle_rental", "bicycle_rental": "docking_station", "brand": "Bicicletar", "brand:wikidata": "Q20052795", "capacity": "12", "description": "Rua Dom Sebastião Leme em frente à Praça Nossa Senhora de Fátima / Esquina Avenida 13 de Maio", "name": "Igreja de Fátima", "network": "Bicicletar", "operator": "Prefeitura Municipal de Fortaleza", "operator:type": "government", "operator:wikidata": "Q53930902", "ref": "54"}
+node/5108564463 [-16.18, 66.61] {"addr:street": "Avenida Deputado Oswaldo Studart", "amenity": "fast_food", "brand": "Domino's", "brand:wikidata": "Q839466", "brand:wikipedia": "en:Domino's Pizza", "cuisine": "pizza", "name": "Domino's", "short_name": "Domino's", "smoking": "outside", "takeaway": "yes"}
+node/5272575421 [-72.9, 142.17] {"addr:city": "Fortaleza", "addr:housenumber": "841", "addr:postcode": "60040-531", "addr:street": "Avenida 13 de Maio", "addr:suburb": "Fátima", "amenity": "restaurant", "cuisine": "italian", "name": "Restaurante Bonna Pasta"}
+node/5394287264 [-216.59, 97.14] {"addr:city": "Fortaleza", "addr:housenumber": "932", "addr:street": "Rua Mário Mamede", "amenity": "restaurant", "cuisine": "international;grill;steak_house;pasta;pizza;chicken;brazilian;diner;italian_pizza;fish;local;italian;barbecue", "name": "Amarú", "website": "https://www.facebook.com/restauranteamaru/"}
+node/5629034936 [-45.12, 118.23] {"addr:city": "Fortaleza", "addr:housenumber": "805", "addr:postcode": "60040-531", "addr:street": "Avenida 13 de Maio", "addr:suburb": "Fátima", "amenity": "ice_cream", "delivery": "yes", "name": "50 Sabores", "opening_hours": "Mo-Su 10:00-23:00", "outdoor_seating": "yes", "parking": "no", "takeaway": "yes", "website": "https://50sabores.com.br/"}
+node/5629034945 [-85.4, 149.04] {"addr:city": "Fortaleza", "addr:housenumber": "853", "addr:postcode": "60040-531", "addr:street": "Avenida 13 de Maio", "addr:suburb": "Fátima", "amenity": "restaurant", "cuisine": "regional", "name": "Puro Açaí", "opening_hours": "Mo-Fr 10:00-24:00; Sa-Su 12:00-24:00", "outdoor_seating": "no", "phone": "+55 85 3109 3460", "takeaway": "yes"}

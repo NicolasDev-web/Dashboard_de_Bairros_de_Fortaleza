@@ -1,0 +1,4 @@
+ref-1.jpg: File:Mercado da Aerolândia 31.jpg | https://commons.wikimedia.org/wiki/File:Mercado_da_Aerol%C3%A2ndia_31.jpg
+ref-2.jpg: File:Mercado da Aerolândia 06.jpg | https://commons.wikimedia.org/wiki/File:Mercado_da_Aerol%C3%A2ndia_06.jpg
+ref-3.jpg: File:Mercado da Aerolândia 10.jpg | https://commons.wikimedia.org/wiki/File:Mercado_da_Aerol%C3%A2ndia_10.jpg
+ref-4.jpg: File:Mercado da Aerolândia 30.jpg | https://commons.wikimedia.org/wiki/File:Mercado_da_Aerol%C3%A2ndia_30.jpg
