@@ -1,406 +1,446 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Fabrica } from "../Cena";
-import { aleatorio, caixaChanfrada, posicionar, prismaDePlanta } from "../util/geometria";
+import { aleatorio, prismaDePlanta } from "../util/geometria";
 
-/**
- * Shopping RioMar em miniatura: um modelo só, com os dois shoppings do grupo como variações. O
- * contorno de cada um vem do OpenStreetMap (pesquisa/marcos/riomar/ficha.md), em metros reais com
- * x = leste e y = norte; `escala` encolhe para caber na base de ~30 m de raio, e as alturas encolhem
- * menos para lerem de longe. Metros, norte em −z, leste em +x.
- */
-type Xy = [number, number];
+type Ponto = [number, number];
+type Caixa = [x: number, y: number, z: number, largura: number, altura: number, fundo: number, giro?: number];
 
-interface Variante {
-  nome: string;
-  contorno: Xy[];
-  escala: number;
-  /** desloca o modelo para o prédio e o estacionamento da frente ficarem centrados na base */
-  deslocamento: Xy;
-  altura: number;
-  /** aresta da fachada principal (dois vértices do contorno) */
-  fachada: [Xy, Xy];
-  torre: { em: Xy; lado: number; altura: number; vidro: boolean; heliponto: boolean };
-  paredes: string;
-  listras: string;
-  /** moldura do pórtico de vidro; sem ela, o pórtico tem brises escuros */
-  moldura?: string;
-  arcos: boolean;
-  lagoa?: { em: Xy; raio: [number, number] };
-  /** quantas máquinas de ar-condicionado espalhar na laje */
-  maquinas: number;
-}
+// Contornos do OSM já usados na oficina, em metros, com o norte em −z.
+const PAPICU: Ponto[] = [[-13.1, 3.5], [-6.7, 4.4], [-7.4, 6.7], [3.2, 10.1], [3.9, 7.8], [16.6, 12.5], [20.4, 0.6], [-17.7, -13.2], [-19.7, -12.9], [-23.7, -0.6]];
+const KENNEDY: Ponto[] = [[-86, -74], [-79, -59], [-35, -67], [152, -30], [132, 81], [10, 51], [-54, 48], [-144, 31], [-152, 22], [-135, -73]];
+const AVENIDA_PAPICU: Ponto[] = [[-26.5, 13], [-17.1, 13.6], [-7, 15.8], [8.3, 20.7], [21.4, 21.4], [22.8, 18], [9.1, 17], [-6.1, 12.2], [-16.6, 10], [-26.6, 9.2]];
+const AVENIDA_KENNEDY: Ponto[] = [[-19.2, 18.5], [-8.5, 18.7], [7.5, 17.4], [24, 14], [22.4, 10.7], [7.1, 13.8], [-8.7, 15.0], [-19.5, 14.8]];
+const PALETA_CARROS = ["#e7e8e7", "#677787", "#344258", "#963d34", "#b8b2a9"];
+const FOLHA = "#527d49";
 
-const VARIANTES: Record<"fortaleza" | "kennedy", Variante> = {
-  fortaleza: {
-    nome: "Fortaleza",
-    contorno: [[-111, -35], [-47, -44], [-54, -67], [52, -101], [59, -78], [186, -125], [224, -6], [-157, 132], [-177, 129], [-217, 6]],
-    escala: 0.1,
-    deslocamento: [-2, 0],
-    altura: 8,
-    fachada: [[186, -125], [224, -6]],
-    torre: { em: [-190, -2], lado: 4.6, altura: 21, vidro: false, heliponto: true },
-    paredes: "#c9b9ae",
-    listras: "#9b7f72",
-    arcos: true,
-    lagoa: { em: [250, 70], raio: [4, 6] },
-    maquinas: 24,
-  },
-  kennedy: {
-    nome: "Kennedy",
-    contorno: [[-86, -74], [-79, -59], [-35, -67], [152, -30], [132, 81], [10, 51], [-54, 48], [-144, 31], [-152, 22], [-135, -73]],
-    escala: 0.15,
-    deslocamento: [0, 6],
-    altura: 7.5,
-    fachada: [[-135, -73], [152, -30]],
-    torre: { em: [-108, -64], lado: 4.6, altura: 14, vidro: true, heliponto: false },
-    paredes: "#f1f2f0",
-    listras: "#b8bcbf",
-    moldura: "#2f5a4c",
-    arcos: false,
-    maquinas: 20,
-  },
-};
-
-function dentro([x, y]: Xy, p: Xy[]) {
-  let d = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const [xi, yi] = p[i];
-    const [xj, yj] = p[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d;
+function fachada(a: Ponto, b: Ponto, norte: Ponto) {
+  const largura = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const meio: Ponto = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let nx = -(b[1] - a[1]) / largura;
+  let nz = (b[0] - a[0]) / largura;
+  if (nx * (meio[0] - norte[0]) + nz * (meio[1] - norte[1]) < 0) {
+    nx = -nx;
+    nz = -nz;
   }
-  return d;
+  return { largura, posicao: [meio[0], 0.12, meio[1]] as [number, number, number], giro: Math.atan2(nx, nz) };
 }
 
-/** Faixas horizontais das fachadas: a extrusão usa UV em metros, então a textura repete a cada 1,6 m */
-function texturaListras(fundo: string, faixa: string) {
-  const cv = document.createElement("canvas");
-  cv.width = 16;
-  cv.height = 32;
-  const g = cv.getContext("2d")!;
-  g.fillStyle = fundo;
-  g.fillRect(0, 0, 16, 32);
-  g.fillStyle = faixa;
-  g.fillRect(0, 20, 16, 6);
-  g.fillStyle = "rgba(255,255,255,.22)";
-  g.fillRect(0, 19, 16, 1); // aresta de cima da faixa, que pega a luz
-  g.fillStyle = "rgba(0,0,0,.06)";
-  g.fillRect(0, 0, 1, 32); // junta dos painéis, a cada 3 m
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(1 / 3, 1 / 1.6);
-  t.anisotropy = 4;
-  return t;
-}
-
-/** Logo RioMar (as três ondas azul-clara, azul-escura e verde) com o nome da unidade embaixo */
-function texturaLogo(unidade: string) {
-  const cv = document.createElement("canvas");
-  cv.width = 512;
-  cv.height = 200;
-  const g = cv.getContext("2d")!;
-  const onda = (y: number, cor: string) => {
-    g.strokeStyle = cor;
-    g.lineWidth = 16;
-    g.lineCap = "round";
-    g.beginPath();
-    g.moveTo(26, y);
-    g.quadraticCurveTo(78, y + 34, 150, y - 4);
-    g.stroke();
-  };
-  onda(62, "#5bb4e0");
-  onda(86, "#1f4f86");
-  onda(110, "#8cc63f");
-  g.fillStyle = "#24476b";
-  g.font = "700 92px system-ui, sans-serif";
-  g.textBaseline = "middle";
-  g.fillText("RioMar", 172, 88);
-  g.font = "600 34px system-ui, sans-serif";
-  g.fillText(unidade, 176, 160);
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
-
-/** Materiais feitos à mão (texturas, vidro, metal, carros e copas), todos nomeados */
-function criarMateriais(v: Variante) {
-  const m = (nome: string, p: THREE.MeshStandardMaterialParameters) => Object.assign(new THREE.MeshStandardMaterial(p), { name: nome });
-  return {
-    listras: m(`Mat_Fachada_Listras_${v.nome}`, { map: texturaListras(v.paredes, v.listras), roughness: 0.85 }),
-    logo: m(`Mat_Logo_RioMar_${v.nome}`, { map: texturaLogo(v.nome), transparent: true, alphaTest: 0.1, roughness: 0.6 }),
-    torre: v.torre.vidro
-      ? m("Mat_Vidro_Torre", { color: "#557891", roughness: 0.12, metalness: 0.25 })
-      : m("Mat_Concreto_Torre", { color: "#d9d9d6", roughness: 0.8 }),
-    faixaTorre: v.torre.vidro
-      ? m("Mat_Laje_Torre", { color: "#d5dbe0", roughness: 0.5, metalness: 0.2 })
-      : m("Mat_Janelas_Torre", { color: "#5d6e7c", roughness: 0.15, metalness: 0.22 }),
-    vidroPortico: m("Mat_Vidro_Portico", { color: "#5f8199", roughness: 0.1, metalness: 0.22 }),
-    claraboia: m("Mat_Vidro_Claraboia", { color: "#dfe9ea", roughness: 0.18, metalness: 0.25 }),
-    metal: m("Mat_Metal_Claro", { color: "#b9c0c4", roughness: 0.35, metalness: 0.35 }),
-    maquinas: m("Mat_Maquinas_Cobertura", { color: "#b9bcbd", roughness: 0.55, metalness: 0.3 }),
-    carro: m("Mat_Pintura_Carro", { roughness: 0.35, metalness: 0.3 }),
-  };
-}
-type Materiais = ReturnType<typeof criarMateriais>;
-
-function RioMar({ v, fab }: { v: Variante; fab: Fabrica }) {
-  const k = v.escala;
-  const emM = useMemo(() => ([x, y]: Xy): Xy => [x * k + v.deslocamento[0], -y * k + v.deslocamento[1]], [k, v.deslocamento]);
-  const mat = useMemo(() => criarMateriais(v), [v]);
-
-  const geo = useMemo(() => {
-    const L = v.torre.lado;
-    return {
-      // caixa do shopping com a borda do telhado chanfrada
-      caixa: prismaDePlanta(v.contorno.map(emM), v.altura, 0, 0.2),
-      torre: caixaChanfrada(L, v.torre.altura, L, 0.12),
-      laje: caixaChanfrada(L + 0.12, 0.32, L + 0.12, 0.04),
-      coroamento: caixaChanfrada(L + 0.3, 0.45, L + 0.3, 0.08),
-      maquina: caixaChanfrada(1.4, 0.6, 0.9, 0.06),
-    };
-  }, [v, emM]);
-  useEffect(
-    () => () => {
-      Object.values(geo).forEach((g) => g.dispose());
-      for (const m of Object.values(mat)) {
-        m.map?.dispose();
-        m.dispose();
-      }
-    },
-    [geo, mat],
+function volumes(caixas: Caixa[]) {
+  const pecas = caixas.map(([x, y, z, l, a, f, giro = 0]) =>
+    new THREE.BoxGeometry(l, a, f).rotateY(giro).translate(x, y + a / 2, z),
   );
+  const geometria = mergeGeometries(pecas);
+  pecas.forEach((peca) => peca.dispose());
+  return geometria;
+}
 
-  // fachada principal: meio da aresta, direção ao longo dela e a normal para fora do prédio
-  const [a, b] = v.fachada.map(emM);
-  const meio: Xy = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const comprimento = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const centro = v.contorno.map(emM).reduce<Xy>((s, p) => [s[0] + p[0] / v.contorno.length, s[1] + p[1] / v.contorno.length], [0, 0]);
-  let normal: Xy = [-(b[1] - a[1]) / comprimento, (b[0] - a[0]) / comprimento];
-  if (normal[0] * (meio[0] - centro[0]) + normal[1] * (meio[1] - centro[1]) < 0) normal = [-normal[0], -normal[1]];
-  const giroFachada = Math.atan2(normal[0], normal[1]);
-  const [tx, tz] = emM(v.torre.em);
+function Blocos({ nome, caixas, material, sombra = true }: { nome: string; caixas: Caixa[]; material: THREE.Material; sombra?: boolean }) {
+  const geometria = useMemo(() => volumes(caixas), [caixas]);
+  useEffect(() => () => geometria.dispose(), [geometria]);
+  return <mesh name={nome} geometry={geometria} material={material} castShadow={sombra} receiveShadow />;
+}
 
-  // lajes da torre (uma InstancedMesh) e máquinas na cobertura, longe da borda e da torre
-  const lajes = useRef<THREE.InstancedMesh>(null);
-  const maquinas = useRef<THREE.InstancedMesh>(null);
-  const itensMaquinas = useMemo(() => {
-    const rnd = aleatorio(v.nome.length * 13);
-    const lista: [number, number, number, number, number][] = [];
-    const xs = v.contorno.map((p) => p[0]), ys = v.contorno.map((p) => p[1]);
-    for (let i = 0; i < 600 && lista.length < v.maquinas; i++) {
-      const x = Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), y = Math.min(...ys) + rnd() * (Math.max(...ys) - Math.min(...ys));
-      const d = 1.5 / k; // 1,5 m da miniatura em metros reais
-      if (![[0, 0], [d, 0], [-d, 0], [0, d], [0, -d]].every(([dx, dy]) => dentro([x + dx, y + dy], v.contorno))) continue;
-      const [mx, mz] = emM([x, y]);
-      if (Math.hypot(mx - tx, mz - tz) < v.torre.lado + 1.5) continue;
-      if (lista.some(([x2, , z2]) => Math.hypot(mx - x2, mz - z2) < 2.4)) continue;
-      // longe das claraboias em arco (faixas perpendiculares à fachada)
-      const [ax, az] = [Math.cos(giroFachada), -Math.sin(giroFachada)]; // eixo das claraboias
-      if (v.arcos && [-0.18, 0, 0.18].some((t) => { const [cx, cz] = emM([20 + t * 260, 0]); return Math.abs((mx - cx) * az - (mz - cz) * ax) < 2.6; })) continue;
-      lista.push([mx, v.altura, mz, 0.8 + rnd() * 0.5, giroFachada + (rnd() < 0.5 ? 0 : Math.PI / 2)]);
+function Massa({ nome, planta, altura, base = 0.12, teto, parede }: {
+  nome: string; planta: Ponto[]; altura: number; base?: number; teto: THREE.Material; parede: THREE.Material;
+}) {
+  const geo = useMemo(() => prismaDePlanta(planta, altura, base), [planta, altura, base]);
+  useEffect(() => () => geo.dispose(), [geo]);
+  return <mesh name={nome} geometry={geo} material={[teto, parede]} castShadow receiveShadow />;
+}
+
+function texturaVidro() {
+  const cv = document.createElement("canvas");
+  cv.width = 256;
+  cv.height = 128;
+  const ctx = cv.getContext("2d")!;
+  const r = aleatorio(27);
+  const tintas = ["#37696d", "#477e80", "#5d8f8e", "#2e5b61", "#719a94", "#477373"];
+  for (let i = 0; i < 8; i++) {
+    for (let j = 0; j < 4; j++) {
+      const x = i * 32, y = j * 32;
+      const cor = ctx.createLinearGradient(x, y, x, y + 32);
+      cor.addColorStop(0, tintas[Math.floor(r() * tintas.length)]);
+      cor.addColorStop(1, "#21494c");
+      ctx.fillStyle = cor;
+      ctx.fillRect(x, y, 32, 32);
+      ctx.fillStyle = "rgba(201,230,220,.43)";
+      ctx.fillRect(x + 2, y + 1, 29, 1);
     }
-    return lista;
-  }, [v, emM, k, tx, tz, giroFachada]);
-  useLayoutEffect(() => {
-    const n = Math.floor(v.torre.altura / 1.4);
-    posicionar(lajes.current!, Array.from({ length: n }, (_, i): [number, number, number] => [tx, 0.84 + i * 1.4, tz]));
-    posicionar(maquinas.current!, itensMaquinas);
-  }, [v, tx, tz, itensMaquinas]);
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
 
+function letreiro() {
+  const cv = document.createElement("canvas");
+  cv.width = 256;
+  cv.height = 96;
+  const ctx = cv.getContext("2d")!;
+  for (const [i, cor] of ["#72a647", "#2d83ac", "#438fb6"].entries()) {
+    const y = 29 + i * 13;
+    ctx.fillStyle = cor;
+    ctx.beginPath();
+    ctx.moveTo(7 + i * 3, y);
+    ctx.bezierCurveTo(22, y - 5, 30, y + 14, 49, y + 6);
+    ctx.bezierCurveTo(47, y + 25, 36, y + 28, 26, y + 19);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle = "#17426a";
+  ctx.textBaseline = "middle";
+  ctx.font = "bold 49px system-ui, sans-serif";
+  ctx.fillText("RioMar", 56, 53);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function useMateriais() {
+  const materiais = useMemo(() => ({
+    vidro: Object.assign(new THREE.MeshStandardMaterial({ map: texturaVidro(), roughness: 0.27, metalness: 0.16, side: THREE.DoubleSide }), { name: "Mat_Vidro_Reflexivo" }),
+    logo: Object.assign(new THREE.MeshStandardMaterial({ map: letreiro(), alphaTest: 0.5, roughness: 0.7 }), { name: "Mat_Letreiro_RioMar" }),
+  }), []);
+  useEffect(() => () => Object.values(materiais).forEach((m) => {
+    m.map?.dispose();
+    m.dispose();
+  }), [materiais]);
+  return materiais;
+}
+
+function PainelVidro({ nome, largura, altura, colunas, linhas, curva = 0, base, material, fab }: {
+  nome: string; largura: number; altura: number; colunas: number; linhas: number; curva?: number; base: number; material: THREE.Material; fab: Fabrica;
+}) {
+  const { vidro, perfis } = useMemo(() => {
+    const passo = largura / colunas;
+    const arco = (x: number) => curva * (1 - (2 * x / largura) ** 2);
+    const posicoes: number[] = [];
+    const uv: number[] = [];
+    const indices: number[] = [];
+    const estrutura: Caixa[] = [];
+    for (let i = 0; i < colunas; i++) {
+      const x0 = -largura / 2 + passo * i;
+      const x1 = x0 + passo;
+      const z0 = arco(x0), z1 = arco(x1);
+      posicoes.push(x0, 0, z0, x1, 0, z1, x1, altura, z1, x0, altura, z0);
+      const u0 = (i % 8 + 0.03) / 8, u1 = (i % 8 + 0.97) / 8;
+      uv.push(u0, 0, u1, 0, u1, 1, u0, 1);
+      const k = i * 4;
+      indices.push(k, k + 1, k + 2, k, k + 2, k + 3);
+      const comprimento = Math.hypot(passo, z1 - z0);
+      const giro = Math.atan2(z0 - z1, passo);
+      for (let j = 0; j <= linhas; j++) {
+        estrutura.push([(x0 + x1) / 2, j * altura / linhas - 0.025, (z0 + z1) / 2 + 0.02, comprimento + 0.03, 0.06, 0.09, giro]);
+      }
+      estrutura.push([x0, 0, z0 + 0.02, 0.065, altura, 0.10]);
+    }
+    estrutura.push([largura / 2, 0, 0.02, 0.065, altura, 0.10]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(posicoes, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(indices);
+    g.computeVertexNormals();
+    return { vidro: g, perfis: volumes(estrutura) };
+  }, [altura, colunas, curva, largura, linhas]);
+  useEffect(() => () => { vidro.dispose(); perfis.dispose(); }, [vidro, perfis]);
   return (
-    <group name={`RioMar_${v.nome}`}>
-      <mesh name="Caixa_Shopping" geometry={geo.caixa} material={[fab.cor("#e4e2dd", 0.9), mat.listras]} castShadow receiveShadow />
-      <instancedMesh name="Maquinas_Cobertura" ref={maquinas} args={[geo.maquina, undefined, itensMaquinas.length]} material={mat.maquinas} castShadow receiveShadow />
+    <group position-y={base} name={nome}>
+      <mesh name={`${nome}_Panos`} geometry={vidro} material={material} receiveShadow />
+      <mesh name={`${nome}_Caixilhos`} geometry={perfis} material={fab.cor("#859196", 0.46)} castShadow />
+    </group>
+  );
+}
 
-      {/* pórtico de entrada no meio da fachada principal, mais alto que a caixa */}
-      <group name="Portico_Entrada" position={[meio[0] + normal[0] * 0.5, 0, meio[1] + normal[1] * 0.5]} rotation-y={giroFachada}>
-        {v.moldura ? (
-          <>
-            <Moldura largura={comprimento * 0.36} altura={v.altura + 1.2} cor={fab.cor(v.moldura, 0.55)} />
-            <mesh name="Portico_Vidro" position={[0, (v.altura - 0.4) / 2, 0.12]} material={mat.vidroPortico}>
-              <boxGeometry args={[comprimento * 0.32, v.altura - 0.4, 1]} />
-            </mesh>
-            {/* montantes do pano de vidro */}
-            {Array.from({ length: 7 }, (_, i) => (
-              <mesh key={i} name={`Portico_Montante_${i + 1}`} position={[comprimento * 0.32 * ((i + 1) / 8 - 0.5), (v.altura - 0.4) / 2, 0.64]} material={mat.metal}>
-                <boxGeometry args={[0.09, v.altura - 0.4, 0.06]} />
-              </mesh>
-            ))}
-          </>
-        ) : (
-          <>
-            <mesh name="Portico_Fundo_Escuro" position-y={(v.altura * 0.75) / 2} material={fab.cor("#4a4b52", 0.5)} castShadow>
-              <boxGeometry args={[comprimento * 0.4, v.altura * 0.75, 1]} />
-            </mesh>
-            <Brises largura={comprimento * 0.4} cor={fab.cor("#f2f2f0", 0.6)} />
-            {/* marquise da entrada, em balanço */}
-            <mesh name="Portico_Marquise" position={[0, 1.15, 1.2]} material={fab.cor("#f2f2f0", 0.6)} castShadow receiveShadow>
-              <boxGeometry args={[comprimento * 0.3, 0.16, 1.6]} />
-            </mesh>
-          </>
-        )}
-        {/* logo RioMar no alto da fachada */}
-        <mesh name="Logo_RioMar" position={[v.moldura ? comprimento * 0.13 : 0, v.altura * (v.moldura ? 0.62 : 0.88), v.moldura ? 0.68 : 0.58]} material={mat.logo}>
-          <planeGeometry args={[7.2, 2.8]} />
-        </mesh>
+function Torre({ x, z, giro, altura, largura, profundidade, heliponto = false, vidro, fab }: {
+  x: number; z: number; giro: number; altura: number; largura: number; profundidade: number; heliponto?: boolean;
+  vidro: THREE.Material; fab: Fabrica;
+}) {
+  const pisos = heliponto ? 14 : 9;
+  const lajes: Caixa[] = Array.from({ length: pisos }, (_, i) =>
+    [0, 1.45 + (altura - 2.6) * i / pisos, profundidade / 2 + 0.1, largura * 0.74, 0.17, 0.30],
+  );
+  return (
+    <group name="Torre_Comercial" position={[x, 0.12, z]} rotation-y={giro}>
+      <Blocos nome="Torre_Nucleo_e_Coroamento" material={fab.cor("#d9dedb")} caixas={[
+        [0, 0, 0, largura, altura, profundidade],
+        [0, altura, -0.35, largura * 0.69, 0.52, profundidade * 0.68],
+        [0, 1.05, profundidade / 2 + 0.6, largura * 0.68, 0.17, 1.5],
+      ]} />
+      <group position-z={profundidade / 2 + 0.02}>
+        <PainelVidro nome="Torre_Fachada" largura={largura - 0.42} altura={altura - 0.8} linhas={pisos} colunas={7} base={0.22} material={vidro} fab={fab} />
       </group>
-
-      {/* torre comercial colada numa ponta: corpo chanfrado, lajes salientes, coroamento e o heliponto */}
-      <mesh name="Torre_Comercial" geometry={geo.torre} position={[tx, 0, tz]} material={[fab.cor("#e2e2de", 0.7), mat.torre]} castShadow receiveShadow />
-      <instancedMesh name="Torre_Lajes" ref={lajes} args={[geo.laje, undefined, Math.floor(v.torre.altura / 1.4)]} material={mat.faixaTorre} castShadow receiveShadow />
-      <mesh name="Torre_Coroamento" geometry={geo.coroamento} position={[tx, v.torre.altura, tz]} material={fab.cor("#e2e2de", 0.7)} castShadow />
-      {v.torre.heliponto && (
-        <group name="Heliponto" position={[tx, v.torre.altura + 0.45, tz]}>
-          <mesh name="Heliponto_Disco" position-y={0.06} material={fab.cor("#2f5f9e", 0.6)}>
-            <cylinderGeometry args={[v.torre.lado * 0.42, v.torre.lado * 0.42, 0.12, 24]} />
+      <group position-x={-largura / 2 - 0.02} rotation-y={-Math.PI / 2}>
+        <PainelVidro nome="Torre_Lateral" largura={profundidade - 0.3} altura={altura - 0.8} linhas={pisos} colunas={4} base={0.22} material={vidro} fab={fab} />
+      </group>
+      <group position-z={-profundidade / 2 - 0.02} rotation-y={Math.PI}>
+        <PainelVidro nome="Torre_Fundos" largura={largura - 0.65} altura={altura - 0.8} linhas={pisos} colunas={7} base={0.22} material={vidro} fab={fab} />
+      </group>
+      <Blocos nome="Torre_Faixas_Brancas" material={fab.cor("#ecede5")} caixas={lajes} />
+      {heliponto && (
+        <group name="Heliponto" position-y={altura + 0.55}>
+          <mesh name="Heliponto_Plataforma" material={fab.cor("#536668")} position-y={0.05} castShadow>
+            <cylinderGeometry args={[1.47, 1.47, 0.1, 24]} />
           </mesh>
-          {/* o "H" branco pintado no disco */}
-          {[[-0.42, 0, 0.16, 1.3], [0.42, 0, 0.16, 1.3], [0, 0, 0.7, 0.16]].map(([x, z, w, d], i) => (
-            <mesh key={i} name={`Heliponto_H_${i + 1}`} position={[x, 0.13, z]} material={fab.cor("#f4f4f2", 0.6)}>
-              <boxGeometry args={[w, 0.02, d]} />
-            </mesh>
-          ))}
+          <Blocos nome="Heliponto_Marca" material={fab.cor("#eae9d8")} caixas={[
+            [-0.26, 0.101, 0, 0.10, 0.015, 0.86],
+            [0.26, 0.101, 0, 0.10, 0.015, 0.86],
+            [0, 0.101, 0, 0.52, 0.015, 0.10],
+          ]} sombra={false} />
         </group>
       )}
-
-      {/* claraboias de vidro em arco cruzando o telhado, com o aro de metal nas pontas (só o de Fortaleza) */}
-      {v.arcos &&
-        [-0.18, 0, 0.18].map((t) => {
-          const [cx, cz] = emM([20 + t * 260, 0]);
-          return (
-            <group key={t} position={[cx, v.altura, cz]} rotation={[0, giroFachada, Math.PI / 2]}>
-              <mesh name={`Claraboia_Arco_${Math.round(t * 100)}`} material={[mat.claraboia, mat.metal, mat.metal]} castShadow receiveShadow>
-                <cylinderGeometry args={[1.6, 1.6, 12, 18, 1, false, 0, Math.PI]} />
-              </mesh>
-              {[-1, 1].map((s) => (
-                <mesh key={s} name={`Claraboia_Aro_${Math.round(t * 100)}_${s < 0 ? "A" : "B"}`} position-y={s * 6} rotation-x={Math.PI / 2} material={mat.metal} castShadow>
-                  <torusGeometry args={[1.64, 0.1, 4, 18, Math.PI]} />
-                </mesh>
-              ))}
-            </group>
-          );
-        })}
-
-      <Estacionamento v={v} mat={mat} meio={meio} normal={normal} comprimento={comprimento} giro={giroFachada} fab={fab} />
-
-      {v.lagoa &&
-        (() => {
-          const [lx, lz] = emM(v.lagoa.em);
-          return (
-            <group position={[lx, 0, lz]} rotation-x={-Math.PI / 2}>
-              <mesh name="Lagoa_Margem" position-z={0.04} scale={[v.lagoa.raio[0] + 0.5, v.lagoa.raio[1] + 0.5, 1]} material={fab.cor("#7c9c56", 0.95)} receiveShadow>
-                <circleGeometry args={[1, 32]} />
-              </mesh>
-              <mesh name="Lagoa_Agua" position-z={0.06} scale={[v.lagoa.raio[0], v.lagoa.raio[1], 1]} material={fab.agua()} receiveShadow>
-                <circleGeometry args={[1, 32]} />
-              </mesh>
-            </group>
-          );
-        })()}
     </group>
   );
 }
 
-/** Moldura do pórtico (Kennedy): dois montantes e a verga, em vez de uma caixa cheia atrás do vidro */
-function Moldura({ largura, altura, cor }: { largura: number; altura: number; cor: THREE.Material }) {
-  const geo = useMemo(() => {
-    const montante = caixaChanfrada(0.9, altura, 1, 0.08);
-    const g = mergeGeometries([
-      montante.clone().translate(-largura / 2 + 0.45, 0, 0),
-      montante.clone().translate(largura / 2 - 0.45, 0, 0),
-      caixaChanfrada(largura, 1.0, 1, 0.08).translate(0, altura - 1.0, 0),
-      caixaChanfrada(largura, 0.5, 1, 0.08),
-    ]);
-    montante.dispose();
-    return g;
-  }, [largura, altura]);
-  useEffect(() => () => geo.dispose(), [geo]);
-  return <mesh name="Portico_Moldura" geometry={geo} material={cor} castShadow receiveShadow />;
-}
-
-/** Brises brancos horizontais sobre o fundo escuro do pórtico (Fortaleza), numa malha só */
-function Brises({ largura, cor }: { largura: number; cor: THREE.Material }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  useLayoutEffect(() => posicionar(ref.current!, Array.from({ length: 6 }, (_, i): [number, number, number] => [0, 0.9 + i * 0.95, 0.52])), []);
+function Letreiro({ material, largura, x = 0, y, z }: {
+  material: THREE.Material; largura: number; x?: number; y: number; z: number;
+}) {
   return (
-    <instancedMesh name="Portico_Brises" ref={ref} args={[undefined, undefined, 6]} material={cor} castShadow>
-      <boxGeometry args={[largura, 0.14, 0.16]} />
-    </instancedMesh>
+    <mesh name="Letreiro_RioMar" position={[x, y, z]} material={material}>
+      <planeGeometry args={[largura, largura * 0.375]} />
+    </mesh>
   );
 }
 
-/** Estacionamento descoberto na frente da fachada principal, com fileiras de palmeiras e carros */
-function Estacionamento({ v, mat, meio, normal, comprimento, giro, fab }: { v: Variante; mat: Materiais; meio: Xy; normal: Xy; comprimento: number; giro: number; fab: Fabrica }) {
-  const profundidade = 7;
-  const largura = comprimento * 0.95;
-  const centro: Xy = [meio[0] + normal[0] * (profundidade / 2 + 0.6), meio[1] + normal[1] * (profundidade / 2 + 0.6)];
-  const { palmeiras, carros, faixas, geoCarro } = useMemo(() => {
-    const rnd = aleatorio(v.nome.length * 97);
-    const p: Xy[] = [];
-    const c: [number, number, number, number, number][] = [];
-    // coordenadas locais do estacionamento: u ao longo da fachada, w para longe dela
-    for (let u = -largura / 2 + 1.5; u < largura / 2 - 1; u += 3.2) p.push([u, profundidade / 2 - 0.5]);
-    for (let fila = 0; fila < 3; fila++) {
-      for (let u = -largura / 2 + 0.8; u < largura / 2 - 0.6; u += 0.75) if (rnd() < 0.55) c.push([u, 0.05, -profundidade / 2 + 1 + fila * 2, 1, rnd() < 0.5 ? 0 : Math.PI]);
-    }
-    // corredores de circulação entre as fileiras de vagas
-    const f: [number, number, number][] = [0, 1].map((i) => [0, 0.05, -profundidade / 2 + 2 + i * 2]);
-    const corpo = new THREE.BoxGeometry(0.46, 0.2, 0.92).translate(0, 0.1, 0);
-    const cabine = new THREE.BoxGeometry(0.4, 0.16, 0.5).translate(0, 0.28, 0.05);
-    const geo = mergeGeometries([corpo, cabine]);
-    corpo.dispose();
-    cabine.dispose();
-    return { palmeiras: p, carros: c, faixas: f, geoCarro: geo };
-  }, [v.nome, largura]);
-  useEffect(() => () => geoCarro.dispose(), [geoCarro]);
-
-  const troncos = useRef<THREE.InstancedMesh>(null);
-  const copas = useRef<THREE.InstancedMesh>(null);
-  const autos = useRef<THREE.InstancedMesh>(null);
-  const corredores = useRef<THREE.InstancedMesh>(null);
-  useLayoutEffect(() => {
-    posicionar(troncos.current!, palmeiras.map(([u, w]): [number, number, number] => [u, 1.3, w]));
-    // coroa da palmeira: icosaedro achatado e girado, para não parecer uma bola
-    posicionar(copas.current!, palmeiras.map(([u, w], i): [number, number, number, number, number] => [u, 2.7, w, 1, i * 0.9]));
-    const o = new THREE.Matrix4(), e = new THREE.Matrix4().makeScale(1.15, 0.5, 1.15);
-    for (let i = 0; i < copas.current!.count; i++) {
-      copas.current!.getMatrixAt(i, o);
-      copas.current!.setMatrixAt(i, o.multiply(e));
-    }
-    copas.current!.instanceMatrix.needsUpdate = true;
-    posicionar(autos.current!, carros, ["#f4f4f2", "#c9cccf", "#2b2e33", "#9a9ea3", "#3c4f6b", "#8c2f2f"]);
-    posicionar(corredores.current!, faixas);
-  }, [palmeiras, carros, faixas]);
-
+function Palm({ x, z, altura, giro, fab }: { x: number; z: number; altura: number; giro: number; fab: Fabrica }) {
   return (
-    <group name="Estacionamento_Frente" position={[centro[0], 0, centro[1]]} rotation-y={giro}>
-      <mesh name="Estacionamento_Piso" rotation-x={-Math.PI / 2} position-y={0.04} material={fab.cor("#8a8c8c", 0.95)} receiveShadow>
-        <planeGeometry args={[largura, profundidade]} />
+    <group position={[x, 0.18, z]} rotation-y={giro}>
+      <mesh name="Palmeira_Estipe" position-y={altura / 2} material={fab.cor("#96836d")} castShadow>
+        <cylinderGeometry args={[0.07, 0.11, altura, 6]} />
       </mesh>
-      <mesh name="Estacionamento_Calcada" position={[0, 0.06, profundidade / 2 - 0.5]} material={fab.cor("#cdc6b6", 0.9)} receiveShadow>
-        <boxGeometry args={[largura, 0.08, 1.1]} />
-      </mesh>
-      <instancedMesh name="Estacionamento_Corredores" ref={corredores} args={[undefined, undefined, faixas.length]} material={fab.cor("#6f7273", 0.95)} receiveShadow>
-        <boxGeometry args={[largura - 0.4, 0.02, 0.9]} />
-      </instancedMesh>
-      <instancedMesh name="Palmeiras_Troncos" ref={troncos} args={[undefined, undefined, palmeiras.length]} material={fab.cor("#8b7355")} castShadow>
-        <cylinderGeometry args={[0.08, 0.12, 2.6, 6]} />
-      </instancedMesh>
-      <instancedMesh name="Palmeiras_Copas" ref={copas} args={[undefined, undefined, palmeiras.length]} material={fab.cor("#3f6e2e")} castShadow>
-        <icosahedronGeometry args={[0.85, 0]} />
-      </instancedMesh>
-      <instancedMesh name="Carros_Estacionamento" ref={autos} args={[geoCarro, undefined, carros.length]} material={mat.carro} castShadow />
+      <group position-y={altura}>
+        {Array.from({ length: 7 }, (_, i) => (
+          <group key={i} rotation-y={Math.PI * 2 * i / 7}>
+            <mesh name="Palmeira_Folha" position={[0.50, 0.06, 0]} rotation-z={-0.18 + (i % 2) * 0.42} material={fab.cor(i % 2 ? "#71924f" : FOLHA)} scale={[0.66, 0.075, 0.155]} castShadow>
+              <sphereGeometry args={[1, 5, 3]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
     </group>
+  );
+}
+
+function Patio({ largura, fundo, fab }: { largura: number; fundo: number; fab: Fabrica }) {
+  const { vagas, carros, palmeiras } = useMemo(() => {
+    const r = aleatorio(Math.round(largura * 10));
+    const vagas: Caixa[] = [], carros: Caixa[][] = PALETA_CARROS.map(() => []);
+    for (const lado of [-1, 1]) {
+      for (let n = 0; n < 2; n++) {
+        const z = 2.9 + n * 2.4;
+        for (let x = 2.15; x < largura / 2 - 0.55; x += 1.05) {
+          vagas.push([lado * x, 0.024, z, 0.042, 0.014, 1.48]);
+          if (r() < 0.62) carros[Math.floor(r() * carros.length)].push([lado * (x - 0.48), 0.025, z, 0.66, 0.30, 1.34]);
+        }
+      }
+    }
+    return {
+      vagas,
+      carros,
+      palmeiras: [-1, 1].flatMap((lado) => [2.1, 5.1].map((z, i) => [lado * (1.7 + i * 0.12), z] as Ponto)),
+    };
+  }, [largura]);
+  const cruzamento: Caixa[] = Array.from({ length: 6 }, (_, i) => [0, 0.044, fundo - 1.56 + i * 0.21, 2.20, 0.01, 0.10]);
+  return (
+    <group name="Patio_de_Acesso">
+      <Blocos nome="Pavimento_e_Circulacao" material={fab.cor("#6f7b80")} caixas={[[0, -0.04, fundo / 2, largura, 0.065, fundo]]} />
+      <Blocos nome="Calcada_e_Passeio_Central" material={fab.cor("#d9d5c7")} caixas={[
+        [0, 0.028, 0.80, largura, 0.075, 1.60],
+        [0, 0.032, fundo * 0.39, 2.5, 0.065, fundo * 0.79],
+      ]} />
+      <Blocos nome="Plantas_dos_Canteiros" material={fab.cor("#81985d")} caixas={[
+        [-1.76, 0.034, 3.9, 0.48, 0.14, 4.9],
+        [1.76, 0.034, 3.9, 0.48, 0.14, 4.9],
+      ]} />
+      <Blocos nome="Pintura_Vagas_e_Travessia" material={fab.cor("#d9dbc9")} caixas={[...vagas, ...cruzamento]} sombra={false} />
+      {carros.map((grupo, i) => grupo.length > 0 && <Blocos key={i} nome={`Carros_Cor_${i}`} material={fab.cor(PALETA_CARROS[i], 0.43)} caixas={grupo} />)}
+      <Blocos nome="Carros_Parabrisas" material={fab.cor("#2f4956", 0.4)} caixas={carros.flat().map(([x, y, z]) => [x, y + 0.27, z + 0.04, 0.55, 0.14, 0.78])} />
+      {palmeiras.map(([x, z], i) => <Palm key={i} x={x} z={z} altura={2.0 + (i % 2) * 0.40} giro={i * 0.82} fab={fab} />)}
+    </group>
+  );
+}
+
+function Base({ fab }: { fab: Fabrica }) {
+  return (
+    <mesh name="Recorte_Urbano" position-y={0.06} material={fab.cor("#a4ae7e")} receiveShadow>
+      <cylinderGeometry args={[31.75, 31.75, 0.12, 80]} />
+    </mesh>
   );
 }
 
 export function RioMarFortaleza({ fab }: { fab: Fabrica }) {
-  return <RioMar v={VARIANTES.fortaleza} fab={fab} />;
+  const mat = useMateriais();
+  const entrada = fachada(PAPICU[5], PAPICU[6], [0, 0]);
+  const lateral = fachada(PAPICU[4], PAPICU[5], [0, 0]);
+  const alaTrade = fachada(PAPICU[2], PAPICU[3], [0, 0]);
+  const garagem = fachada(PAPICU[9], PAPICU[8], [0, 0]);
+  const teto = fab.cor("#cbc9bd");
+  const creme = fab.cor("#c6b9a7");
+  const verde = fab.cor("#86a994");
+  return (
+    <group name="RioMar_Fortaleza">
+      <Base fab={fab} />
+      <Massa nome="Avenida_e_Acessos_Papicu" planta={AVENIDA_PAPICU} base={0.12} altura={0.035} teto={fab.cor("#707b7d")} parede={fab.cor("#8e9591")} />
+      <Blocos nome="Faixas_da_Avenida" material={fab.cor("#d9d7c4")} caixas={[
+        ...[-24, -21, -18].map((x): Caixa => [x, 0.156, 11.1, 1.25, 0.01, 0.07, -0.05]),
+        ...[-14, -11, -8].map((x, i): Caixa => [x, 0.156, 12.4 + i * 0.61, 1.25, 0.01, 0.07, -0.20]),
+        ...[-3, 0, 3].map((x, i): Caixa => [x, 0.156, 14.8 + i * 0.94, 1.25, 0.01, 0.07, -0.30]),
+        ...[7, 10, 13, 16, 19].map((x, i): Caixa => [x, 0.156, 18.36 + i * 0.15, 1.25, 0.01, 0.07, -0.05]),
+      ]} sombra={false} />
+      <Massa nome="Volume_do_Shopping" planta={PAPICU} altura={7.9} teto={teto} parede={creme} />
+      <Torre x={-16.7} z={3.15} giro={-0.39} largura={7.2} profundidade={4.9} altura={20.3} heliponto vidro={mat.vidro} fab={fab} />
+
+      <group name="Fachada_Acesso_Principal" position={entrada.posicao} rotation-y={entrada.giro}>
+        <Patio largura={13} fundo={8.5} fab={fab} />
+        <Blocos nome="Volumes_Verdes_e_Marquise" material={verde} caixas={[
+          [-4.08, 0, 0.12, 4.1, 8.95, 0.72],
+          [4.08, 0, 0.12, 4.1, 8.95, 0.72],
+          [0, 6.1, 0.28, 4.4, 2.85, 0.72],
+        ]} />
+        <group position-z={0.55}>
+          <PainelVidro nome="Entrada_Leste" largura={4.5} altura={5.9} colunas={5} linhas={4} base={0.22} material={mat.vidro} fab={fab} />
+        </group>
+        <Blocos nome="Marquise_do_Acesso" material={fab.cor("#e2e2dc")} caixas={[[0, 2.25, 0.98, 5.2, 0.19, 1.9]]} />
+        <Letreiro material={mat.logo} largura={4.9} y={7.63} z={0.66} />
+      </group>
+
+      <group name="Fachada_Lauro_Nogueira" position={lateral.posicao} rotation-y={lateral.giro}>
+        <Blocos nome="Pano_Verde_Lauro_Nogueira" material={verde} caixas={[[0, 0, 0.18, 13.1, 8.95, 0.78]]} />
+        <group position-z={0.60}>
+          <PainelVidro nome="Vitrine_Panoramica" largura={11.7} altura={4.65} colunas={11} linhas={3} base={0.84} material={mat.vidro} fab={fab} />
+        </group>
+        <Letreiro material={mat.logo} largura={6.0} y={7.38} z={0.64} />
+        <Blocos nome="Calcada_da_Lauro" material={fab.cor("#ded6c5")} caixas={[[0, 0, 1.48, 13.3, 0.08, 2.5]]} />
+      </group>
+
+      <Blocos nome="Calcadas_do_Trade_Center" material={fab.cor("#ded6c5")} caixas={[
+        [-15.6, 0.125, 7.05, 12, 0.10, 1.35, -0.13],
+        [-7.6, 0.125, 8.65, 4.0, 0.10, 1.25, -0.24],
+        [-0.7, 0.125, 10.75, 11.2, 0.10, 1.26, -0.30],
+        [5.9, 0.125, 12.65, 3.3, 0.10, 1.30, -0.32],
+      ]} />
+      {([[-19.8, 7.7], [-14.6, 8.55], [-9.6, 10.0], [7.6, 14.55], [11.1, 15.8]] as Ponto[]).map(([x, z], i) => (
+        <Palm key={i} x={x} z={z} altura={2.25 + 0.28 * (i % 3)} giro={i * 0.68} fab={fab} />
+      ))}
+
+      <group name="Ala_Junto_ao_Trade_Center" position={alaTrade.posicao} rotation-y={alaTrade.giro}>
+        <Blocos nome="Reentrancia_da_Portaria" material={fab.cor("#545b5d")} caixas={[
+          [-2.83, 0, 0.09, 2.5, 3.2, 0.22],
+          [2.9, 3.2, 0.07, 2.7, 3.55, 0.16],
+        ]} />
+        <group position={[-2.83, 0, 0.25]}>
+          <PainelVidro nome="Entrada_Trade_Center" largura={2.48} altura={2.95} colunas={4} linhas={2} base={0.10} material={mat.vidro} fab={fab} />
+        </group>
+        <Blocos nome="Brises_e_Marquise_Trade_Center" material={fab.cor("#e2e2dc")} caixas={[
+          [-2.83, 2.55, 0.65, 2.95, 0.15, 1.38],
+          ...[3.3, 3.89, 4.48, 5.07, 5.66, 6.25, 6.71].map((y): Caixa => [2.9, y, 0.21, 2.93, 0.12, 0.27]),
+        ]} />
+      </group>
+
+      <group name="Fachada_Estacionamento_Oeste" position={garagem.posicao} rotation-y={garagem.giro}>
+        <Blocos nome="Vazios_da_Garagem" material={fab.cor("#545b5d")} caixas={Array.from({ length: 6 }, (_, i) => [0, 0.65 + i * 1.10, 0.03, 11.7, 0.52, 0.08])} />
+        <Blocos nome="Pilares_da_Garagem" material={creme} caixas={[-5.2, -2.6, 0, 2.6, 5.2].map((x) => [x, 0, 0.12, 0.34, 7.65, 0.20])} />
+      </group>
+
+      <Blocos nome="Cobertura_Casas_de_Maquinas" material={fab.cor("#a9afaa")} caixas={[
+        [-12, 8.05, -3.6, 4.8, 0.48, 2.6, -0.31],
+        [-3.4, 8.05, -4.0, 5.5, 0.64, 3.1, -0.31],
+        [6.8, 8.05, -0.5, 5.7, 0.58, 2.3, -0.31],
+        [12, 8.05, 2.0, 3.7, 0.37, 2.4, -0.31],
+        [-5.5, 8.05, 2.7, 3.0, 0.42, 1.2, -0.31],
+      ]} />
+      <group position={[3.0, 8.03, 1.1]} rotation-y={-0.31}>
+        <mesh name="Claraboia_Central" rotation-z={Math.PI / 2} material={fab.cor("#84a3ae", 0.34)} castShadow>
+          <cylinderGeometry args={[1.45, 1.45, 7.6, 16, 1, false, 0, Math.PI]} />
+        </mesh>
+        {[-3.78, -1.9, 0, 1.9, 3.78].map((x) => (
+          <mesh key={x} name="Arco_Metalico_Claraboia" position-x={x} rotation={[0, Math.PI / 2, 0]} material={fab.cor("#e1e6de")} castShadow>
+            <torusGeometry args={[1.47, 0.052, 5, 16, Math.PI]} />
+          </mesh>
+        ))}
+      </group>
+
+      <group name="Recorte_Lagoa_Papicu" position={[24.8, 0.122, -9.2]}>
+        <mesh name="Margem_Lagoa" rotation-x={-Math.PI / 2} scale={[4.3, 6.5, 1]} material={fab.cor("#789759")} receiveShadow>
+          <circleGeometry args={[1, 32]} />
+        </mesh>
+        <mesh name="Agua_Lagoa" rotation-x={-Math.PI / 2} position-y={0.015} scale={[3.5, 5.6, 1]} material={fab.agua()} receiveShadow>
+          <circleGeometry args={[1, 32]} />
+        </mesh>
+      </group>
+    </group>
+  );
 }
 
 export function RioMarKennedy({ fab }: { fab: Fabrica }) {
-  return <RioMar v={VARIANTES.kennedy} fab={fab} />;
+  const mat = useMateriais();
+  // A frente é a superfície curva no grupo da entrada. A massa termina no alinhamento das extremidades.
+  const planta = useMemo(() => KENNEDY.slice(3).map(([x, y]): Ponto => [x * 0.146, -y * 0.146 + 1.5]), []);
+  const entrada = fachada(planta[6], planta[0], [0, 0]);
+  const oeste = fachada(planta[6], planta[5], [0, 0]);
+  const teto = fab.cor("#caccc7");
+  const branco = fab.cor("#dadbd1");
+  const topoVidro: Ponto[] = Array.from({ length: 17 }, (_, i): Ponto => {
+    const x = -10.8 + i * 21.6 / 16;
+    return [x, 0.41 + 0.63 * (1 - (x / 10.8) ** 2)];
+  });
+  return (
+    <group name="RioMar_Kennedy">
+      <Base fab={fab} />
+      <Massa nome="Via_e_Entrada_Kennedy" planta={AVENIDA_KENNEDY} base={0.12} altura={0.035} teto={fab.cor("#707b7d")} parede={fab.cor("#8e9591")} />
+      <Massa nome="Volume_Kennedy" planta={planta} altura={7.0} teto={teto} parede={branco} />
+
+      <group name="Frente_Kennedy" position={entrada.posicao} rotation-y={entrada.giro}>
+        <Patio largura={29} fundo={7.3} fab={fab} />
+        <Blocos nome="Zocalo_e_Alas_Claras" material={branco} caixas={[
+          [0, 0, 0.10, 25.4, 0.56, 0.31],
+          [-11.9, 0, 0.16, 6.0, 6.98, 0.43],
+          [11.9, 0, 0.20, 6.0, 6.98, 0.46],
+        ]} />
+        <group position-z={0.42}>
+          <PainelVidro nome="Fachada_Curva_Verde" largura={21.6} altura={7.02} colunas={16} linhas={6} curva={0.63} base={0.28} material={mat.vidro} fab={fab} />
+        </group>
+        <Massa nome="Coroamento_Continuo_da_Fachada" planta={[...topoVidro, [10.8, -0.25], [-10.8, -0.25]]} base={7.29} altura={0.16} teto={teto} parede={fab.cor("#568a82")} />
+        <Blocos nome="Faixas_Claras_e_Montantes" material={fab.cor("#a6b7b1")} caixas={[
+          [-10.58, 0.11, 0.46, 0.58, 7.28, 0.31],
+          [10.58, 0.11, 0.46, 0.58, 7.28, 0.31],
+          ...[2.72, 3.85, 4.98].map((y): Caixa => [-2.9, y, 1.08, 12.6, 0.10, 0.08]),
+        ]} />
+        <Blocos nome="Marquise_Kennedy" material={fab.cor("#e0e4dd")} caixas={[
+          [0, 1.75, 1.84, 5.8, 0.16, 1.56],
+          [-2.56, 0.10, 2.30, 0.10, 1.68, 0.11],
+          [2.56, 0.10, 2.30, 0.10, 1.68, 0.11],
+        ]} />
+        <Letreiro material={mat.logo} largura={5.2} x={6.58} y={5.58} z={1.02} />
+      </group>
+
+      <group name="Acesso_Lateral_Kennedy" position={oeste.posicao} rotation-y={oeste.giro}>
+        <group position-z={0.13}>
+          <PainelVidro nome="Vitrine_Lateral" largura={8.3} altura={3.5} colunas={7} linhas={3} base={0.55} material={mat.vidro} fab={fab} />
+        </group>
+        <Blocos nome="Recortes_e_Estacionamento_Lateral" material={fab.cor("#828b8e")} caixas={[
+          [0, 4.35, 0.03, 13, 0.30, 0.15],
+          [0, 5.30, 0.03, 13, 0.37, 0.15],
+          [0, 6.18, 0.03, 13, 0.28, 0.15],
+        ]} />
+      </group>
+
+      <Torre x={-15.65} z={7.95} giro={0.15} largura={5.4} profundidade={4.55} altura={12.8} vidro={mat.vidro} fab={fab} />
+      <Blocos nome="Cobertura_Kennedy" material={fab.cor("#b3b9b6")} caixas={[
+        [-10, 7.12, 0, 6.7, 0.45, 2.8, 0.16],
+        [0.2, 7.12, -2.8, 5.1, 0.86, 3.95, 0.16],
+        [12.1, 7.12, -2.35, 7.0, 0.52, 2.35, 0.16],
+        [13.9, 7.12, 4.8, 5.5, 0.33, 1.35, 0.16],
+      ]} />
+      <Blocos nome="Claraboias_Kennedy" material={fab.cor("#a3c4c6", 0.35)} caixas={[
+        [-6.1, 7.12, 4.1, 3.6, 0.32, 1.5, 0.15],
+        [1.6, 7.12, 4.8, 3.9, 0.32, 1.5, 0.15],
+        [7.9, 7.12, 5.35, 3.4, 0.32, 1.5, 0.15],
+      ]} />
+    </group>
+  );
 }
