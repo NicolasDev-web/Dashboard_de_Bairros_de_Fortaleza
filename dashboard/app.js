@@ -179,6 +179,28 @@
     contarCamadas();
   });
 
+  // ---------- monumentos 3D (historias.js + marcos-camada.js): ligada por padrão ----------
+  const marcosMapa = window.MARCOS && window.CamadaMarcos
+    ? window.CamadaMarcos(mapa, window.MARCOS, HI, {
+      nomeBairro: (id) => POR_ID.get(id)?.nome || "",
+      aoAbrir: (bairroId, marcoId) => {
+        selecionar(bairroId, { centralizar: false });
+        document.dispatchEvent(new CustomEvent("bairro-3d", { detail: { id: bairroId, marco: marcoId } }));
+      },
+    })
+    : null;
+  if (marcosMapa) {
+    const ctlMarcos = document.getElementById("ctl-marcos");
+    ctlMarcos.addEventListener("change", (e) => { marcosMapa.ligar(e.target.checked); legenda(); contarCamadas(); });
+    const pendentes = marcosMapa.emRevisao;
+    document.getElementById("marcos-sub").textContent = pendentes > 0
+      ? `${marcosMapa.total} no mapa · ${pendentes} em revisão 3D`
+      : `${marcosMapa.total} monumentos · clique para abrir em 3D`;
+    marcosMapa.ligar(ctlMarcos.checked);
+  } else {
+    document.getElementById("chave-marcos").hidden = true;
+  }
+
   // ---------- praças (URBIFOR, 2019): camada de contexto, fora do índice ----------
   const pracas = Q && window.CamadaPracas ? window.CamadaPracas(mapa, Q, { nomeBairro: (id) => POR_ID.get(id)?.nome || "" }) : null;
   if (pracas) {
@@ -226,7 +248,7 @@
   L.DomEvent.disableScrollPropagation(document.getElementById("camadas-mapa"));
   // quantas camadas estão ligadas aparece no botão, para não esquecer nada aceso com o painel fechado
   function contarCamadas() {
-    const n = ["ctl-paradas", "ctl-pracas", "ctl-hospitais", "ctl-strava"].filter((id) => document.getElementById(id).checked).length
+    const n = ["ctl-marcos", "ctl-paradas", "ctl-pracas", "ctl-hospitais", "ctl-strava"].filter((id) => document.getElementById(id)?.checked).length
       + (estado.rota !== "nenhuma" ? 1 : 0);
     const c = document.getElementById("camadas-conta");
     c.hidden = !n; c.textContent = String(n);
@@ -378,6 +400,7 @@
       el("p", { class: "legenda-titulo", texto: titulo }),
       el("div", { class: "legenda-escala", "aria-hidden": "true" }, cores.map((c) => el("span", { style: `background:${c}` }))),
       el("div", { class: "legenda-rotulos" }, rotulos.map((r) => el("span", { texto: r }))),
+      marcosMapa && marcosMapa.ligada ? el("p", { class: "legenda-praca" }, [el("i", { class: "marco", "aria-hidden": "true" }), "monumento 3D (clique para abrir a maquete)"]) : null,
       pracas && pracas.ligada ? el("p", { class: "legenda-praca" }, [el("i", { "aria-hidden": "true" }), `praça ou espaço público (URBIFOR, ${Q.ano})`]) : null,
       hospitais && hospitais.ligada ? el("p", { class: "legenda-praca" }, [el("i", { class: "hosp", "aria-hidden": "true" }), "hospital (OpenStreetMap)"]) : null,
       paradas && paradas.ligada ? el("p", { class: "legenda-praca" }, [el("i", { class: "parada", "aria-hidden": "true" }), "parada de ônibus (clique para ver as linhas)"]) : null,
@@ -898,6 +921,7 @@
   // INÍCIO
   // =====================================================================
   atualizar();
+  contarCamadas();
   evolucao();
   rolagem();
   // #b=ID abre o bairro direto (link vindo da página "Onde morar")

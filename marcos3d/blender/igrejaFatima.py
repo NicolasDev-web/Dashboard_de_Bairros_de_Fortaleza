@@ -191,6 +191,133 @@ def add_prism_vz(bm: bmesh.types.BMesh, perfil_vz: list[tuple[float, float]], u0
             pass
 
 
+def add_janela_arco_u(
+    bm_vit: bmesh.types.BMesh,
+    bm_fr: bmesh.types.BMesh,
+    u_face: float,
+    s_norm: float,
+    v_cen: float,
+    z0: float,
+    z1: float,
+    larg: float,
+    prof_m: float = 0.14,
+    n_seg: int = 8,
+    tem_caixilho: bool = True,
+):
+    """Cria vão em arco pleno (ou abatido) voltado para +/-u com moldura saliente, peitoril e vidro recuado."""
+    r = larg * 0.5
+    h_tot = z1 - z0
+    ry = min(r, h_tot * 0.44)
+    z_imp = z1 - ry
+    u_in = u_face - s_norm * 0.02
+    u_vidro = u_face + s_norm * 0.045
+    u_caix = u_face + s_norm * 0.080
+    u_mold = u_face + s_norm * prof_m
+    u_peit = u_face + s_norm * (prof_m + 0.045)
+
+    # 1. Pano de vidro em arco pleno (recuado dentro da moldura)
+    pts_vid = [(v_cen - r, z0), (v_cen + r, z0)]
+    for i in range(n_seg + 1):
+        ang = math.pi * i / n_seg
+        pts_vid.append((v_cen + r * math.cos(ang), z_imp + ry * math.sin(ang)))
+    add_prism_vz(bm_vit, pts_vid, min(u_in, u_vidro), max(u_in, u_vidro))
+
+    # 2. Moldura perimetral em alto-relevo (peitoril + ombreiras + arquivolta curva)
+    esp_m = 0.11
+    # Peitoril chanfrado
+    add_box_local(
+        bm_fr,
+        min(u_in, u_peit), max(u_in, u_peit),
+        v_cen - r - esp_m - 0.04, v_cen + r + esp_m + 0.04,
+        z0 - 0.11, z0 + 0.02,
+        chanfro=0.02,
+    )
+    # Ombreiras verticais
+    if z_imp > z0 + 0.02:
+        add_box_local(bm_fr, min(u_in, u_mold), max(u_in, u_mold), v_cen - r - esp_m, v_cen - r, z0, z_imp + 0.01)
+        add_box_local(bm_fr, min(u_in, u_mold), max(u_in, u_mold), v_cen + r, v_cen + r + esp_m, z0, z_imp + 0.01)
+    # Arquivolta em arco
+    ro = r + esp_m
+    ryo = ry + esp_m
+    for i in range(n_seg):
+        a0 = math.pi * i / n_seg
+        a1 = math.pi * (i + 1) / n_seg
+        quad = [
+            (v_cen + r * math.cos(a0), z_imp + ry * math.sin(a0)),
+            (v_cen + ro * math.cos(a0), z_imp + ryo * math.sin(a0)),
+            (v_cen + ro * math.cos(a1), z_imp + ryo * math.sin(a1)),
+            (v_cen + r * math.cos(a1), z_imp + ry * math.sin(a1)),
+        ]
+        add_prism_vz(bm_fr, quad, min(u_in, u_mold), max(u_in, u_mold))
+
+    # 3. Caixilho sutil de vitral (imposta horizontal + montante central vertical)
+    if tem_caixilho and h_tot >= 1.25:
+        add_box_local(bm_fr, min(u_vidro, u_caix), max(u_vidro, u_caix), v_cen - r, v_cen + r, z_imp - 0.025, z_imp + 0.025)
+        add_box_local(bm_fr, min(u_vidro, u_caix), max(u_vidro, u_caix), v_cen - 0.024, v_cen + 0.024, z0 + 0.01, z1 - 0.02)
+
+
+def add_janela_arco_v(
+    bm_vit: bmesh.types.BMesh,
+    bm_fr: bmesh.types.BMesh,
+    v_face: float,
+    s_norm: float,
+    u_cen: float,
+    z0: float,
+    z1: float,
+    larg: float,
+    prof_m: float = 0.14,
+    n_seg: int = 8,
+    tem_caixilho: bool = True,
+):
+    """Cria vão em arco pleno (ou abatido) voltado para +/-v com moldura saliente, peitoril e vidro recuado."""
+    r = larg * 0.5
+    h_tot = z1 - z0
+    ry = min(r, h_tot * 0.44)
+    z_imp = z1 - ry
+    v_in = v_face - s_norm * 0.02
+    v_vidro = v_face + s_norm * 0.045
+    v_caix = v_face + s_norm * 0.080
+    v_mold = v_face + s_norm * prof_m
+    v_peit = v_face + s_norm * (prof_m + 0.045)
+
+    # 1. Pano de vidro em arco pleno
+    pts_vid = [(u_cen - r, z0), (u_cen + r, z0)]
+    for i in range(n_seg + 1):
+        ang = math.pi * i / n_seg
+        pts_vid.append((u_cen + r * math.cos(ang), z_imp + ry * math.sin(ang)))
+    add_prism_uv(bm_vit, pts_vid, min(v_in, v_vidro), max(v_in, v_vidro))
+
+    # 2. Moldura perimetral em alto-relevo
+    esp_m = 0.11
+    add_box_local(
+        bm_fr,
+        u_cen - r - esp_m - 0.04, u_cen + r + esp_m + 0.04,
+        min(v_in, v_peit), max(v_in, v_peit),
+        z0 - 0.11, z0 + 0.02,
+        chanfro=0.02,
+    )
+    if z_imp > z0 + 0.02:
+        add_box_local(bm_fr, u_cen - r - esp_m, u_cen - r, min(v_in, v_mold), max(v_in, v_mold), z0, z_imp + 0.01)
+        add_box_local(bm_fr, u_cen + r, u_cen + r + esp_m, min(v_in, v_mold), max(v_in, v_mold), z0, z_imp + 0.01)
+    ro = r + esp_m
+    ryo = ry + esp_m
+    for i in range(n_seg):
+        a0 = math.pi * i / n_seg
+        a1 = math.pi * (i + 1) / n_seg
+        quad = [
+            (u_cen + r * math.cos(a0), z_imp + ry * math.sin(a0)),
+            (u_cen + ro * math.cos(a0), z_imp + ryo * math.sin(a0)),
+            (u_cen + ro * math.cos(a1), z_imp + ryo * math.sin(a1)),
+            (u_cen + r * math.cos(a1), z_imp + ry * math.sin(a1)),
+        ]
+        add_prism_uv(bm_fr, quad, min(v_in, v_mold), max(v_in, v_mold))
+
+    # 3. Caixilho sutil de vitral
+    if tem_caixilho and h_tot >= 1.25:
+        add_box_local(bm_fr, u_cen - r, u_cen + r, min(v_vidro, v_caix), max(v_vidro, v_caix), z_imp - 0.025, z_imp + 0.025)
+        add_box_local(bm_fr, u_cen - 0.024, u_cen + 0.024, min(v_vidro, v_caix), max(v_vidro, v_caix), z0 + 0.01, z1 - 0.02)
+
+
 def add_esfera_local(bm: bmesh.types.BMesh, u: float, v: float, z: float, raio: float, segs: int = 8):
     bm_tmp = bmesh.new()
     bmesh.ops.create_uvsphere(bm_tmp, u_segments=segs, v_segments=max(5, segs // 2 + 2), radius=raio)
@@ -388,7 +515,6 @@ def construir_fachada_parabolica():
     bm_int = obter_bm("Portico_Recesso_Sombra", "portico_sombra")
     bm_mad = obter_bm("Portico_Portas_Madeira", "madeira_porta")
     bm_met = obter_bm("Torre_Terco_e_Grades", "metal_escuro")
-    bm_tel = obter_bm("Fachada_Abas_Telhado", "telha")
 
     v_nartex = 9.40    # parede de fundo do pórtico (recesso visível mesmo em vistas 3/4!)
     v_wall = 10.05     # plano dos vitrais (próximo aos pilares esguios para brilhar em 3/4!)
@@ -503,28 +629,42 @@ def construir_fachada_parabolica():
                 add_box_local(bm_fr, min(s * 2.2, s * u_max_tr), max(s * 2.2, s * u_max_tr), v_wall + 0.06, v_wall + 0.16, z_tr - 0.05, z_tr + 0.05)
         add_box_local(bm_amb, min(s * 3.1, s * 3.6), max(s * 3.1, s * 3.6), v_wall + 0.08, v_wall + 0.13, 8.2, 10.4)
 
-    # 4.6 ABAS LATERAIS CÔNCAVAS ("OMBROS/ASAS" DA FACHADA, mais esguias e elegantes como ref-1.jpg!)
+    # 4.6 ABAS LATERAIS CÔNCAVAS ("OMBROS/ASAS" DA FACHADA, curva limpa e integrada como ref-1.jpg e ref-3.jpg!)
     for s in (-1, 1):
-        pts_aba = [
-            (s * 6.45, Z_ADRO),
-            (s * 8.45, Z_ADRO),
-            (s * 9.25, 9.55),   # ponta curva externa
-            (s * 7.95, 10.25),  # curva côncava
-            (s * 6.20, 11.15),
-            (s * 5.30, 11.65),
-        ]
-        add_prism_uv(bm_br, pts_aba, 8.35, 9.65)
-        pts_beiral = [
-            (s * 9.45, 9.58),
-            (s * 8.00, 10.40),
-            (s * 6.20, 11.30),
-            (s * 5.30, 11.80),
-            (s * 5.30, 11.62),
-            (s * 6.20, 11.12),
-            (s * 7.95, 10.22),
-            (s * 9.30, 9.46),
-        ]
-        add_prism_uv(bm_tel, pts_beiral, 8.20, 9.85)
+        # Curva quadrática côncava do encontro no grande arco parabólico (u=±5.35, z=11.45) até a ponta externa (u=±8.85, z=9.05)
+        n_aba = 10
+        p0 = (5.35, 11.45)
+        p_ctrl = (6.85, 9.55)  # ponto de controle abaixo da reta -> curva côncava elegante!
+        p1 = (8.85, 9.05)
+        curva_topo = []
+        for i in range(n_aba + 1):
+            t = i / n_aba
+            om = 1.0 - t
+            uu = om * om * p0[0] + 2.0 * om * t * p_ctrl[0] + t * t * p1[0]
+            zz = om * om * p0[1] + 2.0 * om * t * p_ctrl[1] + t * t * p1[1]
+            curva_topo.append((s * uu, zz))
+
+        # Corpo branco da aba integrado à nave (v = 8.40 .. 9.48), sem telhadinho desconectado
+        pts_aba = [(s * 6.30, Z_ADRO), (s * 8.10, Z_ADRO)]
+        pts_aba.extend(reversed(curva_topo))
+        add_prism_uv(bm_br, pts_aba, 8.40, 9.48)
+
+        # Arremate/pingadeira fina em branco sombreado acompanhando exatamente a curva côncava (ref-1.jpg)
+        esp_ar = 0.13
+        for i in range(n_aba):
+            u_a, z_a = curva_topo[i]
+            u_b, z_b = curva_topo[i + 1]
+            # Pequeno prolongamento suave na ponta externa
+            if i == n_aba - 1:
+                u_b = u_b + s * 0.10
+                z_b = z_b + 0.03
+            quad_ar = [
+                (u_a, z_a - 0.02),
+                (u_b, z_b - 0.02),
+                (u_b, z_b + esp_ar),
+                (u_a, z_a + esp_ar),
+            ]
+            add_prism_uv(bm_fr, quad_ar, 8.34, 9.56)
 
     # ==========================================================================
     # 4.7 TORRE CENTRAL BRANCA ESCALONADA (TOTALMENTE ENGASTADA NA NAVE!)
@@ -551,17 +691,14 @@ def construir_fachada_parabolica():
     # Friso horizontal sutil na cintura da torre
     add_box_local(bm_fr, -2.44, 2.44, v_t0 - 0.04, v_t1 + 0.04, 15.85, 16.05)
 
-    # 2 janelas verticais esguias nas laterais NW e SE da torre (visíveis em ref-2.jpg!)
+    # 2 janelas verticais esguias em ARCO PLENO nas laterais NW e SE da torre (visíveis iluminadas em ref-2.jpg!)
     for s in (-1, 1):
         u_face = s * 2.38
         for v_j in (8.35, 9.85):
-            add_box_local(bm_vit, u_face - 0.10, u_face + 0.10, v_j - 0.34, v_j + 0.34, 16.65, 19.65)
-            add_box_local(bm_fr, u_face - 0.14, u_face + 0.14, v_j - 0.42, v_j - 0.34, 16.60, 19.72)
-            add_box_local(bm_fr, u_face - 0.14, u_face + 0.14, v_j + 0.34, v_j + 0.42, 16.60, 19.72)
-            add_box_local(bm_fr, u_face - 0.14, u_face + 0.14, v_j - 0.42, v_j + 0.42, 16.52, 16.65)
+            add_janela_arco_u(bm_vit, bm_fr, u_face, s, v_j, 16.55, 19.85, larg=0.72, prof_m=0.14, n_seg=8, tem_caixilho=True)
 
-    # Pequena janela estreita na face traseira da torre (evitando face traseira completamente lisa!)
-    add_box_local(bm_vit, -0.45, 0.45, v_t0 - 0.08, v_t0 + 0.08, 17.0, 19.4)
+    # Janela esguia em ARCO PLENO na face traseira da torre (coerente com as laterais!)
+    add_janela_arco_v(bm_vit, bm_fr, v_t0, -1, 0.0, 16.85, 19.65, larg=0.90, prof_m=0.14, n_seg=8, tem_caixilho=True)
 
     # Relógio quadrado no frontão superior da torre
     bm_rel = obter_bm("Torre_Relogio_Mostrador", "relogio_fundo")
@@ -628,8 +765,8 @@ def construir_nave_e_transepto():
         for v_p in (-2.0, 0.5, 3.0, 5.5, 8.0):
             add_box_local(bm_fr, s * 8.0 - 0.12, s * 8.0 + 0.12, v_p - 0.22, v_p + 0.22, Z_ADRO, 6.05)
         for v_j in (-0.75, 1.75, 4.25, 6.75):
-            add_box_local(bm_vit, s * 8.0 - 0.08, s * 8.0 + 0.10, v_j - 0.52, v_j + 0.52, 3.10, 5.15)
-            add_box_local(bm_vit, s * 5.6 - 0.08, s * 5.6 + 0.10, v_j - 0.45, v_j + 0.45, 7.75, 8.70)
+            add_janela_arco_u(bm_vit, bm_fr, s * 8.0, s, v_j, 3.05, 5.25, larg=1.06, prof_m=0.14, n_seg=8, tem_caixilho=True)
+            add_janela_arco_u(bm_vit, bm_fr, s * 5.6, s, v_j, 7.82, 8.75, larg=0.96, prof_m=0.11, n_seg=6, tem_caixilho=False)
 
     # 5.3 TRANSEPTO SIMÉTRICO EM CRUZ LATINA
     add_box_local(bm_br, -12.6, 12.6, -11.6, -3.2, Z_ADRO, 9.00, chanfro=0.06)
@@ -648,33 +785,47 @@ def construir_nave_e_transepto():
             add_box_local(bm_fr, u_f - 0.16, u_f + 0.16, v_p - 0.22, v_p + 0.22, Z_ADRO, 9.05)
         add_box_local(bm_mad, u_f - 0.12, u_f + 0.12, -8.55, -6.25, Z_ADRO, 4.35)
         add_box_local(bm_br, min(u_f, u_f + s * 1.1), max(u_f, u_f + s * 1.1), -9.0, -5.8, 4.45, 4.82, chanfro=0.04)
-        for v_j, z_top in ((-9.85, 8.20), (-7.40, 9.65), (-4.95, 8.20)):
-            add_box_local(bm_vit, u_f - 0.09, u_f + 0.12, v_j - 0.48, v_j + 0.48, 5.40, z_top)
+        for v_j, z_top, larg_j in ((-9.85, 8.35, 0.96), (-7.40, 9.85, 1.08), (-4.95, 8.35, 0.96)):
+            add_janela_arco_u(bm_vit, bm_fr, u_f, s, v_j, 5.35, z_top, larg=larg_j, prof_m=0.15, n_seg=8, tem_caixilho=True)
         for idx in range(4):
             z_d = Z_ADRO - idx * ((Z_ADRO - Z_PRACA) / 4.0)
             u_d0 = u_f + s * (0.4 + idx * 0.42)
             u_d1 = u_f + s * (0.9 + idx * 0.42)
             add_box_local(obter_bm("Escadaria_Frontal_Granito", "pedra_escada"), min(u_d0, u_d1), max(u_d0, u_d1), -9.2, -5.6, Z_PRACA - 0.02, z_d)
 
-    # 5.4 Capela-mor e Sacristia posterior
+    # 5.4 Capela-mor e Sacristia posterior (janelas em arco pleno com moldura e profundidade!)
     for u_j in (-2.4, 0.0, 2.4):
-        add_box_local(bm_vit, u_j - 0.48, u_j + 0.48, -16.32, -16.12, 5.30, 8.40)
+        add_janela_arco_v(bm_vit, bm_fr, -16.2, -1, u_j, 5.25, 8.55, larg=1.00, prof_m=0.15, n_seg=8, tem_caixilho=True)
     add_box_local(bm_br, -8.8, 8.8, -20.6, -15.6, Z_PRACA, 4.85, chanfro=0.06)
     add_box_local(bm_fr, -8.92, 8.92, -20.72, -15.52, 4.72, 5.05, chanfro=0.04)
     pts_sac_tel = [(-15.7, 5.75), (-20.9, 4.90), (-20.9, 4.68), (-15.7, 5.52)]
     add_prism_vz(bm_tel, pts_sac_tel, -9.05, 9.05)
     for u_s in (-6.8, -4.4, -2.0, 0.4, 2.8, 5.2, 7.2):
-        add_box_local(bm_vit, u_s - 0.55, u_s + 0.55, -20.72, -20.52, 2.25, 3.85)
-        add_box_local(bm_fr, u_s - 0.62, u_s + 0.62, -20.74, -20.58, 2.15, 2.28)
+        add_janela_arco_v(bm_vit, bm_fr, -20.6, -1, u_s, 2.25, 3.95, larg=1.04, prof_m=0.13, n_seg=8, tem_caixilho=True)
     for s in (-1, 1):
         for v_s in (-19.2, -17.0):
-            add_box_local(bm_vit, s * 8.8 - 0.08, s * 8.8 + 0.12, v_s - 0.55, v_s + 0.55, 2.25, 3.85)
+            add_janela_arco_u(bm_vit, bm_fr, s * 8.8, s, v_s, 2.25, 3.95, larg=1.04, prof_m=0.13, n_seg=8, tem_caixilho=True)
 
-    # 5.5 Volume vertical branco posterior (caixa d'água/escada lateral visível em ref-1.jpg)
-    add_box_local(bm_br, -8.8, -5.8, -14.8, -11.4, Z_ADRO, 14.35, chanfro=0.06)
-    add_box_local(bm_fr, -8.90, -5.70, -14.90, -11.30, 14.15, 14.48, chanfro=0.04)
-    for z_f in (11.2, 12.6):
-        add_box_local(bm_fr, -8.86, -5.74, -14.86, -11.34, z_f, z_f + 0.14)
+    # 5.5 Volume vertical branco posterior refinado (caixa d'água/escada lateral visível em ref-1.jpg)
+    # Corpo inferior estrutural com pilastras de canto
+    add_box_local(bm_br, -8.70, -5.90, -14.70, -11.50, Z_ADRO, 11.45, chanfro=0.05)
+    for uc in (-8.70, -5.90):
+        for vc in (-14.70, -11.50):
+            add_box_local(bm_fr, uc - 0.12, uc + 0.12, vc - 0.12, vc + 0.12, Z_ADRO, 11.50, chanfro=0.02)
+    # Pequenas aberturas de ventilação na escada/torre técnica (z = 9.2 .. 10.6)
+    add_box_local(bm_vit, -8.76, -8.64, -13.45, -12.75, 9.25, 10.65)
+    add_box_local(bm_vit, -7.65, -6.95, -14.76, -14.64, 9.25, 10.65)
+    # Reservatório superior ligeiramente ressaltado + frisos + platibanda perimetral recortada + tampa técnica
+    add_box_local(bm_fr, -8.86, -5.74, -14.86, -11.34, 11.32, 11.56, chanfro=0.03)
+    add_box_local(bm_br, -8.82, -5.78, -14.82, -11.38, 11.52, 14.32, chanfro=0.05)
+    add_box_local(bm_fr, -8.88, -5.72, -14.88, -11.32, 12.82, 12.98, chanfro=0.02)
+    add_box_local(bm_fr, -8.90, -5.70, -14.90, -11.30, 14.18, 14.42, chanfro=0.03)
+    # Platibanda superior formando coroamento arquitetônico + tampa de inspeção central
+    add_box_local(bm_br, -8.82, -8.56, -14.82, -11.38, 14.32, 14.72, chanfro=0.03)
+    add_box_local(bm_br, -6.04, -5.78, -14.82, -11.38, 14.32, 14.72, chanfro=0.03)
+    add_box_local(bm_br, -8.82, -5.78, -14.82, -14.56, 14.32, 14.72, chanfro=0.03)
+    add_box_local(bm_br, -8.82, -5.78, -11.64, -11.38, 14.32, 14.62, chanfro=0.03)
+    add_box_local(bm_fr, -7.85, -6.75, -13.65, -12.55, 14.32, 14.58, chanfro=0.03)
 
 
 # ==============================================================================
@@ -685,6 +836,48 @@ construir_terreno()
 construir_fachada_parabolica()
 construir_nave_e_transepto()
 
+def aplicar_uvs_metros(bm: bmesh.types.BMesh, modo: str):
+    """Atribui UVs em metros alinhados ao eixo do edifício (modo='telhado' ou 'planar')."""
+    uv_layer = bm.loops.layers.uv.verify()
+    for face in bm.faces:
+        n = face.normal
+        nu = n.x * UX + n.y * UY
+        nv = n.x * VX + n.y * VY
+        nz = n.z
+        if modo == "telhado":
+            if abs(nu) >= abs(nv):
+                # Águas laterais (nave e alas): fiadas paralelas a v, caimento no plano (u, z)
+                L = max(1e-5, math.hypot(nu, nz))
+                if nu >= 0.0:
+                    tu, tz = nz / L, -nu / L
+                else:
+                    tu, tz = -nz / L, nu / L
+                for loop in face.loops:
+                    co = loop.vert.co
+                    u_loc = co.x * UX + co.y * UY
+                    v_loc = (co.x * VX + co.y * VY) - V_SHIFT
+                    loop[uv_layer].uv = (v_loc, u_loc * tu + co.z * tz)
+            else:
+                # Águas do transepto e sacristia: fiadas paralelas a u, caimento no plano (v, z)
+                L = max(1e-5, math.hypot(nv, nz))
+                if nv >= 0.0:
+                    tv, tz = nz / L, -nv / L
+                else:
+                    tv, tz = -nz / L, nv / L
+                for loop in face.loops:
+                    co = loop.vert.co
+                    u_loc = co.x * UX + co.y * UY
+                    v_loc = (co.x * VX + co.y * VY) - V_SHIFT
+                    loop[uv_layer].uv = (u_loc, v_loc * tv + co.z * tz)
+        else:
+            # Projeção planar em metros (gramado)
+            for loop in face.loops:
+                co = loop.vert.co
+                u_loc = co.x * UX + co.y * UY
+                vg = co.x * VX + co.y * VY
+                loop[uv_layer].uv = (u_loc, vg)
+
+
 for nome_obj, (mat, bm) in GRUPOS.items():
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0015)
     bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -692,6 +885,10 @@ for nome_obj, (mat, bm) in GRUPOS.items():
     if degen:
         bmesh.ops.delete(bm, geom=degen, context="FACES")
     bm.normal_update()
+    if nome_obj == "Telhados_Ceramica_Principal":
+        aplicar_uvs_metros(bm, "telhado")
+    elif nome_obj == "Praca_Canteiros_Verdes":
+        aplicar_uvs_metros(bm, "planar")
 
     me = bpy.data.meshes.new(nome_obj)
     bm.to_mesh(me)
@@ -753,11 +950,12 @@ def exportar_glb_cena(caminho: str):
             por_mat.setdefault(tri.material_index, []).append(tri)
 
         prims = []
+        uv_layer = me.uv_layers.active.data if me.uv_layers.active else None
         for s_idx, tris in por_mat.items():
             m_bl = me.materials[s_idx] if s_idx < len(me.materials) else None
             gm = reg_mat(m_bl)
             v_map: dict[tuple, int] = {}
-            pos_l, nor_l, idx_l = [], [], []
+            pos_l, nor_l, uv_l, idx_l = [], [], [], []
 
             for tri in tris:
                 total_tris += 1
@@ -771,13 +969,21 @@ def exportar_glb_cena(caminho: str):
                     r_max = max(r_max, math.hypot(px, pz))
                     y_min = min(y_min, py)
                     y_max = max(y_max, py)
-                    chave = (round(px, 5), round(py, 5), round(pz, 5), round(nx, 4), round(ny, 4), round(nz, 4))
+                    if uv_layer is not None:
+                        uv = uv_layer[li].uv
+                        tu, tv = float(uv.x), float(1.0 - uv.y)
+                        chave = (round(px, 5), round(py, 5), round(pz, 5), round(nx, 4), round(ny, 4), round(nz, 4), round(tu, 4), round(tv, 4))
+                    else:
+                        tu, tv = 0.0, 0.0
+                        chave = (round(px, 5), round(py, 5), round(pz, 5), round(nx, 4), round(ny, 4), round(nz, 4))
                     vi = v_map.get(chave)
                     if vi is None:
                         vi = len(pos_l)
                         v_map[chave] = vi
                         pos_l.append((px, py, pz))
                         nor_l.append((nx, ny, nz))
+                        if uv_layer is not None:
+                            uv_l.append((tu, tv))
                     idx_l.append(vi)
 
             if not idx_l:
@@ -791,10 +997,16 @@ def exportar_glb_cena(caminho: str):
             bv_n = anexar(struct.pack(f"<{len(nor_l) * 3}f", *(c for n in nor_l for c in n)), 34962)
             acc_n = len(gltf_accessors)
             gltf_accessors.append({"bufferView": bv_n, "componentType": 5126, "count": len(nor_l), "type": "VEC3"})
+            attrs = {"POSITION": acc_p, "NORMAL": acc_n}
+            if uv_layer is not None and uv_l:
+                bv_uv = anexar(struct.pack(f"<{len(uv_l) * 2}f", *(c for t in uv_l for c in t)), 34962)
+                acc_uv = len(gltf_accessors)
+                gltf_accessors.append({"bufferView": bv_uv, "componentType": 5126, "count": len(uv_l), "type": "VEC2"})
+                attrs["TEXCOORD_0"] = acc_uv
             bv_i = anexar(struct.pack(f"<{len(idx_l)}I", *idx_l), 34963)
             acc_i = len(gltf_accessors)
             gltf_accessors.append({"bufferView": bv_i, "componentType": 5125, "count": len(idx_l), "type": "SCALAR"})
-            prims.append({"attributes": {"POSITION": acc_p, "NORMAL": acc_n}, "indices": acc_i, "material": gm, "mode": 4})
+            prims.append({"attributes": attrs, "indices": acc_i, "material": gm, "mode": 4})
 
         oe.to_mesh_clear()
         if prims:

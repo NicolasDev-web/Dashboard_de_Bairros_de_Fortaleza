@@ -437,7 +437,7 @@ function marcosDoBairro(caps) {
   return [...vistos.values()];
 }
 
-async function abrir(id) {
+async function abrir(id, marcoInicial = null) {
   const f = POR_ID.get(id);
   if (!f) return;
   const p = f.properties;
@@ -451,7 +451,8 @@ async function abrir(id) {
   dlg.classList.remove("b3d-so-texto");
   estado.id = id;
   estado.caps = capitulosDe(p);
-  estado.cap = 0;
+  const idxMarco = marcoInicial ? estado.caps.findIndex((c) => c.tipo === "marco" && c.marco === marcoInicial) : -1;
+  estado.cap = idxMarco >= 0 ? idxMarco : 0;
   ui.nome.replaceChildren(p.nome, " ", el("small", { texto: `Regional ${p.regional}` }));
   dlg.setAttribute("aria-labelledby", "b3d-nome");
   ui.progresso.replaceChildren(...estado.caps.map((c, i) => {
@@ -459,7 +460,7 @@ async function abrir(id) {
     b.addEventListener("click", () => irPara(i));
     return b;
   }));
-  history.replaceState(null, "", `#b3d=${id}`);
+  history.replaceState(null, "", idxMarco >= 0 ? `#b3d=${id}&marco=${marcoInicial}` : `#b3d=${id}`);
   mostrarTexto();
 
   try {
@@ -562,7 +563,7 @@ function montarMaquete(f) {
   const r0 = raioGeral() * (REDUZIR ? 1 : 1.6);
   camera.position.set(Math.sin(-0.5) * Math.sin(0.5) * r0, Math.cos(0.5) * r0, Math.cos(-0.5) * Math.sin(0.5) * r0);
   controls.update();
-  irPara(0, true);
+  irPara(estado.cap, true);
 }
 
 function raioGeral() {
@@ -621,6 +622,18 @@ function mostrarTexto() {
   ui.destaque.replaceChildren(...(c.destaque ? [pixels(c.destaque.valor), el("figcaption", { texto: c.destaque.legenda })] : []));
   ui.titulo.textContent = c.titulo;
   ui.texto.replaceChildren(...[].concat(c.texto).map((t) => el("p", { texto: t })));
+  const destino = c.marcoEmOutroBairro;
+  if (destino && M[destino.marco] && !M[destino.marco].revisao) {
+    const nome = POR_ID.get(destino.id).properties.nome;
+    const link = el("a", { href: `#b3d=${destino.id}&marco=${destino.marco}`, texto: `Abrir a maquete no ${nome}` });
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      abrir(destino.id, destino.marco);
+      ui.progresso.children[estado.cap]?.focus();
+    });
+    ui.texto.append(el("p", {}, link));
+  }
   const fontes = [].concat(c.fonte || []);
   ui.fonte.hidden = !fontes.length;
   ui.fonte.open = false;
@@ -698,11 +711,15 @@ function quadro(agora) {
   }
   // etiquetas que se encavalam: fica a do capítulo atual e, depois, as mais perto da câmera (mais abaixo na tela)
   const postas = [];
+  const painel = ui.painel.getBoundingClientRect();
+  const palco = ui.palco.getBoundingClientRect();
   for (const a of [...estado.alvos].sort((p, q) => (q.ativo - p.ativo) || (q.y - p.y))) {
     if (!a.visivel) { a.et.hidden = true; continue; }
     const lw = (a.lw ||= a.et.offsetWidth || 120) / 2 + 4, lh = 24;
+    const x = palco.left + a.x, y = palco.top + a.y;
+    const sobreTexto = x + lw > painel.left && x - lw < painel.right && y > painel.top && y - lh < painel.bottom;
     const bate = postas.some((b) => Math.abs(b.x - a.x) < lw + b.lw && Math.abs(b.y - a.y) < lh);
-    a.et.hidden = bate && !a.ativo;
+    a.et.hidden = sobreTexto || (bate && !a.ativo);
     if (!a.et.hidden) postas.push({ x: a.x, y: a.y, lw });
   }
 }
@@ -742,8 +759,11 @@ function aoFechar() {
   if (estado.origem && estado.origem.isConnected) estado.origem.focus();
 }
 
-document.addEventListener("bairro-3d", (e) => abrir(+e.detail));
+document.addEventListener("bairro-3d", (e) => {
+  if (e.detail && typeof e.detail === "object") abrir(+e.detail.id, e.detail.marco || null);
+  else abrir(+e.detail);
+});
 
-// #b3d=ID abre o tour direto (o link fica no endereço enquanto a camada está aberta)
-const doLink = /^#b3d=(\d+)$/.exec(location.hash);
-if (doLink && POR_ID.has(+doLink[1])) abrir(+doLink[1]);
+// #b3d=ID (ou #b3d=ID&marco=CHAVE) abre o tour direto (o link fica no endereço enquanto a camada está aberta)
+const doLink = /^#b3d=(\d+)(?:&marco=([a-zA-Z0-9_]+))?$/.exec(location.hash);
+if (doLink && POR_ID.has(+doLink[1])) abrir(+doLink[1], doLink[2] || null);

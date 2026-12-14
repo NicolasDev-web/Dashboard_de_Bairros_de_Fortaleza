@@ -215,9 +215,11 @@ button, input { font: inherit; color: inherit; }
 .camada-item input:checked + .chave-trilho { background: var(--cobalto); }
 .camada-item input:checked + .chave-trilho::after { transform: translateX(16px); }
 .camada-item input:checked + .chave-trilho.chave-praca { background: var(--praca); }
+.camada-item input:checked + .chave-trilho.chave-marco { background: var(--perda); }
 .camada-nome { display: flex; flex-direction: column; font-size: 13px; line-height: 1.2; color: var(--tinta); }
 .camada-nome small { font-family: var(--mono); font-size: 10px; color: var(--tinta-3); }
 .camada-amostra { width: 12px; height: 12px; border-radius: 2px; }
+.amostra-marco { background: var(--perda); border: 1.5px solid var(--branco); border-radius: 50%; box-shadow: 0 0 0 1px var(--perda); }
 .amostra-praca { background: var(--praca); border-radius: 50%; }
 .amostra-hosp { background: var(--branco); border: 1.5px solid var(--cobalto-escuro); position: relative; }
 .amostra-hosp::before, .amostra-hosp::after { content: ""; position: absolute; background: var(--cobalto-escuro); left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -235,6 +237,17 @@ button, input { font: inherit; color: inherit; }
 .hosp-pin i::after { width: 2.5px; height: 8px; }
 @keyframes hosp-entra { from { opacity: 0; transform: scale(.4); } }
 .legenda-praca i.hosp { border-radius: 2px; background: var(--branco); box-shadow: 0 0 0 1.5px var(--cobalto-escuro); }
+.legenda-praca i.marco { border-radius: 50%; background: var(--perda); box-shadow: 0 0 0 1.5px var(--branco), 0 0 0 2.5px var(--perda); }
+.marco-pin { background: none; border: 0; }
+.marco-pin span {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--perda); color: var(--branco); border: 2px solid var(--branco);
+  font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: -0.02em;
+  box-shadow: 0 3px 10px -2px rgba(21, 24, 79, .65);
+  transition: transform var(--t-rapida) var(--curva), background var(--t-rapida);
+  animation: hosp-entra 360ms var(--curva) both;
+}
+.marco-pin:hover span { transform: scale(1.18); background: var(--cobalto-escuro); }
 .ficha-nota { margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: var(--tinta-3); }
 .chave[hidden] { display: none; }
 .chave input:checked + .chave-trilho.chave-praca { background: var(--praca); }
@@ -688,8 +701,8 @@ html.b3d-aberto { overflow: hidden; }
 .b3d-fontes summary { cursor: pointer; opacity: .75; width: max-content; }
 .b3d-fontes summary:hover { opacity: 1; }
 .b3d-fontes ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-.b3d-fontes a { color: var(--branco); opacity: .85; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
-.b3d-fontes a:hover { opacity: 1; text-decoration-color: currentColor; }
+.b3d-corpo a, .b3d-fontes a { color: var(--branco); opacity: .85; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
+.b3d-corpo a:hover, .b3d-fontes a:hover { opacity: 1; text-decoration-color: currentColor; }
 .b3d-nav { display: flex; justify-content: space-between; gap: 10px; }
 .b3d-nav .botao { background: transparent; }
 .b3d-nav .botao-claro { background: var(--branco); }

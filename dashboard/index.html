@@ -116,6 +116,12 @@
           </button>
           <div class="camadas-painel" id="camadas-painel" hidden>
             <p class="camadas-sec">Sobre o mapa</p>
+            <label class="camada-item" id="chave-marcos">
+              <span class="camada-amostra amostra-marco" aria-hidden="true"></span>
+              <span class="camada-nome">Monumentos 3D<small id="marcos-sub">clique para abrir a maquete</small></span>
+              <input type="checkbox" id="ctl-marcos" checked>
+              <span class="chave-trilho chave-marco" aria-hidden="true"></span>
+            </label>
             <label class="camada-item" id="chave-paradas">
               <span class="camada-amostra amostra-parada" aria-hidden="true"></span>
               <span class="camada-nome">Paradas de ônibus<small id="paradas-sub">ETUFOR, metropolitanas e metrô</small></span>
@@ -322,7 +328,7 @@
       </div>
       <div class="bloco">
         <h3>Histórias e maquetes</h3>
-        <p>A história de cada bairro parte da ficha "História e curiosidades" do Fortaleza em Bairros, do Iplanfor, e as datas dos marcos foram conferidas em jornais e nas instituições citadas em cada capítulo, com a fonte ao pé do texto. Onde as fontes divergem, o texto diz. A maquete é o contorno oficial do bairro (Seuma) erguido em 3D; as 13 miniaturas de marcos são fora de escala, montadas a partir de formas do OpenStreetMap (ODbL) e de fotos públicas, e ficam o mais perto possível do ponto real, dentro do bairro.</p>
+        <p>A história de cada bairro parte da ficha "História e curiosidades" do Fortaleza em Bairros, do Iplanfor, e as datas dos marcos foram conferidas em jornais e nas instituições citadas em cada capítulo, com a fonte ao pé do texto. Onde as fontes divergem, o texto diz. A maquete é o contorno oficial do bairro (Seuma) erguido em 3D; as 30 miniaturas de marcos são fora de escala, montadas a partir de formas do OpenStreetMap (ODbL) e de fotos públicas, e ficam o mais perto possível do ponto real, dentro do bairro.</p>
       </div>
       <div class="bloco">
         <h3>Limitações</h3>
@@ -371,6 +377,7 @@
   <script src="linhas.js"></script>
   <script src="linhas-camada.js"></script>
   <script src="historias.js"></script>
+  <script src="marcos-camada.js"></script>
   <script src="app.js"></script>
   <script src="trajeto.js"></script>
   <script src="regionais.js"></script>

@@ -377,6 +377,9 @@
       marco("iracemaMartim", "Iracema, Martim, Moacir e Japi", [
         "No calçadão, o monumento homenageia Iracema, “a virgem dos lábios de mel”, com Martim Soares Moreno, o filho Moacir e o cão Japi, personagens de José de Alencar.",
       ], [IP(26), OSM]),
+      { ...bairro("O Farol Velho do Mucuripe", [
+        "O Farol Velho leva o nome da ponta do Mucuripe. Pela divisão oficial da cidade, ele fica no Cais do Porto, onde a maquete está posicionada.",
+      ], [IP(26), IP(110), OSM]), marcoEmOutroBairro: { id: 110, marco: "farolMucuripe" } },
     ] },
     28: so(28, "A água que curava", [
       "Nos anos 1950, um poço de água tão limpa que diziam curar quem a bebesse fez uma imobiliária batizar o loteamento de Araxá, como a cidade mineira das águas termais.",
@@ -541,10 +544,15 @@
       "Nos anos 1960, o Sítio Antônio Diogo, perto da foz do Cocó, explorava sal nas Salinas Diogo. Depois que a salina fechou, a área foi ocupada e virou o bairro.",
       "O manguezal do Parque do Cocó toma boa parte do território.",
     ]),
-    72: so(72, "Bom Jardim", [
-      "A área era uma grande fazenda, loteada pela família Gentil com o nome de Bom Jardim. Outra versão fala de uma casa de diversões cujas moças eram chamadas de rosas e flores.",
-      "A Rua Oscar Araripe foi a primeira via aberta e segue sendo o corredor do bairro.",
-    ]),
+    72: { capitulos: [
+      bairro("Bom Jardim", [
+        "A área era uma grande fazenda, loteada pela família Gentil com o nome de Bom Jardim. Outra versão fala de uma casa de diversões cujas moças eram chamadas de rosas e flores.",
+        "A Rua Oscar Araripe foi a primeira via aberta e segue sendo o corredor do bairro.",
+      ], IP(72)),
+      marco("ccbj", "Centro Cultural Bom Jardim", [
+        "O CCBJ leva o nome do bairro e é a principal referência cultural e de formação artística do Grande Bom Jardim — pela malha oficial da Prefeitura, fica logo do outro lado da divisa, na Granja Lisboa.",
+      ], [IP(78), IP(72), OSM], { lat: -3.786635, lng: -38.607511 }),
+    ] },
     73: so(73, "Pici das Pedreiras", [
       "O lugar se chamava Pici das Pedreiras, por causa de um morador que tirava pedra para fazer brita. Nos anos 1950, a família Gentil comprou e loteou a área com o nome de Bonsucesso.",
       "O cantor e compositor Messias Holanda (1942–2018) morou no bairro por muitos anos.",
@@ -623,10 +631,15 @@
       "Na divisa com Maracanaú, o Siqueira dá nome a uma região inteira, o Grande Siqueira. É um dos poucos bairros com aeródromo, sonho do piloto Gerardo Feijó, que morreu antes da inauguração.",
       "No bairro fica o Parque Urbano Lagoa da Viúva.",
     ]),
-    91: so(91, "O campo de aviação", [
-      "O nome vem da base aérea dos anos 1930: os pedreiros, carpinteiros e pintores da obra foram os primeiros moradores do então Campo de Aviação. Vinte e cinco ruas homenageiam militares mortos em acidentes aéreos ou heróis da Segunda Guerra.",
-      "O Mercado da Aerolândia, coberto com ferro fundido francês, é metade do antigo Mercado da Carne; a outra metade é o Mercado dos Pinhões, no Centro. Pela malha oficial, ele fica do outro lado da divisa, no Alto da Balança.",
-    ]),
+    91: { capitulos: [
+      bairro("O campo de aviação", [
+        "O nome vem da base aérea dos anos 1930: os pedreiros, carpinteiros e pintores da obra foram os primeiros moradores do então Campo de Aviação. Vinte e cinco ruas homenageiam militares mortos em acidentes aéreos ou heróis da Segunda Guerra.",
+        "O Mercado da Aerolândia, coberto com ferro fundido francês, é metade do antigo Mercado da Carne; a outra metade é o Mercado dos Pinhões, no Centro. Pela malha oficial, ele fica do outro lado da divisa, no Alto da Balança.",
+      ], IP(91)),
+      marco("mercadoAerolandia", "Mercado da Aerolândia", [
+        "Construído nos anos 1940 com metade da estrutura de ferro fundido importada da França para o antigo Mercado da Carne, é o símbolo que leva o nome do bairro — pela malha oficial, pousa logo na divisa, no Alto da Balança.",
+      ], [IP(91), OSM], { lat: -3.770367, lng: -38.51799 }),
+    ] },
     93: { capitulos: [
       bairro("A balança da BR-116", [
         "O bairro nasceu com os trabalhadores da obra do campo de aviação do Alto da Balança, que foram morar perto. O nome, reconhecido em 1961, vem de uma grande balança da BR-116 que pesava as cargas vindas do Interior.",

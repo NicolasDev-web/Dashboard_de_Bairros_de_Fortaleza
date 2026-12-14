@@ -36,6 +36,12 @@ for (const f of F) {
       const b = onde(c.lat, c.lng);
       if (b !== id) erros.push(`${id} ${nome}: ponto "${c.rotulo}" cai no bairro ${b}`);
     }
+    if (c.marcoEmOutroBairro) {
+      const destino = c.marcoEmOutroBairro;
+      if (destino.id === id || !H[destino.id]?.capitulos.some((cap) => cap.tipo === "marco" && cap.marco === destino.marco)) {
+        erros.push(`${id} ${nome} / ${c.titulo}: o tour de ${destino.id} não tem o marco ${destino.marco}`);
+      }
+    }
   }
 }
 const ids = new Set(F.map((f) => f.properties.id));
