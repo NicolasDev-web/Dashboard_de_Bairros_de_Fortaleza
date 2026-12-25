@@ -27,7 +27,7 @@ Um dashboard que compara os 121 bairros de Fortaleza por renda, saneamento e seg
 |---|---|
 | Mapa dos bairros (`/`) | índice, evolução 2010–2022, preço do m², rotas do Strava, ônibus |
 | Página do bairro (`/bairro/messejana`) | os números, o que mudou, a história com fontes e os bairros parecidos; uma para cada um dos 121 |
-| Comparar (`/comparar`) | dois bairros lado a lado |
+| Comparar (`/comparar`) | dois bairros lado a lado, escolhidos no mapa |
 | Onde morar (`/onde-morar`) | quiz de 10 perguntas e os bairros mais compatíveis |
 | Trânsito (`/transito`) | volume, lentidão e sinistros nas avenidas |
 | Segurança (`/seguranca`) | violência por AIS, horário e perfil das vítimas |
@@ -63,7 +63,7 @@ O mapa é pintado em seis faixas com o mesmo número de bairros, e a legenda mos
 
 ### A página do bairro e o comparador
 
-`/bairro/<nome>` sai pronta do build, com título, descrição e imagem de prévia próprios, e entra no `sitemap.xml`. `/comparar?a=<nome>&b=<nome>` põe dois bairros lado a lado. A busca do menu (atalho `/`) leva a qualquer bairro. As contas comuns a todas as páginas (índice, posição, faixa, frase-síntese, parecidos) ficam em `web/lib/bairro.ts`.
+`/bairro/<nome>` sai pronta do build, com título, descrição e imagem de prévia próprios, e entra no `sitemap.xml`. `/comparar?a=<nome>&b=<nome>` põe dois bairros lado a lado: escolhe-se tocando no mapa ou digitando, e troca-se um deles arrastando a placa, pela busca ou tocando num terceiro bairro. O resultado começa pela distância e pelo que mais separa os dois; escolher um número pinta a cidade por ele. O mapa é SVG, desenhado no build em `web/lib/comparar/mapa.ts` (contornos, mar, lagoas e avenidas simplificados), e os 12 números, com as regras de quem leva vantagem, ficam em `web/lib/comparar/indicadores.ts`. A busca do menu (atalho `/`) leva a qualquer bairro. As contas comuns a todas as páginas (índice, posição, faixa, frase-síntese, parecidos) ficam em `web/lib/bairro.ts`.
 
 ### Onde morar
 
