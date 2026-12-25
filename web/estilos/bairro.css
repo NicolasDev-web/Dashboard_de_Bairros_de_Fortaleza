@@ -52,7 +52,7 @@
   .b-3d:hover { background-color: var(--cobalto-escuro); }
   .b-3d svg { width: 104px; height: 92px; flex: none; overflow: visible; transform: rotateX(48deg) rotateZ(-18deg); }
   .b-3d .base { fill: var(--cobalto-escuro); transform: translate(7px, 11px); }
-  .b-3d .topo { fill: var(--branco); transition: transform 280ms var(--curva); }
+  .b-3d .topo { fill: var(--branco); transition: transform var(--t-media) var(--curva-entrar); }
   .b-3d:hover .topo { transform: translate(-3px, -5px); }
   .b-3d span { display: flex; flex-direction: column; }
   .b-3d b { font-size: var(--fs-20); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
@@ -106,7 +106,7 @@
   .cmp-valor small { font-size: var(--fs-14); letter-spacing: 0; color: var(--tinta-3); }
   .melhor .cmp-valor { font-weight: 600; color: var(--cobalto); }
   .cmp-barra { position: relative; display: block; height: 8px; margin-top: 6px; background: #dcdce9; border-radius: 1px; }
-  .cmp-barra i { position: absolute; inset: 0 auto 0 0; background: var(--s2); border-radius: 1px; transition: width 520ms var(--curva); }
+  .cmp-barra i { position: absolute; inset: 0 auto 0 0; background: var(--s2); border-radius: 1px; transition: width var(--t-lenta) var(--curva-mover); }
   .cmp-barra em { position: absolute; top: -3px; bottom: -3px; left: var(--c); width: 2px; margin-left: -1px; background: var(--tinta); box-shadow: 0 0 0 1px var(--papel); }
   .melhor .cmp-barra i { background: var(--cobalto); }
   .violencia .cmp-barra i, .violencia .melhor .cmp-barra i { background: var(--v5); }

@@ -12,10 +12,10 @@
   .s-hero::before { background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.2px); }
   .s-hero .hero-titulo { font-size: clamp(var(--fs-40), 6.2vw, var(--fs-104)); }
   .s-hero .t-sub { font-size: max(.25em, var(--fs-16)); line-height: 1.2; max-width: 22ch; letter-spacing: -0.03em; margin-top: .25em; opacity: .9; }
-  #hero-mapa .area { stroke: rgba(255, 255, 255, .55); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 900ms var(--curva); }
+  #hero-mapa .area { stroke: rgba(255, 255, 255, .55); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity var(--t-cena) var(--curva-entrar); }
   .s-hero.pronto #hero-mapa .area { opacity: 1; }
   #hero-mapa .bairro-h { fill: none; stroke: rgba(21, 24, 79, .35); stroke-width: .5; vector-effect: non-scaling-stroke; pointer-events: none; }
-  #hero-mapa .num-area { font-family: var(--mono); font-size: calc(var(--fs-14) * var(--u, 1)); fill: var(--noite); text-anchor: middle; pointer-events: none; opacity: 0; transition: opacity 600ms 1200ms; }
+  #hero-mapa .num-area { font-family: var(--mono); font-size: calc(var(--fs-14) * var(--u, 1)); fill: var(--noite); text-anchor: middle; pointer-events: none; opacity: 0; transition: opacity var(--t-lenta) 1200ms; }
   #hero-mapa .num-area.claro { fill: var(--branco); }
   .s-hero .t-rampa { width: 120px; }
   .s-hero.pronto #hero-mapa .num-area { opacity: 1; }
@@ -23,7 +23,7 @@
   .s-kicker { color: var(--v5); }
 
   /* mapa das áreas */
-  .s-mapa .area { stroke: var(--branco); stroke-width: 1.6; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 500ms var(--curva), opacity var(--t-rapida); }
+  .s-mapa .area { stroke: var(--branco); stroke-width: 1.6; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill var(--t-lenta) var(--curva-entrar), opacity var(--t-rapida); }
   .s-mapa .bairro-l { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: .5; vector-effect: non-scaling-stroke; pointer-events: none; }
   .s-mapa .rot-area { font-family: var(--mono); font-size: calc(clamp(14px, 1.5vw, 20px) * var(--u, 1)); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke-width: calc(3px * var(--u, 1)); }
   .s-mapa .rot-area .n { font-size: calc(var(--fs-12) * var(--u, 1)); }
@@ -68,13 +68,13 @@
   .s-mult .linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .s-mult .area-s { opacity: .12; }
   .s-mult text { font-family: var(--mono); font-size: calc(var(--fs-12) * var(--u, 1)); fill: var(--tinta-3); }
-  .s-mult .linha { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--curva); }
+  .s-mult .linha { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--t-cena) var(--curva-entrar); }
   .s-multiplos.visivel .linha { stroke-dashoffset: 0; }
 
   /* vítimas */
   .s-vitimas { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
   .s-picto { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 380px; }
-  .s-picto svg { width: 100%; height: auto; display: block; opacity: 0; transform: translateY(6px); transition: opacity 400ms, transform 400ms var(--curva); }
+  .s-picto svg { width: 100%; height: auto; display: block; opacity: 0; transform: translateY(6px); transition: opacity var(--t-lenta), transform var(--t-lenta) var(--curva-entrar); }
   .s-picto.visivel svg { opacity: 1; transform: none; }
   .s-picto .h { fill: var(--noite); }
   .s-picto .m { fill: var(--v4); }
@@ -85,7 +85,7 @@
   .s-barra { display: grid; grid-template-columns: minmax(96px, 1.1fr) 2fr 44px; align-items: center; gap: 8px; font-size: var(--fs-14); margin-bottom: 6px; }
   .s-barra .rot { color: var(--tinta-2); }
   .s-barra .trilho { height: 10px; background: var(--papel); border-radius: 2px; overflow: hidden; }
-  .s-barra .trilho i { display: block; height: 100%; width: 0; background: var(--v4); border-radius: 2px; transition: width 900ms var(--curva); }
+  .s-barra .trilho i { display: block; height: 100%; width: 0; background: var(--v4); border-radius: 2px; transition: width var(--t-cena) var(--curva-mover); }
   .s-barra.cinza .trilho i { background: var(--neutro); }
   .s-barra .pct { font-family: var(--mono); font-size: var(--fs-12); text-align: right; color: var(--tinta); font-variant-numeric: tabular-nums; }
 
@@ -117,7 +117,7 @@
   .s-raca-barra .rot b { font-weight: 500; }
   .s-raca-barra .rot span { font-family: var(--mono); font-size: var(--fs-12); color: var(--tinta-3); }
   .s-raca-barra .trilho { display: flex; height: 38px; border-radius: var(--raio); overflow: hidden; background: var(--papel); }
-  .s-raca-barra .trilho i { display: flex; align-items: center; padding: 0 10px; font-style: normal; font-family: var(--mono); font-size: var(--fs-14); color: var(--branco); width: 0; transition: width 1200ms var(--curva); white-space: nowrap; overflow: hidden; }
+  .s-raca-barra .trilho i { display: flex; align-items: center; padding: 0 10px; font-style: normal; font-family: var(--mono); font-size: var(--fs-14); color: var(--branco); width: 0; transition: width var(--t-cena) var(--curva-mover); white-space: nowrap; overflow: hidden; }
   .s-raca-barra .trilho i.neg { background: var(--noite); }
   .s-raca-barra .trilho i.nn { background: var(--neutro); color: var(--tinta); justify-content: flex-end; }
   .s-raca-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-14); color: var(--tinta-2); }
@@ -150,7 +150,7 @@
   .s-escada .fat i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
   .s-escada .bar { display: flex; align-items: center; gap: 8px; }
   .s-escada .bar span.t { flex: 1; height: 14px; background: var(--papel); border-radius: 2px; overflow: hidden; position: relative; }
-  .s-escada .bar span.t i { position: absolute; inset: 0 auto 0 0; background: var(--v4); border-radius: 2px; width: 0; transition: width 800ms var(--curva); }
+  .s-escada .bar span.t i { position: absolute; inset: 0 auto 0 0; background: var(--v4); border-radius: 2px; width: 0; transition: width var(--t-cena) var(--curva-mover); }
   .s-escada .bar span.t em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tinta); }
   .s-escada .bar b { font-family: var(--mono); font-size: var(--fs-14); font-weight: 500; min-width: 3.4ch; text-align: right; }
   .s-escada li.alta .bar span.t i { background: var(--v5); }

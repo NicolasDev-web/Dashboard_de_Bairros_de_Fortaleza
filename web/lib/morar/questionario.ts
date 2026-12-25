@@ -8,7 +8,7 @@ import { milhares, nf0, reais, tempo } from "../formato";
 import { cidadePixels } from "../pixels";
 import { CRITERIOS, DENSIDADE, INDICE, minutos, NIVEIS, nomeDestino, RITMO, SITUACAO, teto, type Respostas } from "./contas";
 import { icone, type Icone } from "./icones";
-import { rolar } from "./rolar";
+import { rolar } from "../movimento";
 
 const PASSOS = ["intro", "renda", "trajeto", ...CRITERIOS.map((c) => c.id), "ritmo"];
 const TOTAL = PASSOS.length - 1;

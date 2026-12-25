@@ -15,7 +15,7 @@ import { contar, doBairro, doDestino, emComum } from "../mapa/linhas";
 import { camadaPracas } from "../mapa/pracas";
 import { CRITERIOS, minutos, NIVEIS, nomeDestino, type Respostas, type Resultado, RITMO, SITUACAO } from "./contas";
 import { icone, type Icone } from "./icones";
-import { rolar } from "./rolar";
+import { rolar } from "../movimento";
 
 const CURVA = "cubic-bezier(.2,.7,.1,1)";
 const POR_AIS = BAIRROS.reduce((m, p) => m.set(p.ais, (m.get(p.ais) ?? 0) + 1), new Map<string, number>());
