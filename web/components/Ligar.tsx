@@ -1,11 +1,13 @@
 "use client";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import type { IndiceMarcos } from "@/lib/dados/tipos";
 
 /* O HTML da página sai pronto do servidor; estes componentes baixam o código que a deixa interativa e a ligam ao DOM.
-   O import fica dentro do efeito porque o Leaflet precisa do navegador para carregar. */
+   O import fica dentro do efeito porque o Leaflet precisa do navegador para carregar. É useLayoutEffect por causa da saída:
+   a limpeza dele roda junto com a troca de página; a do useEffect vem depois, e um import que terminasse nesse meio-tempo
+   ligaria a página antiga sobre a nova. */
 function useLigar(baixar: () => Promise<() => () => void>) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     let saiu = false, desligar: (() => void) | undefined;
     baixar().then((ligar) => { if (!saiu) desligar = ligar(); })
       .catch((erro) => console.error("Não deu para ligar a página", erro));
