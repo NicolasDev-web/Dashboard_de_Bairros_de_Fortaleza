@@ -36,3 +36,11 @@ export function malhaPlana(formas: FormaBairro[]) {
     },
   };
 }
+
+/** contorno do bairro centralizado num quadrado de 100, com o norte para cima */
+export function contorno(f: FormaBairro): string {
+  const KX = Math.cos((-3.79 * Math.PI) / 180);
+  const pts = f.geometry.coordinates[0].map(([lo, la]) => [lo * KX, -la]), [x0, y0, x1, y1] = caixa(pts);
+  const k = 96 / Math.max(x1 - x0, y1 - y0), dx = 50 - ((x0 + x1) / 2) * k, dy = 50 - ((y0 + y1) / 2) * k;
+  return "M" + pts.map(([x, y]) => `${(x * k + dx).toFixed(1)} ${(y * k + dy).toFixed(1)}`).join("L") + "Z";
+}
