@@ -38,7 +38,18 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
   let linhasDe: number | null = null; // bairro cujas linhas estão no mapa
   let vivo: { indice: Text; pos: HTMLElement; pino: HTMLElement } | null = null; // o que muda com os pesos
 
-  function limparLinhas() { op.camadaLinhas.clearLayers(); linhasDe = null; }
+  let rotularLinhas = () => {}; // o botão das linhas diz o que elas estão fazendo no mapa
+  function limparLinhas() { op.camadaLinhas.clearLayers(); linhasDe = null; rotularLinhas(); }
+  /** desenha no mapa as linhas do bairro que está na ficha, ou as tira */
+  async function mostrarLinhas(sim: boolean): Promise<void> {
+    const p = atual;
+    if (!sim || !p) { limparLinhas(); return; }
+    if (linhasDe === p.id) return;
+    await Linhas.tracar(op.camadaLinhas, Linhas.doBairro(p.id), op.paneLinhas);
+    if (atual !== p) { limparLinhas(); return; } // trocou de bairro no meio do carregamento
+    linhasDe = p.id;
+    rotularLinhas();
+  }
 
   /** só o número e a posição: refazer a ficha inteira a cada passo do controle a fazia piscar. `de`: rola a partir desta nota */
   function atualizarIndice(de?: number) {
@@ -204,18 +215,12 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
     const c = Linhas.contar(idxs), MOSTRA = 16, nParadas = Linhas.paradasNoBairro(p.id);
     const partes = [c.onibus && `${c.onibus} ETUFOR`, c.arce && `${c.arce} ${plural(c.arce, "metropolitana")}`, c.metro && `${c.metro} de metrô/VLT`].filter(Boolean);
     const bt = el("button", { type: "button", class: "link-botao" });
-    const rotular = () => { bt.textContent = linhasDe === p.id ? "Tirar as linhas do mapa" : "Ver essas linhas no mapa →"; };
-    rotular();
+    rotularLinhas = () => { bt.textContent = linhasDe === p.id ? "Tirar as linhas do mapa" : "Ver essas linhas no mapa →"; };
+    rotularLinhas();
     bt.addEventListener("click", async () => {
-      if (linhasDe === p.id) limparLinhas();
-      else {
-        try { await Linhas.tracar(op.camadaLinhas, idxs, op.paneLinhas); }
-        catch { bt.textContent = "Não deu para baixar as linhas. Tentar de novo"; return; }
-        if (atual !== p) { limparLinhas(); return; } // trocou de bairro no meio do carregamento
-        linhasDe = p.id;
-        folha.recolher();
-      }
-      rotular();
+      const tirar = linhasDe === p.id;
+      try { await mostrarLinhas(!tirar); if (!tirar) folha.recolher(); }
+      catch { bt.textContent = "Não deu para baixar as linhas. Tentar de novo"; }
     });
     return el("div", { class: "ficha-linhas" }, [
       el("p", {}, [el("b", { texto: `${idxs.length} ${plural(idxs.length, "linha")}` }), ` com parada no bairro ou a até ${Linhas.META_LINHAS.raio_m} m dele (${partes.join(", ")})`,
@@ -226,5 +231,5 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
     ]);
   }
 
-  return { mostrar, atualizarIndice: () => atualizarIndice() };
+  return { mostrar, mostrarLinhas, atualizarIndice: () => atualizarIndice() };
 }

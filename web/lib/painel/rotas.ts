@@ -1,7 +1,7 @@
 import L from "leaflet";
 import { STRAVA } from "../dados/rotas";
 import type { Atividade } from "../dados/tipos";
-import { css, el, movimentoReduzido, porId, segmentado } from "../dom";
+import { css, el, movimentoReduzido, porId } from "../dom";
 import { nf1 } from "../formato";
 import { DICA, painelDoMapa } from "../mapa/base";
 import { curvaCss, ms } from "../movimento";
@@ -10,7 +10,7 @@ const NOME: Record<Atividade, string> = { run: "corrida", ride: "pedal" };
 type Rota = (typeof STRAVA)["run"]["top"]["features"][number];
 
 /** rotas mais feitas de corrida e pedal, estimadas do mapa de calor do Strava */
-export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(): void; aoMudar(): void }) {
+export function criarRotas(mapa: L.Map, voar: (area: L.LatLngBounds, maxZoom: number) => void) {
   const REDUZIR = movimentoReduzido(), ESCURO = css("--cobalto-escuro"), BRANCO = "#ffffff";
   const pane = painelDoMapa(mapa, "rotas", 450); // acima dos bairros, abaixo das dicas
   const grupo = L.layerGroup().addTo(mapa);
@@ -47,10 +47,7 @@ export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(
     realcar(sel);
     for (const [k, b] of botoes) b.setAttribute("aria-current", String(k === sel));
     const l = linhas.find((x) => x.pos === pos);
-    if (centralizar && l) {
-      mostrarMapa();
-      mapa.flyToBounds(l.traco.getBounds(), { padding: [50, 50], maxZoom: 15, duration: REDUZIR ? 0 : ms("cena") / 1000 });
-    }
+    if (centralizar && l) voar(l.traco.getBounds(), 15);
   }
 
   function desenhar() {
@@ -68,7 +65,7 @@ export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(
         mouseover: () => realcar(pos), mouseout: () => realcar(sel),
         click: (e) => { L.DomEvent.stopPropagation(e); escolher(pos, false); },
       });
-      const num = L.marker(pontoMeio(f), { pane, keyboard: false, icon: L.divIcon({ className: "rota-num", html: String(pos), iconSize: [22, 22] }) })
+      const num = L.marker(pontoMeio(f), { pane, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: "rota-num", html: String(pos), iconSize: [22, 22] }) })
         .on("click", () => escolher(pos, false));
       grupo.addLayer(halo).addLayer(traco).addLayer(num);
       linhas.push({ pos, halo, traco, num });
@@ -106,6 +103,5 @@ export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(
     });
   }
 
-  segmentado("ctl-rotas", (v) => { ativ = v === "nenhuma" ? null : (v as Atividade); sel = null; desenhar(); aoMudar(); });
-  return { get ligada() { return ativ !== null; } };
+  return { mostrar(a: Atividade | null) { if (a !== ativ) { ativ = a; sel = null; desenhar(); } } };
 }

@@ -42,13 +42,17 @@ export const movimentoReduzido = (): boolean => window.matchMedia("(prefers-redu
 export const escapar = (t: unknown): string =>
   String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 
+/** marca um botão do grupo, sem avisar ninguém */
+export function marcar(g: Element, v: string | null): void {
+  for (const x of g.querySelectorAll<HTMLButtonElement>("button[data-v]")) x.setAttribute("aria-pressed", String(x.dataset.v === v));
+}
 /** grupo de botões em que só um fica marcado */
 export function segmentado(id: string, aoMudar: (v: string) => void): HTMLElement {
   const g = porId(id);
   g.addEventListener("click", (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>("button[data-v]");
     if (!b || b.disabled) return;
-    for (const x of g.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    marcar(g, b.dataset.v ?? "");
     aoMudar(b.dataset.v ?? "");
   });
   return g;
