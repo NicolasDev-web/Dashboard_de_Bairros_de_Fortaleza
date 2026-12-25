@@ -1,8 +1,8 @@
-import type { Paradas, PracasMapa, RotasDoBairro, Tracados } from "./dados/tipos";
+import type { MapaBase, Paradas, PracasMapa, RotasDoBairro, Tracados } from "./dados/tipos";
 
 /* Arquivos grandes, baixados só quando alguém pede (web/public/dados). */
 interface SobDemanda {
-  paradas: Paradas; linhas_tracados: Tracados; transporte_linhas: Tracados; pracas_mapa: PracasMapa;
+  paradas: Paradas; linhas_tracados: Tracados; transporte_linhas: Tracados; pracas_mapa: PracasMapa; mapa_base: MapaBase;
   [rota: `rotas/${string}`]: RotasDoBairro;
 }
 const pedidos = new Map<string, Promise<unknown>>();

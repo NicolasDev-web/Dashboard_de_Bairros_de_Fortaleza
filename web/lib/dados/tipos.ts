@@ -53,6 +53,12 @@ export type PracasMapa = FeatureCollection<Polygon | MultiPolygon, {
   nome: string | null; oficial: boolean; popular: string | null; bairro: number; area: number; ponto: [number, number];
 }>;
 
+/** pontos em [lat, lon] (scripts/18_mapa_base.py) */
+export interface MapaBase {
+  mar: [number, number][]; agua: [number, number][][][]; vias: [number, number][][];
+  rotulos: [nome: string, lat: number, lon: number, angulo: number][];
+}
+
 export type Lugar = [lat: number, lon: number, nome: string | null];
 export interface EquipBairro {
   saude: number; lazer: number; mobilidade: number; escolas: number; comercio: number; dist_hospital_km: number | null;

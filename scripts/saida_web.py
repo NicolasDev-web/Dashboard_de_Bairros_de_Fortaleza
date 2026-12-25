@@ -12,8 +12,8 @@ SOB_DEMANDA = ROOT / "web/public/dados"
 ROTAS = SOB_DEMANDA / "rotas"
 
 NOMES = {"data", "rotas", "precos", "equipamentos", "pracas", "transporte", "transporte_linhas", "linhas",
-         "linhas_tracados", "paradas", "transito", "lentidao", "seguranca", "relatorio_viario"}
-PESADOS = {"transporte_linhas", "linhas_tracados", "paradas"}
+         "linhas_tracados", "paradas", "transito", "lentidao", "seguranca", "relatorio_viario", "mapa_base"}
+PESADOS = {"transporte_linhas", "linhas_tracados", "paradas", "mapa_base"}
 
 
 def _limpo(v):
