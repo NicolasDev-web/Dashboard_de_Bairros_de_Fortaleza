@@ -1,135 +1,112 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Compartilhar } from "./Compartilhar";
+import { baixarBase, type Base, type Lado } from "./comparar/dados";
+import { Escolha } from "./comparar/Escolha";
+import { Mapa, type Vista } from "./comparar/Mapa";
+import { Numeros, Tabela } from "./comparar/Numeros";
+import { Resposta } from "./comparar/Resposta";
 import { Ir } from "./Ir";
-import { Contorno } from "./Miolo";
-import { nf0, nf1, nfAte2, plural, reais, tempo } from "@/lib/formato";
-import type { Cidade, Resumo } from "@/lib/resumo";
+import { diferencas, indicador } from "@/lib/comparar/indicadores";
+import type { BairroMapa, MapaCmp } from "@/lib/comparar/mapa";
 
-interface Base { cidade: Cidade; bairros: Resumo[] }
-let base: Promise<Base> | null = null;
-const baixarBase = () => (base ??= fetch("/resumo.json").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Base>; })
-  .catch((e) => { base = null; throw e; }));
-
-interface Linha {
-  nome: string; de(r: Resumo): number | null; texto(v: number, r: Resumo): string;
-  /** 1 = mais é melhor, -1 = menos é melhor, 0 = só informa */
-  bom: 1 | -1 | 0;
-  /** média da cidade, na mesma medida */
-  cidade?(c: Cidade): number;
-  falta?(r: Resumo): string; violencia?: boolean; nota?: string;
-}
-const LINHAS: Linha[] = [
-  { nome: "Índice, de 0 a 100", de: (r) => r.indice, texto: (v, r) => `${nf0.format(v)} (${r.pos}º de 121)`, bom: 1 },
-  { nome: "Renda por mês", de: (r) => r.renda, texto: reais, bom: 1, cidade: (c) => c.renda, nota: "média da pessoa responsável pela casa, Censo 2022" },
-  { nome: "Casas com esgoto em rede", de: (r) => r.saneamento, texto: (v) => `${nf0.format(v)}%`, bom: 1, cidade: (c) => c.saneamento },
-  { nome: "Mortes violentas por 100 mil", de: (r) => r.mortes, texto: (v) => nf1.format(v), bom: -1, cidade: (c) => c.mortes, violencia: true, nota: "valor da área de segurança (AIS) inteira" },
-  { nome: "Roubos por 100 mil", de: (r) => r.roubos, texto: (v) => nf0.format(v), bom: -1, violencia: true, nota: "valor da área de segurança (AIS) inteira" },
-  { nome: "Preço do m²", de: (r) => r.preco, texto: reais, bom: -1, cidade: (c) => c.preco, falta: (r) => (r.anuncios ? `só ${r.anuncios} ${plural(r.anuncios, "anúncio")}` : "sem anúncios"), nota: "mediana dos anúncios" },
-  { nome: "Ônibus ao Centro", de: (r) => r.centro, texto: tempo, bom: -1, falta: () => "sem rota em 2h30", nota: "estimativa, saindo de manhã" },
-  { nome: "Linhas de ônibus e metrô", de: (r) => r.linhas, texto: (v) => nf0.format(v), bom: 1 },
-  { nome: "Hospital mais perto", de: (r) => r.hospital, texto: (v) => `${nf1.format(v)} km`, bom: -1, falta: () => "sem dado" },
-  { nome: "Praças por morador", de: (r) => r.pracaPorMorador ?? 0, texto: (v) => `${nfAte2.format(v)} m²`, bom: 1 },
-  { nome: "Moradores", de: (r) => r.pop, texto: (v) => nf0.format(v), bom: 0 },
-  { nome: "Moradores por km²", de: (r) => r.densidade, texto: (v) => nf0.format(v), bom: 0 },
-];
-
-/** o que mais separa os dois, em até três frases; diferença pequena não vira frase */
-function diferencas(a: Resumo, b: Resumo): string[] {
-  const frases: string[] = [];
-  const maior = (de: (r: Resumo) => number) => (de(a) >= de(b) ? [a, b] : [b, a]);
-  const [r1, r2] = maior((r) => r.renda), razao = r1.renda / r2.renda;
-  if (razao >= 1.1) frases.push(`A renda em ${r1.nome} é ${razao >= 1.95 ? `${nf1.format(razao)} vezes a de ${r2.nome}` : `${nf0.format((razao - 1) * 100)}% maior`}.`);
-  if (a.preco && b.preco) {
-    const [caro, barato] = maior((r) => r.preco!), d = (1 - barato.preco! / caro.preco!) * 100;
-    if (d >= 5) frases.push(`O m² em ${barato.nome} custa ${nf0.format(d)}% menos.`);
-  }
-  if (a.ais === b.ais) frases.push(`Os dois ficam na ${a.ais}, então a taxa de violência é a mesma.`);
-  else {
-    const [mais, menos] = maior((r) => r.mortes), d = (1 - menos.mortes / mais.mortes) * 100;
-    if (d >= 10) frases.push(`A área de ${menos.nome} tem ${nf0.format(d)}% menos mortes violentas.`);
-  }
-  const [s1, s2] = maior((r) => r.saneamento);
-  if (frases.length < 3 && s1.saneamento - s2.saneamento >= 10) frases.push(`O esgoto em rede chega a ${nf0.format(s1.saneamento)}% das casas em ${s1.nome} e a ${nf0.format(s2.saneamento)}% em ${s2.nome}.`);
-  return frases;
+/** o endereço diz quem são os dois: /comparar?a=meireles&b=coco */
+export function Comparador({ mapa }: { mapa: MapaCmp }) {
+  const busca = useSearchParams();
+  return <Quadro mapa={mapa} sa={busca.get("a")} sb={busca.get("b")} />;
 }
 
-export function Comparador({ nomes }: { nomes: [slug: string, nome: string][] }) {
-  const router = useRouter(), busca = useSearchParams(), [dados, setDados] = useState<Base | null>(null), [falhou, setFalhou] = useState(false), [vez, setVez] = useState(0);
-  useEffect(() => { setFalhou(false); baixarBase().then(setDados, () => setFalhou(true)); }, [vez]);
-  const existe = (s: string | null) => (s && nomes.some(([x]) => x === s) ? s : "");
-  const a = existe(busca.get("a")), b = existe(busca.get("b"));
-  const ir = (na: string, nb: string) => {
+/** a página; sem `sa` e `sb`, é o que o servidor entrega antes de o navegador ler o endereço */
+export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: string | null; sb?: string | null }) {
+  const achar = (s: string | null) => mapa.bairros.find((x) => x[0] === s);
+  const a = achar(sa), b = sb === sa ? undefined : achar(sb);
+  const [base, setBase] = useState<Base | null>(null), [falhou, setFalhou] = useState(false), [tentativa, setTentativa] = useState(0);
+  const [armado, setArmado] = useState<Lado | null>(null), [foco, setFoco] = useState<string | null>(null), [escolhido, setEscolhido] = useState<string | null>(null), [vista, setVista] = useState<Vista>("par");
+  const raiz = useRef<HTMLDivElement>(null), campos = { a: useRef<HTMLInputElement>(null), b: useRef<HTMLInputElement>(null) };
+
+  useEffect(() => { setFalhou(false); baixarBase().then(setBase, () => setFalhou(true)); }, [tentativa]);
+  // par novo, por qualquer caminho (toque, busca, voltar do navegador): o mapa se ajeita de novo
+  useEffect(() => { setVista("par"); setArmado(null); setFoco(null); }, [a, b]);
+
+  const da = a && base?.bairros.find((r) => r.slug === a[0]), db = b && base?.bairros.find((r) => r.slug === b[0]);
+  const frases = useMemo(() => (da && db && base ? diferencas(da, db, base.bairros) : []), [da, db, base]);
+  const ind = da && db ? indicador(escolhido ?? frases[0]?.ind ?? "renda") : null;
+
+  /** Quem está no endereço agora. O useSearchParams chega um instante depois, e quem digita depressa já está no segundo bairro. */
+  function agora(): [string | undefined, string | undefined] {
+    const q = new URLSearchParams(location.search);
+    return [achar(q.get("a"))?.[0], achar(q.get("b"))?.[0]];
+  }
+  function ir(na?: string, nb?: string) {
     const q = new URLSearchParams();
     if (na) q.set("a", na);
     if (nb) q.set("b", nb);
-    router.replace(`/comparar${q.size ? `?${q}` : ""}`, { scroll: false });
-  };
-  const ra = dados?.bairros.find((r) => r.slug === a), rb = dados?.bairros.find((r) => r.slug === b);
-  const campo = (id: string, rotulo: string, valor: string, outro: string, mudar: (v: string) => void) => (
-    <label className="tj-campo" htmlFor={id}><span className="tj-rotulo">{rotulo}</span>
-      <select id={id} value={valor} onChange={(e) => mudar(e.target.value)}>
-        <option value="">Escolha um bairro</option>
-        {nomes.map(([s, n]) => <option key={s} value={s} disabled={s === outro}>{n}</option>)}
-      </select>
-    </label>
+    window.history.pushState(null, "", `/comparar${q.size ? `?${q}` : ""}`);
+    // quem trocou lá de baixo volta para ver o resultado
+    if (raiz.current && raiz.current.getBoundingClientRect().top < -40 && !matchMedia("(min-width: 981px)").matches) raiz.current.scrollIntoView({ block: "start" });
+  }
+  function escolher(lado: Lado, slug: string, peloTeclado = false) {
+    const [sa, sb] = agora();
+    setArmado(null);
+    ir(lado === "a" ? slug : sa, lado === "b" ? slug : sb);
+    // no teclado, depois do primeiro já se digita o segundo
+    const outro = lado === "a" ? "b" : "a";
+    if (peloTeclado && !(lado === "a" ? sb : sa)) campos[outro].current?.focus();
+  }
+  const ver = (id: string) => { setEscolhido(id); setVista("cidade"); };
+  const lugar = (lado: Lado, q?: BairroMapa, outro?: BairroMapa) => (
+    <Escolha lado={lado} valor={q} outro={outro} bairros={mapa.bairros} armado={armado === lado || (!q && !armado && (lado === "a" || !!outro))} campo={campos[lado]}
+      aoArmar={(sim) => setArmado(sim ? lado : null)} aoEscolher={(s, t) => escolher(lado, s, t)} aoFocar={setFoco} />
   );
+  const nome = (s: string) => achar(s)?.[1] ?? s;
+
   return (
-    <>
-      <div className="cmp-form">
-        {campo("cmp-a", "Primeiro bairro", a, b, (v) => ir(v, b))}
-        <button type="button" className="tj-trocar" onClick={() => ir(b, a)} aria-label="Trocar os dois de lado" disabled={!a && !b}>⇄</button>
-        {campo("cmp-b", "Segundo bairro", b, a, (v) => ir(a, v))}
-      </div>
-      {falhou && <p className="cmp-aviso" role="alert">Não deu para baixar os números. <button type="button" className="link-botao" onClick={() => setVez(vez + 1)}>Tentar de novo</button></p>}
-      {!ra || !rb ? !falhou && (
-        <div className="cmp-aviso">
-          {(a && b) ? <p>Baixando os números…</p> : <>
-            <p>{a || b ? "Falta escolher o outro bairro." : "Escolha os dois bairros acima ou comece por um destes pares:"}</p>
-            {!a && !b && <p className="ficha-chips">{[["meireles", "bom-jardim"], ["messejana", "parangaba"], ["benfica", "fatima"], ["aldeota", "coco"]].map(([x, y]) => (
-              <button key={x} type="button" onClick={() => ir(x, y)}>{nomes.find(([s]) => s === x)?.[1]} e {nomes.find(([s]) => s === y)?.[1]}</button>))}</p>}
-          </>}
+    <div className={`cmp-quadro${a && b ? " com-dois" : a || b ? " com-um" : ""}`} ref={raiz}>
+      <div className="cmp-topo">
+        <div className="cmp-titulo"><h1>Comparar dois bairros</h1>{a && b && <button type="button" className="link-botao" onClick={() => { setEscolhido(null); ir(); }}>Recomeçar</button>}</div>
+        <div className="cmp-lugares">
+          {lugar("a", a, b)}
+          <button type="button" className="cmp-inverter" onClick={() => { const [sa, sb] = agora(); ir(sb, sa); }} aria-label="Trocar os dois de lado" disabled={!a && !b}>⇄</button>
+          {lugar("b", b, a)}
         </div>
-      ) : <Quadro a={ra} b={rb} cidade={dados!.cidade} />}
-    </>
+      </div>
+
+      <Mapa mapa={mapa} a={a} b={b} base={base} ind={ind} armado={armado} foco={foco} aoFocar={setFoco} vista={vista} aoVer={setVista}
+        aoEscolher={escolher} aoLimpar={(l) => ir(l === "a" ? undefined : a?.[0], l === "b" ? undefined : b?.[0])} aoPedir={(l) => campos[l].current?.focus()} />
+
+      <div className="cmp-corpo">
+        {falhou && (a || b) && <p className="cmp-aviso" role="alert">Não deu para baixar os números. <button type="button" className="link-botao" onClick={() => setTentativa(tentativa + 1)}>Tentar de novo</button></p>}
+        {!a && !b && (
+          <div className="cmp-atalhos">
+            <h2>Ou comece por um destes</h2>
+            <ul>{mapa.pares.map((p) => <li key={p.rotulo}><button type="button" onClick={() => ir(p.a, p.b)}><small>{p.rotulo}</small><span>{nome(p.a)} <i>e</i> {nome(p.b)}</span></button></li>)}</ul>
+          </div>
+        )}
+        {!a !== !b && !falhou && <Sugestoes de={(da ?? db)} nome={nome} titulo={`Para pôr ao lado de ${(a ?? b)![1]}`} aoLevar={(s) => escolher(a ? "b" : "a", s)} />}
+        {a && b && !falhou && !(da && db) && <p className="cmp-aviso">Baixando os números…</p>}
+        {a && b && da && db && base && ind && (
+          <>
+            <Resposta a={a} b={b} da={da} db={db} frases={frases} kmPorUnidade={mapa.kmPorUnidade} ind={ind.id} aoVer={ver} />
+            <Numeros a={da} b={db} base={base} ind={ind} foco={foco} aoVer={ver} />
+            <Tabela a={da} b={db} base={base} />
+            <section className="cmp-trocas" aria-labelledby="t-trocas">
+              <h2 id="t-trocas">Trocar só um lado</h2>
+              <Sugestoes de={da} fora={b[0]} lado="a" nome={nome} titulo={`No lugar de ${a[1]}`} aoLevar={(s) => escolher("a", s)} />
+              <Sugestoes de={db} fora={a[0]} lado="b" nome={nome} titulo={`No lugar de ${b[1]}`} aoLevar={(s) => escolher("b", s)} />
+            </section>
+            <div className="cmp-acoes"><Compartilhar titulo={`${a[1]} e ${b[1]}, lado a lado`} /><Ir className="botao botao-contorno" href={`/bairro/${a[0]}`}>Página de {a[1]}</Ir><Ir className="botao botao-contorno" href={`/bairro/${b[0]}`}>Página de {b[1]}</Ir></div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
-function Quadro({ a, b, cidade }: { a: Resumo; b: Resumo; cidade: Cidade }) {
-  const frases = diferencas(a, b);
-  const cabeca = (r: Resumo) => (
-    <th scope="col"><Ir href={`/bairro/${r.slug}`}><Contorno d={r.forma} /><span><b>{r.nome}</b><small>Regional {r.regional}</small></span></Ir></th>
-  );
-  return (
-    <>
-      <p className="cmp-resumo" aria-live="polite">{frases.length ? frases.join(" ") : "Os dois são muito parecidos em renda, preço e violência."}</p>
-      <table className="cmp">
-        <caption className="sr">{a.nome} e {b.nome}, lado a lado</caption>
-        <thead><tr>{cabeca(a)}<td />{cabeca(b)}</tr></thead>
-        <tbody>
-          {LINHAS.map((l) => {
-            const va = l.de(a), vb = l.de(b), vc = l.cidade?.(cidade), max = Math.max(va ?? 0, vb ?? 0, vc ?? 0) || 1;
-            // compara o que está escrito: valores que aparecem iguais não têm lado melhor
-            const igual = va == null || vb == null || l.texto(va, a) === l.texto(vb, b), lado = igual || !l.bom ? 0 : Math.sign((va - vb) * l.bom);
-            const celula = (r: Resumo, v: number | null, melhor: boolean, classe: string) => (
-              <td className={`${classe}${melhor ? " melhor" : ""}`}>
-                <span className="cmp-valor">{v == null ? <small>{l.falta?.(r) ?? "–"}</small> : l.texto(v, r)}{melhor && <span className="sr"> (melhor)</span>}</span>
-                <span className="cmp-barra" aria-hidden="true">{v != null && <i style={{ width: `${(v / max) * 100}%` }} />}{vc != null && <em style={{ "--c": `${(vc / max) * 100}%` } as CSSProperties} />}</span>
-              </td>
-            );
-            return (
-              <tr key={l.nome} className={l.violencia ? "violencia" : undefined}>
-                {celula(a, va, lado > 0, "lado-a")}
-                <th scope="row">{l.nome}{(vc != null || l.nota) && <small>{[vc != null && `cidade: ${l.texto(vc, a)}`, l.nota].filter(Boolean).join("; ")}</small>}</th>
-                {celula(b, vb, lado < 0, "lado-b")}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="b-nota">Em destaque, o lado mais favorável a quem vai morar. O risco nas barras é a média da cidade.</p>
-      <div className="b-acoes"><Compartilhar titulo={`${a.nome} e ${b.nome}, lado a lado`} /><Ir className="botao botao-contorno" href={`/bairro/${a.slug}`}>Página de {a.nome}</Ir><Ir className="botao botao-contorno" href={`/bairro/${b.slug}`}>Página de {b.nome}</Ir></div>
-    </>
-  );
+/** vizinhos e parecidos de um bairro, a um toque */
+function Sugestoes({ de, fora, lado, nome, titulo, aoLevar }: { de?: Base["bairros"][number]; fora?: string; lado?: Lado; nome(s: string): string; titulo: string; aoLevar(s: string): void }) {
+  if (!de) return null;
+  const vizinhos = de.vizinhos.filter((s) => s !== fora).slice(0, lado ? 3 : 4), parecidos = de.parecidos.filter((s) => s !== fora && !vizinhos.includes(s)).slice(0, lado ? 2 : 4);
+  const fila = (rotulo: string, l: string[]) => l.length > 0 && <div><dt>{rotulo}</dt><dd>{l.map((s) => <button key={s} type="button" onClick={() => aoLevar(s)}>{nome(s)}</button>)}</dd></div>;
+  return <div className={`cmp-sugestoes${lado ? ` lado-${lado}` : ""}`}><h3>{lado && <i aria-hidden="true" />}{titulo}</h3><dl>{fila("Vizinhos", vizinhos)}{fila("Parecidos", parecidos)}</dl></div>;
 }

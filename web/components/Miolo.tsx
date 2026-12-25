@@ -1,4 +1,4 @@
-/* Peças da página do bairro e do comparador. */
+/* Peças da página do bairro. */
 
 /** barra de um eixo, com um risco na média da cidade */
 export function Eixo({ nome, valor, cidade, v, media, violencia = false }: { nome: string; valor: string; cidade: string; v: number; media: number; violencia?: boolean }) {

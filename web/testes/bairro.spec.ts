@@ -49,14 +49,20 @@ test("o sitemap lista os 121 bairros", async ({ request }) => {
 
 test("o comparador abre pelo link, troca os lados e muda o endereço", async ({ page }) => {
   await page.goto("/comparar?a=meireles&b=bom-jardim");
+  await expect(page.locator(".cmp-placa").first()).toHaveText("Meireles");
+  await page.getByText("numa tabela").click();
   await expect(page.locator(".cmp thead")).toContainText("Meireles");
   await expect(page.locator(".cmp tbody tr")).toHaveCount(12);
   await page.getByRole("button", { name: "Trocar os dois de lado" }).click();
   await page.waitForURL("**/comparar?a=bom-jardim&b=meireles");
-  await page.locator("#cmp-a").selectOption("aldeota");
+  const primeiro = page.getByRole("combobox", { name: "Primeiro bairro" });
+  await primeiro.click();
+  await primeiro.fill("aldeota");
+  await page.getByRole("option", { name: "Aldeota" }).click();
   await page.waitForURL("**/comparar?a=aldeota&b=meireles");
   // Aldeota e Meireles ficam na mesma área de segurança: ninguém leva o destaque
   await expect(page.locator(".cmp-resumo")).toContainText("a taxa de violência é a mesma");
+  await expect(page.locator(".cmp tr.violencia")).toHaveCount(2);
   await expect(page.locator(".cmp tr.violencia .melhor")).toHaveCount(0);
 });
 
