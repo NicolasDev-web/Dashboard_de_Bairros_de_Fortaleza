@@ -1,0 +1,3442 @@
+{
+  "1": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do Alagadiço Grande a São Gerardo",
+        "texto": [
+          "O bairro se chamava Alagadiço Grande. Em 1930, ganhou o nome do santo da igreja local, São Geraldo Magela, que os moradores preferiram chamar de São Gerardo.",
+          "Hoje é valorizado e comercial, sobretudo ao longo da Avenida Bezerra de Menezes, o corredor que liga o Centro a Caucaia."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/1.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1930",
+          "legenda": "o Alagadiço Grande vira São Gerardo"
+        }
+      }
+    ]
+  },
+  "2": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A pequena aldeia",
+        "texto": [
+          "“Aldeota” é diminutivo de “aldeia”: lembra um aldeamento de indígenas que saíram das margens do rio Ceará para perto da nascente do riacho Pajeú.",
+          "Até os anos 1980 era só residencial, e por muito tempo morar na Aldeota foi o sonho de muita gente na cidade, a ponto de inspirar músicas e poesias. Hoje é também um grande centro de comércio e lazer."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/2.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "3": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O prefeito das flores",
+        "texto": [
+          "Os primeiros colonizadores encontraram ali uma floresta às margens do rio Ceará, e por isso o primeiro nome foi Floresta.",
+          "O nome atual homenageia Álvaro Weyne, comerciante e ex-prefeito lembrado como o “prefeito das flores”, que transformava as praças em jardins. Foi ele quem comprou a Casa de José de Alencar quando dirigia a Santa Casa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/3.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "4": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O médico dos pobres",
+        "texto": [
+          "O nome homenageia Amadeu Furtado, médico nascido em Ipu em 1888, que dedicou a vida a atender principalmente os pacientes mais pobres.",
+          "É no Amadeu Furtado, e não na Parquelândia, que fica a igreja redonda conhecida como Igreja da Parquelândia. O bairro também tem a biblioteca comunitária Chico Parafuso."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/4.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "5": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do curral da seca à Leste-Oeste",
+        "texto": [
+          "O lugar começou a se formar no fim do século XIX, com retirantes da seca. Na de 1932, o Estado voltou a prender sertanejos em “campos de concentração”, os currais, vigiados por soldados. A ficha da Prefeitura e a memória dos moradores põem um deles aqui, no Arraial Moura Brasil; os estudos sobre aquele ano listam dois em Fortaleza, o do Urubu e o do Otávio Bonfim. O primeiro da cidade tinha sido o do Alagadiço, em 1915.",
+          "A área só virou o bairro Moura Brasil com a urbanização e a abertura da Avenida Leste-Oeste, em 1975. A igreja de Santa Terezinha, erguida em 1926 por pescadores e moradores, é patrimônio municipal."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/5.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: o Moura Brasil por quem faz a história do bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/o-moura-brasil-pelos-olhos-afetivos-de-quem-faz-a-historia-do-bairro-de-fortaleza-1.3344720"
+          },
+          {
+            "nome": "Pesquisa Fapesp: Memórias da seca",
+            "url": "https://revistapesquisa.fapesp.br/memorias-da-seca/"
+          },
+          {
+            "nome": "Revista Canudos (Uneb): os campos de concentração na seca de 1932",
+            "url": "https://revistas.uneb.br/index.php/canudos/article/download/6387/4043/17131"
+          }
+        ],
+        "destaque": {
+          "valor": "1932",
+          "legenda": "a seca e os campos de concentração na cidade"
+        }
+      }
+    ]
+  },
+  "6": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O bairro mais antigo de Fortaleza",
+        "texto": [
+          "Foi na Barra do Ceará, na foz do rio, que Pero Coelho fundou o Forte de São Tiago, em 1604, e onde funcionou a primeira Câmara Municipal. Por isso o bairro é considerado o mais antigo da cidade. Há quem diga que o espanhol Vicente Pinzón desembarcou por aqui antes de Cabral chegar à Bahia.",
+          "Nos anos 1930, o bairro teve um porto de hidroaviões. Um dos passageiros que desceram ali foi Antoine de Saint-Exupéry, autor de “O Pequeno Príncipe”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/6.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1604",
+          "legenda": "Pero Coelho funda o Forte de São Tiago"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "marcoZero",
+        "titulo": "O Marco Zero da cidade",
+        "texto": [
+          "Onde ficava o forte está a Praça de Santiago, com o Marco Zero de Fortaleza: um cruzeiro com imagens de São Tiago, do Cristo Crucificado, de Nossa Senhora da Assunção e de São José, presente do governo da Espanha em lembrança de Pinzón."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/6.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "7": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um lugar para bem ficar",
+        "texto": [
+          "Segundo o historiador João Nogueira, a elite de Fortaleza queria um lugar para “bem ficar”, e daí veio o nome Benfica. As chácaras cresceram em torno da igreja de Nossa Senhora dos Remédios, onde ficava o ponto final da linha de bondes.",
+          "A época de ouro veio com o palacete da família Gentil, de 1918, que deu nome à Gentilândia. Hoje é o bairro universitário e boêmio da cidade, com a feira e o Carnaval da Praça da Gentilândia."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/7.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1918",
+          "legenda": "o palacete da família Gentil"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "reitoriaUfc",
+        "titulo": "A Reitoria da UFC",
+        "texto": [
+          "O antigo palacete da família Gentil abriga hoje a Reitoria da Universidade Federal do Ceará, que tem no Benfica um dos seus campi."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/7.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "estadioPv",
+        "titulo": "Estádio Presidente Vargas",
+        "texto": [
+          "O PV foi o primeiro grande estádio de futebol do Ceará, décadas antes do Castelão."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/7.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "8": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um sítio e uma igreja holandesa",
+        "texto": [
+          "Segundo menor bairro de Fortaleza, tem limites que se confundem com os do Montese. O nome vem do sítio da família de Sindulfo Serafim e Dulcinéia Gondim Chaves, que em 1939 doou o terreno para a Igreja de Nossa Senhora de Nazaré.",
+          "A planta da igreja copia uma igreja da Holanda a partir de um cartão-postal enviado aos padres."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/8.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "9": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O primeiro bairro operário",
+        "texto": [
+          "O nome homenageia Carlito Pamplona (1898–1947), diretor da fábrica de óleo Brasil Oiticica, na Avenida Francisco Sá. A fábrica, a ferrovia e a zona fabril fizeram dele o primeiro bairro operário da cidade.",
+          "Carlito Pamplona incentivou o plantio e a compra de castanha de caju no litoral e fechou os primeiros negócios do Ceará nesse mercado."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/9.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "10": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Onde a cidade começou",
+        "texto": [
+          "Fortaleza nasceu aqui, em volta de um forte. Em 1649, o holandês Matias Beck ergueu o Forte Schoonenborch numa colina perto do riacho Pajeú. Em 1654, com a saída dos holandeses, os portugueses o rebatizaram de Fortaleza de Nossa Senhora da Assunção, e a vila cresceu ao redor dele.",
+          "O Centro concentrou o governo, as igrejas, o comércio e as diversões da cidade por séculos. Foi também onde Fortaleza começou a subir: o prédio dos Correios (1934), o Edifício Parente (1936) e o Cine Diogo (1940) estão entre os primeiros mais altos."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/10.pdf"
+          },
+          {
+            "nome": "Atlas of Mutual Heritage: Forte Schoonenborch",
+            "url": "https://www.atlasofmutualheritage.nl/page/7132/schoonenburg-fort-fortaleza"
+          }
+        ],
+        "destaque": {
+          "valor": "1649",
+          "legenda": "Matias Beck ergue o Forte Schoonenborch"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "centro",
+        "titulo": "Catedral, Praça do Ferreira e Mercado",
+        "texto": [
+          "A miniatura junta três símbolos do Centro, mais próximos do que na realidade. A Catedral Metropolitana levou 40 anos para ficar pronta: as obras começaram em 1938 e ela foi inaugurada em 1978, com lugar para cerca de 5 mil pessoas. É chamada de neogótica, embora arquitetos lembrem que é de concreto, não de pedra.",
+          "A Praça do Ferreira homenageia o boticário Antônio Rodrigues Ferreira e é o coração do Centro desde o século XIX; a Coluna da Hora atual é de 1991, refeita no lugar da original. O Mercado Central, que remonta a um mercado de 1809, ganhou o prédio de hoje, na Avenida Alberto Nepomuceno, em 1998."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2019: o estilo da Catedral de Fortaleza",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2019/04/18/qual-a-influencia-do-estilo-gotico-da-catedral-de-notre-dame-na-de-fortaleza.html"
+          },
+          {
+            "nome": "Diário do Nordeste: Praça do Ferreira, 30 anos da estrutura atual",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/praca-do-ferreira-completa-30-anos-com-atual-estrutura-arquitetonica-relembre-mudancas-na-historia-1.3171134"
+          },
+          {
+            "nome": "O Povo, 2022: mercados públicos de Fortaleza",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2022/08/03/mercados-publicos-de-fortaleza-proporcionam-vivencia-cultural-na-cidade.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1978",
+          "legenda": "a Catedral fica pronta, 40 anos depois do início da obra"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "forteAssuncao",
+        "titulo": "O forte que deu nome à cidade",
+        "texto": [
+          "No lugar do antigo Forte Schoonenborch fica hoje a Fortaleza de Nossa Senhora da Assunção, sede da 10ª Região Militar, ao lado da Catedral. É o ponto de partida da cidade: foi em volta dela que a vila se formou e, em 13 de abril de 1726, foi elevada à categoria de vila."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/10.pdf"
+          },
+          {
+            "nome": "Atlas of Mutual Heritage: Forte Schoonenborch",
+            "url": "https://www.atlasofmutualheritage.nl/page/7132/schoonenburg-fort-fortaleza"
+          },
+          {
+            "nome": "O Povo, 2025: Exército celebra 299 anos de Fortaleza no berço da cidade",
+            "url": "https://mais.opovo.com.br/colunistas/vertical/2025/04/08/exercito-celebra-299-anos-de-fortaleza-em-local-que-foi-berco-da-cidade.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1726",
+          "legenda": "a povoação em volta do forte vira vila"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "passeioPublico",
+        "titulo": "Passeio Público, a Praça dos Mártires",
+        "texto": [
+          "É a praça mais antiga de Fortaleza. Em 1825, ali foram fuzilados líderes cearenses da Confederação do Equador, o movimento contra o autoritarismo de D. Pedro I, entre eles o Padre Mororó. Por isso, desde 1879, ela também se chama oficialmente Praça dos Mártires."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Passeio Público é também a Praça dos Mártires",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/02/24/passeio-publico-e-tambem-a-praca-dos-martires-voce-sabe-por-que.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1825",
+          "legenda": "o fuzilamento dos líderes da Confederação do Equador"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "theatroJoseDeAlencar",
+        "titulo": "Theatro José de Alencar",
+        "texto": [
+          "Inaugurado em 17 de junho de 1910, tem a estrutura de ferro fundido feita em Glasgow, na Escócia, e trazida peça por peça. É tombado pelo patrimônio federal e ganhou um jardim de Burle Marx em 1974."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Theatro José de Alencar celebra 115 anos",
+            "url": "https://mais.opovo.com.br/jornal/vidaearte/2025/06/17/theatro-jose-de-alencar-palco-mais-iconico-do-ceara-celebra-115-anos.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1910",
+          "legenda": "a inauguração, em 17 de junho"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "dragaoDoMar",
+        "titulo": "Centro Dragão do Mar de Arte e Cultura",
+        "texto": [
+          "Aberto em 1999, já na beira da Praia de Iracema (pela malha oficial, ainda no Centro), reúne museus, planetário, teatro e cinema. O nome homenageia Francisco José do Nascimento, o Chico da Matilde, jangadeiro que liderou a recusa de levar escravizados aos navios no porto de Fortaleza. O Ceará aboliu a escravidão em 1884, quatro anos antes do Brasil."
+        ],
+        "fonte": [
+          {
+            "nome": "Wikipédia: Centro Dragão do Mar de Arte e Cultura",
+            "url": "https://en.wikipedia.org/wiki/Drag%C3%A3o_do_Mar_Center_of_Art_and_Culture"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1999",
+          "legenda": "a abertura do centro cultural"
+        }
+      }
+    ]
+  },
+  "11": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do deserto de sal ao parque",
+        "texto": [
+          "Nos anos 1960, onde hoje é o bairro funcionava o Sítio Diogo, com salinas na foz do rio Cocó. Até o início dos anos 1980, a área onde ficam o Iguatemi Bosque e o Parque do Cocó era chamada de “deserto de sal”.",
+          "Hoje o bairro é residencial e comercial, colado à maior área verde da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/11.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Parque do Cocó",
+        "lat": -3.752,
+        "lng": -38.484,
+        "titulo": "Parque Estadual do Cocó",
+        "texto": [
+          "Criado depois de uma longa luta de ambientalistas, o parque tem cerca de 1.575 hectares. O desenho em meia-lua funciona como um corredor de ventilação: os ventos do mar entram na cidade pelo Cocó e dali se espalham."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/11.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "12": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O padre do Pirambu",
+        "texto": [
+          "O fundador do bairro é considerado o padre Caetano Minette de Tillesse, que nos anos 1960 decidiu morar no Grande Pirambu.",
+          "Ele ajudou a criar 100 crianças, 46 delas registradas com o seu sobrenome. O bairro continua conhecido pelos projetos sociais."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/12.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "13": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As damas e a lagoa",
+        "texto": [
+          "O nome lembra as damas da aristocracia que, entre os anos 1930 e 1950, se refugiavam do agito do Centro nas chácaras daqui. Outra versão fala de uma lagoa onde quatro damas tomavam banho todo dia: a Lagoa das Damas.",
+          "O bairro nasceu do caminho entre o Centro e a antiga sede de Parangaba, que hoje é a Avenida João Pessoa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/13.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Casa do Português",
+        "lat": -3.7561294,
+        "lng": -38.5532844,
+        "titulo": "Casa do Português",
+        "texto": [
+          "Na Avenida João Pessoa, a Casa do Português é uma das referências de memória do bairro, ao lado do prédio do Imparh, da Prefeitura."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/13.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "14": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Três mil coqueiros",
+        "texto": [
+          "Em 1920, o farmacêutico Dionísio Torres comprou 75 hectares de terra árida e plantou três mil coqueiros em fileiras, o primeiro coqueiral planejado do Ceará. Ali criou a granja leiteira Estância Castelo, com gado holandês trazido do Uruguai; o loteamento veio em 1939.",
+          "Por ser alto, o terreno foi escolhido para a TV Ceará no fim dos anos 1950, e até hoje a maioria das emissoras fica no bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/14.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1920",
+          "legenda": "Dionísio Torres compra as terras"
+        }
+      }
+    ]
+  },
+  "15": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Farias Brito ou Otávio Bonfim",
+        "texto": [
+          "Em 1922, a Rede de Viação Cearense abriu aqui a Estação do Matadouro, perto de um abatedouro de gado, depois rebatizada de Otávio Bonfim, em homenagem a um engenheiro da ferrovia.",
+          "O nome oficial homenageia o filósofo cearense Raimundo de Farias Brito, mas muitos moradores ainda chamam o bairro de Otávio Bonfim."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/15.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1922",
+          "legenda": "abre a Estação do Matadouro"
+        }
+      }
+    ]
+  },
+  "16": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "De Redenção a Fátima",
+        "texto": [
+          "Em 9 de outubro de 1952, a imagem peregrina de Nossa Senhora de Fátima chegou de Portugal com uma recepção nunca vista. O bairro ainda se chamava Redenção. O coronel Pergentino Ferreira e a esposa, Albertina, donos do Sítio Canadá, doaram o terreno da igreja, e um grupo de senhoras, as Operárias de Fátima, passou de porta em porta juntando dinheiro para a obra.",
+          "A paróquia foi criada em 1955. No ano seguinte, uma lei municipal trocou o nome do bairro de Redenção para Fátima."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/16.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: Igreja de Fátima completa 70 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/igreja-de-fatima-completa-70-anos-como-referencia-religiosa-cultural-e-patrimonial-de-fortaleza-1.3677326"
+          }
+        ],
+        "destaque": {
+          "valor": "1952",
+          "legenda": "a imagem peregrina de Fátima chega à cidade"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "igrejaFatima",
+        "titulo": "A igreja de Fátima",
+        "texto": [
+          "O bairro cresceu em volta desta igreja, na Avenida Treze de Maio, que continua sendo o seu símbolo."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/16.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "17": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Floresta",
+        "texto": [
+          "O bairro nasceu de ocupações e hoje tem limites reconhecidos oficialmente. O nome lembra a mata que havia antes das casas, e que ainda aparece nas várias praças."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/17.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "18": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Cabeça de jacaré",
+        "texto": [
+          "Jacarecanga quer dizer “cabeça de jacaré” em tupi. O riacho, que os holandeses registraram em 1649 como Timbó, passou a ter esse nome. As terras férteis atraíram chácaras, mansões e a linha de bonde.",
+          "Com a seca de 1915, a ferrovia e as fábricas, o bairro se adensou: os mais pobres ficaram por aqui e a elite foi para a Aldeota."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/18.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "19": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Uma homenagem aos Estados Unidos",
+        "texto": [
+          "O Jardim América foi planejado: as praças e os equipamentos públicos vieram antes das casas. A primeira foi a Praça Presidente Roosevelt, e o nome do bairro homenageia os EUA.",
+          "Antes, chamava-se Laguna, pelas cheias constantes, até que canais drenaram as lagoas nos anos 1950."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/19.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "20": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um nome carioca",
+        "texto": [
+          "Conhecida antes como Parque Vila Velha, a localidade trocou de nome por proposta dos próprios moradores: Jardim Guanabara, como o bairro do Rio de Janeiro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/20.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "21": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Paulistinha, Santo Amaro, Jardim Iracema",
+        "texto": [
+          "A localidade se chamou Paulistinha e depois Sítio Santo Amaro. Por influência do professor e indigenista Osvaldo Risato, passou a homenagear Iracema, a personagem de José de Alencar.",
+          "Era uma área de riachos e hortas que abasteciam o Mercado São Sebastião."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/21.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "22": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O primeiro bonde",
+        "texto": [
+          "Em 1880, passou por aqui a primeira linha de bonde da Companhia Ferro Carril do Ceará, de 4 km, entre a estrada de Messejana e o Centro. A estação ficava onde hoje está o mercado do bairro.",
+          "O nome, dos anos 1930, homenageia Joaquim Távora, engenheiro e militar de uma família tradicional da política cearense, que participou das revoltas tenentistas dos anos 1920."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/22.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1880",
+          "legenda": "a primeira linha de bonde de Fortaleza"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Parque Rio Branco",
+        "lat": -3.7517271,
+        "lng": -38.5189216,
+        "titulo": "Parque Rio Branco",
+        "texto": [
+          "Com 7 hectares de verde, o Parque Rio Branco é símbolo das lutas ambientais na capital."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/22.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "23": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O patriarca da Independência",
+        "texto": [
+          "O nome homenageia José Bonifácio, que teria aconselhado D. Pedro I a ficar no Brasil e a romper com Portugal em 1822.",
+          "A praça do bairro se chamava Praça dos Coelhos, pelos muitos coelhos (ou por uma família antiga). Ganhou o nome de José Bonifácio em 1931, com a construção do quartel da polícia."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/23.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "24": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Das jangadas à Beira-Mar",
+        "texto": [
+          "O Meireles era terra de jangadeiros; a partir dos anos 1960, vieram as casas de veraneio. O nome já aparece na carta da Capitania do Ceará de 1818, mas ninguém sabe ao certo de onde vem: Meireles é um sobrenome português.",
+          "A Avenida Beira-Mar empurrou os pescadores para perto do farol do Mucuripe. O Campo do América resistiu à especulação imobiliária e segue sendo o lazer dos moradores mais pobres."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/24.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "palacioAbolicao",
+        "titulo": "Palácio da Abolição",
+        "texto": [
+          "A sede do governo do Ceará foi projetada por Sérgio Bernardes e inaugurada em 1970. O governo se mudou para o Cambeba em 1987 e voltou para cá em 2011."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2023: o Palácio da Abolição",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2023/09/04/entidades-cearenses-apoiam-a-retirada-do-mausoleu-de-castelo-branco-do-palacio-da-abolicao.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1970",
+          "legenda": "a inauguração do palácio"
+        }
+      }
+    ]
+  },
+  "25": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As tertúlias da lâmpada vermelha",
+        "texto": [
+          "O nome lembra a batalha de Monte Castello, na Itália, onde lutaram soldados brasileiros. Antes, o bairro se chamava João Lopes, como o açude que o abastecia.",
+          "O Monte Castelo era famoso pelas tertúlias, festas em casa: uma lâmpada vermelha acesa na porta avisava que a festa já tinha começado."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/25.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "26": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Fazer alguém alegre",
+        "texto": [
+          "Em tupi, Mucuripe quer dizer “fazer alguém alegre”. A ponta do Mucuripe já aparece nos mapas do Ceará de 1629, e há quem diga que Vicente Pinzón desembarcou por aqui antes de Cabral.",
+          "O bairro ainda vive da pesca: a igrejinha tem São Pedro como padroeiro. Nos anos 1940, foi escolhido para o porto da cidade. O cemitério de São Vicente de Paula, de 1912, é o menor de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1629",
+          "legenda": "a ponta do Mucuripe já aparece nos mapas"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "iracemaMartim",
+        "titulo": "Iracema, Martim, Moacir e Japi",
+        "texto": [
+          "No calçadão, o monumento homenageia Iracema, “a virgem dos lábios de mel”, com Martim Soares Moreno, o filho Moacir e o cão Japi, personagens de José de Alencar."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O Farol Velho do Mucuripe",
+        "texto": [
+          "O Farol Velho leva o nome da ponta do Mucuripe. Pela divisão oficial da cidade, ele fica no Cais do Porto, onde a maquete está posicionada."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/110.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "marcoEmOutroBairro": {
+          "id": 110,
+          "marco": "farolMucuripe"
+        }
+      }
+    ]
+  },
+  "27": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lagoa comprida",
+        "texto": [
+          "“Papicu” vem do tupi e quer dizer “lagoa comprida”: foi o nome que os antigos moradores deram à lagoa de água doce que viam do alto das dunas. Até os anos 1960, a região era uma sequência de dunas cortada pelo rio Cocó e pelas lagoas do Papicu e do Gengibre.",
+          "Em 1970, o conjunto Cidade 2000 foi construído sobre as dunas e aterrou várias dessas lagoas."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/27.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1970",
+          "legenda": "o Cidade 2000 é erguido sobre as dunas e as lagoas"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Hospital Geral de Fortaleza",
+        "lat": -3.7399167,
+        "lng": -38.4763336,
+        "titulo": "Hospital Geral de Fortaleza",
+        "texto": [
+          "Construído em 1969, o HGF foi o primeiro grande equipamento do bairro. Depois dele vieram a Cervejaria Astra e as obras de luz e infraestrutura que abriram o Papicu para a cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/27.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "a construção do HGF"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "riomarFortaleza",
+        "titulo": "Shopping RioMar Fortaleza",
+        "texto": [
+          "Inaugurado em outubro de 2014, entre a Praia do Futuro e o Meireles. A miniatura mostra a fachada principal, com o logo das três ondas, e o estacionamento com palmeiras."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: os shoppings do Ceará",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/no-ceara-apenas-8-cidades-possuem-shoppings-veja-lista-1.3618830"
+          }
+        ],
+        "destaque": {
+          "valor": "2014",
+          "legenda": "a inauguração, em outubro"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Lagoa do Papicu",
+        "lat": -3.7416025,
+        "lng": -38.467975,
+        "titulo": "Lagoa do Papicu",
+        "texto": [
+          "É a lagoa que deu nome ao bairro: “lagoa comprida”, em tupi. É uma das lagoas interdunares que sobraram da paisagem de dunas de antes dos anos 1970."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/27.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "28": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A água que curava",
+        "texto": [
+          "Nos anos 1950, um poço de água tão limpa que diziam curar quem a bebesse fez uma imobiliária batizar o loteamento de Araxá, como a cidade mineira das águas termais.",
+          "Em tupi, “araxá” quer dizer “terreno elevado”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/28.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "29": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Terra de parques",
+        "texto": [
+          "O nome nasceu de um loteamento dos anos 1950: “Parquelândia”, a terra dos parques, num jogo com o “land” do inglês que lembrava a Disneylândia. Antes, pelos coqueiros, o lugar se chamava Coqueirinho.",
+          "Curiosidade: a igreja redonda conhecida como Igreja da Parquelândia fica, na verdade, no Amadeu Furtado."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/29.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "30": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O leite no lombo do burro",
+        "texto": [
+          "Nos anos 1940, a família Parreão tinha uma vacaria aqui e levava o leite para a vizinhança no lombo de burros. O riacho Parreão dava água ao gado.",
+          "Onde ficava a vacaria está hoje o Parque Linear do Parreão, criado em 2014."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/30.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "31": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A Grande Marcha do Pirambu",
+        "texto": [
+          "“Pirambu” quer dizer “peixe roncador” em tupi. O bairro cresceu com os retirantes da seca de 1932.",
+          "Quando duas famílias reivindicaram a terra onde já moravam mais de cinco mil pessoas, os moradores se organizaram com o padre Hélio Campos na Grande Marcha do Pirambu: cerca de 20 mil pessoas caminharam até o Centro, e a terra passou à União e à Igreja."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/31.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "32": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Da Praia do Peixe à Praia de Iracema",
+        "texto": [
+          "Quando só havia pescadores, este trecho do litoral era a Praia do Peixe. Um concurso popular trocou o nome para Praia de Iracema, a personagem de José de Alencar. O centenário foi comemorado em 2025 (a ficha da Prefeitura data a troca de 1930). Até 1947, foi o porto da cidade.",
+          "Nos anos 1940, virou o reduto boêmio de Fortaleza. Várias ruas têm nomes de povos indígenas, como Tabajaras, Potiguaras e Tremembés, e o bairro é hoje um Bem de Relevante Interesse Cultural da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/32.pdf"
+          },
+          {
+            "nome": "O Povo, 2025: Praia de Iracema, 100 anos",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/05/17/praia-de-iracema-100-anos-de-historia-memoria-e-resistencia-a-beira-mar.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1947",
+          "legenda": "até este ano, o porto da cidade ficava aqui"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "praiaIracema",
+        "titulo": "Ponte dos Ingleses e Iracema Guardiã",
+        "texto": [
+          "A Ponte dos Ingleses começou a ser construída em 1921 e nunca foi concluída como porto; virou mirante e passeio. Uma ressaca a fechou em 2018; refeita com piso de concreto, reabriu em 25 de agosto de 2024.",
+          "A Iracema Guardiã, de Zenon Barreto, foi pensada nos anos 1960 e instalada nos anos 1990: em 1995, segundo O Povo, ou em 1996, segundo o Diário do Nordeste. Ganhou o nome atual em 2002, após a morte do artista. Caiu do pedestal em maio de 2022 e voltou restaurada dois meses depois."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Praia de Iracema, 100 anos",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/05/17/praia-de-iracema-100-anos-de-historia-memoria-e-resistencia-a-beira-mar.html"
+          },
+          {
+            "nome": "O Povo, 2024: a Ponte dos Ingleses é reaberta",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2024/08/25/ponte-dos-ingleses-e-reaberta-com-criticas-ao-governo-do-estado.html"
+          },
+          {
+            "nome": "O Povo, 2022: a origem da Iracema Guardiã",
+            "url": "https://www.opovo.com.br/vidaearte/2022/05/03/iracema-guardia-conheca-origem-da-estatua-que-tombou-na-praia-de-iracema.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: Iracema Guardiã volta ao calçadão",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/iracema-guardia-e-devolvida-ao-calcadao-da-praia-de-iracema-apos-restauro-1.3254553"
+          }
+        ],
+        "destaque": {
+          "valor": "1921",
+          "legenda": "começa a construção da ponte"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "estoril",
+        "titulo": "O Estoril",
+        "texto": [
+          "O palacete do Estoril foi o símbolo da boemia dos anos 1940, quando abrigava um cassino. É um dos casarões mais antigos que restam no bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/32.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "33": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "De Monte Picuí a Presidente Kennedy",
+        "texto": [
+          "O bairro surgiu nos anos 1950, com famílias vindas do Interior. Era conhecido como Monte Picuí e ganhou o nome do presidente americano John Kennedy.",
+          "É um bairro comercial, de fácil acesso ao Centro. Do lado ambiental, o destaque é o Parque Rachel de Queiroz, uma área degradada que foi recuperada e hoje é a segunda maior área verde de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/33.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "northShopping",
+        "titulo": "North Shopping Fortaleza",
+        "texto": [
+          "Inaugurado em outubro de 1991 na Avenida Bezerra de Menezes, o corredor que liga o Centro a Caucaia. A caixa quase cega da miniatura esconde um estacionamento de seis níveis; as faixas escuras da fachada são as lajes abertas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: os shoppings do Ceará",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/no-ceara-apenas-8-cidades-possuem-shoppings-veja-lista-1.3618830"
+          }
+        ],
+        "destaque": {
+          "valor": "1991",
+          "legenda": "a inauguração, em outubro"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "riomarKennedy",
+        "titulo": "RioMar Kennedy",
+        "texto": [
+          "O segundo RioMar da cidade abriu em 26 de outubro de 2016, no bairro. Com ele, o Presidente Kennedy passou a ter dois grandes shoppings a menos de um quilômetro um do outro."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2016: RioMar Kennedy será inaugurado",
+            "url": "https://diariodonordeste.verdesmares.com.br/negocios/riomar-kennedy-sera-inaugurado-nesta-quarta-feira-26-1.1639999"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/33.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2016",
+          "legenda": "a inauguração, em 26 de outubro"
+        }
+      }
+    ]
+  },
+  "34": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O homem que vacinou a cidade",
+        "texto": [
+          "Nos anos 1960, o Porangabuçu passou a homenagear Rodolfo Teófilo, sanitarista e escritor que, sem apoio do governo, fabricou a vacina contra a varíola e vacinou a população de graça, de casa em casa, entre 1901 e 1904.",
+          "O maior patrimônio natural do bairro é a Lagoa do Porangabuçu."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/34.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1901",
+          "legenda": "começa a vacinação de casa em casa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Hospital Universitário",
+        "lat": -3.7492902,
+        "lng": -38.551573,
+        "titulo": "O polo de saúde",
+        "texto": [
+          "O bairro é sinônimo de saúde: reúne o Hospital Universitário Walter Cantídio, o Hemoce, a Maternidade Escola Assis Chateaubriand e o Instituto do Câncer do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/34.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "35": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lugar de barro amarelo",
+        "texto": [
+          "Tauape quer dizer “lugar de barro amarelo” (tauá + pe). Por volta de 1910, os comboios do Interior paravam para descansar e vender mercadorias onde hoje se cruzam as avenidas Visconde do Rio Branco e Pontes Vieira.",
+          "O riacho Tauape é o atual Canal do Lagamar. As quermesses de São João Batista e de Nossa Senhora da Piedade mantêm o bairro festeiro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/35.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "36": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Cinco casas de palha",
+        "texto": [
+          "“Varjota” é o diminutivo de várzea. A história começa em 1912, com cinco casas de palha de pescadores e estivadores. As mulheres vendiam a comida que preparavam, e daí nasceu a tradição.",
+          "Os primeiros restaurantes, como o Agulha Frita e o Garoto da Varjota, fizeram do bairro um polo gastronômico."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/36.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1912",
+          "legenda": "as cinco casas de palha dos pescadores"
+        }
+      }
+    ]
+  },
+  "37": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Antes de Cabral",
+        "texto": [
+          "O nome homenageia o espanhol Vicente Yáñez Pinzón, da frota de Colombo, que chegou ao litoral brasileiro no começo de 1500, antes de Cabral, e batizou o lugar de Santa María de la Consolación. Onde foi isso é uma disputa antiga: a tradição cearense diz que ele ancorou aqui, na Ponta do Mucuripe; outros historiadores defendem o Cabo de Santo Agostinho, em Pernambuco.",
+          "O bairro sempre foi de pescadores, com comunidades como Santa Terezinha, São Pedro, Serviluz e Castelo Encantado."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/37.pdf"
+          },
+          {
+            "nome": "Revista de Historia Naval, 2026: Vicente Yáñez Pinzón (em espanhol)",
+            "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2026/169/05N168ART2.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Morro de Santa Terezinha",
+        "lat": -3.7250856,
+        "lng": -38.4758994,
+        "titulo": "O mirante de Santa Terezinha",
+        "texto": [
+          "Aqui fica o ponto mais alto de Fortaleza, com o Mirante de Santa Terezinha e uma das vistas mais bonitas da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/37.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "38": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A Vila Ellery",
+        "texto": [
+          "Os primeiros moradores contam que havia uma pequena lagoa, aterrada aos poucos para abrir casas e ruas. Ali nasceu a Vila Ellery, com o nome de uma família de referência no lugar, que o bairro herdou."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/38.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "39": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A vila que envelheceu",
+        "texto": [
+          "O coronel Antônio Joaquim de Carvalho construiu uma vila para os seus funcionários. Ele morreu, a vila ficou, envelheceu e virou a Vila Velha.",
+          "O bairro se debruça sobre o rio Ceará e hoje tem quatro etapas, com a Feira do Conjunto Polar e várias praças."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/39.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "40": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do Bairro Vermelho a Antônio Bezerra",
+        "texto": [
+          "O bairro se chamava Bairro Vermelho, pela cor da terra da estrada para Caucaia. Em 1965, já na ditadura, o nome foi trocado porque os militares associavam “vermelho” ao comunismo.",
+          "O novo nome homenageia Antônio Bezerra, poeta, naturalista e historiador de Quixeramobim que atuou no movimento abolicionista do Ceará. Das chácaras e sítios de antes, sobrou a Chácara Salubre, de 1802, hoje do outro lado da divisa, no Padre Andrade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1965",
+          "legenda": "o Bairro Vermelho muda de nome"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "terminalAntonioBezerra",
+        "titulo": "Terminal de Integração Antônio Bezerra",
+        "texto": [
+          "O terminal fica bem na divisa e, pela malha oficial, está no Padre Andrade, mas leva o nome do bairro vizinho. A miniatura mostra o “pente” de três coberturas longas sobre as baias dos ônibus."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/47.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
+          }
+        ],
+        "lat": -3.737,
+        "lng": -38.5855
+      }
+    ]
+  },
+  "41": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Alto do Bode, Caocá, Autran Nunes",
+        "texto": [
+          "Já foi Alto do Bode e Caocá. O nome atual homenageia Autran Nunes, juiz do Trabalho e professor do Liceu do Ceará, lembrado pelas ações sociais em favor dos moradores.",
+          "Fica mais perto de Caucaia que do Centro, rodeado pelo rio Maranguapinho, com calçadão à beira do rio."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/41.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "42": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um conjunto de vanguarda",
+        "texto": [
+          "O Conjunto Ceará foi construído em 1977, no governo de Adauto Bezerra, com 996 casas padronizadas, em terras da antiga Estiva. As primeiras famílias foram sorteadas pela Cohab, e o tipo de casa dependia da renda. O desenho era de vanguarda: 12 unidades de vizinhança, cada uma com a sua escola.",
+          "O conjunto pertencia ao Granja Portugal. Nos anos 1980, os moradores se organizaram para separá-lo, com José Barros Crisóstomo, dono da primeira farmácia, à frente do conselho. A lei que o fez bairro é de 11 de outubro de 1989. As 12 unidades foram depois reunidas em dois: Conjunto Ceará I e II."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/42.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste: Conjunto Ceará revê o passado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          }
+        ],
+        "destaque": {
+          "valor": "1977",
+          "legenda": "a entrega do Conjunto Ceará"
+        }
+      }
+    ]
+  },
+  "43": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O bispo dos vitrais",
+        "texto": [
+          "O bairro cresceu nas terras da família Pompeu, loteadas nos anos 1960. O nome homenageia Dom Antônio de Almeida Lustosa, arcebispo de Fortaleza a partir de 1941.",
+          "Dom Lustosa foi o autor dos vitrais da Catedral e deixou 30 paróquias, 45 escolas e 14 postos de saúde na periferia da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/43.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "44": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Genibaú",
+        "texto": [
+          "O bairro se formou nos anos 1980 às margens do rio Maranguapinho. Depois de anos de luta, os moradores conquistaram o reconhecimento do bairro e as primeiras escolas e postos de saúde.",
+          "É um dos bairros mais adensados de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/44.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "45": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A primeira casa popular",
+        "texto": [
+          "Em 1920, o pai da escritora Rachel de Queiroz comprou o Sítio Pici para veraneio. Em 1952, a Prefeitura doou terreno para o primeiro conjunto habitacional da cidade, a Casa Popular, com 456 casas, que deu o primeiro nome ao bairro.",
+          "Em 1960, o bairro passou a homenagear o maestro Henrique Jorge, fundador do Conservatório Alberto Nepomuceno."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/45.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1952",
+          "legenda": "a doação do terreno da Casa Popular"
+        }
+      }
+    ]
+  },
+  "46": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O primeiro São João",
+        "texto": [
+          "Chamava-se Santa Sé, e os moradores não gostavam das brincadeiras com os “índios da Santa Sé”. Em 1963, quando morreu o papa João XXIII, pediram o nome dele.",
+          "Um show de Luiz Gonzaga na praça, em 1977, deu origem às festas que o bairro chama de primeiro São João de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/46.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1963",
+          "legenda": "a morte do papa que deu nome ao bairro"
+        }
+      }
+    ]
+  },
+  "47": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um padre querido",
+        "texto": [
+          "A área se chamava Parque Santo Antônio da Floresta e, até 1951, ficou conhecida como Cachoeirinha. A própria população pediu à Câmara que o bairro recebesse o nome do padre Francisco Juvêncio Andrade Filho, muito querido na região, que morreu afogado aos 28 anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/47.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "terminalAntonioBezerra",
+        "titulo": "Terminal de Integração Antônio Bezerra",
+        "texto": [
+          "O terminal mais conhecido do lado oeste da cidade fica aqui, na Avenida Mister Hull, mas leva o nome do bairro vizinho, o Antônio Bezerra."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/47.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Chácara Salubre",
+        "lat": -3.7377674,
+        "lng": -38.5817248,
+        "titulo": "Chácara Salubre",
+        "texto": [
+          "Construída em 1802, é a última das grandes chácaras da antiga estrada para Caucaia e ainda guarda árvores enormes. A Prefeitura a cita na ficha do Antônio Bezerra, mas pela malha oficial ela fica no Padre Andrade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1802",
+          "legenda": "a construção da chácara"
+        }
+      }
+    ]
+  },
+  "48": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O advogado irreverente",
+        "texto": [
+          "O nome homenageia Quintino Cunha, advogado, poeta e escritor nascido em Itapajé, famoso pelas tiradas nas audiências, símbolo do humor cearense.",
+          "É um bairro grande, separado de Caucaia pelo rio Maranguapinho."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/48.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "49": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Onde nasceu José de Alencar",
+        "texto": [
+          "O bairro se chamava Alagadiço Novo, como o sítio do antigo município de Messejana onde nasceu José de Alencar, autor de “O Guarani”, “Iracema” e “Senhora”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/49.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "casaAlencar",
+        "titulo": "Casa de José de Alencar",
+        "texto": [
+          "A casa onde o escritor nasceu pertence hoje à Universidade Federal do Ceará e é aberta à visitação."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/49.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "50": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Uma palmeira da caatinga",
+        "texto": [
+          "O nome vem de “aricori”, uma palmeira da caatinga. Para Thomaz Pompeu Sobrinho, pode vir de anga (alma) e cori (apressado), uma referência a superstições locais.",
+          "O frei Wilson Fernandes criou a Escola de Música do Ancuri, o “Castelo de Música”, para ensinar instrumentos aos jovens do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/50.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "51": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Barro para as casas",
+        "texto": [
+          "O nome vem do barro abundante, usado para construir as casas. Latifúndios e terrenos sem uso foram ocupados pela população aos poucos.",
+          "A Escola Otávio de Farias, construída em terreno doado pela família Farias, é uma das referências do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/51.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "52": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Cajazeiras",
+        "texto": [
+          "Desde os anos 1940, o lugar se chamava Cajazeiras, pela quantidade dessas árvores frutíferas.",
+          "As referências são o Parque Urbano da Lagoa da Maria Vieira, a igreja de São Diogo e a sede da Polícia Rodoviária Federal."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/52.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "53": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Cabeça chata",
+        "texto": [
+          "“Cambeba” quer dizer “cabeça chata”, de acanga (cabeça) e peba (chata). Era também o nome de um peixe e o apelido dado pelos portugueses aos indígenas Omágua, no Amazonas, que achatavam o crânio com tábuas.",
+          "O bairro surgiu nos anos 1980 em volta da sede do governo. Ao lado fica a Área de Relevante Interesse Ecológico do Cambeba, uma mata que os moradores usam como uma grande praça."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/53.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "cambeba",
+        "titulo": "Centro Administrativo Virgílio Távora",
+        "texto": [
+          "O governador Virgílio Távora (1979–1982) planejou o conjunto no Sítio São José do Cambeba, com projeto de escritórios de arquitetura cearenses, e a Secretaria de Planejamento foi a primeira a se mudar para lá. Em 1987, a sede do governo foi transferida para o Cambeba; só em 2011 o Palácio da Abolição voltou a ser a sede.",
+          "Hoje funcionam ali secretarias estaduais, o Tribunal de Justiça e o Ministério Público do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2022: Virgílio Távora e o Cambeba",
+            "url": "https://mais.opovo.com.br/jornal/opiniao/2022/11/07/vladimir-spinelli-chagas-virgilio-tavora-e-o-cambeba.html"
+          },
+          {
+            "nome": "O Povo, 2023: o Palácio da Abolição",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2023/09/04/entidades-cearenses-apoiam-a-retirada-do-mausoleu-de-castelo-branco-do-palacio-da-abolicao.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/53.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1987",
+          "legenda": "a sede do governo vai para o Cambeba"
+        }
+      }
+    ]
+  },
+  "54": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lotes para servidores",
+        "texto": [
+          "Há mais de 50 anos, o Governo do Estado comprou a área para lotear e vender aos servidores públicos, daí o nome. É um bairro de casas, procurado por famílias com crianças."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/54.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Lago Jacarey",
+        "lat": -3.8005912,
+        "lng": -38.4908002,
+        "titulo": "Lago Jacarey",
+        "texto": [
+          "O cartão-postal do bairro, com restaurantes, feirinhas e lazer para todas as idades."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/54.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "55": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Folha larga",
+        "texto": [
+          "Coaçu quer dizer “folha grande”, de caá (mato) e açu (grande): é o nome de uma planta, o cauaçu ou pau-de-vassoura.",
+          "Na divisa com o Eusébio e na saída da CE-010, o bairro tem o Centro das Tapioqueiras."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/55.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "56": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Amigo do homem",
+        "texto": [
+          "Em tupi, “curió” significa “amigo do homem”, o nome de um passarinho que gostava de viver perto das aldeias.",
+          "A Floresta do Curió, Área de Relevante Interesse Ecológico, guarda exemplares da Mata Atlântica, e o bairro tem até empresas de água mineral."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/56.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "57": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "De Água Fria a Edson Queiroz",
+        "texto": [
+          "O primeiro nome do bairro foi Água Fria, por causa de uma fazenda. Também foi conhecido como Toca do Coelho, por um restaurante que servia o prato. O nome atual homenageia o empresário Edson Queiroz, fundador da Unifor, que morreu num acidente aéreo em 1982.",
+          "A Avenida Washington Soares corta o bairro inteiro e reúne o Fórum Clóvis Beviláqua, a sede da OAB-CE, o Iguatemi Bosque e o Centro de Eventos do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/57.pdf"
+          },
+          {
+            "nome": "Unifor: Fortaleza 300 anos e a Universidade",
+            "url": "https://unifor.br/-/fortaleza-300-anos-como-a-unifor-contribuiu-para-o-desenvolvimento-da-capital-alencarina"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "iguatemi",
+        "titulo": "Shopping Iguatemi Bosque",
+        "texto": [
+          "Aberto em 1982, foi um dos primeiros shoppings do Ceará, num terreno que até então era conhecido como “deserto de sal” das antigas salinas da foz do Cocó. Em 2022, nos 40 anos, passou a se chamar Iguatemi Bosque. A mata do Parque do Cocó encosta no prédio ao norte e a leste."
+        ],
+        "fonte": [
+          {
+            "nome": "Nosso Meio, 2022: Iguatemi Fortaleza chega aos 40 anos",
+            "url": "https://nossomeio.com.br/pioneiro-no-mercado-cearense-iguatemi-fortaleza-chega-aos-40-anos-de-atuacao-e-anuncia-novidades/"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/11.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1982",
+          "legenda": "a abertura, num antigo deserto de sal"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "centroEventos",
+        "titulo": "Centro de Eventos do Ceará",
+        "texto": [
+          "Na mesma avenida, o Centro de Eventos do Ceará recebe as grandes feiras e congressos da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/57.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "unifor",
+        "titulo": "Universidade de Fortaleza",
+        "texto": [
+          "A Unifor foi inaugurada em 21 de março de 1973, com aula inaugural de Edson Queiroz, mantida pela fundação que leva o nome dele. O bairro cresceu em volta do campus, entre moradias populares, condomínios e áreas de preservação."
+        ],
+        "fonte": [
+          {
+            "nome": "Unifor: Fortaleza 300 anos e a Universidade",
+            "url": "https://unifor.br/-/fortaleza-300-anos-como-a-unifor-contribuiu-para-o-desenvolvimento-da-capital-alencarina"
+          }
+        ],
+        "destaque": {
+          "valor": "1973",
+          "legenda": "a aula inaugural, em 21 de março"
+        }
+      }
+    ]
+  },
+  "58": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O engenheiro que recusou a Nasa",
+        "texto": [
+          "A área era o Salineiro do Cocó, de pequenos sítios. O engenheiro Luciano Cavalcante instalou ali uma fábrica de canos de PVC e trouxe a primeira obra de infraestrutura.",
+          "Formado em aeronáutica nos Estados Unidos, onde foi premiado como melhor aluno, recusou trabalhar na Nasa para voltar a Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/58.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "59": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Boca pintada",
+        "texto": [
+          "Guajeru é um arbusto rasteiro das areias cujo fruto tinge os lábios: o nome vem de gua (pintado) e juru (boca).",
+          "A praça do bairro faz parte do projeto Praça Amiga da Criança."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/59.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "60": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Estrondo de tambores",
+        "texto": [
+          "A região era parte da mata do Cocó. Depois de separada, ganhou o nome Guararapes, que em tupi significa “estrondo de tambores”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/60.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "61": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Onça grande",
+        "texto": [
+          "Jangurussu quer dizer “onça grande”, de ya’wara (onça) e uçu (grande). O bairro surgiu no início dos anos 1990 com programas federais de habitação e é conhecido pelos conjuntos e mutirões.",
+          "Tem a Biblioteca Comunitária da Filó e o Cuca Jangurussu, voltados aos jovens."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/61.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "62": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Santa Luzia do Cocó",
+        "texto": [
+          "A ocupação começou por volta de 1910, quando o lugar se chamava Santa Luzia do Cocó, por causa da igreja de Santa Luzia, de 1915.",
+          "Nos anos 1950, um dos loteamentos se chamou Jardim das Oliveiras, como o jardim de Jerusalém onde Jesus rezou antes da crucificação. O nome agradou aos moradores e ficou."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/62.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "63": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lagoa Redonda",
+        "texto": [
+          "No meio do bairro havia uma lagoa redonda, chamada de poço, usada para pescar, dar água aos animais, lavar roupa e fazer tijolos.",
+          "É cercado pelas lagoas da Precabura, de Miritipá e Redonda, além de mangue e Mata Atlântica."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/63.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "64": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Olhos vermelhos",
+        "texto": [
+          "Sapiranga quer dizer “olhos vermelhos”, e o bairro corresponde ao antigo Coité. Nos anos 1990, condomínios fechados de médio e alto padrão chegaram ao lado de casas simples.",
+          "A expansão destruiu parte dos manguezais e fez nascer a Reserva Ecológica Particular da Sapiranga."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/64.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "65": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Uma vila que virou bairro",
+        "texto": [
+          "Messejana começou como aldeamento indígena. A ficha da Prefeitura diz que os jesuítas o batizaram em 1663 de São Sebastião de Paupina; o historiador Felipe Neto contesta e situa a aldeia por volta de 1690. Em 1º de janeiro de 1760, sob o Diretório pombalino, foi fundada a Vila Nova Real de Messejana da América, uma vila de índios com câmara própria, onde lideranças indígenas tinham cargos. Em 1921, deixou de ser município e foi anexada a Fortaleza.",
+          "Cresceu como passagem do gado e do algodão rumo à capital. O nome vem de um termo de origem árabe que significa “cárcere”; os moradores chamam o bairro de “Miss Jane”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/65.pdf"
+          },
+          {
+            "nome": "Cadernos de História (UFU): a Câmara da Vila de Índios de Messejana",
+            "url": "https://seer.ufu.br/index.php/cdhis/article/view/52158"
+          },
+          {
+            "nome": "Diário do Nordeste, 2020: Messejana completa 260 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/messejana-completa-260-anos-nesta-quarta-feira-1-entenda-a-historia-da-fundacao-do-bairro-1.2192698"
+          }
+        ],
+        "destaque": {
+          "valor": "1760",
+          "legenda": "nasce a Vila Nova Real de Messejana da América"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "messejana",
+        "titulo": "A lagoa, Iracema e a Matriz",
+        "texto": [
+          "A Lagoa de Messejana é o cartão-postal do bairro. Na água fica o “Banho de Iracema”, estátua de 12 metros feita por Alexandre Rodrigues e inaugurada em 2004, nos 175 anos de José de Alencar, que nasceu na antiga vila. A sudeste, a Igreja Matriz de Nossa Senhora da Conceição marca o velho centro de Messejana."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: a estátua de Iracema da Lagoa de Messejana",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/com-quase-20-anos-estatua-de-iracema-da-lagoa-de-messejana-deve-ser-restaurada-1.3403523"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/65.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2004",
+          "legenda": "a estátua de Iracema chega à lagoa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Cemitério de Messejana",
+        "lat": -3.8361858,
+        "lng": -38.490342,
+        "titulo": "O cemitério mais antigo da cidade",
+        "texto": [
+          "Segundo a ficha da Prefeitura, o cemitério público de Messejana, de 1836, é o mais antigo de Fortaleza. Quando ele abriu, Messejana ainda não fazia parte da capital."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/65.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1836",
+          "legenda": "abre o cemitério público"
+        }
+      }
+    ]
+  },
+  "66": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Mais uma Iracema",
+        "texto": [
+          "Mais um bairro que homenageia José de Alencar, com o nome da índia Iracema, do seu romance mais conhecido.",
+          "Ali fica o Parque Del Sol, área de condomínios verticais com bastante verde."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/66.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "67": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Verde no sudeste",
+        "texto": [
+          "Vizinho do Luciano Cavalcante, da Cidade dos Funcionários e do Cambeba, o Parque Manibura ainda tem ruas abertas e muito verde.",
+          "É sede da Associação Caatinga, que trabalha pela conservação desse bioma."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/67.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "68": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lagoa limpa ou Padre Pinto",
+        "texto": [
+          "A origem do nome é incerta: pode ser indígena, “lagoa limpa” ou “lagoa descoberta”, ou uma corruptela de “Padre Pinto”, o religioso que catequizou o aldeamento.",
+          "A Paupina é o nome do antigo aldeamento jesuíta de onde nasceu Messejana."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/68.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "69": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As pedreiras",
+        "texto": [
+          "Pedras passou a fazer parte de Fortaleza em 2017, por um acordo entre as prefeituras de Fortaleza e Itaitinga. O nome lembra as antigas pedreiras da região."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/69.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2017",
+          "legenda": "Pedras passa a ser de Fortaleza"
+        }
+      }
+    ]
+  },
+  "70": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Comida de sabiá",
+        "texto": [
+          "Sabiaguaba vem do tupi e quer dizer “comida de sabiá”. O bairro era isolado até a construção da ponte e da via da Sabiaguaba.",
+          "Tem mangue, praia, rios, lagoas entre dunas e duas áreas protegidas: a APA e o Parque Natural das Dunas da Sabiaguaba, cujas dunas guardam a água da chuva e recarregam o aquífero."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/70.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "71": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As salinas do Cocó",
+        "texto": [
+          "Nos anos 1960, o Sítio Antônio Diogo, perto da foz do Cocó, explorava sal nas Salinas Diogo. Depois que a salina fechou, a área foi ocupada e virou o bairro.",
+          "O manguezal do Parque do Cocó toma boa parte do território."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/71.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "72": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Bom Jardim",
+        "texto": [
+          "A área era uma grande fazenda, loteada pela família Gentil com o nome de Bom Jardim. Outra versão fala de uma casa de diversões cujas moças eram chamadas de rosas e flores.",
+          "A Rua Oscar Araripe foi a primeira via aberta e segue sendo o corredor do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/72.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "ccbj",
+        "titulo": "Centro Cultural Bom Jardim",
+        "texto": [
+          "O CCBJ leva o nome do bairro e é a principal referência cultural e de formação artística do Grande Bom Jardim — pela malha oficial da Prefeitura, fica logo do outro lado da divisa, na Granja Lisboa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/72.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "lat": -3.786635,
+        "lng": -38.607511
+      }
+    ]
+  },
+  "73": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Pici das Pedreiras",
+        "texto": [
+          "O lugar se chamava Pici das Pedreiras, por causa de um morador que tirava pedra para fazer brita. Nos anos 1950, a família Gentil comprou e loteou a área com o nome de Bonsucesso.",
+          "O cantor e compositor Messias Holanda (1942–2018) morou no bairro por muitos anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/73.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "74": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O pequeno Canindé",
+        "texto": [
+          "Em 1918, à beira da estrada entre o Siqueira e Parangaba, foi erguida a capela de São Francisco de Assis, o centro do bairro.",
+          "Como o padroeiro era o mesmo de Canindé e o lugar era pequeno, ficou Canindezinho. Canindé é uma arara azul e amarela e também um povo indígena cearense, os Kanindé."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/74.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "75": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Um conjunto de vanguarda",
+        "texto": [
+          "O Conjunto Ceará foi construído em 1977, com 996 casas padronizadas, num desenho de 12 unidades de vizinhança, cada uma com a sua escola.",
+          "Em 1989, depois da mobilização dos moradores, uma lei separou o conjunto do Granja Portugal e o tornou bairro. Mais tarde, as unidades foram divididas em dois: Conjunto Ceará I e II."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/75.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste: Conjunto Ceará revê o passado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          }
+        ],
+        "destaque": {
+          "valor": "1977",
+          "legenda": "a entrega do Conjunto Ceará"
+        }
+      }
+    ]
+  },
+  "76": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Conjunto Esperança",
+        "texto": [
+          "Pequeno em área, o Conjunto Esperança fica na Regional 10, cercado pelo Canindezinho, Novo Mondubim, Mondubim, Aracapé e Parque Santa Rosa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/76.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "77": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do Dendê a Rachel de Queiroz",
+        "texto": [
+          "Até março de 2023, o bairro se chamava Dendê. O nome mudou para homenagear a escritora cearense Rachel de Queiroz (1910–2003).",
+          "Ainda tem bastante verde, e parte do campus da Uece avança sobre ele."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/77.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2023",
+          "legenda": "o Dendê ganha o nome da escritora"
+        }
+      }
+    ]
+  },
+  "78": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A terra dos Cariocas",
+        "texto": [
+          "Em 1963, a viúva Maria Alves Carioca e os filhos lotearam parte da fazenda da família, vendendo terrenos financiados a quem chegava à cidade. O loteamento ficou conhecido como Terras dos Cariocas.",
+          "A população construiu junta a igreja de Santa Cecília."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "ccbj",
+        "titulo": "Centro Cultural Bom Jardim",
+        "texto": [
+          "O CCBJ, do Governo do Estado, é um centro cultural de base comunitária e uma referência na formação artística e digital dos jovens do Grande Bom Jardim."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "79": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Granja Portugal",
+        "texto": [
+          "Em 1962, a família Gentil comprou a fazenda Bom Jardim de José Augusto Torres Portugal e, dois anos depois, a loteou em quase 2,9 mil lotes.",
+          "Até 1970, havia ali três olarias e uma pedreira às margens do Maranguapinho."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/79.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "80": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Colado à Maraponga",
+        "texto": [
+          "Pequeno, com cerca de 1 km², o Jardim Cearense é tão colado à Maraponga que muitos moradores não sabem em qual dos dois moram.",
+          "A Avenida Godofredo Maciel concentra o comércio e o lazer."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/80.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "81": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Manoel Sátiro",
+        "texto": [
+          "O advogado e político Manoel Sátiro comprou vários lotes da região, inclusive o sítio que virou o bairro. A casa da família é hoje a sede do Floresta Esporte Clube.",
+          "A estação de metrô Manoel Sátiro foi inaugurada em 2015."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/81.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "82": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Mar agitado",
+        "texto": [
+          "Maraponga quer dizer “mar agitado”, uma referência à grande lagoa do bairro. Nascido de sítios e vacarias, ainda tem jeito de cidade do Interior.",
+          "As confecções trouxeram desenvolvimento: aqui aconteceu o I Festival da Moda de Fortaleza, em 1980. As ruas têm nomes de países, como Mônaco, Itália e Noruega."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/82.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Lagoa da Maraponga",
+        "lat": -3.7892994,
+        "lng": -38.5688563,
+        "titulo": "Lagoa da Maraponga",
+        "texto": [
+          "A lagoa que deu nome ao bairro é protegida pelo Parque Ecológico da Maraponga."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/82.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "83": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Amendoim de montão",
+        "texto": [
+          "O nome já aparece no mapa da expedição holandesa de Matias Beck a Maranguape. Vem de “mudubim”, amendoim: “amendoim de montão”.",
+          "Em 1875, ganhou uma estação da Estrada de Ferro de Baturité, que movimentou a economia. A lagoa do Mondubim, onde os indígenas pescavam e caçavam, ainda é o maior lazer dos moradores."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/83.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1875",
+          "legenda": "chega a estação da Estrada de Ferro de Baturité"
+        }
+      }
+    ]
+  },
+  "84": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Parque Dois Irmãos",
+        "texto": [
+          "Resultado de um loteamento dos anos 1970, é um bairro residencial cortado por dois corredores: as avenidas Bernardo Manuel e Presidente Costa e Silva."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/84.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "85": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Parque Presidente Vargas",
+        "texto": [
+          "O nome homenageia o ex-presidente Getúlio Vargas. A Escola Presidente Vargas, de 1988, foi demolida e reconstruída em 2022."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/85.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "86": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Parque São José",
+        "texto": [
+          "O bairro homenageia São José, o pai adotivo de Jesus. O Conselho Comunitário e a Associação Beneficente ao Menor Carente são as referências locais."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/86.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "87": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Parque Santa Rosa",
+        "texto": [
+          "O bairro se desenvolveu com a chegada das irmãs da Congregação do Bom Pastor, nos anos 1980, e depois dos jesuítas. O nome veio de um loteamento.",
+          "O riacho Maranguapinho corta todo o bairro, e os antigos moradores lembram das lavadeiras e vacarias às suas margens."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/87.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "88": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Lagoa do atalho",
+        "texto": [
+          "Passaré quer dizer “lagoa do atalho”: era o caminho mais curto entre as vilas de Messejana e Parangaba. O bairro nasceu da sesmaria da Lagoa do Passaré, de 1810; o sítio central foi comprado em 1942 pelo historiador e ex-prefeito Raimundo Girão.",
+          "Nos anos 1960, parte da área virou o zoológico Sargento Prata e o Horto Falconete Fialho, hoje o Parque Zoobotânico."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/88.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1810",
+          "legenda": "a sesmaria da Lagoa do Passaré"
+        }
+      }
+    ]
+  },
+  "89": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O maior conjunto da América Latina",
+        "texto": [
+          "A Prefeitura comprou as terras em 1960 para atender à falta de moradia. O Conjunto José Walter, desenhado por Marrocos Aragão como uma cidade planejada, ficou pronto em 1970 e foi considerado o maior conjunto habitacional da América Latina.",
+          "O nome homenageia o ex-prefeito José Walter Cavalcante. As festas juninas do bairro já reuniram mais de 600 mil pessoas."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/89.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1970",
+          "legenda": "o Conjunto José Walter fica pronto"
+        }
+      }
+    ]
+  },
+  "90": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Grande Siqueira",
+        "texto": [
+          "Na divisa com Maracanaú, o Siqueira dá nome a uma região inteira, o Grande Siqueira. É um dos poucos bairros com aeródromo, sonho do piloto Gerardo Feijó, que morreu antes da inauguração.",
+          "No bairro fica o Parque Urbano Lagoa da Viúva."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/90.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "91": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O campo de aviação",
+        "texto": [
+          "O nome vem da base aérea dos anos 1930: os pedreiros, carpinteiros e pintores da obra foram os primeiros moradores do então Campo de Aviação. Vinte e cinco ruas homenageiam militares mortos em acidentes aéreos ou heróis da Segunda Guerra.",
+          "O Mercado da Aerolândia, coberto com ferro francês, é metade do antigo Mercado de Ferro do Centro; a outra metade é o Mercado dos Pinhões. Pela malha oficial, ele fica do outro lado da divisa, no Alto da Balança."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/91.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "mercadoAerolandia",
+        "titulo": "Mercado da Aerolândia",
+        "texto": [
+          "A estrutura veio de Orleans, na França, e fazia parte do Mercado de Ferro, montado no Centro em 1897. Ele foi desmontado em 1937: metade virou o Mercado dos Pinhões, e esta metade passou pelo Mercado São Sebastião antes de chegar aqui, em 1968, segundo o Diário do Nordeste (a ficha da Prefeitura fala nos anos 1940). Leva o nome do bairro, mas, pela malha oficial, fica logo depois da divisa, no Alto da Balança."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/91.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: o Mercado dos Pinhões e o da Aerolândia já foram um só",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/mercado-dos-pinhoes-completa-85-anos-historia-nasceu-no-centro-e-estrutura-se-dividiu-por-fortaleza-1.3391579"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "lat": -3.770367,
+        "lng": -38.51799,
+        "destaque": {
+          "valor": "1897",
+          "legenda": "o Mercado de Ferro é montado no Centro"
+        }
+      }
+    ]
+  },
+  "92": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O bairro que nasceu do aeroporto",
+        "texto": [
+          "A história do bairro se confunde com a do aeroporto que lhe dá nome. Antes, a área era conhecida como Vila União. A pista original, a do Alto da Balança, foi aberta nos anos 1930 e usada pelo Aeroclube do Ceará; na Segunda Guerra Mundial, serviu de apoio às forças aliadas no Atlântico Sul."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/92.pdf"
+          },
+          {
+            "nome": "Wikipédia: Aeroporto de Fortaleza",
+            "url": "https://en.wikipedia.org/wiki/Fortaleza_Airport"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "aeroporto",
+        "titulo": "Aeroporto Internacional Pinto Martins",
+        "texto": [
+          "Em 1952, o antigo Aeroporto do Cocorote passou a homenagear Euclides Pinto Martins (1892–1924), aviador cearense de Camocim que participou do voo pioneiro de Nova York ao Rio de Janeiro em 1922.",
+          "O terminal de passageiros atual foi inaugurado em fevereiro de 1998, do lado oposto da pista; o antigo virou o Terminal de Aviação Geral. Desde 2018, o aeroporto é administrado pela alemã Fraport, e a pista tem 2,7 km (na miniatura, 56 m)."
+        ],
+        "fonte": [
+          {
+            "nome": "Wikipédia: Aeroporto de Fortaleza",
+            "url": "https://en.wikipedia.org/wiki/Fortaleza_Airport"
+          },
+          {
+            "nome": "O Povo, 2024: Pinto Martins, cores e Sampaio Correia",
+            "url": "https://mais.opovo.com.br/colunistas/mailson-furtado/2024/09/18/pinto-martins-cores-e-sampaio-correa.html"
+          },
+          {
+            "nome": "Diário do Nordeste: 25 anos do terminal do Aeroporto de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/igor-pires/invasao-de-muricocas-e-jumentos-obra-parada-e-modernizacao-25-anos-do-aeroporto-de-fortaleza-1.3333912"
+          }
+        ],
+        "destaque": {
+          "valor": "1952",
+          "legenda": "o aeroporto passa a homenagear Pinto Martins"
+        }
+      }
+    ]
+  },
+  "93": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A balança da BR-116",
+        "texto": [
+          "O bairro nasceu com os trabalhadores da obra do campo de aviação do Alto da Balança, que foram morar perto. O nome, reconhecido em 1961, vem de uma grande balança da BR-116 que pesava as cargas vindas do Interior.",
+          "Parte dos moradores gostaria que o bairro fosse incorporado à Aerolândia."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/93.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1961",
+          "legenda": "o nome do bairro é reconhecido"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "mercadoAerolandia",
+        "titulo": "Mercado da Aerolândia",
+        "texto": [
+          "A estrutura veio de Orleans, na França, e fazia parte do Mercado de Ferro, montado no Centro em 1897. Ele foi desmontado em 1937: metade virou o Mercado dos Pinhões, e esta metade passou pelo Mercado São Sebastião antes de chegar aqui, em 1968, segundo o Diário do Nordeste (a ficha da Prefeitura fala nos anos 1940). Leva o nome do bairro vizinho, mas, pela malha oficial, fica no Alto da Balança."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/91.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: o Mercado dos Pinhões e o da Aerolândia já foram um só",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/mercado-dos-pinhoes-completa-85-anos-historia-nasceu-no-centro-e-estrutura-se-dividiu-por-fortaleza-1.3391579"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1897",
+          "legenda": "o Mercado de Ferro é montado no Centro"
+        }
+      }
+    ]
+  },
+  "94": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Bela Vista",
+        "texto": [
+          "O bairro surgiu em 1937 em volta da Capela de Nossa Senhora de Salete, dos padres holandeses. Cresceu depois dos anos 1950 e sobretudo com o Mercado Público, nos anos 1960.",
+          "As avenidas José Bastos e João Pessoa levam rápido ao Centro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/94.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1937",
+          "legenda": "a capela de Nossa Senhora de Salete"
+        }
+      }
+    ]
+  },
+  "95": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "De Mata Galinha a Castelão",
+        "texto": [
+          "Antes do estádio, o lugar se chamava Boa Vista e, antes disso, Mata Galinha. Muita gente achou o estádio longe demais do Centro, mas as avenidas abertas para chegar até ele fizeram o entorno crescer rápido, e daí nasceu o bairro.",
+          "O nome vem do estádio, que homenageia Plácido Aderaldo Castelo, ex-prefeito de Fortaleza e ex-governador do Ceará. No bairro também ficam o Centro de Formação Olímpica e a sede do Condomínio Espiritual Uirapuru."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/125.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "castelao",
+        "titulo": "Arena Castelão",
+        "texto": [
+          "O Castelão foi inaugurado em 11 de novembro de 1973, com um 0 a 0 entre Ceará e Fortaleza. Para a Copa de 2014, o anel inferior foi demolido e refeito e o estádio ganhou a cobertura branca com o vazio oval que a miniatura mostra; reaberto como Arena Castelão entre dezembro de 2012 e janeiro de 2013, para cerca de 63 mil pessoas.",
+          "Em 9 de julho de 1980, o papa João Paulo II falou no estádio, na abertura do Congresso Eucarístico Nacional: a única visita de um papa ao Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: Castelão 50 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/jogada/castelao-50-anos-palco-de-lembrancas-e-evolucao-do-futebol-cearense-1.3441847"
+          },
+          {
+            "nome": "Futdados: Arena Castelão",
+            "url": "https://futdados.com/arena-castelao-estadio-governador-placido-castelo/"
+          },
+          {
+            "nome": "Vaticano: discurso de João Paulo II no Castelão, 9/7/1980",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/speeches/1980/july/documents/hf_jp-ii_spe_19800709_stadio-fortaleza.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1973",
+          "legenda": "a inauguração, com um 0 a 0 entre Ceará e Fortaleza"
+        }
+      }
+    ]
+  },
+  "96": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A estação do Km 8",
+        "texto": [
+          "O bairro se formou em volta da estação ferroviária do Km 8, onde hoje há uma estação do VLT com o mesmo nome. A homenagem é ao engenheiro Henrique Couto Fernandes, que dirigiu a Rede de Viação Cearense de 1915 a 1922."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/96.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "97": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "De Marupiara a Demócrito Rocha",
+        "texto": [
+          "Chamado de Marupiara, o bairro recebeu em 1967 o nome de Demócrito Rocha, jornalista, poeta, dentista e deputado nascido na Bahia e adotado pelo Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/97.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1967",
+          "legenda": "Marupiara vira Demócrito Rocha"
+        }
+      }
+    ]
+  },
+  "98": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As terras dos Macedo",
+        "texto": [
+          "O nome lembra a família Macedo, dona de grandes terras ali. A BR-116 ajudou o bairro a crescer, e a rua principal homenageia Pedro Dantas, um dos fundadores."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/98.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "99": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Casa de pedra",
+        "texto": [
+          "Até os anos 1940, o lugar se chamava Santa Teresa e fazia parte da Pirocaia, o Grande Montese de hoje. Itaoca quer dizer “casa de pedra” em tupi.",
+          "Daqui saía água potável para toda a cidade, em tonéis de madeira puxados a burro, do antigo beco da Itaoca."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/99.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "100": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Pequena aldeia na floresta",
+        "texto": [
+          "Itaperi é palavra indígena para “pequena aldeia no meio da grande floresta” (ou “água de tapera”).",
+          "As ruas têm nomes de países, como Alemanha, Austrália e Suécia, em volta da praça Parque das Nações."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/100.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "101": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O primeiro jóquei do Nordeste",
+        "texto": [
+          "Nos anos 1930, um alemão comprou um sítio e o chamou de Glück-auf (“feliz regresso”). Ali foi construído, em 1947, o Jockey Club Cearense, o primeiro do Nordeste, com projeto do arquiteto húngaro Emílio Hinko.",
+          "Por volta de 1800, havia ali o cemitério indígena Marupiara; as botijas com armas encontradas na obra do jóquei fizeram muita gente sair caçando tesouro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/101.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1947",
+          "legenda": "a construção do Jockey Club Cearense"
+        }
+      }
+    ]
+  },
+  "103": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Da Pirocaia a Montese",
+        "texto": [
+          "O lugar se chamava Pirocaia e tinha a água potável mais disputada da cidade. O nome atual homenageia a batalha de Montese, na Itália, que os brasileiros venceram na Segunda Guerra. Há duas versões de como chegou aqui. Numa, foi ideia de Raimundo Nonato Ximenes, soldado que treinava para embarcar quando a guerra acabou e ergueu uma casa de taipa na Estrada do Gado em 1946. Na outra, veio de uma campanha dos moradores, liderada por Manoel Marcelo de Oliveira. A lei que oficializou o nome é de 14 de abril de 1951.",
+          "Desde a estrada do gado, o bairro tem vocação para o comércio, hoje nas avenidas Alberto Magno e Gomes de Matos."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/103.pdf"
+          },
+          {
+            "nome": "O Povo, 2026: Bairros de Fortaleza, Montese",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          }
+        ]
+      }
+    ]
+  },
+  "104": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Pan-Americano",
+        "texto": [
+          "A área era de sítios, depois loteados pela família Gentil. O nome veio depois da Segunda Guerra, pela vizinhança com a base militar americana do Pici.",
+          "Parte das ruas tem nomes de estados brasileiros, e a praça da igreja de São Pio X é o ponto de encontro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/104.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "105": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Beleza",
+        "texto": [
+          "Parangaba quer dizer “beleza” em tupi. Foi aldeia indígena, vila, distrito e, em 1921, virou bairro de Fortaleza; no caminho, chamou-se também Arronches e Porangaba.",
+          "Ainda tem jeito de cidade do Interior, e há quem diga que é “irmã” de Messejana."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/105.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1921",
+          "legenda": "Parangaba vira bairro de Fortaleza"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Lagoa de Parangaba",
+        "lat": -3.7692407,
+        "lng": -38.5664461,
+        "titulo": "Lagoa de Parangaba",
+        "texto": [
+          "É a lagoa com mais água de Fortaleza, com cerca de 36 hectares. Os antigos contam que ela secou na “Guerra dos Americanos”, quando os caminhões da base do Pici vinham buscar água em plena estiagem."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/105.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "106": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Peri e Ceci",
+        "texto": [
+          "Há duas versões para o nome. Uma diz que vem do “PC” (Post Command) da base americana da Segunda Guerra. O memorialista Nirez diz que é bem mais antigo: por volta de 1870, o dono de um sítio leu José de Alencar e juntou Peri e Ceci, os protagonistas de “O Guarani”, em “Peci”.",
+          "A presença americana deixou lendas de aviões enterrados e de um tesouro escondido no subsolo."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/106.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Campus do Pici",
+        "lat": -3.7471688,
+        "lng": -38.57703,
+        "titulo": "Campus do Pici",
+        "texto": [
+          "Um dos campi da Universidade Federal do Ceará ocupa boa parte do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/106.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "107": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O serrote e a lagoa",
+        "texto": [
+          "O povoamento começou por volta de 1920, em volta da Lagoa da Rosinha. O nome vem de um serrote, uma pequena elevação, que, como a lagoa, foi alterado pela construção do aeroporto.",
+          "Nos anos 1980, a passeata das latas vazias e da lamparina, contra a falta de água e de luz, repercutiu em toda a cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/107.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "108": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Vila Peri",
+        "texto": [
+          "A Avenida General Osório de Paiva, que liga vários bairros a Maracanaú, concentra o comércio e os serviços do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/108.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "109": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do Barro Preto à Vila União",
+        "texto": [
+          "O lugar se chamava Barro Preto. A dona das terras, Maria Conceição Jacinto, era de União (hoje Jaguaruana) e batizou o loteamento com o nome da sua cidade.",
+          "O antigo terminal do aeroporto ficava aqui, e as famílias iam à Praça do Vaqueiro ver os aviões. A sede da Prefeitura de Fortaleza já funcionou no bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/109.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "110": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Serviluz",
+        "texto": [
+          "Cercado pelo mar, o Cais do Porto também é chamado de Serviluz, por causa da antiga Companhia de Serviço de Força e Luz instalada ali.",
+          "Do bairro saíram campeões de surfe, como Tita Tavares e Fábio Silva."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/110.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "farolMucuripe",
+        "titulo": "Farol do Mucuripe",
+        "texto": [
+          "Construído entre 1840 e 1846, guiou os barcos até 1957 e depois abrigou o Museu do Jangadeiro. Está no brasão do Ceará e é tido como a segunda construção mais antiga da cidade.",
+          "Sem manutenção, perdeu a cúpula e foi interditado em 2019. Voltou a abrir em outubro de 2025, restaurado, e a comunidade reivindica participar da gestão."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/110.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: a reabertura do Farol do Mucuripe",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/farol-do-mucuripe-um-dos-simbolos-do-ceara-sera-reaberto-neste-domingo-5-veja-imagens-1.3696861"
+          },
+          {
+            "nome": "O Povo, 2025: Farol do Mucuripe",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/10/10/farol-do-mucuripe-a-luz-que-faz-brilhar-os-olhos-do-ceara.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ],
+        "destaque": {
+          "valor": "1846",
+          "legenda": "o farol fica pronto"
+        }
+      }
+    ]
+  },
+  "111": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O futuro era o ano 2000",
+        "texto": [
+          "Construído em 1970 como bairro-dormitório para quem trabalhava no Centro e na Aldeota, ganhou o nome do ano que então simbolizava a modernidade.",
+          "Foi erguido sob protesto de ecologistas, só com casas baixas, mas a vegetação das dunas foi toda removida. As 46 quadras têm alamedas com nomes de flores."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/111.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1970",
+          "legenda": "a construção do bairro"
+        }
+      }
+    ]
+  },
+  "112": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Das Dunas a Manuel Dias Branco",
+        "texto": [
+          "O bairro era conhecido como Dunas. O nome homenageia o fundador da Padaria Imperial, que virou a M. Dias Branco, uma das maiores empresas de alimentos do país.",
+          "Tem casarões, condomínios e uma das vistas mais bonitas da cidade, sobre as dunas e a Praia do Futuro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/112.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "113": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Uma praia sem nome",
+        "texto": [
+          "O nome vem de uma reportagem do jornal Correio do Ceará, em 1949, que chamou a região de “Praia do Futuro” justamente porque ela ainda não tinha nome: era um lugar quase sem frequentadores. A urbanização só começou nos anos 1960.",
+          "A principal praça, hoje Praça da Paz Dom Hélder Câmara, já se chamou Praça 31 de Março, a véspera do golpe de 1964."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/113.pdf"
+          },
+          {
+            "nome": "O Povo, 2023: a Praia do Futuro",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2023/12/26/a-praia-do-futuro-que-absorve-a-cidade-e-que-se-espalha-por-ela.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1949",
+          "legenda": "a reportagem que inventou o nome"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "praiaFuturo",
+        "titulo": "As barracas da Praia do Futuro",
+        "texto": [
+          "Hoje é a praia mais frequentada da cidade, por moradores e turistas, com barracas que viraram complexos de lazer. Uma lei federal de 2025 reconheceu essas barracas como Patrimônio Cultural Brasileiro, e uma lei municipal de 2026, como patrimônio histórico-cultural de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/113.pdf"
+          },
+          {
+            "nome": "Movimento Econômico, 2025: barracas da Praia do Futuro são Patrimônio Cultural do Brasil",
+            "url": "https://movimentoeconomico.com.br/turismo-3/2025/01/09/barracas-da-praia-do-futuro-em-fortaleza-sao-patrimonio-cultural-do-brasil/"
+          },
+          {
+            "nome": "O Povo, 2026: barracas da Praia do Futuro viram patrimônio de Fortaleza",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/07/31/praia-do-futuro-e-reconhecida-como-patrimonio-historico-cultural.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "as barracas viram Patrimônio Cultural Brasileiro"
+        }
+      }
+    ]
+  },
+  "114": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "A continuação da Praia do Futuro",
+        "texto": [
+          "A Praia do Futuro II continua a I rumo ao sul, com um jeito mais despojado e uma faixa de areia mais larga. O vento constante é um patrimônio para quem pratica esportes náuticos.",
+          "Um dos trechos mais bonitos fica no fim da praia, junto ao rio Coaçu e ao antigo Clube Caça e Pesca."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/114.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "marco",
+        "marco": "praiaFuturo",
+        "titulo": "As barracas da Praia do Futuro",
+        "texto": [
+          "O nome “Praia do Futuro” saiu de uma reportagem de 1949 sobre uma praia que ainda não tinha nome. As barracas, que hoje parecem pequenos clubes, são patrimônio cultural do Brasil (2025) e de Fortaleza (2026)."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/113.pdf"
+          },
+          {
+            "nome": "Movimento Econômico, 2025: barracas da Praia do Futuro são Patrimônio Cultural do Brasil",
+            "url": "https://movimentoeconomico.com.br/turismo-3/2025/01/09/barracas-da-praia-do-futuro-em-fortaleza-sao-patrimonio-cultural-do-brasil/"
+          },
+          {
+            "nome": "O Povo, 2026: barracas da Praia do Futuro viram patrimônio de Fortaleza",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/07/31/praia-do-futuro-e-reconhecida-como-patrimonio-historico-cultural.html"
+          }
+        ],
+        "lat": -3.7622,
+        "lng": -38.4449,
+        "destaque": {
+          "valor": "1949",
+          "legenda": "a reportagem que deu nome à praia"
+        }
+      }
+    ]
+  },
+  "115": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Do Pantanal a Ayrton Senna",
+        "texto": [
+          "Em julho de 1990, cerca de quatro mil famílias, lideradas por Liege Costa, ocuparam um terreno ao lado do Conjunto José Walter. A ocupação foi chamada de Pantanal, como a novela da época.",
+          "O nome Planalto Ayrton Senna, em homenagem ao piloto, foi escolhido em votação pelos moradores. A ficha da Prefeitura data a votação de 2021, mas o bairro já aparece com esse nome no Censo de 2010. A feira da Rua Quixadá é o orgulho do lugar."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/116.pdf"
+          },
+          {
+            "nome": "IBGE, Censo 2010: agregados por setor censitário",
+            "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2010/Resultados_do_Universo/Agregados_por_Setores_Censitarios/"
+          }
+        ],
+        "destaque": {
+          "valor": "1990",
+          "legenda": "começa a ocupação"
+        }
+      }
+    ]
+  },
+  "116": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "As dunas de Lourdes",
+        "texto": [
+          "Criado em 2005, com a divisão da Praia do Futuro, é chamado pelos moradores de Dunas, pela vista do alto. O nome vem da paróquia de Nossa Senhora de Lourdes.",
+          "Até os anos 2000 era quase vazio; a ocupação começou com o marco zero do bairro, a Cruz do Cruzeiro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/115.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2005",
+          "legenda": "a criação do bairro"
+        }
+      }
+    ]
+  },
+  "117": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O bairro que tem banco e moeda",
+        "texto": [
+          "Famílias removidas de outras partes da cidade começaram a construir barracos em mutirão; nos anos 1970, conquistaram os primeiros lotes. As folhas das palmeiras serviam de telhado, e daí veio o nome.",
+          "O bairro criou o próprio banco comunitário e a própria moeda, o Banco Palmas e as palmas."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/118.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "118": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O mosteiro no alto",
+        "texto": [
+          "O bairro leva o nome do Mosteiro de São Bento, que chegou a Fortaleza em 1993, vindo de Olinda."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/119.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1993",
+          "legenda": "o mosteiro chega de Olinda"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "mosteiroSaoBento",
+        "titulo": "Mosteiro de São Bento",
+        "texto": [
+          "No alto do terreno, os monges beneditinos celebram a única missa com canto gregoriano e orações em latim da capital. No Ano-Novo, os moradores sobem até lá para ver os fogos da cidade inteira."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/119.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "119": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Olavo Oliveira",
+        "texto": [
+          "Antes chamado Parque de Boatan, o bairro homenageia Olavo Oliveira, advogado, jornalista, escritor e político nascido em Granja, em 1893.",
+          "É residencial, com muitas vilas; a mais conhecida, a Vila Marcolino, tem uma imagem sacra à frente onde se rezam missas aos domingos."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/122.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "120": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Parque Santa Maria",
+        "texto": [
+          "O nome homenageia a Virgem Maria. O bairro fica no sul da cidade, entre Barroso, Cajazeiras, Conjunto Palmeiras, Jangurussu, Ancuri e Pedras."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/123.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "121": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O novo Mondubim",
+        "texto": [
+          "Criado em 2010, com parte do Manoel Sátiro. Como o vizinho, o nome vem de “mudubim”, amendoim: “amendoim de montão”."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/121.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2010",
+          "legenda": "a criação do bairro"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "rotulo": "Lagoa do Mondubim",
+        "lat": -3.8042242,
+        "lng": -38.5794212,
+        "titulo": "Lagoa do Mondubim",
+        "texto": [
+          "A lagoa que é o principal lazer dos moradores da região, onde os indígenas pescavam e caçavam, fica, pela malha oficial, no Novo Mondubim."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/83.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "122": {
+    "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Aracapé",
+        "texto": [
+          "Até o Censo de 2010, o Aracapé era parte do Mondubim; ganhou o próprio bairro na nova divisão da cidade. A estação de metrô Aracapé, apesar do nome, fica no Parque Santa Rosa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/124.pdf"
+          }
+        ]
+      }
+    ]
+  }
+}
