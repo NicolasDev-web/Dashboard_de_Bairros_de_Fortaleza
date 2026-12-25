@@ -28,7 +28,7 @@ Um dashboard que compara os 121 bairros de Fortaleza por renda, saneamento e seg
 | Mapa dos bairros (`/`) | índice, evolução 2010–2022, preço do m², rotas do Strava, ônibus |
 | Página do bairro (`/bairro/messejana`) | os números, o que mudou, a história com fontes e os bairros parecidos; uma para cada um dos 121 |
 | Comparar (`/comparar`) | dois bairros lado a lado |
-| Onde morar (`/onde-morar`) | questionário de 9 perguntas e os bairros mais compatíveis |
+| Onde morar (`/onde-morar`) | quiz de 10 perguntas e os bairros mais compatíveis |
 | Trânsito (`/transito`) | volume, lentidão e sinistros nas avenidas |
 | Segurança (`/seguranca`) | violência por AIS, horário e perfil das vítimas |
 | Tour 3D | cada bairro em 3D, com marcos e história |
@@ -67,7 +67,7 @@ O mapa é pintado em seis faixas com o mesmo número de bairros, e a legenda mos
 
 ### Onde morar
 
-`/onde-morar` é uma página à parte com um questionário de 9 perguntas (renda, entrada e quartos, e o peso de segurança, saúde, lazer, infraestrutura, mobilidade, escolas, comércio e ritmo do bairro). A cidade em pixels acende conforme as respostas e, no fim, o mapa e a lista mostram os bairros mais compatíveis dentro do orçamento. O resultado fica no endereço da página, então dá para compartilhar o link.
+`/onde-morar` é um quiz de 10 perguntas (orçamento, trajeto, o peso de segurança, saúde, lazer, infraestrutura, mobilidade, escolas e comércio, e o ritmo do bairro). A cidade em pixels é o placar: quem não cabe no orçamento some, e os 10 da frente ficam cheios e mudam a cada resposta. No fim, o vencedor aparece no mesmo palco, com os motivos e o ponto fraco, e embaixo vêm o mapa e a lista. A primeira pergunta também se responde na página inicial, que leva ao quiz com `#r=renda&e=entrada&q=quartos`. O resultado fica no endereço da página, então dá para compartilhar o link.
 
 ### O trânsito de Fortaleza
 

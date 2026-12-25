@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /* Testa o site construído (npm run build antes). Firefox e WebKit rodam os mesmos fluxos do Chromium. */
-const PORTA = 3210;
+const PORTA = Number(process.env.PORTA ?? 3210);
 export default defineConfig({
   testDir: "testes",
   timeout: 45_000,
