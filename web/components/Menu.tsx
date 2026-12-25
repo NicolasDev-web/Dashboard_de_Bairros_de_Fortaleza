@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Ir } from "./Ir";
-import { semAcento } from "@/lib/formato";
+import { achar } from "@/lib/busca";
 import "@/estilos/menu-quiz.css";
 
 type Nome = [id: number, nome: string, slug: string, regional: number];
@@ -48,9 +48,7 @@ export function Menu({ atual, secoes = [], clara = false, sobre }: { atual?: str
     return () => io.disconnect();
   }, [sobre]);
 
-  const t = semAcento(termo.trim());
-  // quem começa com o termo vem antes de quem só o contém
-  const achados = lista.filter(([, n]) => semAcento(n).includes(t)).sort((a, b) => Number(semAcento(b[1]).startsWith(t)) - Number(semAcento(a[1]).startsWith(t)));
+  const t = termo.trim(), achados = achar(lista, t, ([, n]) => n);
   const mostrarBairros = modo === "busca" || t !== "";
   /** setas andam pelos resultados; Enter no campo abre o primeiro */
   function teclas(e: KeyboardEvent<HTMLDialogElement>) {
