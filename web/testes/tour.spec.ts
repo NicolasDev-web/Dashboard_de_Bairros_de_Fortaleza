@@ -95,6 +95,7 @@ test("se o three.js não baixa, a história continua e dá para tentar de novo",
   await page.goto("/#b3d=10");
   const aviso = page.locator(".b3d-aviso");
   await expect(aviso).toContainText("A história continua aqui", { timeout: 20_000 });
+  await page.getByRole("button", { name: "Começar" }).click();
   await expect(page.locator(".b3d-corpo p").first()).toBeVisible();
   cortar = false;
   await aviso.getByRole("button", { name: "Tentar de novo" }).click();
@@ -106,6 +107,8 @@ test("sem WebGL, a história continua", async ({ page, browserName }) => {
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, { apply: (f, eu, a) => (/webgl/.test(a[0]) ? null : Reflect.apply(f, eu, a)) }); });
   await page.goto("/#b3d=10");
   await expect(page.locator(".b3d-aviso")).toContainText("A história continua aqui");
+  await expect(page.locator(".b3d-capa-nome")).toBeVisible(); // a capa não some sozinha
+  await page.getByRole("button", { name: "Começar" }).click();
   await expect(page.locator(".b3d-corpo p").first()).toBeVisible();
 });
 

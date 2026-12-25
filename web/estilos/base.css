@@ -893,7 +893,9 @@ html.b3d-aberto { overflow: hidden; }
   .b3d-corpo p { font-size: var(--fs-14); }
   .b3d-dica { display: none; }
   .b3d-pe { top: 12px; right: auto; left: 12px; bottom: auto; max-width: calc(100% - 76px); text-align: left; }
-  .b3d-so-texto .b3d-painel { top: 64px; max-height: none; }
+  .b3d-so-texto .b3d-painel { top: 108px; max-height: none; }
+  .b3d-so-texto .b3d-aviso { top: 12px; bottom: auto; left: 18px; right: 72px; text-align: left; }
+  .b3d-so-texto .b3d-tentar { display: block; margin: var(--e-8) 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .b3d-conteudo.entrando .b3d-titulo, .b3d-conteudo.entrando .b3d-corpo, .b3d-conteudo.entrando .b3d-destaque rect { animation: none !important; }

@@ -439,8 +439,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     const falhou = (texto: string, tentar?: () => void) => {
       voo.sumir();
       dlg.classList.remove("b3d-voando");
-      dlg.classList.add("b3d-so-texto");
-      mostrarCapa(false);
+      dlg.classList.add("b3d-so-texto"); // a capa, se estiver aberta, fica: "Começar" leva ao texto
       avisar(texto, { tentar });
     };
     try { await baixarTudo(id); } catch (erro) {
