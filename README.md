@@ -40,6 +40,22 @@ python -m http.server 8000   # depois abra http://localhost:8000
 
 Os dados já vêm prontos em `dashboard/*.js`. Para refazê-los a partir das fontes, veja o [pipeline](#pipeline-de-dados).
 
+### A versão nova (`web/`)
+
+O site está sendo migrado para Next.js e TypeScript, em `web/`, com as mesmas páginas e os mesmos dados. Até a troca, o que está no ar continua sendo o `dashboard/`.
+
+```sh
+cd web
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # páginas estáticas de produção
+npm run tipos      # confere os tipos
+npm run dados      # confere que web/ e dashboard/ têm os mesmos dados, campo a campo
+npx playwright install && npm run teste   # fluxos no Chromium, celular, Firefox e WebKit (depois do build)
+```
+
+Os scripts do pipeline gravam nos dois lugares por meio de `scripts/saida_js.py`: o `.js` em `dashboard/` e o JSON em `web/data/` (vai junto com a página) ou `web/public/dados/` (baixado quando alguém pede). As histórias ainda são editadas em `dashboard/historias.js`; depois de mexer nelas, rode `node web/scripts/historias.cjs`.
+
 ## Páginas
 
 ### O mapa dos bairros
