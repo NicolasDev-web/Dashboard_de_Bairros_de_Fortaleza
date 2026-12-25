@@ -9,6 +9,7 @@ import { mesAno, plural, tempo } from "../formato";
 import { criarMapa, painelDoMapa } from "../mapa/base";
 import { chaoDaCidade } from "../mapa/cidade";
 import * as Linhas from "../mapa/linhas";
+import { curvaCss, ms } from "../movimento";
 
 type Ponto = [number, number];
 interface Trecho { tipo: "pe" | Linhas.TipoLinha; pts: Ponto[]; parada?: Ponto; fantasma?: boolean }
@@ -150,7 +151,7 @@ export function criarTrajeto(ciclo: Ciclo) {
     });
     L.marker(pO, { icon: pino("A", "tj-pin-a"), keyboard: false, zIndexOffset: 1000 }).addTo(camadaRota);
     L.marker(pD, { icon: pino("B", "tj-pin-b"), keyboard: false, zIndexOffset: 1000 }).addTo(camadaRota);
-    mapa.flyToBounds(L.latLngBounds(trechos.flatMap((s) => s.pts)), { padding: [48, 48], maxZoom: 15, duration: REDUZIR ? 0 : 0.7 });
+    mapa.flyToBounds(L.latLngBounds(trechos.flatMap((s) => s.pts)), { padding: [48, 48], maxZoom: 15, duration: REDUZIR ? 0 : ms("cena") / 1000 });
     if (!REDUZIR) animar();
   }
 
@@ -162,7 +163,7 @@ export function criarTrajeto(ciclo: Ciclo) {
         const n = p.getTotalLength(), dur = Math.min(900, 250 + n * 1.2), traco = p.getAttribute("stroke-dasharray") ?? "";
         p.style.strokeDasharray = p.style.strokeDashoffset = String(n);
         p.getBoundingClientRect();
-        p.style.transition = `stroke-dashoffset ${dur}ms cubic-bezier(.4,.1,.2,1) ${atraso}ms`;
+        p.style.transition = `stroke-dashoffset ${dur}ms ${curvaCss("mover")} ${atraso}ms`;
         p.style.strokeDashoffset = "0";
         p.addEventListener("transitionend", () => { p.style.strokeDasharray = traco; p.style.strokeDashoffset = ""; p.style.transition = ""; }, { once: true });
         atraso += dur * 0.85;

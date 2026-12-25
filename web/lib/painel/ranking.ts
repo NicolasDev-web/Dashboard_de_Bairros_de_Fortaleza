@@ -1,7 +1,8 @@
 import { BAIRROS } from "../dados/bairros";
 import type { Bairro } from "../dados/tipos";
-import { el, porId } from "../dom";
+import { el, movimentoReduzido, porId } from "../dom";
 import { semAcento } from "../formato";
+import { curvaCss, ms } from "../movimento";
 
 /** `barra`: de 0 a 1, no lugar da nota (na violência, barra maior é mais morte) */
 interface Leitura { nota(p: Bairro): number; texto(p: Bairro): string; divergente: boolean; barra?(p: Bairro): number }
@@ -19,6 +20,7 @@ export function criarRanking(aoEscolher: (id: number) => void) {
     bt.addEventListener("click", () => aoEscolher(p.id));
     return [p.id, { li: el("li", {}, bt), bt, pos, barra, valor, busca: semAcento(p.nome) }];
   }));
+  const REDUZIR = movimentoReduzido(), indo = new Map<Element, Animation>();
   let leitura: Leitura | null = null, decrescente = true, termo = "";
 
   function desenhar() {
@@ -36,10 +38,33 @@ export function criarRanking(aoEscolher: (id: number) => void) {
     const visiveis = (decrescente ? ord : ord.reverse()).map((p) => linhas.get(p.id)!).filter((l) => l.busca.includes(termo)).map((l) => l.li);
     if (!visiveis.length) visiveis.push(vazio);
     if (visiveis.length === ol.children.length && visiveis.every((li, i) => ol.children[i] === li)) return;
-    const foco = document.activeElement, rolagem = ol.scrollTop;
+    const foco = document.activeElement, rolagem = ol.scrollTop, antes = lugares();
     ol.replaceChildren(...visiveis);
     ol.scrollTop = rolagem;
+    deslizar(antes);
     if (foco instanceof HTMLElement && ol.contains(foco)) foco.focus({ preventScroll: true });
+  }
+
+  /** onde cada linha está na tela agora, mesmo no meio de um deslize; vazio se não há o que animar */
+  function lugares(): Map<Element, number> {
+    if (REDUZIR || !ol.clientHeight || !ol.contains(ol.firstElementChild)) return new Map();
+    return new Map([...ol.children].map((li) => [li, li.getBoundingClientRect().top]));
+  }
+  /** cada linha sai de onde estava e desliza até o lugar novo; as que passariam longe entram pela borda da lista */
+  function deslizar(antes: Map<Element, number>) {
+    for (const a of indo.values()) a.cancel();
+    indo.clear();
+    if (!antes.size) return;
+    const { top, bottom } = ol.getBoundingClientRect(), alt = bottom - top;
+    const novos = [...ol.children].map((li) => [li, li.getBoundingClientRect()] as const);
+    for (const [li, r] of novos) {
+      if (r.bottom < top || r.top > bottom) continue; // fora da vista
+      const de = antes.get(li), dy = de == null ? 0 : Math.max(-alt, Math.min(alt, de - r.top));
+      if (de != null && Math.abs(dy) < 1) continue;
+      const a = li.animate(de == null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: ms("lenta"), easing: curvaCss("mover") });
+      indo.set(li, a);
+      a.onfinish = () => indo.delete(li);
+    }
   }
 
   const ordem = porId("ranking-ordem");

@@ -7,6 +7,7 @@ import { css, el, movimentoReduzido, porId, rampa, segmentado, type Filho } from
 import { milhares, nf0, nf1, plural, reais } from "../formato";
 import { criarMapa, DICA } from "../mapa/base";
 import { chaoDaCidade } from "../mapa/cidade";
+import { ms } from "../movimento";
 
 const REGS = DADOS.regionais.features.map((f) => f.properties).sort((a, b) => a.regional - b.regional);
 const DA_REG = new Map(REGS.map((r) => [r.regional, BAIRROS.filter((b) => b.regional === r.regional)]));
@@ -173,7 +174,7 @@ export function criarPrecos(ciclo: Ciclo, aoEscolherBairro: (id: number) => void
     botoes.forEach((b, k) => b.setAttribute("aria-current", String(k === r)));
     detalhe();
     const forma = formas.get(r);
-    if (centralizar && forma) mapa.flyToBounds(forma.getBounds(), { padding: [40, 40], maxZoom: 13, duration: REDUZIR ? 0 : 0.8 });
+    if (centralizar && forma) mapa.flyToBounds(forma.getBounds(), { padding: [40, 40], maxZoom: 13, duration: REDUZIR ? 0 : ms("cena") / 1000 });
   }
   function atualizar() {
     const v = REGS.flatMap((r) => { const x = dado(r.regional); return x ? [val(x)] : []; });

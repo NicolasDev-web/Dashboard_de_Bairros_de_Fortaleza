@@ -3,6 +3,7 @@ import { BAIRROS } from "../dados/bairros";
 import type { Bairro } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId, segmentado, svg } from "../dom";
 import { nf0, nf1, reais, sinal } from "../formato";
+import { curvaCss, ms, quadros } from "../movimento";
 
 type Medida = "var_indice_socio" | "var_renda_real_pct" | "var_saneamento_pp";
 const MEDIDAS: Record<Medida, { fmt(v: number): string; eixo(v: number): string; antesDepois(p: Bairro): string }> = {
@@ -17,9 +18,13 @@ export function criarEvolucao(ciclo: Ciclo, aoEscolher: (id: number) => void) {
   const PERDA = css("--perda"), GANHO = css("--cobalto");
   const tela = porId<SVGSVGElement>("linhas"), dica = porId("linhas-dica"), caixa = tela.parentElement!;
   let medida: Medida = "var_indice_socio", visto = false;
+  const lugar = new Map<number, [x: number, y: number, alt: number]>(); // onde a barra de cada bairro está agora
+  let parar = () => {};
   let barras: SVGRectElement[] = [], ordem: Bairro[] = [], geo = { E: 0, larg: 1, W: 1, H: 1, y0: 0 };
 
-  function desenhar() {
+  /** `deslizar`: cada barra vai do lugar que tinha na medida anterior ao novo, para dar para seguir um bairro */
+  function desenhar(deslizar = false) {
+    parar();
     const m = medida, cfg = MEDIDAS[m];
     // desenhado na largura real do contêiner, para o texto não encolher no celular
     const W = Math.max(320, Math.round(caixa.clientWidth || 1200)), estreito = W < 640;
@@ -37,12 +42,14 @@ export function criarEvolucao(ciclo: Ciclo, aoEscolher: (id: number) => void) {
       if (v !== 0) eixo.push(svg("line", { class: "grade", x1: E, x2: W - Dd, y1: y(v), y2: y(v) }));
       eixo.push(svg("text", { x: E - 8, y: y(v) + 4, "text-anchor": "end", texto: v === 0 ? "0" : cfg.eixo(v) }));
     }
+    const de = new Map(lugar), destino = new Map<number, [number, number, number]>();
     barras = ordem.map((p, i) => {
       const v = p[m], a = y(Math.max(v, 0)), b = y(Math.min(v, 0));
+      destino.set(p.id, [xb(i) - bw / 2, a, Math.max(1, b - a)]);
       return svg("rect", {
         class: "barra-evo", x: xb(i) - bw / 2, y: a, width: bw, height: Math.max(1, b - a), rx: 1, fill: v < 0 ? PERDA : GANHO,
         style: `transform-box:fill-box;transform-origin:center ${v < 0 ? "top" : "bottom"};` +
-          (REDUZIR ? "" : `transform:scaleY(${visto ? 1 : 0});transition:transform 700ms cubic-bezier(.2,.7,.1,1) ${i * 5}ms`),
+          (REDUZIR ? "" : `transform:scaleY(${visto ? 1 : 0});transition:transform ${ms("lenta")}ms ${curvaCss("entrar")} ${i * 4}ms`),
       });
     });
     // rótulos diretos só nos extremos
@@ -59,6 +66,16 @@ export function criarEvolucao(ciclo: Ciclo, aoEscolher: (id: number) => void) {
       svg("line", { class: "zero", x1: E, x2: W - Dd, y1: y(0), y2: y(0) }),
       rotular(ordem.length - 1, true), rotular(0, vals[0] >= 0),
     );
+    const pousar = (k: number) => ordem.forEach((p, i) => {
+      const b = destino.get(p.id)!, a = de.get(p.id) ?? b, c = b.map((v, j) => a[j] + (v - a[j]) * k) as [number, number, number];
+      lugar.set(p.id, c);
+      barras[i].setAttribute("x", String(c[0])); barras[i].setAttribute("y", String(c[1])); barras[i].setAttribute("height", String(c[2]));
+    });
+    if (deslizar && visto && !REDUZIR) {
+      pousar(0);
+      parar = quadros(ms("cena"), "mover", pousar);
+      for (const r of tela.querySelectorAll(".rotulo-barra")) r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("lenta"), delay: ms("lenta"), fill: "backwards" });
+    } else pousar(1);
     const lista = (classe: string, titulo: string, ps: Bairro[]) => el("div", { class: classe }, [
       el("h3", { texto: titulo }), el("ol", {}, ps.map((p) => el("li", {}, [el("span", { texto: p.nome }), el("span", { texto: cfg.fmt(p[m]) })]))),
     ]);
@@ -88,8 +105,8 @@ export function criarEvolucao(ciclo: Ciclo, aoEscolher: (id: number) => void) {
     const i = barras.findIndex((r) => r.classList.contains("ativa"));
     if (i >= 0) aoEscolher(ordem[i].id);
   });
-  segmentado("ctl-evo", (v) => { medida = v as Medida; desenhar(); crescer(); });
+  segmentado("ctl-evo", (v) => { medida = v as Medida; desenhar(true); });
   aoAparecer(ciclo, tela, () => { visto = true; crescer(); }, { threshold: 0.3 });
   desenhar();
-  return { redesenhar: desenhar };
+  return { redesenhar: () => desenhar() };
 }

@@ -4,6 +4,7 @@ import type { Atividade } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId, segmentado } from "../dom";
 import { nf1 } from "../formato";
 import { DICA, painelDoMapa } from "../mapa/base";
+import { curvaCss, ms } from "../movimento";
 
 const NOME: Record<Atividade, string> = { run: "corrida", ride: "pedal" };
 type Rota = (typeof STRAVA)["run"]["top"]["features"][number];
@@ -48,7 +49,7 @@ export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(
     const l = linhas.find((x) => x.pos === pos);
     if (centralizar && l) {
       mostrarMapa();
-      mapa.flyToBounds(l.traco.getBounds(), { padding: [50, 50], maxZoom: 15, duration: REDUZIR ? 0 : 0.8 });
+      mapa.flyToBounds(l.traco.getBounds(), { padding: [50, 50], maxZoom: 15, duration: REDUZIR ? 0 : ms("cena") / 1000 });
     }
   }
 
@@ -98,7 +99,7 @@ export function criarRotas(mapa: L.Map, { mostrarMapa, aoMudar }: { mostrarMapa(
         const n = String(p.getTotalLength());
         p.style.strokeDasharray = n; p.style.strokeDashoffset = n;
         p.getBoundingClientRect();
-        p.style.transition = `stroke-dashoffset 1100ms cubic-bezier(.2,.7,.1,1) ${i * 70}ms`;
+        p.style.transition = `stroke-dashoffset ${ms("cena")}ms ${curvaCss("entrar")} ${i * 70}ms`;
         p.style.strokeDashoffset = "0";
         p.addEventListener("transitionend", () => { p.style.strokeDasharray = ""; p.style.strokeDashoffset = ""; p.style.transition = ""; }, { once: true });
       });

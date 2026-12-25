@@ -2,15 +2,15 @@ import type { Ciclo } from "./ciclo";
 import type { FormaBairro } from "./dados/tipos";
 import { movimentoReduzido } from "./dom";
 import { malhaPlana } from "./geo";
+import { curva, ms } from "./movimento";
 
 /* A cidade desenhada em pixels: uma grade sobre o mapa, em que cada célula pertence a um bairro e o tamanho e o brilho
    seguem um valor de 0 a 1. O valor pode mudar a qualquer momento (alvo), e os pixels migram até ele numa onda. */
 interface Celula { x: number; y: number; id: number; t: number; de: number; alvo: number; inicio: number; ruido: number }
 export interface Onda { origem?: [number, number]; espalhar?: number }
-const DUR = 620;
 
 export function cidadePixels(ciclo: Ciclo, tela: HTMLCanvasElement, formas: FormaBairro[], lado: (largura: number) => number) {
-  const REDUZIR = movimentoReduzido();
+  const REDUZIR = movimentoReduzido(), DUR = ms("lenta"), entrar = curva("entrar");
   const ctx = tela.getContext("2d")!;
   const { BB, bairroEm } = malhaPlana(formas);
   let celulas: Celula[] = [], grade: { lado: number; cols: number; lins: number; ids: Int16Array } | null = null;
@@ -59,7 +59,7 @@ export function cidadePixels(ciclo: Ciclo, tela: HTMLCanvasElement, formas: Form
     const l = grade.lado, varre = REDUZIR ? -1e9 : ((agora / 7000) % 1) * (largura + 240) - 120;
     for (const c of celulas) {
       const k = REDUZIR ? 1 : Math.min(1, Math.max(0, (agora - c.inicio) / DUR));
-      c.t = c.de + (c.alvo - c.de) * (1 - Math.pow(1 - k, 3));
+      c.t = c.de + (c.alvo - c.de) * entrar(k);
       const emFoco = foco === c.id, brilho = Math.exp(-(((c.x - varre) / 46) ** 2));
       const tam = emFoco ? l - 1 : l * (0.16 + 0.7 * c.t + 0.16 * brilho);
       if (tam < 0.6) continue;
