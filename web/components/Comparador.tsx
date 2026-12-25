@@ -23,11 +23,17 @@ export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: str
   const a = achar(sa), b = sb === sa ? undefined : achar(sb);
   const [base, setBase] = useState<Base | null>(null), [falhou, setFalhou] = useState(false), [tentativa, setTentativa] = useState(0);
   const [armado, setArmado] = useState<Lado | null>(null), [foco, setFoco] = useState<string | null>(null), [escolhido, setEscolhido] = useState<string | null>(null), [vista, setVista] = useState<Vista>("par");
+  /** quem trocou pelos botões do fim da página volta para ver a resposta; pelo mapa, continua onde está lendo */
+  const subir = useRef(false);
   const raiz = useRef<HTMLDivElement>(null), campos = { a: useRef<HTMLInputElement>(null), b: useRef<HTMLInputElement>(null) };
 
   useEffect(() => { setFalhou(false); baixarBase().then(setBase, () => setFalhou(true)); }, [tentativa]);
   // par novo, por qualquer caminho (toque, busca, voltar do navegador): o mapa se ajeita de novo
-  useEffect(() => { setVista("par"); setArmado(null); setFoco(null); }, [a, b]);
+  useEffect(() => {
+    setVista("par"); setArmado(null); setFoco(null);
+    // só depois de a página mudar: no Safari, a rolagem suave para no meio se o conteúdo troca durante ela
+    if (subir.current) { subir.current = false; raiz.current?.scrollIntoView({ block: "start" }); }
+  }, [a, b]);
 
   const da = a && base?.bairros.find((r) => r.slug === a[0]), db = b && base?.bairros.find((r) => r.slug === b[0]);
   const frases = useMemo(() => (da && db && base ? diferencas(da, db, base.bairros) : []), [da, db, base]);
@@ -44,8 +50,6 @@ export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: str
     if (nb) q.set("b", nb);
     window.history.pushState(null, "", `/comparar${q.size ? `?${q}` : ""}`);
   }
-  /** quem trocou pelos botões do fim da página volta para ver a resposta; pelo mapa, continua onde está lendo */
-  const subir = () => raiz.current?.scrollIntoView({ block: "start" });
   function escolher(lado: Lado, slug: string, peloTeclado = false) {
     const [sa, sb] = agora();
     setArmado(null);
@@ -92,8 +96,8 @@ export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: str
             <Tabela a={da} b={db} base={base} />
             <section className="cmp-trocas" aria-labelledby="t-trocas">
               <h2 id="t-trocas">Trocar só um lado</h2>
-              <Sugestoes de={da} fora={b[0]} lado="a" nome={nome} titulo={`No lugar de ${a[1]}`} aoLevar={(s) => { escolher("a", s); subir(); }} />
-              <Sugestoes de={db} fora={a[0]} lado="b" nome={nome} titulo={`No lugar de ${b[1]}`} aoLevar={(s) => { escolher("b", s); subir(); }} />
+              <Sugestoes de={da} fora={b[0]} lado="a" nome={nome} titulo={`No lugar de ${a[1]}`} aoLevar={(s) => { subir.current = true; escolher("a", s); }} />
+              <Sugestoes de={db} fora={a[0]} lado="b" nome={nome} titulo={`No lugar de ${b[1]}`} aoLevar={(s) => { subir.current = true; escolher("b", s); }} />
             </section>
             <div className="cmp-acoes"><Compartilhar titulo={`${a[1]} e ${b[1]}, lado a lado`} /><Ir className="botao botao-contorno" href={`/bairro/${a[0]}`}>Página de {a[1]}</Ir><Ir className="botao botao-contorno" href={`/bairro/${b[0]}`}>Página de {b[1]}</Ir></div>
           </>
