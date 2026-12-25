@@ -370,6 +370,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
       tipo: "hoje", titulo: "O bairro hoje",
       destaque: { valor: String(Math.round(p.indice)), legenda: `de 100 no índice do painel: ${pos}º de 121 bairros` },
       texto: [
+        ...(h?.gancho ? [h.gancho] : []),
         `${nf0.format(p.pop_2022)} moradores no Censo de 2022, em ${String(p.area_km2).replace(".", ",")} km². No índice do painel, com pesos iguais para renda, saneamento e segurança, ${nf0.format(p.indice)} de 100: ${pos}º de 121.`,
         `Renda média de quem sustenta a casa: R$ ${nf0.format(p.renda_real_2022)} por mês, ${nf0.format(Math.abs(vr))}% ${vr >= 0 ? "acima" : "abaixo"} da de 2010, já descontada a inflação. Esgoto em rede: ${nf0.format(p.saneamento_2022)}% das casas.`,
       ],
@@ -738,6 +739,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     ui.destaque.replaceChildren(...(c.destaque ? [pixels(c.destaque.valor), el("figcaption", { texto: c.destaque.legenda })] : []));
     ui.titulo.textContent = c.titulo;
     ui.texto.replaceChildren(...c.texto.map((t) => el("p", { texto: t })));
+    if (c.citacao) ui.texto.append(el("blockquote", { class: "b3d-fala" }, [el("p", { texto: `“${c.citacao.texto}”` }), el("footer", { texto: c.citacao.autor })]));
     const destino = c.marcoEmOutroBairro;
     if (destino && MARCOS[destino.marco] && !MARCOS[destino.marco].revisao) {
       const nome = nomeBairro(destino.id);

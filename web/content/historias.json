@@ -76,13 +76,34 @@
     ]
   },
   "5": {
+    "revisado": "2026-12",
+    "gancho": "O bairro que sobrou entre o Centro e o mar tem 3.011 moradores, 755 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Do curral da seca à Leste-Oeste",
+        "tipo": "ponto",
+        "titulo": "Debaixo da avenida",
+        "rotulo": "Avenida Leste-Oeste",
+        "lat": -3.71828,
+        "lng": -38.53467,
         "texto": [
-          "O lugar começou a se formar no fim do século XIX, com retirantes da seca. Na de 1932, o Estado voltou a prender sertanejos em “campos de concentração”, os currais, vigiados por soldados. A ficha da Prefeitura e a memória dos moradores põem um deles aqui, no Arraial Moura Brasil; os estudos sobre aquele ano listam dois em Fortaleza, o do Urubu e o do Otávio Bonfim. O primeiro da cidade tinha sido o do Alagadiço, em 1915.",
-          "A área só virou o bairro Moura Brasil com a urbanização e a abertura da Avenida Leste-Oeste, em 1975. A igreja de Santa Terezinha, erguida em 1926 por pescadores e moradores, é patrimônio municipal."
+          "Antes da Avenida Leste-Oeste, havia ali 2.540 casas e 15.431 pessoas, segundo O Povo de 1974. Para abrir a pista, a Prefeitura derrubou boa parte do Arraial Moura Brasil. Em 1973, famílias já estavam no Conjunto Marechal Rondon, em Caucaia, a 14 quilômetros do Centro, um lugar que uma assistente social da época descreveu sem água potável nem energia."
+        ],
+        "fonte": [
+          {
+            "nome": "A. da Costa Barros, Cadernos de História (PUC Minas), 2021: os removidos do Arraial",
+            "url": "https://periodicos.pucminas.br/cadernoshistoria/article/download/25398/18248/97557"
+          }
+        ],
+        "destaque": {
+          "valor": "1973",
+          "legenda": "famílias do Arraial já vivem em Caucaia"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Os currais da seca",
+        "texto": [
+          "O Arraial começou a se formar no fim do século XIX, com retirantes. Na seca de 1932, o Estado prendeu sertanejos em “campos de concentração”, os currais, vigiados por soldados. A ficha da Prefeitura e a memória dos moradores põem um deles aqui; os estudos sobre aquele ano listam dois em Fortaleza, o do Urubu e o do Otávio Bonfim."
         ],
         "fonte": [
           {
@@ -102,10 +123,60 @@
             "url": "https://revistas.uneb.br/index.php/canudos/article/download/6387/4043/17131"
           }
         ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A capela que ficou",
+        "rotulo": "Igreja de Santa Edwiges",
+        "lat": -3.71881,
+        "lng": -38.53243,
+        "texto": [
+          "Pescadores e moradores começaram a erguer a capela de Santa Teresinha em 1926. Ela escapou de duas demolições: nos anos 1970, por causa dos protestos, e depois, quando o projeto do hotel Marina Park previa trocá-la por outra igreja. A substituta, de Santa Edwiges, foi inaugurada em 1995. A capela, protegida por lei municipal de 1986, continua lá."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista Arte, Patrimônio e Turismo Geoeducativo (UFC), 2020: Capela de Santa Teresinha",
+            "url": "https://leges.ufc.br/wp-content/uploads/2020/12/revista-arte-patrimOnio-e-turismo-geoeducativo-v.2-1.pdf"
+          },
+          {
+            "nome": "Bens tombados de Fortaleza (lista de 2016): Lei 6.087/1986",
+            "url": "https://www.ipatrimonio.org/wp-content/uploads/2018/101/fortaleza-2016.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/5.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
         "destaque": {
-          "valor": "1932",
-          "legenda": "a seca e os campos de concentração na cidade"
+          "valor": "1986",
+          "legenda": "uma lei protege a capela"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Oitão Preto",
+        "texto": [
+          "O apelido do bairro vem de uma pensão que virou boate. Para mostrar à cidade o que não sai no noticiário policial, moradores criaram um jornal comunitário, a Rede Oitão. Entre 2022 e 2023, 20 jovens mapearam as pessoas e os lugares queridos dali: a Avenidinha, a Praça do Muriçoca, a escolinha de surfe, o chafariz."
+        ],
+        "citacao": {
+          "texto": "Não é o que as pessoas acham de ser perigoso. Quem mora aqui dentro sabe e vamos mostrar isso.",
+          "autor": "Scarlet Vitória Fernando, moradora, em 2023"
+        },
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: Oitão Preto por dentro, de Beatriz Jucá",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/beatriz-juca/oitao-preto-por-dentro-1.3565142"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: o Moura Brasil por quem faz a história do bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/o-moura-brasil-pelos-olhos-afetivos-de-quem-faz-a-historia-do-bairro-de-fortaleza-1.3344720"
+          }
+        ]
       }
     ]
   },
@@ -1722,18 +1793,94 @@
     ]
   },
   "56": {
+    "revisado": "2026-12",
+    "gancho": "No Curió dos mapas oficiais, só 12% das casas têm esgoto em rede, a menor fatia da cidade. Em Fortaleza, são 72%.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Amigo do homem",
+        "titulo": "Um mundo de terra vermelha",
         "texto": [
-          "Em tupi, “curió” significa “amigo do homem”, o nome de um passarinho que gostava de viver perto das aldeias.",
-          "A Floresta do Curió, Área de Relevante Interesse Ecológico, guarda exemplares da Mata Atlântica, e o bairro tem até empresas de água mineral."
+          "Em 1997, mais de 1.300 casas foram erguidas em mutirão no Conjunto Sítio Curió. Faltavam transporte e serviços básicos, e foram os próprios moradores que organizaram a construção. A atriz Marlucia Andrade, a Malu, estava entre os que chegaram no começo."
+        ],
+        "citacao": {
+          "texto": "Quando pisei aqui e vi aquele mundo de terra vermelha, senti uma alegria como se estivesse pisando no céu.",
+          "autor": "Marlucia Andrade, moradora, em 2026"
+        },
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: no Curió, há história, memória e resistência comunitária",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/08/02/bairros-de-fortaleza-no-curio-ha-historia-memoria-e-resistencia-comunitaria.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1997",
+          "legenda": "o mutirão ergue o conjunto"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A fazenda e a floresta",
+        "texto": [
+          "Antes das casas, nos anos 1930, a terra era da Fazenda Curió, nome de um passarinho; em tupi, dizem, “amigo do homem”. Da mata sobrou a Floresta do Curió, 57 hectares de Mata Atlântica protegidos pelo Estado. Pela malha da Prefeitura, a floresta e o Sítio Curió ficam do outro lado da divisa, na Lagoa Redonda. No dia a dia, é tudo Curió."
         ],
         "fonte": [
           {
+            "nome": "O Povo, 2026: no Curió, há história, memória e resistência comunitária",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/08/02/bairros-de-fortaleza-no-curio-ha-historia-memoria-e-resistencia-comunitaria.html"
+          },
+          {
+            "nome": "O Povo, 2023: a Floresta do Curió vira Posto Avançado da Mata Atlântica",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2023/11/30/floresta-do-curio-recebe-reconhecimento-de-posto-avancado-da-mata-atlantica.html"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/56.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "As mães do Curió",
+        "texto": [
+          "Na madrugada de 12 de novembro de 2015, 11 pessoas foram mortas no Curió e em bairros vizinhos. Para o Ministério Público, policiais militares vingavam a morte de um colega. As mães das vítimas criaram um movimento e acompanham cada júri. Até 2025, oito policiais tinham sido condenados. Em 2026, a Justiça anulou a condenação de dois deles; o novo júri, marcado para novembro, foi adiado."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: no Curió, há história, memória e resistência comunitária",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/08/02/bairros-de-fortaleza-no-curio-ha-historia-memoria-e-resistencia-comunitaria.html"
+          },
+          {
+            "nome": "Ministério Público do Ceará, 2025: os cinco julgamentos",
+            "url": "https://mpce.mp.br/?p=190171"
+          },
+          {
+            "nome": "O Povo, 2026: mães cobram justiça em novo júri",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/10/29/maes-cobram-justica-em-novo-juri-de-pms-acusados-pela-chacina-do-curio.html"
+          },
+          {
+            "nome": "Revista Afirmativa, 2026: o sexto júri é adiado",
+            "url": "https://revistaafirmativa.com.br/sexto-juri-da-chacina-do-curio-ce-e-adiado-as-vesperas-dos-11-anos-do-massacre-maes-e-familiares-seguem-cobrando-justica/"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O bairro contado de dentro",
+        "texto": [
+          "O jornalista Daniel França, criado ali, notou que quase toda notícia sobre o Curió era de violência. Com a biblioteca comunitária Livro Livre Curió, que funciona na casa de uma família, moradores fizeram um jornal próprio, a Folha Curió. O bairro também virou filme, o curta “Curió”."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: no Curió, há história, memória e resistência comunitária",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/08/02/bairros-de-fortaleza-no-curio-ha-historia-memoria-e-resistencia-comunitaria.html"
+          },
+          {
+            "nome": "O Povo, 2021: Rita de Cássia, quando as crianças descobrem o mundo",
+            "url": "https://mais.opovo.com.br/jornal/reportagem/2021/04/11/rita-de-cassia--quando-as-criancas-descobrem-o-mundo.html"
           }
         ]
       }
@@ -1873,20 +2020,114 @@
     ]
   },
   "61": {
+    "revisado": "2026-12",
+    "gancho": "É o bairro mais populoso de Fortaleza: 70.681 moradores em 2022, 13.986 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Onça grande",
+        "titulo": "O morro que não é morro",
         "texto": [
-          "Jangurussu quer dizer “onça grande”, de ya’wara (onça) e uçu (grande). O bairro surgiu no início dos anos 1990 com programas federais de habitação e é conhecido pelos conjuntos e mutirões.",
-          "Tem a Biblioteca Comunitária da Filó e o Cuca Jangurussu, voltados aos jovens."
+          "À beira do rio Cocó há um morro de quase 40 metros feito de lixo. De 1978 a 1998, foi ali que Fortaleza despejou o que jogava fora. Um estudo da UFC registrou 501 catadores na rampa em 1997, 69 deles crianças. Pela malha da Prefeitura, ela fica logo depois da divisa, no Passaré, mas o nome que pegou foi o do Jangurussu."
         ],
         "fonte": [
+          {
+            "nome": "Costa e outros, Revista do Regne (UFRN), 2016: riscos no antigo lixão do Jangurussu",
+            "url": "https://periodicos.ufrn.br/revistadoregne/article/download/10527/7454/29763"
+          },
+          {
+            "nome": "G. O. Santos, dissertação (UFC), 2008: os trabalhadores do lixo em Fortaleza",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/1030/1/2008_dis_gosantos.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2018: lixão do Jangurussu, inativo há 20 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/lixao-do-jangurussu-inativo-ha-20-anos-aguarda-recuperacao-1.2034956"
+          }
+        ],
+        "destaque": {
+          "valor": "1978",
+          "legenda": "o lixo da cidade começa a subir a rampa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Antes do lixo, um açude",
+        "rotulo": "Açude Jangurussu",
+        "lat": -3.83842,
+        "lng": -38.50838,
+        "texto": [
+          "Em 1922, o órgão federal de combate às secas terminou um açude no Sítio Jangurussu, terra de João Francisco Ribeiro Neto, perto de Messejana. Nos anos 1980, ainda se pescava e se lavava roupa ali. Hoje a água é poluída e, em março de 2026, moradores denunciaram o risco de a parede romper. O nome do sítio, em tupi, quer dizer “onça grande”."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: o açude do Jangurussu tem mais de 100 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/acude-do-jangurussu-tem-mais-de-100-anos-e-agua-fora-dos-padroes-para-uso-1.3750562"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/61.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1922",
+          "legenda": "o açude do Sítio Jangurussu fica pronto"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quem viveu da rampa",
+        "texto": [
+          "Nos anos 1990, conjuntos e mutirões trouxeram mais gente para o bairro. Quando a rampa fechou, em 1998, catadores passaram para uma usina de triagem. Em 2006 surgiu a associação deles, a Ascajan, onde hoje trabalham filhos e netos de quem catava no lixão. O pintor Descartes Gadelha retratou aquela gente em quadros que estão no Museu de Arte da UFC desde 1989."
+        ],
+        "citacao": {
+          "texto": "Ficamos de lado porque eles nos veem como algo que não era para existir. Eu acho que eles pensam assim, mas, com certeza é um trabalho digno.",
+          "autor": "Maria Lucimar Teixeira de Oliveira, presidenta da Ascajan, em 2021"
+        },
+        "fonte": [
+          {
+            "nome": "G. O. Santos, dissertação (UFC), 2008: os trabalhadores do lixo em Fortaleza",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/1030/1/2008_dis_gosantos.pdf"
+          },
+          {
+            "nome": "Brasil de Fato, 2021: catadores do Jangurussu trabalham em cooperação",
+            "url": "https://www.brasildefato.com.br/2021/08/23/em-fortaleza-catadores-realizam-trabalho-em-cooperacao-como-alternativa-para-driblar-a-fome/"
+          },
+          {
+            "nome": "O Povo, 2024: a exposição de Descartes Gadelha sobre o lixão",
+            "url": "https://mais.opovo.com.br/jornal/vidaearte/2024/06/26/exposicao-de-descartes-gadelha-sobre-lixao-do-jangurussu-inspira-livro.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/61.pdf"
           }
         ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O endereço dos jovens",
+        "rotulo": "Cuca Jangurussu",
+        "lat": -3.83135,
+        "lng": -38.52052,
+        "texto": [
+          "Em fevereiro de 2014 começou a funcionar o Cuca Jangurussu, centro público de cultura e esporte para quem tem de 15 a 29 anos, com cursos de música, teatro e dança. O bairro tem ainda uma biblioteca comunitária, a da Filó."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2014: Cucas do Mondubim e Jangurussu começam a funcionar",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2014/02/cucas-do-mondubim-e-jangurussu-comecam-a-funcionar.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/61.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2014",
+          "legenda": "o Cuca abre as portas"
+        }
       }
     ]
   },
@@ -3290,20 +3531,108 @@
     ]
   },
   "117": {
+    "revisado": "2026-12",
+    "gancho": "A renda de quem sustenta a casa subiu 15% acima da inflação desde 2010, mas os R$ 1.360 por mês ainda são a quarta menor da cidade.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O bairro que tem banco e moeda",
+        "titulo": "Um lote e uma lona",
         "texto": [
-          "Famílias removidas de outras partes da cidade começaram a construir barracos em mutirão; nos anos 1970, conquistaram os primeiros lotes. As folhas das palmeiras serviam de telhado, e daí veio o nome.",
-          "O bairro criou o próprio banco comunitário e a própria moeda, o Banco Palmas e as palmas."
+          "Em 11 de novembro de 1975, Wayne Tiago, de 8 anos, viajou com os pais e sete irmãos na caçamba de um caminhão. A Prefeitura falava em casa nova. No fim da tarde, receberam um lote de 10 por 20 metros no meio da mata e uma lona para servir de teto. As paredes, de taipa, a família levantou com as mãos."
+        ],
+        "citacao": {
+          "texto": "Por isso dizemos que o Conjunto Palmeiras foi um bairro construído de fato por nós, pelos moradores.",
+          "autor": "Wayne Tiago da Silva Araújo, locutor da rádio comunitária, em 2024"
+        },
+        "fonte": [
+          {
+            "nome": "O Povo, 2024: removidos da favela, sem nada, construíram um bairro",
+            "url": "https://mais.opovo.com.br/colunistas/claudio-ribeiro/2024/04/10/removidos-da-favela-para-o-meio-da-mata-sem-nada-construiram-um-bairro.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1975",
+          "legenda": "a família de Wayne chega ao lote"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Tirados de perto do mar",
+        "texto": [
+          "As primeiras famílias tinham chegado em 1973 ou 1974, conforme a fonte. Vinham do Mucuripe, do Lagamar, do Arraial Moura Brasil e de outras áreas que a cidade queria valorizar, além de desabrigados pelas chuvas. Folhas de palmeira cobriram as primeiras casas e deram nome ao lugar."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: a origem do nome de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
+          {
+            "nome": "História e Culturas (Uece), 2018: o Banco Palmas, de 1998 a 2017",
+            "url": "https://revistas.uece.br/index.php/revistahistoriaculturas/article/download/1157/942/4295"
+          },
+          {
+            "nome": "Revista Morpheus (Unirio), 2016: a memória do Conjunto Palmeiras",
+            "url": "https://seer.unirio.br/morpheus/article/download/6050/pdf/32170"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/118.pdf"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A obra que a associação tocou",
+        "texto": [
+          "Sem água, esgoto nem rua calçada, os moradores fundaram uma associação em 1981. De 1991 a 1995, foi ela que administrou a construção do canal de drenagem, em parceria com o Estado, a Prefeitura e a cooperação alemã. As enchentes diminuíram. Em 2007, o conjunto se separou do Jangurussu e virou bairro no papel."
+        ],
+        "fonte": [
+          {
+            "nome": "História e Culturas (Uece), 2018: o Banco Palmas, de 1998 a 2017",
+            "url": "https://revistas.uece.br/index.php/revistahistoriaculturas/article/download/1157/942/4295"
+          },
+          {
+            "nome": "Revista Morpheus (Unirio), 2016: a memória do Conjunto Palmeiras",
+            "url": "https://seer.unirio.br/morpheus/article/download/6050/pdf/32170"
+          }
+        ],
+        "destaque": {
+          "valor": "1981",
+          "legenda": "nasce a associação de moradores"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O banco dos vizinhos",
+        "rotulo": "Banco Palmas",
+        "lat": -3.843729,
+        "lng": -38.526117,
+        "texto": [
+          "Às 19 horas de 20 de janeiro de 1998, a associação inaugurou o Banco Palmas, o primeiro banco comunitário do país. Os primeiros empréstimos, de R$ 100 a R$ 150, foram para uma costureira, um sapateiro, uma confecção e uma loja de alimentos. Depois veio a moeda própria, a palma, feita para o dinheiro circular no próprio bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "História e Culturas (Uece), 2018: o Banco Palmas, de 1998 a 2017",
+            "url": "https://revistas.uece.br/index.php/revistahistoriaculturas/article/download/1157/942/4295"
+          },
+          {
+            "nome": "Revista Morpheus (Unirio), 2016: a memória do Conjunto Palmeiras",
+            "url": "https://seer.unirio.br/morpheus/article/download/6050/pdf/32170"
+          },
+          {
+            "nome": "O Povo, 2023: os 25 anos da moeda social criada no Ceará",
+            "url": "https://mais.opovo.com.br/jornal/reportagem/2023/01/19/em-25-anos-moeda-social-criada-no-ceara-beneficia-10-mil-pessoas-e-movimenta-rs-35-milhoes.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1998",
+          "legenda": "abre o Banco Palmas"
+        }
       }
     ]
   },

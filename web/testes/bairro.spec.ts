@@ -35,6 +35,13 @@ test("a página do bairro traz números, história com fontes e prévia própria
   expect((await request.get("/bairro/nao-existe")).status()).toBe(404);
 });
 
+test("história revisada traz a fala de quem mora e termina no número de hoje", async ({ page }) => {
+  await page.goto("/bairro/conjunto-palmeiras");
+  await expect(page.locator(".b-fala").first()).toContainText("construído de fato por nós");
+  await expect(page.locator(".b-fala footer").first()).toContainText("Wayne Tiago");
+  await expect(page.locator(".b-gancho")).toContainText("R$ 1.360");
+});
+
 test("o sitemap lista os 121 bairros", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml.match(/\/bairro\//g)).toHaveLength(121);

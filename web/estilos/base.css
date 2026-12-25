@@ -836,6 +836,9 @@ html.b3d-aberto { overflow: hidden; }
 .b3d-corpo p { font-size: var(--fs-16); line-height: 1.6; color: rgba(255, 255, 255, .78); max-width: 52ch; }
 .b3d-corpo p:first-child { font-size: var(--fs-16); line-height: 1.5; color: var(--branco); }
 .b3d-corpo p + p { margin-top: 12px; }
+.b3d-fala { margin: 18px 0 0; }
+.b3d-fala p { font-size: var(--fs-20); line-height: 1.35; letter-spacing: -0.02em; }
+.b3d-fala footer { margin-top: 8px; font-size: var(--fs-14); line-height: 1.4; opacity: .75; }
 .b3d-fontes { margin-top: 18px; font-size: var(--fs-14); }
 .b3d-fontes summary { cursor: pointer; opacity: .75; width: max-content; }
 .b3d-fontes summary:hover { opacity: 1; }

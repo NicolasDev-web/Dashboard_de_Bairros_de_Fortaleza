@@ -46,7 +46,7 @@ function Cartao({ p }: { p: Bairro }) {
 export default async function PaginaBairro({ params }: Props) {
   const { slug } = await params, p = POR_SLUG.get(slug);
   if (!p) notFound();
-  const r = resumo(forma(p)), e = eixos(p), caps = HISTORIAS[p.id]?.capitulos ?? [], n = MARCOS.porBairro[p.id] ?? 0, perto = vizinhos(p), px = PONTOS();
+  const r = resumo(forma(p)), e = eixos(p), { capitulos: caps, gancho } = HISTORIAS[p.id] ?? { capitulos: [] }, n = MARCOS.porBairro[p.id] ?? 0, perto = vizinhos(p), px = PONTOS();
   const secoes: Secao[] = [["#numeros", "Índice e números"], ["#morar", "Morar aqui"], ["#mudou", "O que mudou"], ["#historia", "História"], ["#outros", "Outros bairros"]];
   const difPreco = r.preco ? Math.round((r.preco / PRECOS.cidade_resumo.mediana - 1) * 100) : null;
   const dado = (titulo: string, valor: string, nota: string) => <div><dt>{titulo}</dt><dd>{valor}</dd><dd className="nota">{nota}</dd></div>;
@@ -132,9 +132,11 @@ export default async function PaginaBairro({ params }: Props) {
                 {c.destaque && <p className="b-destaque"><b>{c.destaque.valor}</b> {c.destaque.legenda}</p>}
                 <h3>{c.titulo}</h3>
                 {c.texto.map((t, k) => <p key={k}>{t}</p>)}
+                {c.citacao && <blockquote className="b-fala"><p>“{c.citacao.texto}”</p><footer>{c.citacao.autor}</footer></blockquote>}
                 {c.fonte.length > 0 && <p className="b-fontes">Fontes: {c.fonte.map((f, k) => <span key={k}>{k > 0 && "; "}{f.url ? <a href={f.url} target="_blank" rel="noopener">{f.nome}</a> : f.nome}</span>)}</p>}
               </article>
             ))}
+            {gancho && <article className="b-gancho"><h3>O bairro hoje</h3><p>{gancho}</p></article>}
           </div>
         </section>
 

@@ -64,6 +64,11 @@
   .b-capitulos .b-destaque { margin-bottom: var(--e-8); font-size: var(--fs-14); line-height: 1.4; color: var(--tinta-2); }
   .b-destaque b { font-weight: 500; font-size: var(--fs-20); letter-spacing: -0.02em; color: var(--cobalto); margin-right: 4px; }
   .b-capitulos .b-fontes { font-size: var(--fs-14); line-height: 1.5; color: var(--tinta-3); }
+  .b-capitulos p.b-fontes, .b-fala + .b-fontes { margin-top: var(--e-12); }
+  .b-fala { margin: var(--e-24) 0 0; }
+  .b-capitulos .b-fala p { font-size: var(--fs-20); line-height: 1.4; letter-spacing: -0.02em; color: var(--cobalto); }
+  .b-fala footer { margin-top: var(--e-8); font-size: var(--fs-14); line-height: 1.4; color: var(--tinta-3); }
+  .b-gancho { padding-top: var(--e-24); border-top: 1px solid var(--linha); }
   .b-fontes a { text-underline-offset: 2px; }
   .b-fontes a:hover { color: var(--cobalto); }
 

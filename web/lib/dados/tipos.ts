@@ -106,8 +106,13 @@ export interface Capitulo {
   tipo: "bairro" | "marco" | "ponto" | "hoje"; titulo: string; texto: string[]; fonte: Fonte[];
   destaque?: { valor: string; legenda: string }; marco?: string; rotulo?: string; lat?: number; lng?: number;
   marcoEmOutroBairro?: { id: number; marco: string };
+  /** a fala de alguém do bairro, copiada da fonte */
+  citacao?: { texto: string; autor: string };
+  /** as fontes discordam: o texto conta as versões e o capítulo não leva destaque */
+  disputado?: boolean;
 }
-export type Historias = Record<string, { capitulos: Capitulo[] }>;
+/** `gancho` liga a história ao número de hoje; `revisado` (AAAA-MM) diz que o texto segue o padrão de scripts/validar_historias.js */
+export type Historias = Record<string, { capitulos: Capitulo[]; gancho?: string; revisado?: string }>;
 export type Marcos = Record<string, Marco>;
 /** o que o mapa precisa saber das histórias sem baixar os textos: marcos de cada bairro e o bairro de cada marco */
 export interface IndiceMarcos { marcos: Marcos; porBairro: Record<string, number>; bairroDoMarco: Record<string, number> }
