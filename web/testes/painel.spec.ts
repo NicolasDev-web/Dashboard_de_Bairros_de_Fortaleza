@@ -120,7 +120,36 @@ test("o painel de camadas diz o total da cidade e quantos há no bairro", async 
   await expect(page.locator("#marcos-sub")).toHaveText(/^30 na cidadeCentro: [1-9]\d*$/);
 });
 
-test("de perto, a parada abre as linhas dela, a praça tem nome e o monumento vira retrato", async ({ page }) => {
+test("de perto a grade vira pontos, e clicar numa parada mostra as linhas dela", async ({ page }) => {
+  const paradas = JSON.parse(readFileSync(fileURLToPath(new URL("../public/dados/paradas.json", import.meta.url)), "utf8")) as [number, number, string, number[]][];
+  const marcos = Object.values(JSON.parse(readFileSync(fileURLToPath(new URL("../content/marcos.json", import.meta.url)), "utf8"))) as { nome: string; lat: number; lng: number }[];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await pronta(page);
+  await chave(page, "paradas");
+  await page.keyboard.press("Escape"); // fecha o painel, que cobre o mapa
+  await expect(page.locator(".grade-paradas")).toBeVisible();
+  for (let i = 0; i < 4 && (await page.locator(".grade-paradas").count()); i++) { await page.locator("#mapa .leaflet-control-zoom-in").click(); await page.waitForTimeout(400); }
+  await expect(page.locator(".grade-paradas")).toHaveCount(0);
+  await expect(page.locator("#legenda")).toContainText("clique para ver as linhas");
+  await page.locator("#mapa-leaflet").evaluate((n) => n.scrollIntoView({ block: "center", behavior: "instant" }));
+  // dois monumentos de lugar conhecido dizem onde cada parada cai na tela
+  const pinos = await page.locator(".marco-pin").evaluateAll((ns) => ns.map((n) => { const q = n.getBoundingClientRect(); return { titulo: (n as HTMLElement).title, x: q.x + q.width / 2, y: q.y + q.height / 2 }; }));
+  const merc = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360));
+  const achados = marcos.flatMap((m) => { const p = pinos.find((q) => q.titulo.startsWith(m.nome)); return p ? [{ ...m, ...p }] : []; }).sort((a, b) => a.lat - b.lat || a.lng - b.lng);
+  const a = achados[0], b = achados.reduce((c, m) => (Math.abs(m.lng - a.lng) * Math.abs(m.lat - a.lat) > Math.abs(c.lng - a.lng) * Math.abs(c.lat - a.lat) ? m : c));
+  const naTela = paradas.map(([la, lo, nome, ls]) => ({ nome, n: ls.length, x: a.x + ((lo - a.lng) * (b.x - a.x)) / (b.lng - a.lng), y: a.y + ((merc(la) - merc(a.lat)) * (b.y - a.y)) / (merc(b.lat) - merc(a.lat)) }));
+  const caixa = (await page.locator("#mapa-leaflet").boundingBox())!, cx = caixa.x + caixa.width / 2, cy = caixa.y + caixa.height / 2;
+  const longe = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y);
+  const alvo = naTela.filter((p) => p.nome && naTela.every((q) => q === p || longe(p, q) > 6) && pinos.every((q) => longe(p, q) > 70))
+    .sort((p, q) => longe(p, { x: cx, y: cy }) - longe(q, { x: cx, y: cy }))[0];
+  await page.mouse.click(alvo.x, alvo.y);
+  await expect(page.locator(".popup-parada b")).toHaveText(alvo.nome);
+  await expect(page.locator(".popup-parada .selos > *")).toHaveCount(alvo.n);
+  await expect(page.locator("#ficha .ficha-corpo")).toHaveCount(0); // o clique é da parada, não do bairro embaixo dela
+});
+
+test("de perto a praça tem nome e o monumento vira retrato, sem nome por cima de nome", async ({ page }) => {
   const fotos: string[] = [];
   page.on("request", (r) => { if (r.url().includes("/marcos/retratos/")) fotos.push(r.url()); });
   await page.goto("/");
@@ -293,6 +322,8 @@ test("endereço com vista ou bairro que não existe abre o mapa livre", async ({
   await telaPronta(page);
   await expect(page.locator('#vistas [aria-pressed="true"]')).toHaveCount(0);
   await expect(page.locator("#ficha .ficha-corpo")).toHaveCount(0);
+  await expect(page.locator(".vistas-dono")).toHaveText("Mapa livre");
+  expect(await endereco(page)).toBe("#tela=livre"); // o endereço se corrige
 });
 
 for (const caso of ["não existe", "é recusada"]) {
@@ -377,8 +408,8 @@ test("no celular, nada da tela cheia fica com menos de 44 px nem rola para o lad
   test.skip(!isMobile, "medida de toque");
   await page.goto("/#tela=morar&b=57");
   await telaPronta(page);
-  const pequenos = await page.locator("#mapa").locator("#tela-botao, #camadas-botao, #vistas button, .leaflet-control-zoom a, #busca").evaluateAll((ns) =>
-    ns.map((n) => [n.id || n.textContent, Math.round(n.getBoundingClientRect().height)] as const).filter(([, h]) => h < 42));
+  const pequenos = await page.locator("#mapa").locator("#tela-botao, #camadas-botao, #vistas button, .leaflet-control-zoom a, #busca, #ctl-indicador button").evaluateAll((ns) =>
+    ns.map((n) => [n.id || n.textContent, Math.round(n.getBoundingClientRect().height)] as const).filter(([, h]) => h < 44));
   expect(pequenos).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

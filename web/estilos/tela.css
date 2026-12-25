@@ -86,14 +86,14 @@ html.mapa-tela body { padding-right: var(--barra, 0); } /* a barra de rolagem so
 }
 @media (max-width: 820px) {
   .tela #ranking { right: 104px; width: auto; }
-  .tela .busca input { height: 42px; font-size: var(--fs-16); }
+  .tela .busca input { height: 44px; font-size: var(--fs-16); }
   .tela .ranking-lista li button { min-height: 44px; }
   .tela .tela-botao, .tela .camadas-botao { min-height: 44px; }
   .tela .camadas-mapa { top: 64px; right: 12px; }
   .tela .camadas-painel { max-height: calc(100dvh - 128px); }
   .tela .controles { top: 64px; max-width: calc(100% - 156px); overflow-x: auto; scrollbar-width: none; box-shadow: var(--sombra-2); border-radius: var(--raio); }
-  .tela .controles .segmentado { flex: none; height: 44px; padding: 0; box-shadow: none; }
-  .tela .segmentado button { min-height: 42px; }
+  .tela .controles .segmentado { flex: none; height: 44px; padding: 0; border-block: 0; box-shadow: none; }
+  .tela .segmentado button { min-height: 44px; }
   .tela .leaflet-top { top: 108px; }
   .tela .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
   .tela .rotas { display: none; } /* os números das rotas estão no mapa; a lista não cabe */

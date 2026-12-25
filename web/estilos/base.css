@@ -966,6 +966,7 @@ html.b3d-aberto { overflow: hidden; }
   .nav-bt { min-height: 44px; }
   .folha-menu { width: 100vw; margin: 0 0 auto; max-height: 100dvh; border-radius: 0; }
   .segmentado button { min-height: 40px; }
+  .camadas-rotas .segmentado button { min-height: 44px; }
   .ficha.folha {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; padding: 0 16px; height: min(236px, 40dvh); overflow: hidden;
     border-radius: 12px 12px 0 0; box-shadow: 0 -10px 40px -12px rgba(21, 24, 79, .45); overscroll-behavior: contain;
