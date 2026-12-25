@@ -9,6 +9,8 @@
 
   :where(button.botao) { background: transparent; } /* tira o fundo padrão do navegador nos <button> */
 
+  .nav:not(.clara) { background: var(--cobalto-fundo); } /* o palco pode rolar por baixo do menu */
+
   /* ---------- palco: a pergunta (ou o vencedor) à esquerda, a cidade à direita ---------- */
   .quiz {
     position: relative; min-height: 100svh;
@@ -109,7 +111,7 @@
     background: none; border: 0; border-radius: 0; color: var(--branco); padding: 0; font-variant-numeric: tabular-nums; outline: none;
   }
   .renda-linha:focus-within { box-shadow: 0 2px 0 var(--branco); }
-  input.renda-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+  input.renda-slider { -webkit-appearance: none; appearance: none; flex: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
   .renda-slider::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(var(--branco), var(--branco)) 0 / calc(var(--v, 0) * 100%) 100% no-repeat rgba(255, 255, 255, .25); }
   .renda-slider::-moz-range-track { height: 6px; background: rgba(255, 255, 255, .25); }
   .renda-slider::-moz-range-progress { height: 6px; background: var(--branco); }
@@ -357,7 +359,6 @@
 
   /* ---------- responsivo ---------- */
   @media (max-width: 1080px) {
-    .nav:not(.clara) { background: var(--cobalto-fundo); } /* a pergunta pode rolar por baixo do menu */
     .quiz { display: flex; flex-direction: column; gap: var(--e-16); padding: 72px var(--g) 0; }
     .quiz.com-resultado { min-height: 0; padding-bottom: var(--e-32); }
     .quiz-texto { max-width: none; flex: 1; padding-top: 0; gap: var(--e-16); }
@@ -417,7 +418,11 @@
     .logo-atras ol { grid-template-columns: 1fr 1fr; }
     .card-orc, .card-barras, .card-trajeto, .card-ais, .card-pracas, .card-mais, .card-pe { margin-left: 0; }
     .card-barras li { grid-template-columns: 104px minmax(0, 1fr) 24px; }
-    .res-acoes .botao { min-height: 44px; }
+    .res-acoes :is(.botao, .chave), .card-mais summary, .ajustes .segmentado button, .ajuste-campo { min-height: 44px; }
+    .card-pe .link-botao { display: inline-flex; align-items: center; min-height: 44px; }
+    .ajustes .segmentado button { flex: 1 1 auto; min-width: 44px; padding-inline: 6px; }
+    .camadas { gap: 0; padding-block: 0; }
+    .chave-mini { min-height: 44px; }
     .ajustes-grade { grid-template-columns: 1fr; }
     .mapa-morar { height: 56vh; min-height: 340px; }
   }
