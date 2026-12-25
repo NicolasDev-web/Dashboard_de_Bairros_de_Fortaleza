@@ -61,6 +61,10 @@ Os dados já vêm prontos: `web/data/*.json` vai junto com a página e `web/publ
 
 O mapa é pintado em seis faixas com o mesmo número de bairros, e a legenda mostra os cortes. O mar, a água, as avenidas e os nomes delas vêm do OpenStreetMap (etapa 18). A ficha de um bairro mostra a posição dele no índice e a faixa em que ela varia quando cada eixo pesa de 20% a 60%; no celular, sobe de baixo da tela.
 
+O botão "Camadas" liga monumentos, paradas, praças, hospitais e o calor do Strava, com o total na cidade e, com um bairro escolhido, quantos há nele. Quando uma camada entra, as cores do índice recuam. As paradas viram uma grade de 400 m de longe e pontos clicáveis de perto; de perto, praças ganham contorno e nome, hospitais ganham nome e o losango do monumento vira o retrato da maquete (etapa 20). O Strava escurece o mapa inteiro. O código fica em `web/lib/mapa/`.
+
+"Tela cheia" abre o mapa na tela toda, com quatro leituras prontas (Morar, Circular, Passear e Correr): cada uma liga as camadas dela e diz um número tirado dos dados (`web/lib/mapa/vistas.ts`). Onde o navegador não oferece tela cheia, o mapa ocupa a página. Sai-se pelo botão, com Esc ou voltando no navegador. O endereço guarda a leitura e o bairro, em `#tela=circular&b=22` (`#tela=livre` abre sem leitura).
+
 ### A página do bairro e o comparador
 
 `/bairro/<nome>` sai pronta do build, com título, descrição e imagem de prévia próprios, e entra no `sitemap.xml`. `/comparar?a=<nome>&b=<nome>` põe dois bairros lado a lado. A busca do menu (atalho `/`) leva a qualquer bairro. As contas comuns a todas as páginas (índice, posição, faixa, frase-síntese, parecidos) ficam em `web/lib/bairro.ts`.
@@ -113,6 +117,7 @@ MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas
 .venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> web/data/relatorio_viario.json
 .venv/Scripts/python scripts/18_mapa_base.py          # mar, água e avenidas do mapa (OpenStreetMap) -> web/public/dados/mapa_base.json
 .venv/Scripts/python scripts/19_maquete.py            # ruas, praças, mata, areia e água da laje 3D -> web/public/dados/maquete/<id>.json
+node scripts/20_retratos_marcos.mjs                    # retrato de cada maquete para o mapa (precisa do npm ci em web/) -> web/public/marcos/retratos/*.webp
 ```
 
 A etapa 6 lê a saída da 8: se mexer nas regionais, rode a 8 e depois a 6.

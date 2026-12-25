@@ -137,6 +137,10 @@ export default function Painel() {
                 </div>
               </div>
             </div>
+            <button type="button" className="tela-botao" id="tela-botao" aria-label="Ver o mapa em tela cheia">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>
+              <span>Tela cheia</span>
+            </button>
             <div className="legenda" id="legenda" aria-live="polite" />
             <p className="mapa-aviso" id="mapa-aviso" hidden />
           </div>
