@@ -1,8 +1,7 @@
 """Etapa 6 — Exporta os dados do dashboard.
 
-Gera dashboard/data.js (window.DADOS = {...}) com a malha simplificada, os indicadores
-por bairro e o contorno das 12 regionais (etapa 8). É um .js, não .json, para o dashboard
-abrir direto do disco (file://) sem servidor — fetch() de arquivo local é bloqueado pelos navegadores.
+Gera web/data/data.json com a malha simplificada, os indicadores
+por bairro e o contorno das 12 regionais (etapa 8).
 """
 import json
 from pathlib import Path
@@ -10,10 +9,10 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "dashboard/data.js"
+OUT = caminho("data")
 MINUSCULAS = {"de", "do", "da", "dos", "das", "e"}
 ROMANOS = {"i", "ii", "iii", "xxiii"}
 
@@ -97,7 +96,6 @@ def main() -> None:
         "ais": ais[["ais", "cvli_2025", "cvli_media_2023_2025", "cvp_2025", "cvp_media_2023_2025", "n_bairros"]]
                .to_dict(orient="records"),
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
     gravar("data", dados)
     print(f"{len(feats)} bairros -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1024:.0f} KB)")
     print(cidade)

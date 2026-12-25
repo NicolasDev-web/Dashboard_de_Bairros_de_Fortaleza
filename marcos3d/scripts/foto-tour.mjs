@@ -1,5 +1,5 @@
-// Captura o tour 3D do site (servido à parte, ex.: python -m http.server dentro de dashboard/):
-// node scripts/foto-tour.mjs --url http://127.0.0.1:8765/index.html --ids 10,65 --caps 0,1 --saida renders/tour --largura 1440 --altura 860
+// Captura o tour 3D do site (com o site rodando em web/: npm run dev):
+// node scripts/foto-tour.mjs --url http://127.0.0.1:3000/ --ids 10,65 --caps 0,1 --saida renders/tour --largura 1440 --altura 860
 // Abre #b3d=<id>, avança até cada capítulo pedido e salva <saida>/<prefixo><id>-cap<n>.png
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -8,7 +8,7 @@ import puppeteer from "puppeteer-core";
 import { CHROME, RAIZ, argumentos } from "./comum.mjs";
 
 const a = argumentos();
-const url = a.url || "http://127.0.0.1:8765/index.html";
+const url = a.url || "http://127.0.0.1:3000/";
 const ids = String(a.ids || "10").split(",");
 const caps = String(a.caps || "0").split(",").map(Number);
 const saida = path.resolve(RAIZ, a.saida || "renders/tour");

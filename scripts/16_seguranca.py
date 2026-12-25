@@ -12,7 +12,7 @@ Fortaleza; a SSPDS não publica dado por bairro):
 
 Taxas por 100 mil moradores (Censo 2022), média de 2023 a 2025.
 
-Saída: dashboard/seguranca.js
+Saída: web/data/seguranca.json
 """
 import importlib.util
 import json
@@ -24,10 +24,10 @@ import numpy as np
 import pandas as pd
 import requests
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
-SAIDA = ROOT / "dashboard/seguranca.js"
+SAIDA = caminho("seguranca")
 UTM = "EPSG:31984"
 IDH_URL = ("https://dados.fortaleza.ce.gov.br/dataset/607f1ecf-73b3-4ef1-9a4f-0db2eb8c7b39/resource/"
            "f7cf7081-b0e3-4c9c-b89e-0ee1b3755437/download/indicededesenvolvimentohumano.xlsx")

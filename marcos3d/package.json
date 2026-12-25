@@ -1,7 +1,7 @@
 {
   "name": "marcos3d",
   "private": true,
-  "description": "Oficina das miniaturas 3D dos marcos de Fortaleza: monta cada marco em React Three Fiber, gera renders e exporta o GLB usado em dashboard/marcos/",
+  "description": "Oficina das miniaturas 3D dos marcos de Fortaleza: monta cada marco em React Three Fiber, gera renders e exporta o GLB usado em web/public/marcos/",
   "type": "module",
   "scripts": {
     "dev": "vite",

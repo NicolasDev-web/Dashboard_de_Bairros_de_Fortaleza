@@ -25,7 +25,7 @@ de uso do Strava.
 
 Saídas:
   data/processed/rotas_top.csv, data/processed/rotas_strava.geojson,
-  data/processed/bairros_strava.csv, dashboard/rotas.js
+  data/processed/bairros_strava.csv, web/data/rotas.json
 """
 import io
 import json
@@ -44,7 +44,7 @@ from pyproj import Transformer
 from shapely.geometry import mapping
 from shapely.ops import linemerge, unary_union
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -54,7 +54,7 @@ slug = import_module("01_malha_bairros").slug
 
 CACHE = ROOT / "data/cache/strava"
 PROC = ROOT / "data/processed"
-OUT_JS = ROOT / "dashboard/rotas.js"
+OUT_JS = caminho("rotas")
 Z = 12
 TILE = 256
 UTM = 31984

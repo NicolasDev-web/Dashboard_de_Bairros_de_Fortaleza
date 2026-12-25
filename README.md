@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="dashboard/og.jpg" alt="Bairros de Fortaleza: os 121 bairros comparados com dados públicos" width="100%">
+<img src="web/public/og.jpg" alt="Bairros de Fortaleza: os 121 bairros comparados com dados públicos" width="100%">
 
 # Bairros de Fortaleza
 
@@ -10,7 +10,8 @@ Compare os 121 bairros por renda, saneamento, segurança, trânsito, tempo de ô
 ### [dashboardfortaleza.vercel.app](https://dashboardfortaleza.vercel.app)
 
 ![Python](https://img.shields.io/badge/Python-pipeline_de_dados-3776AB?logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-sem_framework-F7DF1E?logo=javascript&logoColor=black)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![three.js](https://img.shields.io/badge/three.js-tour_3D-000000?logo=threedotjs&logoColor=white)
 ![Dados](https://img.shields.io/badge/dados-p%C3%BAblicos-2A2FBB)
 
@@ -20,63 +21,57 @@ Compare os 121 bairros por renda, saneamento, segurança, trânsito, tempo de ô
 
 ## O que é
 
-Um dashboard que compara os 121 bairros de Fortaleza por renda, saneamento e segurança, com a evolução entre os Censos de 2010 e 2022, e o preço do m² dos imóveis em cada uma das 12 regionais, coletado com o [PriceRadar](https://github.com/NicolasDev-web/priceradar). Tudo roda no navegador, sem build: o Python só prepara os dados.
+Um dashboard que compara os 121 bairros de Fortaleza por renda, saneamento e segurança, com a evolução entre os Censos de 2010 e 2022, e o preço do m² dos imóveis em cada uma das 12 regionais, coletado com o [PriceRadar](https://github.com/NicolasDev-web/priceradar). O Python prepara os dados e o Next.js gera páginas estáticas: não há servidor nem banco.
 
 | Página | O que mostra |
 |---|---|
-| Mapa dos bairros (`index.html`) | índice, evolução 2010–2022, preço do m², rotas do Strava, ônibus |
-| Onde morar (`morar.html`) | questionário de 9 perguntas e os bairros mais compatíveis |
-| Trânsito (`transito.html`) | volume, lentidão e sinistros nas avenidas |
-| Segurança (`seguranca.html`) | violência por AIS, horário e perfil das vítimas |
+| Mapa dos bairros (`/`) | índice, evolução 2010–2022, preço do m², rotas do Strava, ônibus |
+| Onde morar (`/onde-morar`) | questionário de 9 perguntas e os bairros mais compatíveis |
+| Trânsito (`/transito`) | volume, lentidão e sinistros nas avenidas |
+| Segurança (`/seguranca`) | violência por AIS, horário e perfil das vítimas |
 | Tour 3D | cada bairro em 3D, com marcos e história |
 
 ## Como rodar
 
 ```sh
 git clone https://github.com/NicolasDev-web/Dashboard_de_Bairros_de_Fortaleza.git
-cd Dashboard_de_Bairros_de_Fortaleza/dashboard
-python -m http.server 8000   # depois abra http://localhost:8000
-```
-
-Os dados já vêm prontos em `dashboard/*.js`. Para refazê-los a partir das fontes, veja o [pipeline](#pipeline-de-dados).
-
-### A versão nova (`web/`)
-
-O site está sendo migrado para Next.js e TypeScript, em `web/`, com as mesmas páginas e os mesmos dados. Até a troca, o que está no ar continua sendo o `dashboard/`.
-
-```sh
-cd web
+cd Dashboard_de_Bairros_de_Fortaleza/web
 npm install
 npm run dev        # http://localhost:3000
+```
+
+Outros comandos, também em `web/`:
+
+```sh
 npm run build      # páginas estáticas de produção
 npm run tipos      # confere os tipos
-npm run dados      # confere que web/ e dashboard/ têm os mesmos dados, campo a campo
+npm run historias  # confere as histórias, os marcos e os pinos
 npx playwright install && npm run teste   # fluxos no Chromium, celular, Firefox e WebKit (depois do build)
 ```
 
-Os scripts do pipeline gravam nos dois lugares por meio de `scripts/saida_js.py`: o `.js` em `dashboard/` e o JSON em `web/data/` (vai junto com a página) ou `web/public/dados/` (baixado quando alguém pede). As histórias ainda são editadas em `dashboard/historias.js`; depois de mexer nelas, rode `node web/scripts/historias.cjs`.
+Os dados já vêm prontos: `web/data/*.json` vai junto com a página e `web/public/dados/` é baixado quando alguém pede. Para refazê-los a partir das fontes, veja o [pipeline](#pipeline-de-dados); todos os scripts gravam por meio de `scripts/saida_web.py`.
 
 ## Páginas
 
 ### O mapa dos bairros
 
-`dashboard/index.html`: o painel principal, com o índice, a evolução 2010–2022 e o preço do m². Precisa de internet para a fonte, o Leaflet e a camada do Strava.
+`/`: o painel principal, com o índice, a evolução 2010–2022 e o preço do m². A camada do Strava precisa de internet.
 
 ### Onde morar
 
-`dashboard/morar.html` é uma página à parte com um questionário de 9 perguntas (renda, entrada e quartos, e o peso de segurança, saúde, lazer, infraestrutura, mobilidade, escolas, comércio e ritmo do bairro). A cidade em pixels acende conforme as respostas e, no fim, o mapa e a lista mostram os bairros mais compatíveis dentro do orçamento. O resultado fica no endereço da página, então dá para compartilhar o link.
+`/onde-morar` é uma página à parte com um questionário de 9 perguntas (renda, entrada e quartos, e o peso de segurança, saúde, lazer, infraestrutura, mobilidade, escolas, comércio e ritmo do bairro). A cidade em pixels acende conforme as respostas e, no fim, o mapa e a lista mostram os bairros mais compatíveis dentro do orçamento. O resultado fica no endereço da página, então dá para compartilhar o link.
 
 ### O trânsito de Fortaleza
 
-`dashboard/transito.html` mostra por onde passa mais carro em Fortaleza, pela média de veículos por dia dos radares da AMC (jul/2024 a jun/2025), com cada avenida desenhada sobre os trechos de logradouro da Seuma; onde o trânsito é mais lento, pelo tempo de viagem com trânsito típico de dia útil às 7h30, 12h e 18h comparado com a madrugada (Mapbox Directions, etapa 15); e onde o trânsito machuca: pontos críticos, quem morre no trânsito (série oficial de mortes desde 2002, tipo de usuário, idade e a comparação com outras cidades, do Relatório Anual de Segurança Viária 2023 da AMC, etapa 17) e o mapa de calor hora × dia. Tudo em SVG, sem biblioteca de mapa.
+`/transito` mostra por onde passa mais carro em Fortaleza, pela média de veículos por dia dos radares da AMC (jul/2024 a jun/2025), com cada avenida desenhada sobre os trechos de logradouro da Seuma; onde o trânsito é mais lento, pelo tempo de viagem com trânsito típico de dia útil às 7h30, 12h e 18h comparado com a madrugada (Mapbox Directions, etapa 15); e onde o trânsito machuca: pontos críticos, quem morre no trânsito (série oficial de mortes desde 2002, tipo de usuário, idade e a comparação com outras cidades, do Relatório Anual de Segurança Viária 2023 da AMC, etapa 17) e o mapa de calor hora × dia. Tudo em SVG, sem biblioteca de mapa.
 
 ### A violência em Fortaleza
 
-`dashboard/seguranca.html` mostra onde a violência pesa mais, por AIS (a SSPDS não publica por bairro), em taxa por 100 mil moradores, com a tendência de cada área, o horário das mortes e dos roubos, o perfil das vítimas e o que aparece junto (IDH, renda, esgoto). Os dados saem da etapa 16, que lê as planilhas de dados detalhados da SSPDS (as mesmas da etapa 3, em `data/cache/sspds/`). A cor da pele das vítimas vem do SIM/DATASUS, porque a SSPDS deixa a raça sem informação na maioria dos casos. Baixe as declarações de óbito do Ceará em [datasus.saude.gov.br/transferencia-de-arquivos](https://datasus.saude.gov.br/transferencia-de-arquivos/) (SIM > DO > Dados > CE), salve os `DOCEaaaa.dbc` em `data/cache/sim/` e rode a etapa 16. A página usa 2023 a 2025 (em 2025, ainda preliminar no DATASUS, entram também as mortes por arma de fogo à espera de laudo, CID Y22–Y24). Se houver planilhas do ano em curso da SSPDS (`CVLI_aaaa.xlsx`, `CVP_aaaa.xlsx`, `Furto_aaaa.xlsx`) em `data/cache/sspds/`, a página mostra o ano até o último mês publicado contra o mesmo período do ano anterior. A cor ou raça da população vem do Censo 2022 por setor, que a etapa 16 baixa do IBGE.
+`/seguranca` mostra onde a violência pesa mais, por AIS (a SSPDS não publica por bairro), em taxa por 100 mil moradores, com a tendência de cada área, o horário das mortes e dos roubos, o perfil das vítimas e o que aparece junto (IDH, renda, esgoto). Os dados saem da etapa 16, que lê as planilhas de dados detalhados da SSPDS (as mesmas da etapa 3, em `data/cache/sspds/`). A cor da pele das vítimas vem do SIM/DATASUS, porque a SSPDS deixa a raça sem informação na maioria dos casos. Baixe as declarações de óbito do Ceará em [datasus.saude.gov.br/transferencia-de-arquivos](https://datasus.saude.gov.br/transferencia-de-arquivos/) (SIM > DO > Dados > CE), salve os `DOCEaaaa.dbc` em `data/cache/sim/` e rode a etapa 16. A página usa 2023 a 2025 (em 2025, ainda preliminar no DATASUS, entram também as mortes por arma de fogo à espera de laudo, CID Y22–Y24). Se houver planilhas do ano em curso da SSPDS (`CVLI_aaaa.xlsx`, `CVP_aaaa.xlsx`, `Furto_aaaa.xlsx`) em `data/cache/sspds/`, a página mostra o ano até o último mês publicado contra o mesmo período do ano anterior. A cor ou raça da população vem do Censo 2022 por setor, que a etapa 16 baixa do IBGE.
 
 ### O bairro em 3D
 
-A ficha de cada bairro tem o botão "Conhecer o bairro em 3D", que abre um tour em tela cheia (`dashboard/bairro3d.js`). O contorno do bairro sobe do mapa em 3D, as miniaturas dos marcos (`dashboard/marcos/*.glb`, 30 modelos low-poly) pousam em cima e a câmera percorre os capítulos da história, com pinos nos outros pontos importantes. O texto e as fontes de cada capítulo ficam em `dashboard/historias.js`, e `#b3d=ID` no endereço abre o tour direto. O three.js vem do jsDelivr e só é baixado na primeira abertura; sem WebGL, a camada mostra só o texto. Abra a página por um servidor (`python -m http.server` dentro de `dashboard/`), porque os módulos e os GLB não carregam por `file://`. Depois de mexer nas histórias, rode `node scripts/validar_historias.js`: ele confere se todo bairro tem história com fonte e se cada pino cai dentro do próprio bairro.
+A ficha de cada bairro tem o botão "Conhecer o bairro em 3D", que abre um tour em tela cheia (`web/lib/tour/`). O contorno do bairro sobe do mapa em 3D, as miniaturas dos marcos (`web/public/marcos/*.glb`, 30 modelos low-poly) pousam em cima e a câmera percorre os capítulos da história, com pinos nos outros pontos importantes. O texto e as fontes de cada capítulo ficam em `web/content/historias.json`, e `#b3d=ID` no endereço abre o tour direto. O three.js só é baixado na primeira abertura; sem WebGL, a camada mostra só o texto. Depois de mexer nas histórias, rode `npm run historias`: ele confere se todo bairro tem história com fonte e se cada pino cai dentro do próprio bairro.
 
 
 ## Pipeline de dados
@@ -90,20 +85,20 @@ python -m venv .venv
 .venv/Scripts/python scripts/03_seguranca.py        # SSPDS por AIS -> data/raw/seguranca_ais.csv, bairro_ais.csv
 .venv/Scripts/python scripts/04_join_bairros.py     # setor -> bairro -> data/processed/bairros_indicadores.csv
 .venv/Scripts/python scripts/05_indice.py           # notas 0-100 e índice -> data/processed/bairros_indice.csv
-.venv/Scripts/python scripts/06_dados_dashboard.py  # -> dashboard/data.js
-.venv/Scripts/python scripts/07_rotas_strava.py     # rotas de corrida e pedal (heatmap Strava + OSM) -> dashboard/rotas.js
+.venv/Scripts/python scripts/06_dados_dashboard.py  # -> web/data/data.json
+.venv/Scripts/python scripts/07_rotas_strava.py     # rotas de corrida e pedal (heatmap Strava + OSM) -> web/data/rotas.json
 .venv/Scripts/python scripts/08_regionais.py        # bairro -> regional (Decreto 14.899/2020) -> data/raw/bairro_regional.csv
-.venv/Scripts/python scripts/09_precos_priceradar.py  # preço do m² por regional com o PriceRadar -> dashboard/precos.js
-.venv/Scripts/python scripts/10_equipamentos_osm.py   # saúde, lazer, mobilidade, escolas e comércio (OpenStreetMap) -> dashboard/equipamentos.js
+.venv/Scripts/python scripts/09_precos_priceradar.py  # preço do m² por regional com o PriceRadar -> web/data/precos.json
+.venv/Scripts/python scripts/10_equipamentos_osm.py   # saúde, lazer, mobilidade, escolas e comércio (OpenStreetMap) -> web/data/equipamentos.json
                                                        #   --das-contagens refaz só as notas, sem baixar
-.venv/Scripts/python scripts/11_pracas.py             # praças da URBIFOR (2019) por bairro -> dashboard/pracas.js
-.venv/Scripts/python scripts/12_transporte.py         # tempo e rotas de ônibus/metrô -> dashboard/transporte*.js
-.venv/Scripts/python scripts/13_linhas_bairros.py     # linhas por bairro e paradas (rede atual) -> dashboard/linhas*.js, paradas.js
-.venv/Scripts/python scripts/14_transito.py           # volume dos radares e sinistros da AMC -> dashboard/transito.js
-MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas avenidas (Mapbox, trânsito típico) -> dashboard/lentidao.js
+.venv/Scripts/python scripts/11_pracas.py             # praças da URBIFOR (2019) por bairro -> web/data/pracas.json
+.venv/Scripts/python scripts/12_transporte.py         # tempo e rotas de ônibus/metrô -> web/data/transporte.json e web/public/dados/
+.venv/Scripts/python scripts/13_linhas_bairros.py     # linhas por bairro e paradas (rede atual) -> web/data/linhas.json, web/public/dados/{linhas_tracados,paradas}.json
+.venv/Scripts/python scripts/14_transito.py           # volume dos radares e sinistros da AMC -> web/data/transito.json
+MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas avenidas (Mapbox, trânsito típico) -> web/data/lentidao.json
                                                        #   --da-tabela refaz a página sem consultar a Mapbox
-.venv/Scripts/python scripts/16_seguranca.py          # página A violência em Fortaleza: AIS, horário e vítimas (SSPDS) -> dashboard/seguranca.js
-.venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> dashboard/relatorio_viario.js
+.venv/Scripts/python scripts/16_seguranca.py          # página A violência em Fortaleza: AIS, horário e vítimas (SSPDS) -> web/data/seguranca.json
+.venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> web/data/relatorio_viario.json
 ```
 
 A etapa 6 lê a saída da 8: se mexer nas regionais, rode a 8 e depois a 6.
@@ -142,11 +137,11 @@ curl -L -o data/cache/transporte/metrofor_2024.zip https://storage.googleapis.co
 .venv/Scripts/python scripts/12_transporte.py                 # padrão: ETUFOR 2023/24 (Mobility Database) + Metrofor atual, com o
                                                               #   calendário do Metrofor movido para 2023 (--deslocar-calendario)
 .venv/Scripts/python scripts/12_transporte.py --sem-rotas     # só os tempos (poucos minutos)
-.venv/Scripts/python scripts/12_transporte.py --da-tabela     # refaz transporte.js da última tabela, sem Java
+.venv/Scripts/python scripts/12_transporte.py --da-tabela     # refaz transporte.json da última tabela, sem Java
 .venv/Scripts/python scripts/12_transporte.py --memoria 4G    # limita a memória da JVM do R5 (padrão 6G)
 ```
 
-O nome de cada arquivo passado em `--gtfs` precisa começar por `etufor_` ou `metrofor_`. Sem `--gtfs`, o Metrofor baixado (vigência 2026-27) não cruza com a ETUFOR de 2023/24, e o script move as datas dele em semanas inteiras para a vigência da ETUFOR (os horários continuam os do arquivo; o deslocamento fica em `transporte_meta.json`). A tabela publicada usa o Metrofor de 2024, que já cruza com a ETUFOR, sem deslocar nada. Se o link do Metrofor mudar, baixe em https://www.ce.gov.br/metrofor/gtfs/ e passe com `--gtfs` (sem ele, só ônibus). As ruas vêm do Overpass e ficam em `data/cache/transporte/fortaleza_ruas.osm.pbf`; se o Overpass não responder, passe outro `.osm.pbf` com `--osm`. Se o cálculo das rotas parar no meio, `--continuar` pula os bairros que já têm arquivo em `dashboard/transporte/`. As rotas passo a passo entre quaisquer dois bairros ficam atrás de `--rotas-entre-bairros`, porque levam horas. Para conferir a ordem de grandeza, `data/processed/transporte_validacao.csv` tem 12 trajetos com o tempo calculado e o link do Google Maps em modo transporte público, com colunas em branco para anotar o tempo de lá. É tempo de tabela: o resultado não considera trânsito e tende a ser otimista no pico.
+O nome de cada arquivo passado em `--gtfs` precisa começar por `etufor_` ou `metrofor_`. Sem `--gtfs`, o Metrofor baixado (vigência 2026-27) não cruza com a ETUFOR de 2023/24, e o script move as datas dele em semanas inteiras para a vigência da ETUFOR (os horários continuam os do arquivo; o deslocamento fica em `transporte_meta.json`). A tabela publicada usa o Metrofor de 2024, que já cruza com a ETUFOR, sem deslocar nada. Se o link do Metrofor mudar, baixe em https://www.ce.gov.br/metrofor/gtfs/ e passe com `--gtfs` (sem ele, só ônibus). As ruas vêm do Overpass e ficam em `data/cache/transporte/fortaleza_ruas.osm.pbf`; se o Overpass não responder, passe outro `.osm.pbf` com `--osm`. Se o cálculo das rotas parar no meio, `--continuar` pula os bairros que já têm arquivo em `web/public/dados/rotas/`. As rotas passo a passo entre quaisquer dois bairros ficam atrás de `--rotas-entre-bairros`, porque levam horas. Para conferir a ordem de grandeza, `data/processed/transporte_validacao.csv` tem 12 trajetos com o tempo calculado e o link do Google Maps em modo transporte público, com colunas em branco para anotar o tempo de lá. É tempo de tabela: o resultado não considera trânsito e tende a ser otimista no pico.
 
 ## Linhas por bairro e paradas (etapa 13)
 
@@ -161,9 +156,9 @@ Para cada bairro, saem as linhas com parada dentro dele ou a até 300 m da divis
 
 ## Onde morar: o que cada arquivo alimenta
 
-A página funciona só com `data.js`. `precos.js` (etapa 9) troca a estimativa de orçamento pela comparação com o preço mediano dos anúncios; sem ele, o orçamento usa a renda dos moradores do bairro como aproximação. `equipamentos.js` (etapa 10) liga as perguntas de saúde, mobilidade, escolas e comércio e completa o lazer; sem ele, essas perguntas aparecem desligadas com o aviso. As constantes do financiamento (30% da renda, 360 meses, 10,5% ao ano) ficam no topo de `dashboard/morar.js`.
+A página funciona só com `data.json`. `precos.json` (etapa 9) troca a estimativa de orçamento pela comparação com o preço mediano dos anúncios; sem ele, o orçamento usa a renda dos moradores do bairro como aproximação. `equipamentos.json` (etapa 10) liga as perguntas de saúde, mobilidade, escolas e comércio e completa o lazer; sem ele, essas perguntas aparecem desligadas com o aviso. As constantes do financiamento (30% da renda, 360 meses, 10,5% ao ano) ficam no topo de `web/lib/morar/contas.ts`.
 
-A coleta usa o `.env` do PriceRadar e precisa de uma rede de onde os portais respondam (a mesma em que o app funciona). Enquanto `dashboard/precos.js` não existir, a seção "Preços" mostra só as regionais e como gerar os números. Anúncios com bairro que não foi reconhecido aparecem no fim da saída do script: acrescente o apelido em `APELIDOS` no próprio script.
+A coleta usa o `.env` do PriceRadar e precisa de uma rede de onde os portais respondam (a mesma em que o app funciona). Enquanto `web/data/precos.json` não existir, a seção "Preços" mostra só as regionais e como gerar os números. Anúncios com bairro que não foi reconhecido aparecem no fim da saída do script: acrescente o apelido em `APELIDOS` no próprio script.
 
 Os downloads brutos (~330 MB) ficam em `data/cache/`, fora do git; os scripts baixam de novo se faltarem.
 

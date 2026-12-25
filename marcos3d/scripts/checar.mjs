@@ -1,5 +1,5 @@
 // Controle de qualidade automático dos GLB: npm run checar -- --ids theatro [--de publicados]
-// Lê saida/<arquivo> (ou ../dashboard/marcos com --de publicados) e confere o contrato dos marcos:
+// Lê saida/<arquivo> (ou ../web/public/marcos com --de publicados) e confere o contrato dos marcos:
 // cabe no pedestal de 68 m, base em y = 0, nada abaixo do chão, tudo nomeado, normais válidas,
 // sem triângulo degenerado demais e dentro do orçamento (600 KB, 40 materiais).
 import { existsSync, statSync } from "node:fs";

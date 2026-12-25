@@ -11,7 +11,7 @@ import { novos } from "./marcos/novos";
 
 /**
  * Prévia de um marco: ?id=<id>&vista=perspectiva|frente|lado|topo|close&fonte=tsx|glb
- * - fonte=tsx monta o componente (o "depois"); fonte=glb carrega o arquivo publicado em dashboard/marcos (o "antes")
+ * - fonte=tsx monta o componente (o "depois"); fonte=glb carrega o arquivo publicado em web/public/marcos (o "antes")
  * - window.__pronto fica true quando a imagem está estável; window.__exportarGLB() devolve o GLB em base64
  * A luz e o fundo imitam o tour do site (bairro3d.js). Sem ?id, mostra a lista de marcos.
  */

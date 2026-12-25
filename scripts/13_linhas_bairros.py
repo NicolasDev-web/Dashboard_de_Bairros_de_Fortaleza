@@ -22,9 +22,9 @@ Uso:
   python scripts/13_linhas_bairros.py --gtfs etufor_2026.zip arce_2025.zip metrofor_2025.zip
 
 Saídas:
-  dashboard/linhas.js            linhas (número, nome, operadora), linhas por bairro e por polo
-  dashboard/linhas_tracados.js   traçado de cada linha (sob demanda)
-  dashboard/paradas.js           paradas com as linhas de cada uma (sob demanda)
+  web/data/linhas.json            linhas (número, nome, operadora), linhas por bairro e por polo
+  web/public/dados/linhas_tracados.json   traçado de cada linha (sob demanda)
+  web/public/dados/paradas.json           paradas com as linhas de cada uma (sob demanda)
   data/processed/linhas_bairros.csv
 """
 import argparse
@@ -35,16 +35,16 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString, box
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/transporte"
 PADRAO = [CACHE / "etufor_2026.zip", CACHE / "arce_2025.zip", CACHE / "metrofor_2025.zip"]
 COMPLEMENTO = CACHE / "etufor_2023.zip"
 JUNTAR_M = 30
-OUT_JS = ROOT / "dashboard/linhas.js"
-OUT_TRACADOS = ROOT / "dashboard/linhas_tracados.js"
-OUT_PARADAS = ROOT / "dashboard/paradas.js"
+OUT_JS = caminho("linhas")
+OUT_TRACADOS = caminho("linhas_tracados")
+OUT_PARADAS = caminho("paradas")
 OUT_CSV = ROOT / "data/processed/linhas_bairros.csv"
 RAIO_M = 300
 RAIO_POLO_M = 800  # o polo é um ponto: os terminais do Centro ficam a 700–800 m da Praça do Ferreira

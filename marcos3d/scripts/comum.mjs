@@ -7,7 +7,7 @@ import path from "node:path";
 import os from "node:os";
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const PUBLICADOS = path.resolve(RAIZ, "../dashboard/marcos");
+export const PUBLICADOS = path.resolve(RAIZ, "../web/public/marcos");
 
 /** --ids a,b --porta 5301 --vistas perspectiva,close --fonte tsx,glb */
 export function argumentos() {

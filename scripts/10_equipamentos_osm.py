@@ -21,7 +21,7 @@ A nota é o percentil entre os 121 bairros: 100 = o mais bem servido. É cobertu
 OpenStreetMap, não cadastro oficial — onde o mapeamento é ralo o bairro sai
 subestimado.
 
-Saídas: data/processed/bairros_equipamentos.csv e dashboard/equipamentos.js.
+Saídas: data/processed/bairros_equipamentos.csv e web/data/equipamentos.json.
 O download fica em data/cache/osm/ (fora do git); apague para baixar de novo.
 `--das-contagens` refaz só as notas a partir do CSV já gerado, sem baixar nada.
 """
@@ -34,13 +34,13 @@ import numpy as np
 import osmnx as ox
 import pandas as pd
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
 CACHE = ROOT / "data/cache/osm"
 OUT_CSV = ROOT / "data/processed/bairros_equipamentos.csv"
-OUT_JS = ROOT / "dashboard/equipamentos.js"
+OUT_JS = caminho("equipamentos")
 SETORES = ROOT / "data/geo/setores_2022_fortaleza.gpkg"
 IBGE_2022 = ROOT / "data/raw/ibge_2022.csv"
 UTM = 31984
@@ -171,7 +171,7 @@ def main() -> None:
     if args.das_contagens:
         t = pd.read_csv(OUT_CSV).drop(columns=["saude", "lazer", "mobilidade", "escolas", "comercio",
                                                "moradores_alcance"], errors="ignore")
-        antigo = json.loads(OUT_JS.read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
+        antigo = json.loads(OUT_JS.read_text(encoding="utf-8"))
         pontos_mapa = {"hospital": antigo["hospitais"], "estacao": antigo["estacoes"]}
     else:
         t, pontos_mapa = contar()

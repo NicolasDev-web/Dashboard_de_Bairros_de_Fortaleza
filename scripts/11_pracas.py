@@ -13,7 +13,7 @@ território. É "área de praças e espaços cadastrados", não área verde: o c
 não diz quanto é arborizado. Bairro sem nenhum polígono pode não ter praça ou só
 não ter sido cadastrado — o painel diz isso, e o dado não entra no índice.
 
-Saídas: data/processed/bairros_pracas.csv e dashboard/pracas.js.
+Saídas: data/processed/bairros_pracas.csv e web/data/pracas.json.
 """
 import json
 import re
@@ -23,14 +23,14 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRADA = ROOT / "data/raw/pracas_urbifor_2019.geojson"
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
 INDICE = ROOT / "data/processed/bairros_indice.csv"
 OUT_CSV = ROOT / "data/processed/bairros_pracas.csv"
-OUT_JS = ROOT / "dashboard/pracas.js"
+OUT_JS = caminho("pracas")
 UTM = 31984
 
 # mesmo bairro com outro nome na malha de 2025 (ver a etapa 8): não conta como mudança

@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "tipos": "next typegen && tsc --noEmit",
-    "dados": "node scripts/comparar-dados.cjs",
+    "historias": "node ../scripts/validar_historias.js",
     "teste": "playwright test"
   },
   "dependencies": {

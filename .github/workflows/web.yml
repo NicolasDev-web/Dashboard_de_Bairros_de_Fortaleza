@@ -1,7 +1,7 @@
-name: site novo
+name: site
 on:
   push:
-    paths: ["web/**", "dashboard/**", "scripts/validar_historias.js", ".github/workflows/web.yml"]
+    paths: ["web/**", "scripts/validar_historias.js", ".github/workflows/web.yml"]
 permissions:
   contents: read
 concurrency:
@@ -19,8 +19,7 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
       - run: npm run tipos
-      - run: node ../scripts/validar_historias.js
-      - run: npm run dados
+      - run: npm run historias
 
   testes:
     runs-on: ubuntu-latest

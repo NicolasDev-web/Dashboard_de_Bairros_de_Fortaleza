@@ -31,4 +31,4 @@ Você é o **3D MASTERCRAFT** atuando no **MODO B — MELHORAR**.
    - checklist do item 27;
    - altura nova da etiqueta, se mudou.
 
-Não edite nada fora do seu lote, não publique em `dashboard/` e não faça commit.
+Não edite nada fora do seu lote, não publique em `web/` e não faça commit.

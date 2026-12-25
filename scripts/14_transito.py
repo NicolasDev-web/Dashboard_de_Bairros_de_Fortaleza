@@ -17,7 +17,7 @@ O que sai:
 Tudo vai projetado em SIRGAS 2000 / UTM 24S e convertido para o viewBox do SVG da página,
 então a página não precisa de biblioteca de mapa.
 
-Saída: dashboard/transito.js
+Saída: web/data/transito.json
 """
 import json
 import re
@@ -31,11 +31,11 @@ import requests
 from shapely import wkt
 from shapely.geometry import Point
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/amc"
-SAIDA = ROOT / "dashboard/transito.js"
+SAIDA = caminho("transito")
 UTM = "EPSG:31984"
 BASE = "https://dados.fortaleza.ce.gov.br/dataset"
 ARQS = {

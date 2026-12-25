@@ -28,7 +28,7 @@ pasta vizinha a este repositório (../priceradar). O .env dele vale aqui também
 
 Saídas: data/raw/priceradar_anuncios.csv (a coleta, para reagregar sem raspar de
 novo), data/processed/precos_bairros.csv, data/processed/precos_regionais.csv e
-dashboard/precos.js.
+web/data/precos.json.
 """
 import argparse
 import asyncio
@@ -43,7 +43,7 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
@@ -51,7 +51,7 @@ REGIONAL = ROOT / "data/raw/bairro_regional.csv"
 RAW = ROOT / "data/raw/priceradar_anuncios.csv"
 OUT_BAIRROS = ROOT / "data/processed/precos_bairros.csv"
 OUT_REGIONAIS = ROOT / "data/processed/precos_regionais.csv"
-OUT_JS = ROOT / "dashboard/precos.js"
+OUT_JS = caminho("precos")
 
 CIDADE = "Fortaleza, CE"
 # Faixas de preço total (R$). Contíguas: o PriceRadar ainda aceita 10% de folga na

@@ -28,7 +28,7 @@ Uso:
   python scripts/12_transporte.py                  # baixa o que faltar, calcula tudo
   python scripts/12_transporte.py --sem-rotas      # só a matriz de tempos (rápido)
   python scripts/12_transporte.py --rotas-entre-bairros   # rotas também bairro a bairro (horas)
-  python scripts/12_transporte.py --da-tabela      # refaz transporte.js da última tabela, sem rotear
+  python scripts/12_transporte.py --da-tabela      # refaz transporte.json da última tabela, sem rotear
   python scripts/12_transporte.py --continuar      # rotas: pula os bairros que já têm arquivo
   python scripts/12_transporte.py --gtfs a.zip b.zip --osm ruas.osm.pbf
   python scripts/12_transporte.py --gtfs etufor_2023.zip metrofor.zip --deslocar-calendario metrofor
@@ -38,9 +38,9 @@ Uso:
 Precisa de Java 21 (o r5py usa o R5, escrito em Java) e de `pip install r5py osmium`.
 
 Saídas:
-  dashboard/transporte.js              tempos (bairro -> bairros e polos), polos, linhas
-  dashboard/transporte_linhas.js       traçado de cada linha (carregado só quando precisa)
-  dashboard/transporte/o_<id>.js       rotas detalhadas saindo de cada bairro (sob demanda)
+  web/data/transporte.json                  tempos (bairro -> bairros e polos), polos, linhas
+  web/public/dados/transporte_linhas.json   traçado de cada linha (carregado só quando precisa)
+  web/public/dados/rotas/<id>.json          rotas detalhadas saindo de cada bairro (sob demanda)
   data/processed/transporte_tempos.csv
   data/processed/transporte_meta.json  dia de referência e vigência dos GTFS da tabela
   data/processed/transporte_pontos.csv ponto de saída de cada bairro (para --da-tabela)
@@ -61,16 +61,15 @@ import pandas as pd
 import requests
 from shapely.geometry import LineString, Point
 
-from saida_js import gravar, gravar_rotas
+from saida_web import ROTAS, caminho, caminho_rotas, gravar as gravar_dados, gravar_rotas
 
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
 SETORES = ROOT / "data/geo/setores_2022_fortaleza.gpkg"
 IBGE_2022 = ROOT / "data/raw/ibge_2022.csv"
 CACHE = ROOT / "data/cache/transporte"
-OUT_JS = ROOT / "dashboard/transporte.js"
-OUT_LINHAS = ROOT / "dashboard/transporte_linhas.js"
-OUT_ROTAS = ROOT / "dashboard/transporte"
+OUT_JS = caminho("transporte")
+OUT_LINHAS = caminho("transporte_linhas")
 OUT_CSV = ROOT / "data/processed/transporte_tempos.csv"
 OUT_META = ROOT / "data/processed/transporte_meta.json"  # dia de referência e GTFS da tabela acima
 OUT_PONTOS = ROOT / "data/processed/transporte_pontos.csv"  # ponto de saída de cada bairro usado na tabela
@@ -529,8 +528,8 @@ def gravar(meta: dict, polos: gpd.GeoDataFrame, destinos: gpd.GeoDataFrame, temp
         "linhas": linhas,
         "tempos": tempos,
     }
-    gravar("transporte", dados)
-    gravar("transporte_linhas", tracados)
+    gravar_dados("transporte", dados)
+    gravar_dados("transporte_linhas", tracados)
 
 
 def meta_base(dia: dt.date, dia_rotulo: str, feeds: list[str], gtfs: list[dict],
@@ -591,10 +590,10 @@ def main() -> None:
                     help="rotas detalhadas também entre bairros, não só até os polos (demora horas)")
     ap.add_argument("--origens", type=int, default=0, help="limita o número de bairros de saída (teste)")
     ap.add_argument("--continuar", action="store_true",
-                    help="nas rotas, pula os bairros que já têm dashboard/transporte/o_<id>.js (rodada que parou)")
+                    help="nas rotas, pula os bairros que já têm web/public/dados/rotas/<id>.json (rodada que parou)")
     ap.add_argument("--memoria", default="6G", help="memória máxima da JVM do R5 (padrão: 6G)")
     ap.add_argument("--da-tabela", action="store_true",
-                    help="refaz transporte.js da última tabela de tempos (data/processed), sem rotear")
+                    help="refaz transporte.json da última tabela de tempos (data/processed), sem rotear")
     ap.add_argument("--dia", help="com --da-tabela, se faltar o transporte_meta.json: dia de referência AAAA-MM-DD")
     ap.add_argument("--deslocar-calendario", metavar="FEED",
                     help="move as datas do GTFS FEED (ex.: metrofor) para a vigência dos outros, em semanas "
@@ -688,14 +687,13 @@ def main() -> None:
         print(f"Rotas detalhadas saindo às {SAIDA_ROTAS:%H:%M} ({len(origens) * len(alvos)} pares; demora) ...")
         sem_suboptimas(r5py)
         r5py.DetailedItineraries.NUM_THREADS = os.cpu_count() or 2  # o padrão do r5py usa metade
-        OUT_ROTAS.mkdir(parents=True, exist_ok=True)
         inicio = dt.datetime.now()
         # um bairro de saída por vez: cada arquivo é gravado assim que fica pronto
         for i in range(len(origens)):
             o = origens.id.iat[i]
-            arq = OUT_ROTAS / f"o_{o[1:]}.js"
+            arq = caminho_rotas(o)
             if args.continuar and arq.exists():  # já calculado numa rodada que parou no meio
-                corpo = json.loads(arq.read_text(encoding="utf-8").split("] = ", 1)[1].rstrip().rstrip(";"))
+                corpo = json.loads(arq.read_text(encoding="utf-8"))
                 usadas.update(p[1] for ops in corpo["rotas"].values() for op in ops for p in op["p"] if p[0] == "l")
                 continue
             it = r5py.DetailedItineraries(rede, origins=origens.iloc[[i]], destinations=alvos, snap_to_network=True,
@@ -716,7 +714,7 @@ def main() -> None:
             passou = (dt.datetime.now() - inicio).total_seconds() / 60
             print(f"  {i + 1}/{len(origens)} {o}: {sum(map(len, dests.values()))} opções, {passou:.0f} min "
                   f"(faltam ~{passou / (i + 1) * (len(origens) - i - 1):.0f})", flush=True)
-        print(f"  rotas de {len(origens)} bairros -> {OUT_ROTAS.relative_to(ROOT)}/")
+        print(f"  rotas de {len(origens)} bairros -> {ROTAS.relative_to(ROOT)}/")
 
     if not args.sem_rotas:
         usadas = usadas or set(linhas)

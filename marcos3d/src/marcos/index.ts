@@ -15,7 +15,7 @@ import { Unifor } from "./Unifor";
 /**
  * Miniaturas 3D de lugares da cidade. Cada modelo é feito em metros, centrado na origem, com ~50 m de
  * pegada, base em y = 0 e o próprio norte em −z; a cena gira e posiciona. `altura` é onde a etiqueta
- * com o nome fica; `arquivo` é o GLB em dashboard/marcos/.
+ * com o nome fica; `arquivo` é o GLB em web/public/marcos/.
  */
 export interface Marco {
   Modelo: ComponentType<{ fab: Fabrica }>;

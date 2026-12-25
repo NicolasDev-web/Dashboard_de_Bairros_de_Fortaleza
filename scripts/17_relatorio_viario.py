@@ -5,16 +5,16 @@ oficial de mortes desde 2002 (consolidada com SIM, IJF e PEFOCE), quem morreu (t
 idade, sexo) e a comparação com outras cidades. Os números foram transcritos, com a página, em
 data/raw/relatorio_viario_2023.json; esta etapa só confere as somas e gera o arquivo da página.
 
-Saída: dashboard/relatorio_viario.js
+Saída: web/data/relatorio_viario.json
 """
 import json
 from pathlib import Path
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRADA = ROOT / "data/raw/relatorio_viario_2023.json"
-SAIDA = ROOT / "dashboard/relatorio_viario.js"
+SAIDA = caminho("relatorio_viario")
 
 
 def sem_notas(d):

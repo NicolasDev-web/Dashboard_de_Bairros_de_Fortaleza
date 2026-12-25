@@ -1,6 +1,6 @@
 // Exporta os marcos para GLB: npm run exportar -- --ids theatro,estoril --porta 5302
 // componente -> GLTFExporter (no Chrome) -> saida/bruto/<arquivo> -> dedup, weld, prune, meshopt -> saida/<arquivo>
-// Para publicar, copie de saida/ para ../dashboard/marcos/ (feito só depois da aprovação).
+// Para publicar, copie de saida/ para ../web/public/marcos/ (feito só depois da aprovação).
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { NodeIO } from "@gltf-transform/core";

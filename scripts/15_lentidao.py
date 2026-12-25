@@ -15,12 +15,12 @@ Guarda só os índices derivados (fator, minutos a mais, velocidade), não as ro
 
 Uso:
   MAPBOX_TOKEN=pk.... python scripts/15_lentidao.py        # coleta (retoma de onde parou) e gera a página
-  python scripts/15_lentidao.py --da-tabela                 # só refaz dashboard/lentidao.js da tabela
+  python scripts/15_lentidao.py --da-tabela                 # só refaz web/data/lentidao.json da tabela
 
 Saídas:
   data/cache/mapbox/coleta.csv          durações brutas por pedaço/sentido/dia/hora (cache, fora do git)
   data/processed/lentidao_trechos.csv   fator por pedaço e horário
-  dashboard/lentidao.js
+  web/data/lentidao.json
 """
 import argparse
 import csv
@@ -40,13 +40,13 @@ import shapely
 from shapely import wkt
 from shapely.ops import substring
 
-from saida_js import gravar
+from saida_web import caminho, gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/mapbox"
 COLETA = CACHE / "coleta.csv"
 TABELA = ROOT / "data/processed/lentidao_trechos.csv"
-SAIDA = ROOT / "dashboard/lentidao.js"
+SAIDA = caminho("lentidao")
 UTM = "EPSG:31984"
 CLASSES = ["Expressa", "Arterial I", "Arterial II"]
 PEDACO = 2000          # m

@@ -3,7 +3,7 @@
 Contrato que os dois agentes 3D (Criador e Aprimorador) seguem. O prompt de base é `MASTERCRAFT.md`; este arquivo diz como ele se aplica aqui.
 
 ## Para que serve o modelo (ETAPA 1 — ENTENDER)
-- **Objeto:** miniatura de um lugar real de Fortaleza, sobre um pedestal redondo, no tour 3D do painel Bairros de Fortaleza (`dashboard/bairro3d.js`). O tour mostra o contorno do bairro extrudado e, em cima, as miniaturas dos marcos.
+- **Objeto:** miniatura de um lugar real de Fortaleza, sobre um pedestal redondo, no tour 3D do painel Bairros de Fortaleza (`web/lib/tour/`). O tour mostra o contorno do bairro extrudado e, em cima, as miniaturas dos marcos.
 - **Classificação:** arquitetura, **estilizado / maquete detalhada** (low-poly limpo, não fotorrealista), asset para **WebGL (three.js 0.170 no site)**.
 - **Câmera:**
   - na vista geral do bairro, a miniatura ocupa ~150–300 px de largura;
@@ -62,9 +62,9 @@ npm run checar -- --ids <id>                           # controle de qualidade a
   - helpers novos ficam dentro do próprio arquivo do marco;
   - `src/util/geometria.ts` é só para leitura: se precisar de algo de uso geral, copie para o seu arquivo e diga no relatório.
 - **Não edite:**
-  - `src/Cena.tsx`, `src/main.tsx`, `scripts/`, os dois `index.ts` de registro, `dashboard/` nem arquivos de outro lote;
+  - `src/Cena.tsx`, `src/main.tsx`, `scripts/`, os dois `index.ts` de registro, `web/` nem arquivos de outro lote;
   - se um script tiver bug, descreva o problema no relatório.
-- **Não publique.** Nada vai para `dashboard/marcos/`: a publicação só acontece depois da aprovação do usuário.
+- **Não publique.** Nada vai para `web/public/marcos/`: a publicação só acontece depois da aprovação do usuário.
 
 ## Referências e fidelidade
 - Comece pela pesquisa e registre tudo em `pesquisa/<id>/ficha.md`: o que é, medidas, materiais, cores, elementos característicos, rumo da fachada e as fontes (URL).
