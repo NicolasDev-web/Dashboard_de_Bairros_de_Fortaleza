@@ -1,4 +1,4 @@
-import type { Ciclo } from "./ciclo";
+import { aoMudarDeVista, type Ciclo } from "./ciclo";
 import type { FormaBairro } from "./dados/tipos";
 import { movimentoReduzido } from "./dom";
 import { malhaPlana } from "./geo";
@@ -75,9 +75,7 @@ export function cidadePixels(ciclo: Ciclo, tela: HTMLCanvasElement, formas: Form
   }
   function ligar() { if (!rodando) { rodando = true; requestAnimationFrame(laco); } }
 
-  const io = new IntersectionObserver((ents) => { visivel = ents[0].isIntersecting; if (visivel) ligar(); });
-  io.observe(tela);
-  ciclo.aoEncerrar(() => io.disconnect());
+  aoMudarDeVista(ciclo, tela, (sim) => { visivel = sim; if (sim) ligar(); });
 
   return {
     montar, alvo,

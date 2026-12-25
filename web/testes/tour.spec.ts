@@ -1,4 +1,4 @@
-import { expect, test } from "./base";
+import { abrirFicha, expect, test } from "./base";
 import type { Page } from "@playwright/test";
 
 const camada = (page: Page) => page.locator("#b3d");
@@ -30,7 +30,7 @@ test("a tela de título apresenta o bairro e leva ao primeiro capítulo", async 
 });
 
 test("o tour sai do mapa e devolve o foco a quem o abriu", async ({ page }) => {
-  await page.goto("/#b=57");
+  await abrirFicha(page, 57);
   const abrir = page.locator(".ficha-3d");
   await abrir.scrollIntoViewIfNeeded();
   await abrir.press("Enter");
@@ -111,7 +111,7 @@ test("sem WebGL, a história continua", async ({ page, browserName }) => {
 
 test("com movimento reduzido, o tour abre e fecha sem voo", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#b=57");
+  await abrirFicha(page, 57);
   await page.locator(".ficha-3d").press("Enter");
   await expect(camada(page)).toHaveAttribute("open", "");
   await expect(page.locator(".b3d-voo")).toBeHidden();

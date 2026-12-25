@@ -34,6 +34,14 @@ export function aoAparecer(ciclo: Ciclo, alvo: Element, fn: () => void, opcoes: 
   ciclo.aoEncerrar(() => io.disconnect());
 }
 
+/** avisa cada vez que o alvo entra na tela ou sai dela. Com a página ocupada, o navegador junta várias mudanças numa
+    chamada só: vale a última, a de agora */
+export function aoMudarDeVista(ciclo: Ciclo, alvo: Element, fn: (visivel: boolean) => void, opcoes: IntersectionObserverInit = {}): void {
+  const io = new IntersectionObserver((ents) => fn(ents[ents.length - 1].isIntersecting), opcoes);
+  io.observe(alvo);
+  ciclo.aoEncerrar(() => io.disconnect());
+}
+
 /** setTimeout que não dispara se a página já saiu */
 export const depois = (ciclo: Ciclo, ms: number, fn: () => void): number =>
   window.setTimeout(() => { if (!ciclo.signal.aborted) fn(); }, ms);

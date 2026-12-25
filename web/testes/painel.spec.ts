@@ -1,4 +1,4 @@
-import { expect, test } from "./base";
+import { abrirFicha, expect, test } from "./base";
 
 test("escolher um bairro abre a ficha e mexer nos pesos não a recria", async ({ page }) => {
   await page.goto("/#b=20");
@@ -59,13 +59,10 @@ test("o ranking desliza até a ordem nova, e a ordem está certa no fim", async 
 });
 
 test("de um bairro para outro a ficha não pisca: fica aberta como estava e com o foco dentro", async ({ page }) => {
-  await page.goto("/#b=57");
-  const ficha = page.locator("#ficha");
+  const ficha = await abrirFicha(page, 57);
   await expect(ficha.locator("h3")).toHaveText("Edson Queiroz");
   await ficha.evaluate((n) => { n.querySelector<HTMLDetailsElement>(".ficha-mais")!.open = true; });
   const parecido = ficha.locator(".ficha-chips button").first(), nome = (await parecido.textContent())!;
-  await expect(ficha).not.toHaveClass(/folha-fora/); // no celular, a folha só sobe quando a página chega ao mapa
-  await expect(parecido).toBeVisible();
   await parecido.focus();
   await parecido.press("Enter");
   await expect(ficha.locator("h3").first()).toHaveText(nome);

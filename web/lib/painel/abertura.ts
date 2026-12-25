@@ -1,4 +1,4 @@
-import type { Ciclo } from "../ciclo";
+import { aoMudarDeVista, type Ciclo } from "../ciclo";
 import { BAIRROS, FORMAS, POR_ID } from "../dados/bairros";
 import { el, movimentoReduzido, porId } from "../dom";
 import { nf0 } from "../formato";
@@ -150,9 +150,7 @@ export function criarAbertura(ciclo: Ciclo, pesos: Pesos, aoEscolher: (id: numbe
   tela.addEventListener("pointerleave", () => { largarFoco(); if (REDUZIR) desenhar(performance.now()); });
   tela.addEventListener("click", () => { if (emFoco != null && cena === 0) aoEscolher(emFoco); });
 
-  const io = new IntersectionObserver((ents) => { visivel = ents[0].isIntersecting; if (visivel) ligar(); });
-  io.observe(tela);
-  ciclo.aoEncerrar(() => io.disconnect());
+  aoMudarDeVista(ciclo, tela, (sim) => { visivel = sim; if (sim) ligar(); });
 
   montar();
   marcar();

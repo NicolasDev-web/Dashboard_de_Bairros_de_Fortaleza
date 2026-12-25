@@ -40,7 +40,7 @@ export function Menu({ atual, secoes = [], clara = false, sobre }: { atual?: str
   useEffect(() => {
     const escura = sobre && document.querySelector(sobre), nav = document.getElementById("topo");
     if (!escura || !nav) return;
-    const io = new IntersectionObserver(([e]) => nav.classList.toggle("clara", !e.isIntersecting), { rootMargin: "-64px 0px 0px" });
+    const io = new IntersectionObserver((ents) => nav.classList.toggle("clara", !ents[ents.length - 1].isIntersecting), { rootMargin: "-64px 0px 0px" });
     io.observe(escura);
     return () => io.disconnect();
   }, [sobre]);
