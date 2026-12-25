@@ -1,4 +1,5 @@
 import { Ir } from "@/components/Ir";
+import { Menu } from "@/components/Menu";
 import { LigarPainel } from "@/components/Ligar";
 import { indiceMarcos } from "@/lib/dados/historias";
 import { meta } from "@/lib/meta";
@@ -17,19 +18,7 @@ export default function Painel() {
   return (
     <div className="pagina-painel">
       <a className="skip" href="#mapa">Pular para o mapa</a>
-      <header className="nav" id="topo">
-        <a className="marca" href="#topo" aria-label="Bairros de Fortaleza, início"><span className="marca-nome">Bairros</span>{" "}<span className="marca-sub">de Fortaleza</span></a>
-        <nav className="nav-links" aria-label="Seções">
-          <a href="#mapa">Mapa</a>
-          <a href="#trajeto">Ônibus</a>
-          <a href="#evolucao">Evolução</a>
-          <a href="#precos">Preços</a>
-          <Ir href="/transito">Trânsito</Ir>
-          <Ir href="/seguranca">Segurança</Ir>
-          <Ir href="/onde-morar" className="nav-destaque">Onde morar</Ir>
-        </nav>
-        <a className="botao botao-contorno nav-cta" href="#ranking"><span className="botao-icone" aria-hidden="true">↳</span>Ver ranking</a>
-      </header>
+      <Menu atual="/" secoes={[["#mapa", "Mapa dos bairros"], ["#trajeto", "Tempo de ônibus"], ["#evolucao", "Evolução 2010–2022"], ["#precos", "Preço do m²"], ["#analises", "Mais análises"], ["#metodo", "De onde vêm os números"]]} />
       {/* Abertura: a cidade em pixels */}
       <section className="hero" aria-labelledby="hero-titulo">
         <div className="hero-texto">

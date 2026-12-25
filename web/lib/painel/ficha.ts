@@ -1,15 +1,19 @@
 import type L from "leaflet";
-import { BAIRROS, POR_ID } from "../dados/bairros";
+import { CIDADE, eixos, faixa, indice, paginaDo, parecidos, posicao, sintese, textoAis, textoFaixa, type Pesos } from "../bairro";
+import type { Ciclo } from "../ciclo";
+import { compartilhar } from "../compartilhar";
+import { BAIRROS, FORMAS, POR_ID } from "../dados/bairros";
 import { EQUIP } from "../dados/equipamentos";
 import { PRACAS } from "../dados/pracas";
 import { PRECOS } from "../dados/precos";
 import { STRAVA } from "../dados/rotas";
-import { TRANSPORTE as T } from "../dados/transporte";
 import type { Bairro } from "../dados/tipos";
-import { el, porId } from "../dom";
-import { area, nf0, nf1, nfAte2, plural, reais, sinal, tempo } from "../formato";
+import { el, porId, svg, type Filho } from "../dom";
+import { nf0, nf1, nfAte2, plural, reais, sinal, tempo } from "../formato";
+import { contorno } from "../geo";
 import * as Linhas from "../mapa/linhas";
-import { indice, type Pesos } from "./indicadores";
+import { minutosAteOCentro } from "../resumo";
+import { criarFolha } from "./folha";
 
 interface Opcoes {
   pesos: Pesos;
@@ -19,23 +23,28 @@ interface Opcoes {
   camadaLinhas: L.LayerGroup; paneLinhas: string;
   abrirTour(id: number): void;
   sairDe(id: number): void;
+  escolher(id: number): void;
+  fechar(): void;
 }
 
-export function criarFicha(op: Opcoes) {
+const N = BAIRROS.length;
+
+export function criarFicha(ciclo: Ciclo, op: Opcoes) {
   const box = porId("ficha");
+  const folha = criarFolha(ciclo, box, op.fechar); // no celular, a ficha sobe de baixo da tela
   let atual: Bairro | null = null;
   let linhasDe: number | null = null; // bairro cujas linhas estão no mapa
-  let vivo: { indice: Text; pos: HTMLElement } | null = null; // o que muda com os pesos
-
-  const posicao = (p: Bairro) => BAIRROS.filter((q) => indice(q, op.pesos) > indice(p, op.pesos)).length + 1;
+  let vivo: { indice: Text; pos: HTMLElement; pino: HTMLElement } | null = null; // o que muda com os pesos
 
   function limparLinhas() { op.camadaLinhas.clearLayers(); linhasDe = null; }
 
   /** só o número e a posição: refazer a ficha inteira a cada passo do controle a fazia piscar */
   function atualizarIndice() {
     if (!atual || !vivo) return;
+    const pos = posicao(atual, op.pesos);
     vivo.indice.data = nf0.format(indice(atual, op.pesos));
-    vivo.pos.textContent = `${posicao(atual)}º de 121 no índice`;
+    vivo.pos.textContent = `${pos}º de ${N}`;
+    vivo.pino.style.left = `${((pos - 0.5) / N) * 100}%`;
   }
 
   function mostrar(id: number | null) {
@@ -43,74 +52,127 @@ export function criarFicha(op: Opcoes) {
     if (linhasDe !== null && linhasDe !== id) limparLinhas();
     if (!atual) {
       vivo = null;
+      folha.fechar();
       box.replaceChildren(
-        el("p", { class: "ficha-ais", texto: "Nenhum bairro selecionado" }),
         el("h3", { texto: "Escolha um bairro" }),
-        el("p", { class: "ficha-vazia", texto: "Clique num bairro no mapa ou na lista abaixo para ver a renda, o saneamento, a segurança e quanto ele mudou desde 2010." }),
+        el("p", { class: "ficha-vazia", texto: "Clique num bairro no mapa ou na lista para ver o resumo dele: índice, renda, saneamento, violência e como é morar lá." }),
       );
       return;
     }
-    const p = atual, vr = p.var_renda_real_pct, vs = p.var_saneamento_pp;
-    vivo = { indice: document.createTextNode(""), pos: el("p", { class: "ficha-pos" }) };
-    const eixo = (nome: string, valor: string, nota: number) => el("li", {}, [
-      el("div", { class: "eixo-linha" }, [el("span", { texto: nome }), el("span", { texto: valor })]),
-      el("div", { class: "barra", role: "img", "aria-label": `${nome}: nota ${nf0.format(nota)} de 100` }, el("i", { style: `width:${Math.max(1, nota)}%` })),
-    ]);
-    const mudanca = (v: number, unidade: string, legenda: string) =>
-      el("div", {}, [el("b", { class: v < 0 ? "menos" : "", texto: sinal(v, nf0.format) + unidade }), legenda]);
-    const strava = STRAVA.bairros[p.id], hospital = EQUIP.bairros[p.id]?.dist_hospital_km;
-    const partes: (HTMLElement | null)[] = [
-      el("p", { class: "ficha-ais", texto: `Regional ${p.regional} · ${p.ais}, ${nf0.format(p.pop_2022)} moradores` }),
-      el("h3", { texto: p.nome }),
-      tour(p),
-      el("div", { class: "ficha-topo" }, [el("p", { class: "ficha-indice" }, [vivo.indice, el("small", { texto: "de 100" })]), vivo.pos]),
-      el("ul", { class: "eixos" }, [
-        eixo("Renda", reais(p.renda_real_2022) + " por mês", p.score_renda_2022),
-        eixo("Saneamento", nf0.format(p.saneamento_2022) + "% com esgoto em rede", p.score_saneamento_2022),
-        eixo("Segurança", `${nf1.format(p.cvli_pond)} mortes violentas por 100 mil`, p.score_seguranca),
+    const p = atual;
+    vivo = { indice: document.createTextNode(""), pos: el("p", { class: "ficha-pos" }), pino: el("i", { class: "regua-pino" }) };
+    const [melhor, pior] = faixa(p);
+    const corpo: Filho[] = [
+      el("header", { class: "ficha-cabeca" }, [
+        el("p", { class: "ficha-local", texto: `Regional ${p.regional} · ${nf0.format(p.pop_2022)} moradores` }),
+        el("h3", { texto: p.nome }),
+        el("p", { class: "ficha-sintese", texto: sintese(p) }),
       ]),
-      el("p", { class: "ficha-nota" }, `Segurança medida pela ${p.ais}: o mesmo valor para os ${p.n_bairros_ais} bairros dela. Roubos registrados: ${nf0.format(p.cvp)} por 100 mil, fora da nota.`),
-      el("div", { class: "ficha-mudanca" }, [mudanca(vr, "%", "renda real desde 2010"), mudanca(vs, " p.p.", "esgoto em rede desde 2010")]),
-      strava ? el("p", { class: "ficha-strava" }, [
-        "Movimento no Strava, de 0 a 100: ", el("b", { texto: `corrida ${nf0.format(strava[0])}` }), ", ", el("b", { texto: `pedal ${nf0.format(strava[1])}` }),
-      ]) : null,
-      onibus(p), linhas(p), pracas(p),
-      hospital != null ? el("p", { class: "ficha-strava" }, ["Hospital mais próximo: ", el("b", { texto: `${nf1.format(hospital)} km` }), " do centro do bairro"]) : null,
-      preco(p),
+      el("div", { class: "ficha-indice" }, [
+        el("p", { class: "ficha-nota-num" }, [vivo.indice, el("small", { texto: "de 100" })]), vivo.pos,
+        el("div", { class: "regua", "aria-hidden": "true" }, [
+          el("i", { class: "regua-faixa", style: `left:${((melhor - 1) / N) * 100}%;width:${((pior - melhor + 1) / N) * 100}%` }), vivo.pino,
+          el("span", { texto: "1º" }), el("span", { texto: `${N}º` }),
+        ]),
+        el("p", { class: "ficha-miudo", texto: textoFaixa([melhor, pior]) }),
+      ]),
+      listaEixos(p),
+      morarAqui(p),
+      tour(p),
+      acoes(p),
+      el("div", { class: "ficha-parte" }, [
+        el("h4", { texto: "Bairros parecidos" }),
+        el("div", { class: "ficha-chips" }, parecidos(p).map((q) => {
+          const b = el("button", { type: "button", texto: q.nome });
+          b.addEventListener("click", () => op.escolher(q.id));
+          return b;
+        })),
+      ]),
+      maisNumeros(p),
     ];
-    box.replaceChildren(...partes.filter((x) => x != null));
+    box.replaceChildren(folha.cabo(p.nome), el("div", { class: "ficha-corpo" }, corpo));
     atualizarIndice();
+    folha.abrir();
     box.classList.remove("entrando"); void box.offsetWidth; box.classList.add("entrando");
+  }
+
+  function listaEixos(p: Bairro) {
+    const e = eixos(p);
+    const eixo = (nome: string, valor: string, cidade: string, b: { v: number; media: number }, classe = "") => el("li", { class: classe }, [
+      el("div", { class: "eixo-linha" }, [el("span", { texto: nome }), el("b", { texto: valor })]),
+      el("div", { class: "barra", "aria-hidden": "true" }, [el("i", { style: `width:${Math.max(1, b.v)}%` }), el("em", { style: `left:${b.media}%` })]),
+      el("p", { class: "ficha-miudo", texto: `cidade: ${cidade}` }),
+    ]);
+    return el("div", { class: "ficha-parte" }, [
+      el("ul", { class: "eixos" }, [
+        eixo("Renda", `${reais(p.renda_real_2022)} por mês`, reais(CIDADE.renda), e.renda),
+        eixo("Esgoto em rede", `${nf0.format(p.saneamento_2022)}% das casas`, `${nf0.format(CIDADE.saneamento)}%`, e.saneamento),
+        eixo("Mortes violentas", `${nf1.format(p.cvli_pond)} por 100 mil`, nf1.format(CIDADE.mortes), e.violencia, "violencia"),
+      ]),
+      el("p", { class: "ficha-miudo", texto: textoAis(p) }),
+    ]);
+  }
+
+  function morarAqui(p: Bairro) {
+    const x = PRECOS.bairros[p.id]?.todos, centro = minutosAteOCentro(p), hospital = EQUIP.bairros[p.id]?.dist_hospital_km, q = PRACAS.bairros[p.id];
+    const item = (titulo: string, valor: string, nota: string) => el("div", {}, [el("dt", { texto: titulo }), el("dd", { texto: valor }), el("dd", { class: "nota", texto: nota })]);
+    const rotas = el("button", { type: "button", class: "link-botao", texto: "Ver rotas de ônibus daqui →" });
+    rotas.addEventListener("click", () => { folha.recolher(); op.sairDe(p.id); });
+    return el("div", { class: "ficha-parte" }, [
+      el("h4", { texto: "Morar aqui" }),
+      el("dl", { class: "ficha-morar" }, [
+        x && x.n >= PRECOS.min_amostra.bairro ? item("Preço do m²", reais(x.mediana), `mediana de ${nf0.format(x.n)} anúncios`)
+          : item("Preço do m²", "–", x?.n ? `só ${x.n} ${plural(x.n, "anúncio")}, pouco para estimar` : "sem anúncios na coleta"),
+        item("Ônibus ao Centro", centro == null ? "–" : tempo(centro), centro == null ? "sem rota em até 2h30" : "saindo de manhã, estimativa"),
+        item("Hospital", hospital == null ? "–" : `${nf1.format(hospital)} km`, "o mais perto do centro do bairro"),
+        item("Praças", q ? nf0.format(q.n) : "–", q?.n ? `${nfAte2.format(q.m2_hab)} m² por morador (${PRACAS.ano})` : `nenhuma no cadastro de ${PRACAS.ano}`),
+      ]),
+      rotas,
+    ]);
   }
 
   function tour(p: Bairro) {
     const n = op.marcos[p.id] ?? 0;
-    const bt = el("button", { type: "button", class: "botao botao-cheio" }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "↗" }), "Conhecer o bairro em 3D"]);
+    const bt = el("button", { type: "button", class: "ficha-3d" }, [
+      svg("svg", { viewBox: "0 0 100 100", "aria-hidden": "true" }, [
+        svg("path", { d: contorno(FORMAS.find((f) => f.properties === p)!), class: "base" }), svg("path", { d: contorno(FORMAS.find((f) => f.properties === p)!), class: "topo" }),
+      ]),
+      el("span", {}, [el("b", { texto: "Conhecer o bairro em 3D" }), el("small", { texto: n ? `a história e ${n} ${plural(n, "marco")} em maquete` : "a história contada sobre a maquete" })]),
+    ]);
     bt.addEventListener("click", () => op.abrirTour(p.id));
-    return el("div", { class: "ficha-3d" }, [bt, n ? el("span", { class: "selo-3d", texto: n === 1 ? "com marco em miniatura" : `com ${n} marcos em miniatura` }) : null]);
+    return bt;
   }
 
-  // tempo de ônibus até três polos de referência e atalho para a seção de rotas
-  function onibus(p: Bairro) {
-    const p50 = T.tempos[`b${p.id}`]?.[1];
-    if (!p50) return null;
-    const polos = ["p_centro", "p_aldeota", "p_beira_mar"].map((id) => T.polos.find((q) => q.id === id)).filter((q) => q != null);
-    const bt = el("button", { type: "button", class: "link-botao", texto: "Ver rotas de ônibus a partir daqui →" });
-    bt.addEventListener("click", () => op.sairDe(p.id));
-    return el("div", { class: "ficha-onibus" }, [
-      el("p", { texto: "De ônibus, saindo de manhã (estimativa):" }),
-      el("ul", {}, polos.map((q) => {
-        const m = p50[T.destinos.indexOf(q.id)];
-        return el("li", {}, [el("b", { texto: m == null ? "–" : tempo(m) }), q.nome.replace(/ \(.*\)$/, "")]);
-      })),
-      bt,
+  function acoes(p: Bairro) {
+    const bt = el("button", { type: "button", class: "botao botao-contorno", texto: "Compartilhar" });
+    bt.addEventListener("click", async () => {
+      const r = await compartilhar(`${p.nome}, Fortaleza`, location.origin + paginaDo(p));
+      if (!r) return;
+      bt.textContent = r;
+      setTimeout(() => { bt.textContent = "Compartilhar"; }, 2200);
+    });
+    return el("div", { class: "ficha-acoes" }, [
+      el("a", { class: "botao botao-cheio", href: paginaDo(p), texto: "Página do bairro" }),
+      el("a", { class: "botao botao-contorno", href: `/comparar?a=${paginaDo(p).split("/").pop()}`, texto: "Comparar" }), bt,
+    ]);
+  }
+
+  function maisNumeros(p: Bairro) {
+    const vr = p.var_renda_real_pct, vs = p.var_saneamento_pp, strava = STRAVA.bairros[p.id];
+    const mudanca = (v: number, unidade: string, legenda: string) => el("div", {}, [el("b", { class: v < 0 ? "menos" : "", texto: sinal(v, nf0.format) + unidade }), legenda]);
+    return el("details", { class: "ficha-mais" }, [
+      el("summary", { texto: "Mais números" }),
+      el("div", { class: "ficha-mudanca" }, [mudanca(vr, "%", "renda real desde 2010"), mudanca(vs, " p.p.", "esgoto em rede desde 2010")]),
+      linhas(p),
+      el("p", { class: "ficha-linha" }, ["Roubos registrados: ", el("b", { texto: `${nf0.format(p.cvp)} por 100 mil` }), `, na ${p.ais} inteira. Ficam fora do índice.`]),
+      strava && el("p", { class: "ficha-linha" }, ["Movimento no Strava, de 0 a 100: ", el("b", { texto: `corrida ${nf0.format(strava[0])}` }), ", ", el("b", { texto: `pedal ${nf0.format(strava[1])}` })]),
     ]);
   }
 
   // linhas que passam no bairro (rede atual), com o botão para desenhá-las no mapa
   function linhas(p: Bairro) {
     const idxs = Linhas.doBairro(p.id);
-    if (!idxs.length) return el("p", { class: "ficha-strava" }, "Nenhuma linha de ônibus com parada no bairro ou a até 300 m dele.");
+    if (!idxs.length) return el("p", { class: "ficha-linha" }, "Nenhuma linha de ônibus com parada no bairro ou a até 300 m dele.");
     const c = Linhas.contar(idxs), MOSTRA = 16, nParadas = Linhas.paradasNoBairro(p.id);
     const partes = [c.onibus && `${c.onibus} ETUFOR`, c.arce && `${c.arce} ${plural(c.arce, "metropolitana")}`, c.metro && `${c.metro} de metrô/VLT`].filter(Boolean);
     const bt = el("button", { type: "button", class: "link-botao" });
@@ -123,33 +185,17 @@ export function criarFicha(op: Opcoes) {
         catch { bt.textContent = "Não deu para baixar as linhas. Tentar de novo"; return; }
         if (atual !== p) { limparLinhas(); return; } // trocou de bairro no meio do carregamento
         linhasDe = p.id;
+        folha.recolher();
       }
       rotular();
     });
     return el("div", { class: "ficha-linhas" }, [
-      el("p", {}, [el("b", { texto: `${idxs.length} linhas` }), ` passam no bairro ou a até ${Linhas.META_LINHAS.raio_m} m dele (${partes.join(", ")})`,
+      el("p", {}, [el("b", { texto: `${idxs.length} ${plural(idxs.length, "linha")}` }), ` com parada no bairro ou a até ${Linhas.META_LINHAS.raio_m} m dele (${partes.join(", ")})`,
         nParadas ? `; ${nParadas} ${plural(nParadas, "parada")} dentro do bairro.` : "."]),
       el("div", { class: "selos" }, [...idxs.slice(0, MOSTRA).map((i) => Linhas.selo(i)),
         idxs.length > MOSTRA ? el("span", { class: "selos-mais", texto: `+${idxs.length - MOSTRA}` }) : null]),
       bt,
     ]);
-  }
-
-  function pracas(p: Bairro) {
-    const q = PRACAS.bairros[p.id];
-    if (!q) return null;
-    if (!q.n) return el("p", { class: "ficha-strava" }, `Nenhuma praça no cadastro da URBIFOR (${PRACAS.ano}): pode faltar praça ou só o cadastro.`);
-    return el("p", { class: "ficha-strava" }, [
-      "Praças cadastradas: ", el("b", { texto: `${q.n} ${plural(q.n, "espaço")}, ${area(q.area_m2)}` }),
-      ` · ${nfAte2.format(q.m2_hab)} m² por morador (cidade: ${nfAte2.format(PRACAS.cidade.m2_por_morador)})`,
-    ]);
-  }
-
-  function preco(p: Bairro) {
-    const x = PRECOS.bairros[p.id]?.todos;
-    if (!x) return null;
-    if (x.n < PRECOS.min_amostra.bairro) return el("p", { class: "ficha-strava" }, `Preço do m²: só ${x.n} ${plural(x.n, "anúncio")} no bairro, pouco para estimar (veja a regional em Preços).`);
-    return el("p", { class: "ficha-strava" }, ["Preço do m² nos anúncios: ", el("b", { texto: `${reais(x.mediana)} (mediana)` }), `, ${nf0.format(x.n)} anúncios`]);
   }
 
   return { mostrar, atualizarIndice };

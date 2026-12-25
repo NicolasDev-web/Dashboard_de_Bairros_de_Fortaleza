@@ -4,7 +4,7 @@ import { el, movimentoReduzido, porId } from "../dom";
 import { nf0 } from "../formato";
 import { malhaPlana } from "../geo";
 import { CENAS, rasterizar, tomDaCelula, TONS } from "./figuras";
-import { indice, type Pesos } from "./indicadores";
+import { indice, type Pesos } from "../bairro";
 
 /* A abertura alterna entre figuras feitas dos mesmos pixels: o mapa, a jangada e a Iracema Guardiã. Cada célula guarda o
    tamanho e a opacidade que tem em cada figura; na troca, os pixels migram de uma para a outra numa onda. */

@@ -7,6 +7,7 @@ import type { Opcao, RotasDoBairro, Tracados } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId } from "../dom";
 import { mesAno, plural, tempo } from "../formato";
 import { criarMapa, painelDoMapa } from "../mapa/base";
+import { chaoDaCidade } from "../mapa/cidade";
 import * as Linhas from "../mapa/linhas";
 
 type Ponto = [number, number];
@@ -99,6 +100,7 @@ export function criarTrajeto(ciclo: Ciclo) {
   // ---------- mapa ----------
   const mapa = criarMapa(ciclo, "mapa-trajeto");
   const fundo = L.geoJSON(DADOS.geojson, { interactive: false, style: { fillColor: COR.papel, fillOpacity: 1, color: COR.linha, weight: 0.8 } }).addTo(mapa);
+  void chaoDaCidade(mapa);
   mapa.fitBounds(fundo.getBounds(), { padding: [12, 12] });
   const pane = painelDoMapa(mapa, "rota", 450);
   const camadaRota = L.layerGroup().addTo(mapa), camadaDiretas = L.layerGroup().addTo(mapa);

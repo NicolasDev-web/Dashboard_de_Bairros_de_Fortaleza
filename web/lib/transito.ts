@@ -4,7 +4,7 @@ import transito from "@/data/transito.json";
 import { iniciar } from "./ciclo";
 import { el, movimentoReduzido, numeros, porId, rampa, segmentado, svg } from "./dom";
 import { mesAno, nf0, nf1 } from "./formato";
-import { abertura, amostras, animarAoVer, botaoPausa, calor, depoisDeDesenhar, dica, legendaCalor, pessoa } from "./graficos";
+import { abertura, amostras, animarAoVer, botaoPausa, calor, depoisDeDesenhar, dica, legendaCalor, letraFixa, pessoa } from "./graficos";
 
 /* O trânsito de Fortaleza, em SVG. Dados: radares e sinistros da AMC (scripts/14_transito.py), trânsito típico da Mapbox
    (scripts/15_lentidao.py) e relatório anual de segurança viária (scripts/17_relatorio_viario.py). */
@@ -45,6 +45,7 @@ export const iniciarTransito = (): (() => void) => iniciar((ciclo) => {
     g.append(svg("path", { d: T.contorno, class: "contorno" }));
     for (const c of ["Coletora", "Arterial II", "Arterial I", "Expressa"] as const) g.append(svg("path", { d: T.base[c], class: "rua " + c.replace(" ", "-") }));
     tela.append(g);
+    letraFixa(ciclo, tela);
   }
 
   // ----------------------------------------------------------- abertura
@@ -70,9 +71,10 @@ export const iniciarTransito = (): (() => void) => iniciar((ciclo) => {
       anel.style.animationDelay = 1.6 + i * 0.5 + "s";
       const esq = x > T.viewBox[2] * 0.62;
       tela.append(anel, svg("circle", { cx: x, cy: y, r: 3.2, class: "pulso" }),
-        svg("text", { x: x + (esq ? -9 : 9), y: y + 4, class: "pulso-rotulo", "text-anchor": esq ? "end" : "start",
+        svg("text", { x: x + (esq ? -9 : 9), y, dy: ".35em", class: "pulso-rotulo", "text-anchor": esq ? "end" : "start",
           texto: `${curto(r.via)} · ${mil(r.vmd)}` }));
     });
+    letraFixa(ciclo, tela);
     porId("hero-rotulo").textContent = `${nf0.format(T.resumo.radares)} radares da AMC · ${nf0.format(T.anual.reduce((a, b) => a + b.sinistros, 0))} sinistros de 2015 a 2024`;
     requestAnimationFrame(() => setTimeout(() => hero.classList.add("pronto"), 60));
   });

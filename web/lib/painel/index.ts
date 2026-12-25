@@ -6,7 +6,7 @@ import { nf0, nf1, reais } from "../formato";
 import { criarAbertura } from "./abertura";
 import { criarEvolucao } from "./evolucao";
 import { criarExplorador } from "./explorador";
-import type { Pesos } from "./indicadores";
+import type { Pesos } from "../bairro";
 import { criarPrecos } from "./precos";
 import { criarTrajeto } from "./trajeto";
 import type { Tour } from "../tour";

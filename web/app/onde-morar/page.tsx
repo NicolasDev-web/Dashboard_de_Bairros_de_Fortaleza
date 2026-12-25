@@ -1,11 +1,12 @@
 import { Ir } from "@/components/Ir";
+import { Menu } from "@/components/Menu";
 import { LigarMorar } from "@/components/Ligar";
 import { meta } from "@/lib/meta";
 import "@/estilos/morar.css";
 
 export const metadata = meta({
   titulo: "Onde morar em Fortaleza",
-  descricao: "Tell it what matters to you and what you can afford: the map shows the neighborhoods of Fortaleza that fit you best.",
+  descricao: "Diga o que importa para você e quanto cabe no bolso: o mapa mostra os bairros de Fortaleza que mais combinam.",
   caminho: "/onde-morar",
   cartao: {
     titulo: "Where to live in Fortaleza?",
@@ -17,16 +18,7 @@ export default function OndeMorar() {
   return (
     <div className="pagina-morar">
       <a className="skip" href="#passos">Pular para o questionário</a>
-      <header className="nav" id="topo">
-        <Ir className="marca" href="/" aria-label="Bairros de Fortaleza, voltar ao painel"><span className="marca-nome">Bairros</span>{" "}<span className="marca-sub">de Fortaleza</span></Ir>
-        <nav className="nav-links" aria-label="Seções">
-          <Ir href="/">Painel</Ir>
-          <Ir href="/onde-morar" aria-current="page">Onde morar</Ir>
-          <Ir href="/transito">Trânsito</Ir>
-          <Ir href="/seguranca">Segurança</Ir>
-        </nav>
-        <Ir className="botao botao-contorno nav-cta" href="/"><span className="botao-icone" aria-hidden="true">←</span>Voltar ao painel</Ir>
-      </header>
+      <Menu atual="/onde-morar" />
       {/* Questionário: uma pergunta por tela, a cidade em pixels responde ao fundo */}
       <section className="quiz" id="quiz" aria-label="Questionário">
         <div className="quiz-texto">

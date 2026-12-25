@@ -36,6 +36,19 @@ export function abertura(ciclo: Ciclo, hero: HTMLElement, frase: string): void {
   rolar();
 }
 
+/** Quantas unidades do viewBox valem 1 px na tela, em `--u`. O CSS multiplica a letra por ele, e ela fica do mesmo
+    tamanho com o desenho grande ou pequeno: `font-size: calc(12px * var(--u, 1))`. */
+export function letraFixa(ciclo: Ciclo, ...telas: SVGSVGElement[]): void {
+  const ro = new ResizeObserver((es) => {
+    for (const { target: t } of es) {
+      const { width: vw, height: vh } = (t as SVGSVGElement).viewBox.baseVal, r = t.getBoundingClientRect();
+      if (vw && r.width && r.height) (t as SVGSVGElement).style.setProperty("--u", (1 / Math.min(r.width / vw, r.height / vh)).toFixed(3));
+    }
+  });
+  for (const t of telas) ro.observe(t);
+  ciclo.aoEncerrar(() => ro.disconnect());
+}
+
 export const amostras = (cores: string[]): HTMLElement[] => cores.map((c) => el("i", { style: `background:${c}` }));
 
 /** boneco de pictograma */

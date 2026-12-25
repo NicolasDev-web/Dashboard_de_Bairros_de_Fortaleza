@@ -6,6 +6,7 @@ import type { Bairro, Preco, Quartos, Regional } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId, rampa, segmentado, type Filho } from "../dom";
 import { milhares, nf0, nf1, plural, reais } from "../formato";
 import { criarMapa, DICA } from "../mapa/base";
+import { chaoDaCidade } from "../mapa/cidade";
 
 const REGS = DADOS.regionais.features.map((f) => f.properties).sort((a, b) => a.regional - b.regional);
 const DA_REG = new Map(REGS.map((r) => [r.regional, BAIRROS.filter((b) => b.regional === r.regional)]));
@@ -30,7 +31,7 @@ export function criarPrecos(ciclo: Ciclo, aoEscolherBairro: (id: number) => void
   });
 
   // ---------- mapa ----------
-  const mapa = criarMapa(ciclo, "mapa-precos", { maxZoom: 15, attributionControl: false });
+  const mapa = criarMapa(ciclo, "mapa-precos", { maxZoom: 15 });
   const formas = new Map<number, L.Polygon>();
   function estilo({ regional: r }: Regional): L.PathOptions {
     const x = dado(r), ativo = estado.sel === r || estado.foco === r;
@@ -51,6 +52,7 @@ export function criarPrecos(ciclo: Ciclo, aoEscolherBairro: (id: number) => void
   const numerosMapa = new Map(REGS.map(({ regional: r, rotulo }) => [r, L.marker(rotulo, {
     keyboard: false, icon: L.divIcon({ className: "reg-num", html: String(r), iconSize: [24, 24] }),
   }).on({ click: () => selecionar(r, false), mouseover: () => focar(r), mouseout: () => focar(null) }).addTo(mapa)]));
+  void chaoDaCidade(mapa);
 
   function pintar() {
     camada.setStyle((f) => estilo(f!.properties as Regional));

@@ -2,7 +2,7 @@ import seguranca from "@/data/seguranca.json";
 import { iniciar } from "./ciclo";
 import { css, el, movimentoReduzido, numeros, porId, rampa, segmentado, svg } from "./dom";
 import { nf0, nf1, nf2 } from "./formato";
-import { abertura, amostras, animarAoVer, calor, depoisDeDesenhar, dica, legendaCalor, pessoa } from "./graficos";
+import { abertura, amostras, animarAoVer, calor, depoisDeDesenhar, dica, legendaCalor, letraFixa, pessoa } from "./graficos";
 
 /* A violência em Fortaleza, por área integrada de segurança (AIS). Dados: scripts/16_seguranca.py. */
 type Ind = "cvli" | "cvp";
@@ -27,10 +27,10 @@ const pct = (a: number, b: number) => Math.round((a / b) * 100);
 export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
   const REDUZIR = movimentoReduzido();
   const hero = document.querySelector<HTMLElement>(".s-hero")!;
-  const VINHO = rampa("v"), COBALTO = rampa();
+  const VINHO = rampa("v"); // violência é sempre vinho, e mais escuro é sempre mais violento
   const IND: Record<Ind, { nome: string; taxa: "cvli_taxa" | "cvp_taxa"; rampa: string[]; unid: string; media: number; fmt: Intl.NumberFormat }> = {
     cvli: { nome: "mortes violentas", taxa: "cvli_taxa", rampa: VINHO, unid: "mortes por 100 mil", media: C.cvli_taxa, fmt: nf1 },
-    cvp: { nome: "roubos", taxa: "cvp_taxa", rampa: COBALTO, unid: "roubos por 100 mil", media: C.cvp_taxa, fmt: nf0 },
+    cvp: { nome: "roubos", taxa: "cvp_taxa", rampa: VINHO, unid: "roubos por 100 mil", media: C.cvp_taxa, fmt: nf0 },
   };
   function escala(ind: Ind) {
     const vals = A.map((a) => a[IND[ind].taxa]);
@@ -44,18 +44,19 @@ export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
   ciclo.parte("abertura", () => {
     const tela = porId<SVGSVGElement>("hero-mapa");
     tela.setAttribute("viewBox", S.viewBox.join(" "));
-    const vals = A.map((a) => a.cvli_taxa), lo = Math.min(...vals), hi = Math.max(...vals);
+    const e = escala("cvli"), escura = (a: Area) => VINHO.indexOf(e.cor(a.cvli_taxa)) >= 3;
     const ordem = [...A].sort((x, y) => x.cvli_taxa - y.cvli_taxa);
     ordem.forEach((a, i) => {
-      const op = 0.16 + ((a.cvli_taxa - lo) / (hi - lo)) * 0.8;
-      const p = svg("path", { d: a.d, class: "area", fill: `rgba(255,255,255,${op.toFixed(2)})` });
+      const p = svg("path", { d: a.d, class: "area", fill: e.cor(a.cvli_taxa) });
       p.style.transitionDelay = (REDUZIR ? 0 : 250 + i * 110) + "ms";
       tela.append(p);
     });
     const gb = svg("g");
     for (const b of S.bairros) gb.append(svg("path", { d: b.d, class: "bairro-h" }));
     tela.append(gb);
-    for (const a of A) tela.append(svg("text", { x: a.centro[0], y: a.centro[1] + 4, class: "num-area", texto: a.num }));
+    for (const a of A) tela.append(svg("text", { x: a.centro[0], y: a.centro[1], dy: ".35em", class: escura(a) ? "num-area claro" : "num-area", texto: a.num }));
+    porId("hero-rampa").replaceChildren(...amostras(VINHO));
+    letraFixa(ciclo, tela);
     porId("hero-rotulo").textContent = `Dados oficiais da SSPDS · ${nf0.format(S.n_cvli)} mortes violentas e ${nf0.format(S.n_cvp)} roubos de ${S.anos_media[0]} a ${S.anos_media[2]}`;
     requestAnimationFrame(() => setTimeout(() => hero.classList.add("pronto"), 60));
   });
@@ -99,6 +100,7 @@ export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
     }
     for (const b of S.bairros) gB.append(svg("path", { d: b.d, class: "bairro-l" }));
     tela.append(gA, gB, gR);
+    letraFixa(ciclo, tela);
 
     let ind: Ind = "cvli", atual: string | null = null;
     const lista = porId("ranking-onde");
@@ -118,7 +120,7 @@ export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
       for (const a of A) {
         const escuro = Math.floor(((a[I.taxa] - e.lo) / (e.hi - e.lo || 1)) * 6) >= 3;
         gR.append(svg("text", { x: a.centro[0], y: a.centro[1], class: "rot-area", fill: escuro ? "#fff" : css("--tinta"), stroke: escuro ? "rgba(0,0,0,.15)" : "rgba(255,255,255,.6)" },
-          [svg("tspan", { x: a.centro[0], dy: 0, texto: I.fmt.format(a[I.taxa]) }), svg("tspan", { x: a.centro[0], dy: 16, class: "n", texto: nomeArea(a) })]));
+          [svg("tspan", { x: a.centro[0], dy: 0, texto: I.fmt.format(a[I.taxa]) }), svg("tspan", { x: a.centro[0], dy: "1.35em", class: "n", texto: nomeArea(a) })]));
       }
       porId("rampa-onde").replaceChildren(...amostras(I.rampa));
       porId("rampa-onde-rotulos").replaceChildren(el("span", { texto: I.fmt.format(e.lo) }), el("span", { texto: "→" }), el("span", { texto: I.fmt.format(e.hi) }));
@@ -126,7 +128,6 @@ export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
       // ranking
       const ord = [...A].sort((x, y) => y[I.taxa] - x[I.taxa]);
       const max = ord[0][I.taxa];
-      lista.classList.toggle("cvp", ind === "cvp");
       lista.replaceChildren();
       botoes.clear();
       ord.forEach((a) => {
@@ -238,6 +239,7 @@ export const iniciarSeguranca = (): (() => void) => iniciar((ciclo) => {
         AG.cvli.ais[a.ais] ? el("p", { class: "agora", texto: `jan–${ateMes.slice(0, 3)} ${AG.ano}: ${AG.cvli.ais[a.ais].atual} (${AG.cvli.ais[a.ais].anterior} em ${AG.ano - 1})` }) : null,
       ]));
     }
+    letraFixa(ciclo, ...box.querySelectorAll("svg"));
     animarAoVer(ciclo, box, () => box.classList.add("visivel"));
     porId("tend-nota").textContent = `Cada cartão mostra as mortes violentas por ano numa área, de 2019 a 2025, e quantas mortes a mais ou a menos houve em 2025 do que em 2022. ${quedas} das 10 áreas terminaram 2025 abaixo de 2022. Em azul, queda; em vinho, alta.`;
   });

@@ -1,4 +1,5 @@
 import { Ir } from "@/components/Ir";
+import { Menu } from "@/components/Menu";
 import { LigarTransito } from "@/components/Ligar";
 import { meta } from "@/lib/meta";
 import "@/estilos/transito.css";
@@ -13,19 +14,7 @@ export default function Transito() {
   return (
     <div className="pagina-transito">
       <a className="skip" href="#volume">Pular para o mapa</a>
-      <header className="nav" id="topo">
-        <Ir className="marca" href="/" aria-label="Bairros de Fortaleza, voltar ao painel"><span className="marca-nome">Bairros</span>{" "}<span className="marca-sub">de Fortaleza</span></Ir>
-        <nav className="nav-links" aria-label="Seções">
-          <a href="#volume">Mais carro</a>
-          <a href="#lentidao">Mais lento</a>
-          <a href="#sinistros">Sinistros</a>
-          <a href="#vitimas">Vítimas</a>
-          <a href="#quando">Quando</a>
-          <a href="#metodo">Método</a>
-          <Ir href="/" className="nav-destaque">Painel</Ir>
-        </nav>
-        <Ir className="botao botao-contorno nav-cta" href="/"><span className="botao-icone" aria-hidden="true">←</span>Voltar ao painel</Ir>
-      </header>
+      <Menu atual="/transito" secoes={[["#volume", "Mais carro"], ["#lentidao", "Mais lento"], ["#sinistros", "Sinistros"], ["#vitimas", "Vítimas"], ["#quando", "Hora e dia"], ["#metodo", "Método"]]} />
       {/* Abertura */}
       <section className="hero t-hero" aria-labelledby="hero-titulo">
         <div className="hero-texto">

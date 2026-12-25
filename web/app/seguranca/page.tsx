@@ -1,4 +1,5 @@
 import { Ir } from "@/components/Ir";
+import { Menu } from "@/components/Menu";
 import { LigarSeguranca } from "@/components/Ligar";
 import { meta } from "@/lib/meta";
 import "@/estilos/transito.css";
@@ -15,18 +16,7 @@ export default function Seguranca() {
   return (
     <div className="pagina-seguranca">
       <a className="skip" href="#onde">Pular para o mapa</a>
-      <header className="nav" id="topo">
-        <Ir className="marca" href="/" aria-label="Bairros de Fortaleza, voltar ao painel"><span className="marca-nome">Bairros</span>{" "}<span className="marca-sub">de Fortaleza</span></Ir>
-        <nav className="nav-links" aria-label="Seções">
-          <a href="#onde">Onde</a>
-          <a href="#tendencia">Tendência</a>
-          <a href="#horas">Horário</a>
-          <a href="#vitimas">Vítimas</a>
-          <a href="#junto">Contexto</a>
-          <Ir href="/" className="nav-destaque">Painel</Ir>
-        </nav>
-        <Ir className="botao botao-contorno nav-cta" href="/"><span className="botao-icone" aria-hidden="true">←</span>Voltar ao painel</Ir>
-      </header>
+      <Menu atual="/seguranca" secoes={[["#onde", "Onde"], ["#tendencia", "Tendência"], ["#horas", "Hora e dia"], ["#vitimas", "Vítimas"], ["#junto", "Contexto"], ["#metodo", "Método"]]} />
       {/* Abertura */}
       <section className="hero s-hero" aria-labelledby="hero-titulo">
         <div className="hero-texto">
@@ -44,9 +34,9 @@ export default function Seguranca() {
             </div>
           </div>
         </div>
-        <figure className="t-hero-mapa" aria-label="Fortaleza dividida nas 10 áreas de segurança; quanto mais clara a área, maior a taxa de mortes violentas">
+        <figure className="t-hero-mapa" aria-label="Fortaleza dividida nas 10 áreas de segurança; quanto mais escura a área, maior a taxa de mortes violentas">
           <svg id="hero-mapa" role="img" aria-hidden="true" />
-          <figcaption className="hero-legenda"><span className="s-leg-q baixo" aria-hidden="true" />taxa menor <span className="s-leg-q alto" aria-hidden="true" />taxa maior</figcaption>
+          <figcaption className="hero-legenda">taxa menor<span className="t-rampa" id="hero-rampa" aria-hidden="true" />taxa maior</figcaption>
         </figure>
       </section>
       {/* Frase */}

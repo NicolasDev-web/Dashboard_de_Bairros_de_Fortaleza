@@ -1,5 +1,6 @@
 import L from "leaflet";
 import { type Ciclo, depois } from "../ciclo";
+import { paginaDo, sintese, slug } from "../bairro";
 import { BAIRROS, DADOS, POR_NOME } from "../dados/bairros";
 import { EQUIP } from "../dados/equipamentos";
 import { PRACAS } from "../dados/pracas";
@@ -7,8 +8,8 @@ import { TRANSPORTE } from "../dados/transporte";
 import type { Bairro, FormaBairro, Quartos } from "../dados/tipos";
 import { css, el, escapar, type Filho, movimentoReduzido, porId, rampa } from "../dom";
 import { area, milhares, nf0, nfAte2, plural, reais, tempo } from "../formato";
-import { caixa as caixaDe, dentro } from "../geo";
 import { camadaSimples, criarMapa, DICA, type Camada } from "../mapa/base";
+import { chaoDaCidade, pontoDentro } from "../mapa/cidade";
 import { camadaHospitais } from "../mapa/hospitais";
 import { contar, doBairro, doDestino, emComum } from "../mapa/linhas";
 import { camadaPracas } from "../mapa/pracas";
@@ -18,19 +19,6 @@ import { rolar } from "./rolar";
 
 const CURVA = "cubic-bezier(.2,.7,.1,1)";
 const POR_AIS = BAIRROS.reduce((m, p) => m.set(p.ais, (m.get(p.ais) ?? 0) + 1), new Map<string, number>());
-
-/** ponto bem dentro do polígono (o centro do retângulo cai fora em bairro em forma de "C") */
-function pontoDentro(f: FormaBairro): [number, number] {
-  const anel = f.geometry.coordinates[0], [x0, y0, x1, y1] = caixaDe(anel);
-  let melhor: [number, number] = [(y0 + y1) / 2, (x0 + x1) / 2], dist = -1;
-  for (let a = 1; a < 12; a++) for (let b = 1; b < 12; b++) {
-    const x = x0 + ((x1 - x0) * a) / 12, y = y0 + ((y1 - y0) * b) / 12;
-    if (!dentro(x, y, anel)) continue;
-    const d = Math.min(...anel.map(([px, py]) => (px - x) ** 2 + (py - y) ** 2));
-    if (d > dist) { dist = d; melhor = [y, x]; }
-  }
-  return melhor;
-}
 
 /** mapa, cards e ajustes do resultado */
 export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => void) {
@@ -61,6 +49,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       },
     }).addTo(m);
     m.fitBounds(camada.getBounds(), { padding: [12, 12] });
+    void chaoDaCidade(m);
     pinos.addTo(m);
 
     // praças (URBIFOR), hospitais e estações (OpenStreetMap), discretos e desligáveis
@@ -101,7 +90,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     // os 5 melhores ganham um pino numerado que cai no lugar
     pinos.clearLayers();
     visiveis().slice(0, 5).forEach((x, i) => {
-      L.marker(pontoDentro(DADOS.geojson.features.find((f) => f.properties.id === x.p.id)!), {
+      L.marker(pontoDentro(x.p.id), {
         keyboard: false, zIndexOffset: 1000 - i,
         icon: L.divIcon({ className: "pino-morar", html: `<span style="--i:${i};--d:${animar ? 900 : 60}ms">${i + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 30] }),
       }).on("click", () => selecionar(x.p.id, true)).addTo(pinos);
@@ -140,7 +129,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     resumo(); legenda(); avisos();
 
     const lista = visiveis().slice(0, 10);
-    cardsEl.replaceChildren(...lista.map(card));
+    cardsEl.replaceChildren(...lista.map((x, i) => card(x, i, lista[1]?.p)));
     if (!lista.length) cardsEl.append(el("li", { class: "card-vazio" }, [el("b", { texto: "Nenhum bairro cabe nesse orçamento." }), " Ajuste a renda ou a entrada, ou ligue “Mostrar fora do orçamento”."]));
 
     cards().forEach((c, i) => {
@@ -160,7 +149,8 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     if (location.hash !== h) history.replaceState(null, "", h);
   }
 
-  function card(x: Resultado, i: number): HTMLElement {
+  /** o primeiro lugar sai em destaque, com a frase-síntese e a comparação com o `segundo` */
+  function card(x: Resultado, i: number, segundo?: Bairro): HTMLElement {
     const { p, orc } = x, sit = SITUACAO[orc.sit];
     const fortes = [...x.partes].sort((a, b) => b.v * b.w - a.v * a.w).filter((y) => y.v >= 60).slice(0, 2).map((y) => y.c.nome.toLowerCase());
     const fraco = [...x.partes].filter((y) => y.v < 40).sort((a, b) => b.w - a.w || a.v - b.v)[0]?.c.nome.toLowerCase();
@@ -170,12 +160,13 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       el("span", { class: "barra-trilho" }, el("i", { style: `--v:${v / 100};--k:${k}` })),
       el("span", { class: "barra-valor", texto: nf0.format(v) }),
     ]));
-    const li = el("li", { class: "card", "data-id": p.id, "data-match": Math.round(x.match), "aria-current": String(sel === p.id), tabindex: 0 }, [
+    const li = el("li", { class: i ? "card" : "card card-primeiro", "data-id": p.id, "data-match": Math.round(x.match), "aria-current": String(sel === p.id), tabindex: 0 }, [
       el("div", { class: "card-topo" }, [
         el("span", { class: "card-pos", texto: String(i + 1).padStart(2, "0") }),
         el("div", { class: "card-nome" }, [el("h3", { texto: p.nome }), el("p", { texto: `Regional ${p.regional} · ${nf0.format(p.pop_2022)} moradores` })]),
         el("p", { class: "card-match" }, [el("b", { texto: "0" }), el("small", { texto: "% compatível" })]),
       ]),
+      !i && el("p", { class: "card-sintese", texto: sintese(p) }),
       el("div", { class: "card-orc" }, [
         el("span", { class: `selo selo-${sit.classe}`, texto: sit.rotulo }),
         el("span", { class: "card-preco" }, orc.preco ? [`≈ ${milhares(orc.preco.valor)}`, el("small", { texto: ` ${orc.preco.fonte}` })] : el("small", { texto: "sem anúncios suficientes" })),
@@ -184,7 +175,13 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       linhaTrajeto(p), linhaLinhas(p),
       resp.peso(CRITERIOS[0]) > 0 && el("p", { class: "card-ais" }, `Segurança medida pela ${p.ais}, igual para os ${POR_AIS.get(p.ais)} bairros dela`),
       linhaPracas(p),
-      el("div", { class: "card-pe" }, [el("p", { texto: leitura || "Equilibrado nos critérios escolhidos" }), el("a", { class: "link-botao", href: `/#b=${p.id}`, texto: "Abrir no painel ↗" })]),
+      el("div", { class: "card-pe" }, [
+        el("p", { texto: leitura || "Equilibrado nos critérios escolhidos" }),
+        el("div", { class: "card-links" }, [
+          el("a", { class: i ? "link-botao" : "botao botao-cheio", href: paginaDo(p), texto: "Página do bairro" }),
+          !i && segundo && el("a", { class: "botao botao-contorno", href: `/comparar?a=${slug(p.nome)}&b=${slug(segundo.nome)}`, texto: `Comparar com ${segundo.nome}` }),
+        ]),
+      ]),
     ]);
     const noLink = (e: Event) => !!(e.target as Element).closest("a");
     li.addEventListener("click", (e) => { if (!noLink(e)) selecionar(p.id, true); });

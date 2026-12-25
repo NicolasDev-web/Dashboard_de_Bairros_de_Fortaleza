@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { PIOR_TAXA } from "../bairro";
 import type { Ciclo } from "../ciclo";
 import { DADOS, POR_ID } from "../dados/bairros";
 import { EQUIP } from "../dados/equipamentos";
@@ -7,10 +8,12 @@ import type { Ano, Bairro, FormaBairro, IndiceMarcos } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId, segmentado } from "../dom";
 import { nf0 } from "../formato";
 import { criarMapa, DICA, painelDoMapa, type Camada } from "../mapa/base";
+import { chaoDaCidade, limitesDasAis, nomesDosBairros } from "../mapa/cidade";
 import { camadaHospitais } from "../mapa/hospitais";
 import { camadaParadas } from "../mapa/linhas";
 import { camadaMarcos } from "../mapa/marcos";
 import { camadaPracas } from "../mapa/pracas";
+import { escalaComCortes } from "../mapa/legenda";
 import { criarFicha } from "./ficha";
 import { criarIndicadores, type Eixo, type Indicador, type Pesos } from "./indicadores";
 import { criarRanking } from "./ranking";
@@ -24,7 +27,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   const COR = { escuro: css("--cobalto-escuro"), branco: "#ffffff" };
   const { DEF, escala } = criarIndicadores(op.pesos);
   const estado: { ind: Indicador; ano: Ano; sel: number | null } = { ind: "indice", ano: "2022", sel: null };
-  let regua = escala(estado.ind);
+  let regua = escala(estado.ind, estado.ano);
   const nota = (p: Bairro) => DEF[estado.ind].nota(p, estado.ano);
   const texto = (p: Bairro) => DEF[estado.ind].texto(p, estado.ano);
 
@@ -39,7 +42,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   function estilo(p: Bairro): L.PathOptions {
     const sel = estado.sel === p.id, comStrava = mapa.hasLayer(strava);
     return {
-      className: "bairro-forma", fillColor: regua.cor(nota(p)), fillOpacity: comStrava ? 0.22 : 0.9,
+      className: "bairro-forma", fillColor: regua.cor(p), fillOpacity: comStrava ? 0.22 : 0.9,
       color: sel ? (comStrava ? COR.branco : COR.escuro) : COR.branco, weight: sel ? 3 : 0.8, opacity: comStrava && !sel ? 0.45 : 1,
     };
   }
@@ -59,12 +62,20 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
     },
   }).addTo(mapa);
   mapa.fitBounds(camada.getBounds(), { padding: [12, 12] });
+  void chaoDaCidade(mapa);
+  const divisas = limitesDasAis(mapa);
+  const cMarcos = camadaMarcos(mapa, op.marcos, (id, marco) => { selecionar(id, false); op.abrirTour(id, marco); });
+  const nomes = nomesDosBairros(mapa, () => [
+    ...divisas.ocupados(),
+    ...(cMarcos.ligada ? Object.values(op.marcos.marcos).map((m) => ({ ponto: [m.lat, m.lng] as [number, number], larg: 16, alt: 16 })) : []),
+  ]);
   function pintar() {
     camada.setStyle((f) => estilo(f!.properties as Bairro));
     if (estado.sel != null) formas.get(estado.sel)?.bringToFront();
+    nomes.atualizar((p) => mapa.hasLayer(strava) || regua.escuro(p), estado.sel);
   }
   // no celular as listas ficam abaixo do mapa: ao escolher um item, a tela volta para ele
-  const mostrarMapa = () => { if (innerWidth <= 1080) caixa.scrollIntoView({ behavior: REDUZIR ? "auto" : "smooth", block: "center" }); };
+  const mostrarMapa = () => { if (innerWidth <= 1080) caixa.scrollIntoView({ behavior: REDUZIR ? "auto" : "smooth", block: innerWidth <= 820 ? "start" : "center" }); };
 
   // ---------- camadas ----------
   const aviso = porId("mapa-aviso");
@@ -78,7 +89,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
     const aplicar = async () => {
       try { await camadaDe.ligar(ctl.checked); }
       catch { ctl.checked = false; await camadaDe.ligar(false); avisar("Não deu para baixar esta camada. Confira a conexão e ligue de novo."); }
-      legenda(); contarCamadas();
+      legenda(); contarCamadas(); if (camadaDe === cMarcos) pintar();
     };
     ctl.addEventListener("change", aplicar);
     if (ctl.checked) void aplicar();
@@ -105,7 +116,6 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   const paneLinhas = painelDoMapa(mapa, "linhasBairro", 440);
   const camadaLinhas = L.layerGroup().addTo(mapa); // linhas do bairro selecionado, a pedido da ficha
   const rotas = criarRotas(mapa, { mostrarMapa, aoMudar: contarCamadas });
-  const cMarcos = camadaMarcos(mapa, op.marcos, (id, marco) => { selecionar(id, false); op.abrirTour(id, marco); });
   const naLegenda: [Camada, string, string][] = [
     [cMarcos, "marco", "monumento 3D (clique para abrir a maquete)"],
     [camadaPracas(mapa, PRACAS), "", `praça ou espaço público (URBIFOR, ${PRACAS.ano})`],
@@ -127,16 +137,16 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   });
 
   function legenda() {
-    porId("legenda").replaceChildren(
+    porId("legenda").replaceChildren(...[
       el("p", { class: "legenda-titulo", texto: DEF[estado.ind].legenda(estado.ano) }),
-      el("div", { class: "legenda-escala", "aria-hidden": "true" }, regua.cores.map((c) => el("span", { style: `background:${c}` }))),
-      el("div", { class: "legenda-rotulos" }, regua.rotulos.map((r) => el("span", { texto: r }))),
+      escalaComCortes(regua.cores, regua.cortes),
+      estado.ind === "seguranca" && el("p", { class: "legenda-praca" }, [el("i", { class: "divisa", "aria-hidden": "true" }), "limite de área de segurança (AIS)"]),
       ...naLegenda.filter(([c]) => c.ligada).map(([, classe, t]) => el("p", { class: "legenda-praca" }, [el("i", { class: classe || null, "aria-hidden": "true" }), t])),
-    );
+    ].filter((x) => x !== false));
   }
 
   // ---------- ficha e ranking ----------
-  const ficha = criarFicha({ pesos: op.pesos, marcos: op.marcos.porBairro, camadaLinhas, paneLinhas, abrirTour: op.abrirTour, sairDe: op.sairDe });
+  const ficha = criarFicha(ciclo, { pesos: op.pesos, marcos: op.marcos.porBairro, camadaLinhas, paneLinhas, abrirTour: op.abrirTour, sairDe: op.sairDe, escolher: (id) => selecionar(id, true), fechar: limpar });
   const ranking = criarRanking((id) => selecionar(id, true));
 
   function selecionar(id: number, centralizar: boolean) {
@@ -150,6 +160,13 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
       mostrarMapa();
       mapa.flyToBounds(forma.getBounds(), { padding: [60, 60], maxZoom: 14, duration: REDUZIR ? 0 : 0.8 });
     }
+  }
+
+  function limpar() {
+    estado.sel = null;
+    pintar();
+    ficha.mostrar(null);
+    ranking.marcar(null);
   }
 
   // ---------- controles ----------
@@ -168,13 +185,14 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
 
   function atualizar() {
     const d = DEF[estado.ind];
-    regua = escala(estado.ind);
+    regua = escala(estado.ind, estado.ano);
+    divisas.ligar(estado.ind === "seguranca");
     for (const b of ctlAno.querySelectorAll("button")) b.disabled = !d.anual;
     ctlAno.title = d.anual ? "" : "Este indicador só existe para o período atual";
     pesosEl.hidden = estado.ind !== "indice";
     pintar();
     legenda();
-    ranking.ler({ nota, texto, divergente: !!d.divergente });
+    ranking.ler({ nota, texto, divergente: !!d.divergente, barra: estado.ind === "seguranca" ? (p) => p.cvli_pond / PIOR_TAXA : undefined });
     ficha.atualizarIndice();
   }
 

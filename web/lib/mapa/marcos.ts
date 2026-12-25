@@ -8,7 +8,7 @@ import { camadaSimples, painelDoMapa, type Camada } from "./base";
 export function camadaMarcos(mapa: L.Map, { marcos, bairroDoMarco }: IndiceMarcos, aoAbrir: (bairro: number, marco: string) => void): Camada & { emRevisao: number } {
   const pane = painelDoMapa(mapa, "marcos3d", 470);
   const itens = Object.entries(marcos).filter(([id, m]) => !m.revisao && id in bairroDoMarco);
-  const icon = L.divIcon({ className: "marco-pin", html: '<span aria-hidden="true">3D</span>', iconSize: [24, 24], iconAnchor: [12, 12] });
+  const icon = L.divIcon({ className: "marco-pin", html: '<span aria-hidden="true"></span>', iconSize: [27, 27], iconAnchor: [13.5, 13.5] });
   const grupo = L.layerGroup(itens.map(([id, m]) => {
     const bid = bairroDoMarco[id], bairro = nomeBairro(bid);
     return L.marker([m.lat, m.lng], { icon, pane, riseOnHover: true, title: `${m.nome}${bairro ? ` (${bairro})` : ""} — abrir em 3D` })
