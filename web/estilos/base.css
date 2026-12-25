@@ -42,7 +42,6 @@
   --curva-entrar: cubic-bezier(.2, .7, .1, 1);   /* o que aparece: chega rápido e assenta */
   --curva-mover: cubic-bezier(.6, 0, .15, 1);    /* o que já está na tela e muda de lugar ou de tamanho */
   --curva-sair: cubic-bezier(.5, 0, .9, .5);     /* o que vai embora: ganha velocidade */
-  --curva: var(--curva-entrar);
   color-scheme: light;
 }
 

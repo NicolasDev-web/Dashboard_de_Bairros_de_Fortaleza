@@ -135,7 +135,7 @@ export const iniciarTransito = (): (() => void) => iniciar((ciclo) => {
     function animarEntrada() {
       if (REDUZIR) { fig.classList.add("desenhado", "fluindo"); return; }
       ordem.forEach(([l], i) => {
-        l.style.transition = `stroke-dashoffset 1100ms var(--curva) ${120 + i * 14}ms, opacity 180ms, stroke 180ms`;
+        l.style.transition = `stroke-dashoffset 1100ms var(--curva-entrar) ${120 + i * 14}ms, opacity 180ms, stroke 180ms`;
         l.style.strokeDashoffset = "0";
       });
       const fim = 120 + ordem.length * 14 + 1100;
@@ -298,7 +298,7 @@ export const iniciarTransito = (): (() => void) => iniciar((ciclo) => {
     animarAoVer(ciclo, fig, () => {
       if (REDUZIR) { fig.classList.add("fluindo"); return; }
       const o = ordem();
-      o.forEach(({ linha }, i) => { linha.style.transition = `stroke-dashoffset 900ms var(--curva) ${100 + i * 8}ms, stroke 600ms, stroke-width 600ms, opacity 180ms`; linha.style.strokeDashoffset = "0"; });
+      o.forEach(({ linha }, i) => { linha.style.transition = `stroke-dashoffset 900ms var(--curva-entrar) ${100 + i * 8}ms, stroke 600ms, stroke-width 600ms, opacity 180ms`; linha.style.strokeDashoffset = "0"; });
       setTimeout(() => {
         o.forEach(({ linha }) => { linha.style.transition = ""; linha.style.strokeDasharray = "none"; });
         if (!pausado()) fig.classList.add("fluindo");

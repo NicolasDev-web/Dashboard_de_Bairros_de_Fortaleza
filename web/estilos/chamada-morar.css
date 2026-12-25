@@ -1,0 +1,65 @@
+/* A chamada do quiz "Onde morar" na página inicial. Mesma regra das outras páginas: tudo dentro de :where(). */
+:where(.pagina-painel) {
+  .hero { min-height: max(560px, calc(100svh - 168px)); } /* o começo do quiz aparece já na primeira tela */
+
+  .chamada {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--e-48) clamp(32px, 6vw, 96px); align-items: start;
+    padding: var(--e-32) var(--g) var(--e-64); background: var(--branco); color: var(--tinta);
+  }
+  .chamada-texto { display: flex; flex-direction: column; gap: var(--e-24); }
+  .chamada .rotulo { color: var(--cobalto); opacity: 1; }
+  .chamada h2 { font-size: clamp(var(--fs-40), 6vw, var(--fs-104)); line-height: .94; letter-spacing: -0.05em; font-weight: 420; color: var(--cobalto); text-wrap: balance; }
+  .chamada-pergunta { display: flex; flex-direction: column; padding-top: var(--e-16); border-top: 2px solid var(--cobalto); }
+  .chamada-guia { font-size: var(--fs-16); }
+  .chamada-guia b { font-weight: 600; color: var(--cobalto); }
+  .chamada-renda { margin-top: var(--e-12); font-size: clamp(var(--fs-40), 5vw, var(--fs-64)); line-height: 1; letter-spacing: -0.045em; color: var(--cobalto); font-variant-numeric: tabular-nums; }
+  .chamada-renda small { font-size: var(--fs-20); letter-spacing: 0; }
+  .chamada input[type="range"] { -webkit-appearance: none; appearance: none; flex: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+  .chamada input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(var(--cobalto), var(--cobalto)) 0 / calc(var(--v) * 100%) 100% no-repeat var(--linha); }
+  .chamada input::-moz-range-track { height: 6px; background: var(--linha); }
+  .chamada input::-moz-range-progress { height: 6px; background: var(--cobalto); }
+  .chamada input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; background: var(--branco); border: 5px solid var(--cobalto); border-radius: var(--raio-p); }
+  .chamada input::-moz-range-thumb { width: 14px; height: 14px; background: var(--branco); border: 5px solid var(--cobalto); border-radius: var(--raio-p); }
+  .chamada-extras { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--e-32); margin-top: 4px; font-size: var(--fs-14); }
+  .chamada-extras label > span { display: flex; justify-content: space-between; }
+  .chamada-extras b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chamada-extras > div { display: flex; flex-direction: column; gap: 4px; }
+  .chamada .segmentado { flex-wrap: nowrap; }
+  .chamada .segmentado button { min-width: 40px; min-height: 36px; font-size: var(--fs-14); }
+  .chamada-ir { display: flex; align-items: center; gap: var(--e-16); }
+  .chamada-ir .botao { flex: none; min-height: 52px; padding: 0 22px 0 14px; font-size: var(--fs-16); font-weight: 550; }
+  .chamada-ir p { font-size: var(--fs-14); line-height: 1.4; color: var(--tinta-2); max-width: 34ch; }
+
+  .chamada-cidade { display: grid; gap: var(--e-16); }
+  .chamada-conta { display: flex; align-items: flex-end; gap: 12px; color: var(--cobalto); }
+  .chamada-conta b { min-width: 1.15em; font-size: clamp(var(--fs-64), 7.2vw, var(--fs-104)); line-height: .78; font-weight: 420; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .chamada-conta span { font-size: var(--fs-16); line-height: 1.2; max-width: 17ch; }
+  .azulejos { display: grid; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+  .azulejos i { aspect-ratio: 1; display: block; }
+  .azulejos i::before { content: ""; display: block; height: 100%; background: var(--cobalto); transition: transform var(--t-media) var(--curva-entrar), background var(--t-media); }
+  .azulejos .limite::before { transform: scale(.5); }
+  .azulejos .fora::before { transform: scale(.2); background: var(--tinta-3); }
+  .azulejos .sem::before { transform: scale(.5); background: none; box-shadow: inset 0 0 0 2px var(--tinta-3); }
+  .azulejos i:hover::before { background: var(--cobalto-escuro); transform: scale(1); }
+  .chamada-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e-16); min-height: 24px; font-size: var(--fs-14); color: var(--tinta-2); }
+  .chamada-legenda b { color: var(--tinta); font-weight: 600; }
+  .chamada-legenda span { display: inline-flex; align-items: center; gap: 7px; }
+  .chamada-legenda i { width: 12px; height: 12px; background: var(--cobalto); }
+  .chamada-legenda i.limite { transform: scale(.5); }
+  .chamada-legenda i.fora { transform: scale(.25); background: var(--tinta-3); }
+
+  @media (max-width: 1080px) {
+    .chamada { grid-template-columns: minmax(0, 1fr); gap: var(--e-32); }
+    .chamada-cidade { max-width: 560px; }
+  }
+  @media (max-width: 600px) {
+    .hero { min-height: calc(100svh - 120px); }
+    .chamada { padding-bottom: var(--e-48); }
+    .chamada-extras { grid-template-columns: minmax(0, 1fr); }
+    .chamada-extras > div { flex-direction: row; align-items: center; justify-content: space-between; }
+    .chamada .segmentado button { min-width: 48px; min-height: 44px; }
+    .chamada-ir { flex-direction: column; align-items: stretch; gap: var(--e-12); }
+    .chamada-ir .botao { justify-content: center; }
+    .azulejos { gap: 2px; }
+  }
+}

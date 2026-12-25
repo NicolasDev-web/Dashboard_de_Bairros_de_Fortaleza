@@ -1,0 +1,4 @@
+/* O quiz no menu, em todas as páginas: o único item que é uma ação, e não um assunto. */
+.selo-quiz { display: inline-block; margin-left: 6px; padding: 2px 5px; font-family: var(--mono); font-size: var(--fs-12); line-height: 1.2; background: var(--branco); color: var(--cobalto); border-radius: var(--raio-p); }
+:is(.nav.clara .nav-links, .folha-links) .selo-quiz { background: var(--cobalto); color: var(--branco); }
+.folha-links .selo-quiz { margin-left: 10px; letter-spacing: 0; vertical-align: 3px; }

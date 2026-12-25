@@ -2,10 +2,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Ir } from "./Ir";
 import { semAcento } from "@/lib/formato";
+import "@/estilos/menu-quiz.css";
 
 type Nome = [id: number, nome: string, slug: string, regional: number];
 export type Secao = [href: string, nome: string];
 const PAGINAS: Secao[] = [["/", "Mapa"], ["/onde-morar", "Onde morar"], ["/comparar", "Comparar"], ["/transito", "Trânsito"], ["/seguranca", "Segurança"]];
+/** o quiz leva um selo, no menu e na folha do celular */
+const Rotulo = ({ href, nome }: { href: string; nome: string }) => <>{nome}{href === "/onde-morar" && <>{" "}<span className="selo-quiz">quiz</span></>}</>;
 
 let nomes: Promise<Nome[]> | null = null;
 const baixarNomes = () => (nomes ??= fetch("/nomes.json").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Nome[]>; })
@@ -57,14 +60,14 @@ export function Menu({ atual, secoes = [], clara = false, sobre }: { atual?: str
     else if (e.key === "Enter" && e.target === campo.current && t) { e.preventDefault(); links[0]?.click(); }
   }
   const itens = (links: Secao[]) => links.map(([href, nome]) => (
-    <li key={href}>{href.startsWith("#") ? <a href={href} onClick={fechar}>{nome}</a> : <Ir href={href} onClick={fechar} aria-current={href === atual ? "page" : undefined}>{nome}</Ir>}</li>
+    <li key={href}>{href.startsWith("#") ? <a href={href} onClick={fechar}>{nome}</a> : <Ir href={href} onClick={fechar} aria-current={href === atual ? "page" : undefined}><Rotulo href={href} nome={nome} /></Ir>}</li>
   ));
 
   return (
     <header className={clara ? "nav clara" : "nav"} id="topo">
       <Ir className="marca" href="/" aria-label="Bairros de Fortaleza, início"><span className="marca-nome">Bairros</span>{" "}<span className="marca-sub">de Fortaleza</span></Ir>
       <nav className="nav-links" aria-label="Páginas">
-        {PAGINAS.map(([href, nome]) => <Ir key={href} href={href} aria-current={href === atual ? "page" : undefined}>{nome}</Ir>)}
+        {PAGINAS.map(([href, nome]) => <Ir key={href} href={href} aria-current={href === atual ? "page" : undefined}><Rotulo href={href} nome={nome} /></Ir>)}
       </nav>
       <div className="nav-lado">
         {secoes.length > 0 && (
