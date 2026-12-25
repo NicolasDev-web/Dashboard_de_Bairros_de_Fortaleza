@@ -46,17 +46,18 @@ const MOLA = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c
 // ---------------------------------------------------------------------------------------------------------
 // three.js sob demanda
 // ---------------------------------------------------------------------------------------------------------
-let T = null; // { THREE, OrbitControls, GLTFLoader, MeshoptDecoder, mesclar }
+let T = null; // { THREE, OrbitControls, GLTFLoader, MeshoptDecoder, RoomEnvironment, mesclar }
 async function carregarThree() {
   if (T) return T;
-  const [THREE, { OrbitControls }, { GLTFLoader }, { mergeGeometries }, { MeshoptDecoder }] = await Promise.all([
+  const [THREE, { OrbitControls }, { GLTFLoader }, { mergeGeometries }, { MeshoptDecoder }, { RoomEnvironment }] = await Promise.all([
     import("three"),
     import("three/addons/controls/OrbitControls.js"),
     import("three/addons/loaders/GLTFLoader.js"),
     import("three/addons/utils/BufferGeometryUtils.js"),
     import("three/addons/libs/meshopt_decoder.module.js"), // os GLB da oficina (marcos3d/) saem comprimidos com meshopt
+    import("three/addons/environments/RoomEnvironment.js"),
   ]);
-  T = { THREE, OrbitControls, GLTFLoader, MeshoptDecoder, mesclar: mergeGeometries };
+  T = { THREE, OrbitControls, GLTFLoader, MeshoptDecoder, RoomEnvironment, mesclar: mergeGeometries };
   return T;
 }
 
@@ -186,29 +187,34 @@ function pixels(valor) {
 let R = null; // { renderer, scene, camera, controls, luz }
 function montarCena() {
   if (R) return R;
-  const { THREE, OrbitControls } = T;
+  const { THREE, OrbitControls, RoomEnvironment } = T;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const celular = window.matchMedia("(max-width: 820px)").matches;
+  renderer.setPixelRatio(Math.min(celular ? 1.5 : 2, window.devicePixelRatio || 1));
+  renderer.toneMapping = THREE.NeutralToneMapping; // segura os brancos das fachadas sem mudar as cores
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false; // só quando algo se move (ver quadro)
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(FUNDO, 1);
   ui.palco.append(renderer.domElement);
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(FUNDO, S * 2.6, S * 6);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a42c8, 1.5));
-  const luz = new THREE.DirectionalLight(0xffffff, 2.4);
-  luz.position.set(-S * 0.6, S * 1.1, -S * 0.35);
+  // luz de maquete: sol quente do lado de quem olha (ver iluminar), sombra neutra e reflexo de estúdio no vidro e no metal
+  const estudio = new THREE.PMREMGenerator(renderer);
+  const reflexo = estudio.fromScene(new RoomEnvironment(), 0.04).texture;
+  estudio.dispose();
+  scene.add(new THREE.HemisphereLight(0xeef2ff, 0xc4b8a6, 2));
+  const luz = new THREE.DirectionalLight(0xfff1dc, 2.9);
   luz.castShadow = true;
-  luz.shadow.mapSize.set(2048, 2048);
-  Object.assign(luz.shadow.camera, { left: -S * 0.8, right: S * 0.8, top: S * 0.8, bottom: -S * 0.8, near: 1, far: S * 4 });
+  luz.shadow.mapSize.setScalar(celular ? 1024 : 2048);
+  Object.assign(luz.shadow.camera, { near: 1, far: S * 4 });
   luz.shadow.bias = -0.0004;
-  luz.shadow.normalBias = 0.6;
   scene.add(luz, luz.target);
 
   // grão de pixels no chão, como no fundo da abertura
@@ -220,7 +226,7 @@ function montarCena() {
   const grao = new THREE.CanvasTexture(cv);
   grao.wrapS = grao.wrapT = THREE.RepeatWrapping;
   grao.repeat.set(140, 140);
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(S * 10, S * 10), new THREE.MeshBasicMaterial({ map: grao, transparent: true, depthWrite: false }));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(S * 10, S * 10), new THREE.MeshBasicMaterial({ map: grao, transparent: true, depthWrite: false, toneMapped: false }));
   chao.rotation.x = -Math.PI / 2;
   chao.position.y = -0.05;
   scene.add(chao);
@@ -237,9 +243,35 @@ function montarCena() {
   });
   controls.addEventListener("start", () => { estado.tween = null; controls.autoRotate = false; });
 
-  R = { renderer, scene, camera, controls, luz };
+  R = { renderer, scene, camera, controls, luz, reflexo };
   new ResizeObserver(redimensionar).observe(ui.palco);
   return R;
+}
+
+/** Reflexo só no que brilha (vidro, metal, água): calculado em todo material, quase dobra o custo do quadro */
+function refletir(cena) {
+  cena.traverse((o) => {
+    for (const m of [].concat(o.material || [])) {
+      if (!m.isMeshStandardMaterial || m.envMap || (m.metalness < 0.2 && m.roughness > 0.4)) continue;
+      m.envMap = R.reflexo;
+      m.envMapIntensity = 0.5;
+      m.needsUpdate = true;
+    }
+  });
+}
+
+/** Põe o sol à esquerda de quem olha, para a fachada nunca ficar na sombra, e fecha o mapa de sombra em volta do alvo:
+    quanto menor a área, mais nítida a sombra. luz = { theta, meia } (lado de onde se olha e meia largura da área) */
+function iluminar(l, alvo) {
+  const { luz } = R, c = luz.shadow.camera;
+  estado.luz = l;
+  luz.target.position.copy(alvo);
+  luz.position.setFromSphericalCoords(S * 1.6, 0.82, l.theta - 0.75).add(alvo);
+  c.left = c.bottom = -l.meia;
+  c.right = c.top = l.meia;
+  c.updateProjectionMatrix();
+  luz.shadow.normalBias = l.meia * 0.0016;
+  R.renderer.shadowMap.needsUpdate = true;
 }
 
 function redimensionar() {
@@ -258,12 +290,13 @@ function redimensionar() {
   // a névoa começa depois do bairro, qualquer que seja a distância da vista geral
   R.scene.fog.near = raioGeral() * 1.45;
   R.scene.fog.far = raioGeral() * 3.4;
+  estado.sujo = true;
 }
 
 // ---------------------------------------------------------------------------------------------------------
 // o bairro: laje, vizinhos, marcos e pinos
 // ---------------------------------------------------------------------------------------------------------
-const estado = { id: null, caps: [], cap: 0, grupo: null, alvos: [], tween: null, entrada: [], aspecto: 1.6, rodando: false, origem: null };
+const estado = { id: null, caps: [], cap: 0, grupo: null, alvos: [], tween: null, entrada: [], aspecto: 1.6, rodando: false, origem: null, luz: null, sujo: true };
 
 function corDoBairro(p) {
   const i = Math.min(5, Math.max(0, Math.floor((p.indice / 100) * 6)));
@@ -538,6 +571,7 @@ function montarMaquete(f) {
     estado.alvos.push(alvo);
     carregarMarco(m.arquivo).then((cena) => {
       if (estado.id !== id) return;
+      refletir(cena);
       const modelo = cena.clone();
       const caixa = new THREE.Box3().setFromObject(modelo);
       const diam = Math.max(caixa.max.x - caixa.min.x, caixa.max.z - caixa.min.z);
@@ -545,6 +579,8 @@ function montarMaquete(f) {
       alvo.alto = (m.altura + 4) * esc;
       alvo.pronto = true;
       slot.add(modelo);
+      R.renderer.shadowMap.needsUpdate = true;
+      estado.sujo = true;
       const t0 = Math.max(performance.now(), agora + 550 * dur);
       if (REDUZIR) slot.scale.setScalar(esc);
       else {
@@ -577,13 +613,13 @@ function vistaDoCapitulo(c) {
     const p = estado.posMarco.get(c.marco);
     const r = estado.frac * S * 1.9 * Math.max(1, 1.2 / estado.aspecto);
     const a = estado.alvos.find((x) => x.marco === c.marco);
-    return { alvo: new THREE.Vector3(p.x, ALT + (a ? a.alto * 0.3 : 4), p.z), raio: r, polar: 0.98, giro: false };
+    return { alvo: new THREE.Vector3(p.x, ALT + (a ? a.alto * 0.3 : 4), p.z), raio: r, polar: 0.98, giro: false, frente: M[c.marco].frente, meia: estado.frac * S * 0.8 };
   }
   if (c.tipo === "ponto" && estado.pinos && estado.pinos.has(estado.cap)) {
     const g = estado.pinos.get(estado.cap);
-    return { alvo: new THREE.Vector3(g.position.x, ALT + 6, g.position.z), raio: S * 0.8 * Math.max(1, 1.2 / estado.aspecto), polar: 0.92, giro: false };
+    return { alvo: new THREE.Vector3(g.position.x, ALT + 6, g.position.z), raio: S * 0.8 * Math.max(1, 1.2 / estado.aspecto), polar: 0.92, giro: false, meia: S * 0.45 };
   }
-  return { alvo: new THREE.Vector3(0, ALT * 0.5, 0), raio: raioGeral(), polar: 0.9, giro: true };
+  return { alvo: new THREE.Vector3(0, ALT * 0.5, 0), raio: raioGeral(), polar: 0.9, giro: true, meia: S * 0.8 };
 }
 
 /** Leva a câmera ao alvo do capítulo atual, interpolando em coordenadas esféricas em volta do alvo */
@@ -593,14 +629,21 @@ function voar(instantaneo) {
   const { camera, controls } = R;
   const v = vistaDoCapitulo(estado.caps[estado.cap]);
   const de = { alvo: controls.target.clone(), esf: new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)) };
-  // mantém o lado de onde se olha, com um pequeno giro para dar movimento
+  // no marco, vai para a frente do prédio pelo caminho mais curto; fora dele, mantém o lado de onde se olha, com um
+  // pequeno giro para dar movimento
   let theta = de.esf.theta + (instantaneo || REDUZIR ? 0 : 0.35);
-  const para = { alvo: v.alvo, esf: new THREE.Spherical(v.raio, v.polar, theta) };
+  if (v.frente != null) {
+    const volta = Math.PI * 2, d = (v.frente * Math.PI) / 180 - de.esf.theta;
+    theta = de.esf.theta + d - volta * Math.round(d / volta);
+  }
+  de.luz = estado.luz || { theta, meia: v.meia };
+  const para = { alvo: v.alvo, esf: new THREE.Spherical(v.raio, v.polar, theta), luz: { theta, meia: v.meia } };
   controls.autoRotate = v.giro && !REDUZIR;
   if (instantaneo === true && REDUZIR) {
     controls.target.copy(para.alvo);
     camera.position.setFromSpherical(para.esf).add(para.alvo);
     controls.update();
+    iluminar(para.luz, para.alvo);
     estado.tween = null;
     return;
   }
@@ -648,6 +691,7 @@ function mostrarTexto() {
   [...ui.progresso.children].forEach((b, k) => { b.setAttribute("aria-current", String(k === estado.cap)); b.classList.toggle("lido", k < estado.cap); });
   ui.conteudo.classList.remove("entrando"); void ui.conteudo.offsetWidth; ui.conteudo.classList.add("entrando");
   ui.conteudo.scrollTop = 0;
+  estado.sujo = true;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -660,6 +704,10 @@ function quadro(agora) {
   const { THREE } = T;
   const { renderer, scene, camera, controls } = R;
 
+  // só redesenha quando algo muda: parada, a maquete não gasta bateria
+  let mudou = estado.sujo || estado.entrada.length > 0 || !!estado.tween;
+  estado.sujo = false;
+  if (estado.entrada.length) renderer.shadowMap.needsUpdate = true;
   estado.entrada = estado.entrada.filter((a) => {
     if (agora < a.t0) return true;
     const t = a.d ? Math.min(1, (agora - a.t0) / a.d) : 1;
@@ -678,9 +726,15 @@ function quadro(agora) {
       tw.de.esf.theta + (tw.para.esf.theta - tw.de.esf.theta) * e,
     );
     camera.position.setFromSpherical(s).add(controls.target);
+    iluminar({
+      theta: tw.de.luz.theta + (tw.para.luz.theta - tw.de.luz.theta) * e,
+      meia: tw.de.luz.meia + (tw.para.luz.meia - tw.de.luz.meia) * e,
+    }, controls.target);
     if (t >= 1) estado.tween = null;
   }
-  controls.update();
+  if (controls.update()) mudou = true;
+  if (estado.pinos && estado.pinos.has(estado.cap) && !REDUZIR) mudou = true;
+  if (!mudou) return;
 
   // pino do capítulo atual pulsa; os outros ficam discretos
   if (estado.pinos) for (const [i, g] of estado.pinos) {
@@ -727,11 +781,13 @@ function quadro(agora) {
 function ligarLaco() {
   if (estado.rodando) return;
   estado.rodando = true;
+  estado.sujo = true;
   requestAnimationFrame(quadro);
 }
 
 function limparBairro() {
   estado.tween = null;
+  estado.luz = null;
   estado.entrada = [];
   estado.alvos = [];
   estado.pinos = null;

@@ -1,6 +1,6 @@
 /* Bairros de Fortaleza — a história de cada bairro, contada no tour 3D (bairro3d.js).
    MARCOS: as miniaturas em marcos/*.glb (unidade metro, base de 68 m, norte em −z), com o ponto onde pousam e a
-   altura da etiqueta. HISTORIAS[id do bairro].capitulos: tipo "bairro" (vista geral), "marco" (voa até a
+   altura da etiqueta; `frente` é o lado de onde a câmera olha, em graus: 0 do sul, 90 do leste, 180 do norte, 270 do oeste. HISTORIAS[id do bairro].capitulos: tipo "bairro" (vista geral), "marco" (voa até a
    miniatura) ou "ponto" (pino em lat/lng). Os pontos foram geocodificados no OpenStreetMap (Nominatim) e
    conferidos contra a malha de bairros da Seuma. A base de todos os bairros é a ficha "História e curiosidades"
    da plataforma Fortaleza em Bairros (Iplanfor); datas e números dos marcos vêm das fontes citadas em cada capítulo.
@@ -44,37 +44,53 @@
   const OPOVO_PINTO = F("O Povo, 2024: Pinto Martins, cores e Sampaio Correia", "https://mais.opovo.com.br/colunistas/mailson-furtado/2024/09/18/pinto-martins-cores-e-sampaio-correa.html");
   const UFU_MESSEJANA = F("Cadernos de História (UFU): a Câmara da Vila de Índios de Messejana", "https://seer.ufu.br/index.php/cdhis/article/view/52158");
 
+  const DN = "https://diariodonordeste.verdesmares.com.br";
+  const DN_FATIMA = F("Diário do Nordeste, 2025: Igreja de Fátima completa 70 anos", `${DN}/ceara/igreja-de-fatima-completa-70-anos-como-referencia-religiosa-cultural-e-patrimonial-de-fortaleza-1.3677326`);
+  const DN_MESSEJANA260 = F("Diário do Nordeste, 2020: Messejana completa 260 anos", `${DN}/metro/messejana-completa-260-anos-nesta-quarta-feira-1-entenda-a-historia-da-fundacao-do-bairro-1.2192698`);
+  const OPOVO_MONTESE = F("O Povo, 2026: Bairros de Fortaleza, Montese", "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html");
+  const DN_PINHOES = F("Diário do Nordeste, 2023: o Mercado dos Pinhões e o da Aerolândia já foram um só", `${DN}/verso/mercado-dos-pinhoes-completa-85-anos-historia-nasceu-no-centro-e-estrutura-se-dividiu-por-fortaleza-1.3391579`);
+  const DN_CCEARA = F("Diário do Nordeste: Conjunto Ceará revê o passado", `${DN}/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441`);
+  const DN_FAROL = F("Diário do Nordeste, 2025: a reabertura do Farol do Mucuripe", `${DN}/verso/farol-do-mucuripe-um-dos-simbolos-do-ceara-sera-reaberto-neste-domingo-5-veja-imagens-1.3696861`);
+  const OPOVO_FAROL = F("O Povo, 2025: Farol do Mucuripe", "https://mais.opovo.com.br/reportagens-especiais/2025/10/10/farol-do-mucuripe-a-luz-que-faz-brilhar-os-olhos-do-ceara.html");
+  const OPOVO_PONTE = F("O Povo, 2024: a Ponte dos Ingleses é reaberta", "https://www.opovo.com.br/noticias/fortaleza/2024/08/25/ponte-dos-ingleses-e-reaberta-com-criticas-ao-governo-do-estado.html");
+  const DN_GUARDIA = F("Diário do Nordeste, 2022: Iracema Guardiã volta ao calçadão", `${DN}/ceara/iracema-guardia-e-devolvida-ao-calcadao-da-praia-de-iracema-apos-restauro-1.3254553`);
+  const DN_MOURA = F("Diário do Nordeste, 2023: o Moura Brasil por quem faz a história do bairro", `${DN}/verso/o-moura-brasil-pelos-olhos-afetivos-de-quem-faz-a-historia-do-bairro-de-fortaleza-1.3344720`);
+  const FAPESP_SECA = F("Pesquisa Fapesp: Memórias da seca", "https://revistapesquisa.fapesp.br/memorias-da-seca/");
+  const CANUDOS = F("Revista Canudos (Uneb): os campos de concentração na seca de 1932", "https://revistas.uneb.br/index.php/canudos/article/download/6387/4043/17131");
+  const RHN_PINZON = F("Revista de Historia Naval, 2026: Vicente Yáñez Pinzón (em espanhol)", "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2026/169/05N168ART2.pdf");
+  const IBGE2010 = F("IBGE, Censo 2010: agregados por setor censitário", "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2010/Resultados_do_Universo/Agregados_por_Setores_Censitarios/");
+
   window.MARCOS = {
-    centro: { arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado Central", rotulo: "Catedral · Praça do Ferreira · Mercado", lat: -3.7252, lng: -38.5255, altura: 23 },
-    aeroporto: { arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Internacional Pinto Martins", rotulo: "Aeroporto Pinto Martins", lat: -3.7761, lng: -38.5355, altura: 19 },
-    castelao: { arquivo: "arena-castelao.glb", nome: "Arena Castelão", lat: -3.8067, lng: -38.5217, altura: 15 },
-    cambeba: { arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba", rotulo: "Centro Administrativo", lat: -3.8122, lng: -38.4875, altura: 11 },
-    messejana: { arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa de Messejana e Igreja Matriz", rotulo: "Lagoa e Matriz", lat: -3.8295, lng: -38.4945, altura: 17 },
-    northShopping: { arquivo: "north-shopping-fortaleza.glb", nome: "North Shopping Fortaleza", rotulo: "North Shopping", lat: -3.7349, lng: -38.566, altura: 13 },
-    riomarFortaleza: { arquivo: "riomar-fortaleza.glb", nome: "Shopping RioMar Fortaleza", rotulo: "RioMar Fortaleza", lat: -3.7411, lng: -38.4726, altura: 24 },
-    riomarKennedy: { arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy", lat: -3.7266, lng: -38.5679, altura: 16 },
-    unifor: { arquivo: "unifor.glb", nome: "Universidade de Fortaleza (Unifor)", rotulo: "Unifor", lat: -3.7687, lng: -38.4777, altura: 12 },
-    iguatemi: { arquivo: "shopping-iguatemi.glb", nome: "Shopping Iguatemi Bosque", rotulo: "Iguatemi Bosque", lat: -3.7554, lng: -38.4888, altura: 9 },
-    praiaIracema: { arquivo: "praia-de-iracema.glb", nome: "Ponte dos Ingleses e Iracema Guardiã", rotulo: "Ponte dos Ingleses", lat: -3.7181, lng: -38.5168, altura: 11 },
-    praiaFuturo: { arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro", lat: -3.732, lng: -38.4572, altura: 7 },
-    terminalAntonioBezerra: { arquivo: "terminal-antonio-bezerra.glb", nome: "Terminal de Integração Antônio Bezerra", rotulo: "Terminal Antônio Bezerra", lat: -3.7376, lng: -38.5839, altura: 5 },
-    forteAssuncao: { arquivo: "fortaleza-nossa-senhora-da-assuncao.glb", nome: "Fortaleza de Nossa Senhora da Assunção (10ª Região Militar)", rotulo: "Fortaleza da Assunção", lat: -3.7227618, lng: -38.525034, altura: 17 },
-    dragaoDoMar: { arquivo: "centro-dragao-do-mar.glb", nome: "Centro Dragão do Mar de Arte e Cultura", rotulo: "Dragão do Mar", lat: -3.7216677, lng: -38.5201742, altura: 16 },
-    passeioPublico: { arquivo: "passeio-publico.glb", nome: "Passeio Público (Praça dos Mártires)", rotulo: "Passeio Público", lat: -3.7226365, lng: -38.5263038, altura: 11 },
-    theatroJoseDeAlencar: { arquivo: "theatro-jose-de-alencar.glb", nome: "Theatro José de Alencar", rotulo: "Theatro José de Alencar", lat: -3.727786, lng: -38.5317064, altura: 18 },
-    estadioPv: { arquivo: "estadio-presidente-vargas.glb", nome: "Estádio Presidente Vargas", rotulo: "Estádio Presidente Vargas", lat: -3.7459909, lng: -38.5368948, altura: 22 },
-    reitoriaUfc: { arquivo: "reitoria-ufc.glb", nome: "Reitoria da UFC (antigo palacete Gentil)", rotulo: "Reitoria da UFC", lat: -3.7414294, lng: -38.5393982, altura: 16 },
-    estoril: { arquivo: "estoril.glb", nome: "Estoril", lat: -3.7190974, lng: -38.516258, altura: 19 },
-    farolMucuripe: { arquivo: "farol-do-mucuripe.glb", nome: "Farol do Mucuripe (Farol Velho)", rotulo: "Farol do Mucuripe", lat: -3.7078217, lng: -38.4704039, altura: 25 },
-    palacioAbolicao: { arquivo: "palacio-da-abolicao.glb", nome: "Palácio da Abolição", lat: -3.7281783, lng: -38.5038238, altura: 14 },
-    iracemaMartim: { arquivo: "iracema-e-martim-mucuripe.glb", nome: "Monumento a Iracema e Martim (Mucuripe)", rotulo: "Iracema e Martim", lat: -3.7230553, lng: -38.4843485, altura: 19 },
-    marcoZero: { arquivo: "marco-zero-barra-do-ceara.glb", nome: "Marco Zero de Fortaleza (Praça do Santiago)", rotulo: "Marco Zero", lat: -3.6940003, lng: -38.5862496, altura: 18 },
-    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 30 },
-    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 24 },
-    casaAlencar: { arquivo: "casa-de-jose-de-alencar.glb", nome: "Casa de José de Alencar", lat: -3.8124, lng: -38.4774, altura: 14 },
-    mercadoAerolandia: { arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia", lat: -3.7685259, lng: -38.5170066, altura: 14 },
-    centroEventos: { arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará", rotulo: "Centro de Eventos", lat: -3.764532, lng: -38.4804211, altura: 10 },
-    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 16 },
+    centro: { arquivo: "centro-catedral-praca-do-ferreira-mercado.glb", nome: "Catedral, Praça do Ferreira e Mercado Central", rotulo: "Catedral · Praça do Ferreira · Mercado", lat: -3.7252, lng: -38.5255, altura: 23, frente: 200 },
+    aeroporto: { arquivo: "aeroporto-pinto-martins.glb", nome: "Aeroporto Internacional Pinto Martins", rotulo: "Aeroporto Pinto Martins", lat: -3.7761, lng: -38.5355, altura: 19, frente: 165 },
+    castelao: { arquivo: "arena-castelao.glb", nome: "Arena Castelão", lat: -3.8067, lng: -38.5217, altura: 15, frente: 45 },
+    cambeba: { arquivo: "centro-administrativo-do-cambeba.glb", nome: "Centro Administrativo do Cambeba", rotulo: "Centro Administrativo", lat: -3.8122, lng: -38.4875, altura: 11, frente: 20 },
+    messejana: { arquivo: "lagoa-e-centro-de-messejana.glb", nome: "Lagoa de Messejana e Igreja Matriz", rotulo: "Lagoa e Matriz", lat: -3.8295, lng: -38.4945, altura: 17, frente: 330 },
+    northShopping: { arquivo: "north-shopping-fortaleza.glb", nome: "North Shopping Fortaleza", rotulo: "North Shopping", lat: -3.7349, lng: -38.566, altura: 13, frente: 15 },
+    riomarFortaleza: { arquivo: "riomar-fortaleza.glb", nome: "Shopping RioMar Fortaleza", rotulo: "RioMar Fortaleza", lat: -3.7411, lng: -38.4726, altura: 24, frente: 20 },
+    riomarKennedy: { arquivo: "riomar-kennedy.glb", nome: "RioMar Kennedy", lat: -3.7266, lng: -38.5679, altura: 16, frente: 25 },
+    unifor: { arquivo: "unifor.glb", nome: "Universidade de Fortaleza (Unifor)", rotulo: "Unifor", lat: -3.7687, lng: -38.4777, altura: 12, frente: 290 },
+    iguatemi: { arquivo: "shopping-iguatemi.glb", nome: "Shopping Iguatemi Bosque", rotulo: "Iguatemi Bosque", lat: -3.7554, lng: -38.4888, altura: 9, frente: 340 },
+    praiaIracema: { arquivo: "praia-de-iracema.glb", nome: "Ponte dos Ingleses e Iracema Guardiã", rotulo: "Ponte dos Ingleses", lat: -3.7181, lng: -38.5168, altura: 11, frente: 60 },
+    praiaFuturo: { arquivo: "praia-do-futuro.glb", nome: "Praia do Futuro", lat: -3.732, lng: -38.4572, altura: 7, frente: 45 },
+    terminalAntonioBezerra: { arquivo: "terminal-antonio-bezerra.glb", nome: "Terminal de Integração Antônio Bezerra", rotulo: "Terminal Antônio Bezerra", lat: -3.7376, lng: -38.5839, altura: 5, frente: 45 },
+    forteAssuncao: { arquivo: "fortaleza-nossa-senhora-da-assuncao.glb", nome: "Fortaleza de Nossa Senhora da Assunção (10ª Região Militar)", rotulo: "Fortaleza da Assunção", lat: -3.7227618, lng: -38.525034, altura: 17, frente: 150 },
+    dragaoDoMar: { arquivo: "centro-dragao-do-mar.glb", nome: "Centro Dragão do Mar de Arte e Cultura", rotulo: "Dragão do Mar", lat: -3.7216677, lng: -38.5201742, altura: 16, frente: 130 },
+    passeioPublico: { arquivo: "passeio-publico.glb", nome: "Passeio Público (Praça dos Mártires)", rotulo: "Passeio Público", lat: -3.7226365, lng: -38.5263038, altura: 11, frente: 20 },
+    theatroJoseDeAlencar: { arquivo: "theatro-jose-de-alencar.glb", nome: "Theatro José de Alencar", rotulo: "Theatro José de Alencar", lat: -3.727786, lng: -38.5317064, altura: 18, frente: 345 },
+    estadioPv: { arquivo: "estadio-presidente-vargas.glb", nome: "Estádio Presidente Vargas", rotulo: "Estádio Presidente Vargas", lat: -3.7459909, lng: -38.5368948, altura: 22, frente: 300 },
+    reitoriaUfc: { arquivo: "reitoria-ufc.glb", nome: "Reitoria da UFC (antigo palacete Gentil)", rotulo: "Reitoria da UFC", lat: -3.7414294, lng: -38.5393982, altura: 16, frente: 245 },
+    estoril: { arquivo: "estoril.glb", nome: "Estoril", lat: -3.7190974, lng: -38.516258, altura: 19, frente: 330 },
+    farolMucuripe: { arquivo: "farol-do-mucuripe.glb", nome: "Farol do Mucuripe (Farol Velho)", rotulo: "Farol do Mucuripe", lat: -3.7078217, lng: -38.4704039, altura: 25, frente: 140 },
+    palacioAbolicao: { arquivo: "palacio-da-abolicao.glb", nome: "Palácio da Abolição", lat: -3.7281783, lng: -38.5038238, altura: 14, frente: 330 },
+    iracemaMartim: { arquivo: "iracema-e-martim-mucuripe.glb", nome: "Monumento a Iracema e Martim (Mucuripe)", rotulo: "Iracema e Martim", lat: -3.7230553, lng: -38.4843485, altura: 19, frente: 345 },
+    marcoZero: { arquivo: "marco-zero-barra-do-ceara.glb", nome: "Marco Zero de Fortaleza (Praça do Santiago)", rotulo: "Marco Zero", lat: -3.6940003, lng: -38.5862496, altura: 18, frente: 320 },
+    igrejaFatima: { arquivo: "igreja-de-fatima.glb", nome: "Santuário de Nossa Senhora de Fátima", rotulo: "Igreja de Fátima", lat: -3.7524955, lng: -38.5266562, altura: 30, frente: 115 },
+    mosteiroSaoBento: { arquivo: "mosteiro-de-sao-bento.glb", nome: "Mosteiro de São Bento", lat: -3.8510433, lng: -38.480721, altura: 24, frente: 75 },
+    casaAlencar: { arquivo: "casa-de-jose-de-alencar.glb", nome: "Casa de José de Alencar", lat: -3.8124, lng: -38.4774, altura: 14, frente: 20 },
+    mercadoAerolandia: { arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia", lat: -3.7685259, lng: -38.5170066, altura: 14, frente: 35 },
+    centroEventos: { arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará", rotulo: "Centro de Eventos", lat: -3.764532, lng: -38.4804211, altura: 10, frente: 295 },
+    ccbj: { arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim", lat: -3.7859455, lng: -38.6097667, altura: 16, frente: 340 },
   };
 
   window.HISTORIAS = {
@@ -132,14 +148,14 @@
     ] },
     65: { capitulos: [
       bairro("Uma vila que virou bairro", [
-        "Messejana começou como aldeamento indígena, batizado pelos jesuítas em 1663 de São Sebastião de Paupina. Em 1759, sob o Diretório pombalino, virou a Vila Nova Real de Messejana da América, uma vila de índios com câmara própria, onde lideranças indígenas tinham cargos. Em 1921, deixou de ser município e foi anexada a Fortaleza.",
+        "Messejana começou como aldeamento indígena. A ficha da Prefeitura diz que os jesuítas o batizaram em 1663 de São Sebastião de Paupina; o historiador Felipe Neto contesta e situa a aldeia por volta de 1690. Em 1º de janeiro de 1760, sob o Diretório pombalino, foi fundada a Vila Nova Real de Messejana da América, uma vila de índios com câmara própria, onde lideranças indígenas tinham cargos. Em 1921, deixou de ser município e foi anexada a Fortaleza.",
         "Cresceu como passagem do gado e do algodão rumo à capital. O nome vem de um termo de origem árabe que significa “cárcere”; os moradores chamam o bairro de “Miss Jane”.",
-      ], [IP(65), UFU_MESSEJANA]),
+      ], [IP(65), UFU_MESSEJANA, DN_MESSEJANA260]),
       marco("messejana", "A lagoa, Iracema e a Matriz", [
         "A Lagoa de Messejana é o cartão-postal do bairro. Na água fica o “Banho de Iracema”, estátua de 12 metros feita por Alexandre Rodrigues e inaugurada em 2004, nos 175 anos de José de Alencar, que nasceu na antiga vila. A sudeste, a Igreja Matriz de Nossa Senhora da Conceição marca o velho centro de Messejana.",
       ], [DN_IRACEMA_MESS, IP(65)]),
       ponto("Cemitério de Messejana", -3.8361858, -38.490342, "O cemitério mais antigo da cidade", [
-        "O cemitério público de Messejana, de 1836, é o mais antigo de Fortaleza: mais velho que o próprio bairro como parte da capital.",
+        "Segundo a ficha da Prefeitura, o cemitério público de Messejana, de 1836, é o mais antigo de Fortaleza. Quando ele abriu, Messejana ainda não fazia parte da capital.",
       ], [IP(65), OSM]),
     ] },
     32: { capitulos: [
@@ -148,9 +164,9 @@
         "Nos anos 1940, virou o reduto boêmio de Fortaleza. Várias ruas têm nomes de povos indígenas, como Tabajaras, Potiguaras e Tremembés, e o bairro é hoje um Bem de Relevante Interesse Cultural da cidade.",
       ], [IP(32), OPOVO_PI100]),
       marco("praiaIracema", "Ponte dos Ingleses e Iracema Guardiã", [
-        "A Ponte dos Ingleses começou a ser construída em 1921 e nunca foi concluída como porto; virou mirante e passeio. O piso de madeira foi refeito em concreto numa obra iniciada em 2023.",
-        "A Iracema Guardiã, de Zenon Barreto, foi pensada nos anos 1960 e instalada em 1996, nos 25 anos do bairro. Ganhou o nome atual em 2002, após a morte do artista.",
-      ], [OPOVO_PI100, OPOVO_GUARDIA]),
+        "A Ponte dos Ingleses começou a ser construída em 1921 e nunca foi concluída como porto; virou mirante e passeio. Uma ressaca a fechou em 2018; refeita com piso de concreto, reabriu em 25 de agosto de 2024.",
+        "A Iracema Guardiã, de Zenon Barreto, foi pensada nos anos 1960 e instalada nos anos 1990: em 1995, segundo O Povo, ou em 1996, segundo o Diário do Nordeste. Ganhou o nome atual em 2002, após a morte do artista. Caiu do pedestal em maio de 2022 e voltou restaurada dois meses depois.",
+      ], [OPOVO_PI100, OPOVO_PONTE, OPOVO_GUARDIA, DN_GUARDIA]),
       marco("estoril", "O Estoril", [
         "O palacete do Estoril foi o símbolo da boemia dos anos 1940, quando abrigava um cassino. É um dos casarões mais antigos que restam no bairro.",
       ], [IP(32), OSM]),
@@ -253,10 +269,10 @@
       "O nome homenageia Amadeu Furtado, médico nascido em Ipu em 1888, que dedicou a vida a atender principalmente os pacientes mais pobres.",
       "É no Amadeu Furtado, e não na Parquelândia, que fica a igreja redonda conhecida como Igreja da Parquelândia. O bairro também tem a biblioteca comunitária Chico Parafuso.",
     ]),
-    5: so(5, "Do curral da seca à Leste-Oeste", [
-      "Na seca de 1932, milhares de sertanejos chegaram a Fortaleza e foram presos em “campos de concentração”, os Currais, vigiados por soldados. O primeiro deles foi o Arraial Moura Brasil.",
+    5: { capitulos: [bairro("Do curral da seca à Leste-Oeste", [
+      "O lugar começou a se formar no fim do século XIX, com retirantes da seca. Na de 1932, o Estado voltou a prender sertanejos em “campos de concentração”, os currais, vigiados por soldados. A ficha da Prefeitura e a memória dos moradores põem um deles aqui, no Arraial Moura Brasil; os estudos sobre aquele ano listam dois em Fortaleza, o do Urubu e o do Otávio Bonfim. O primeiro da cidade tinha sido o do Alagadiço, em 1915.",
       "A área só virou o bairro Moura Brasil com a urbanização e a abertura da Avenida Leste-Oeste, em 1975. A igreja de Santa Terezinha, erguida em 1926 por pescadores e moradores, é patrimônio municipal.",
-    ]),
+    ], [IP(5), DN_MOURA, FAPESP_SECA, CANUDOS])] },
     6: { capitulos: [
       bairro("O bairro mais antigo de Fortaleza", [
         "Foi na Barra do Ceará, na foz do rio, que Pero Coelho fundou o Forte de São Tiago, em 1604, e onde funcionou a primeira Câmara Municipal. Por isso o bairro é considerado o mais antigo da cidade. Há quem diga que o espanhol Vicente Pinzón desembarcou por aqui antes de Cabral chegar à Bahia.",
@@ -296,7 +312,7 @@
       ], [IP(11), OSM]),
     ] },
     12: so(12, "O padre do Pirambu", [
-      "O fundador do bairro é considerado o padre Caetano Minette de Tillesse, que nos anos 1960 decidiu morar no Grande Pirambu, então uma das favelas mais pobres da América Latina.",
+      "O fundador do bairro é considerado o padre Caetano Minette de Tillesse, que nos anos 1960 decidiu morar no Grande Pirambu.",
       "Ele ajudou a criar 100 crianças, 46 delas registradas com o seu sobrenome. O bairro continua conhecido pelos projetos sociais.",
     ]),
     13: { capitulos: [
@@ -318,9 +334,9 @@
     ]),
     16: { capitulos: [
       bairro("De Redenção a Fátima", [
-        "O bairro foi fundado em 1956 com o nome de Redenção. A avenida principal se chama Treze de Maio, a data da abolição da escravatura.",
-        "Em 1952, a imagem peregrina de Nossa Senhora de Fátima chegou à cidade com uma recepção nunca vista. Comovido, Pergentino Ferreira doou o terreno da igreja e de um colégio, e o bairro passou a se chamar Fátima.",
-      ], IP(16)),
+        "Em 9 de outubro de 1952, a imagem peregrina de Nossa Senhora de Fátima chegou de Portugal com uma recepção nunca vista. O bairro ainda se chamava Redenção. O coronel Pergentino Ferreira e a esposa, Albertina, donos do Sítio Canadá, doaram o terreno da igreja, e um grupo de senhoras, as Operárias de Fátima, passou de porta em porta juntando dinheiro para a obra.",
+        "A paróquia foi criada em 1955. No ano seguinte, uma lei municipal trocou o nome do bairro de Redenção para Fátima.",
+      ], [IP(16), DN_FATIMA]),
       marco("igrejaFatima", "A igreja de Fátima", [
         "O bairro cresceu em volta desta igreja, na Avenida Treze de Maio, que continua sendo o seu símbolo.",
       ], [IP(16), OSM]),
@@ -416,9 +432,9 @@
     ]),
     37: { capitulos: [
       bairro("Antes de Cabral", [
-        "O nome homenageia o espanhol Vicente Yáñez Pinzón, da frota de Colombo, que teria ancorado na Ponta do Mucuripe em 26 de janeiro de 1500, antes de Cabral, e batizado o lugar de Santa María de la Consolación.",
+        "O nome homenageia o espanhol Vicente Yáñez Pinzón, da frota de Colombo, que chegou ao litoral brasileiro no começo de 1500, antes de Cabral, e batizou o lugar de Santa María de la Consolación. Onde foi isso é uma disputa antiga: a tradição cearense diz que ele ancorou aqui, na Ponta do Mucuripe; outros historiadores defendem o Cabo de Santo Agostinho, em Pernambuco.",
         "O bairro sempre foi de pescadores, com comunidades como Santa Terezinha, São Pedro, Serviluz e Castelo Encantado.",
-      ], IP(37)),
+      ], [IP(37), RHN_PINZON]),
       ponto("Morro de Santa Terezinha", -3.7250856, -38.4758994, "O mirante de Santa Terezinha", [
         "Aqui fica o ponto mais alto de Fortaleza, com o Mirante de Santa Terezinha e uma das vistas mais bonitas da cidade.",
       ], [IP(37), OSM]),
@@ -434,10 +450,10 @@
       "Já foi Alto do Bode e Caocá. O nome atual homenageia Autran Nunes, juiz do Trabalho e professor do Liceu do Ceará, lembrado pelas ações sociais em favor dos moradores.",
       "Fica mais perto de Caucaia que do Centro, rodeado pelo rio Maranguapinho, com calçadão à beira do rio.",
     ]),
-    42: so(42, "Um conjunto de vanguarda", [
-      "O Conjunto Ceará foi construído em 1977, no governo de Adauto Bezerra, com 996 casas padronizadas, em terras da antiga Estiva. Foi desenhado em 12 unidades de vizinhança, cada uma com 100 casas e uma escola.",
-      "Em 1980, os moradores pediram a separação do Granja Portugal. As 12 unidades foram depois reunidas em dois bairros: Conjunto Ceará I e II.",
-    ]),
+    42: { capitulos: [bairro("Um conjunto de vanguarda", [
+      "O Conjunto Ceará foi construído em 1977, no governo de Adauto Bezerra, com 996 casas padronizadas, em terras da antiga Estiva. As primeiras famílias foram sorteadas pela Cohab, e o tipo de casa dependia da renda. O desenho era de vanguarda: 12 unidades de vizinhança, cada uma com a sua escola.",
+      "O conjunto pertencia ao Granja Portugal. Nos anos 1980, os moradores se organizaram para separá-lo, com José Barros Crisóstomo, dono da primeira farmácia, à frente do conselho. A lei que o fez bairro é de 11 de outubro de 1989. As 12 unidades foram depois reunidas em dois: Conjunto Ceará I e II.",
+    ], [IP(42), DN_CCEARA])] },
     43: so(43, "O bispo dos vitrais", [
       "O bairro cresceu nas terras da família Pompeu, loteadas nos anos 1960. O nome homenageia Dom Antônio de Almeida Lustosa, arcebispo de Fortaleza a partir de 1941.",
       "Dom Lustosa foi o autor dos vitrais da Catedral e deixou 30 paróquias, 45 escolas e 14 postos de saúde na periferia da cidade.",
@@ -561,10 +577,10 @@
       "Em 1918, à beira da estrada entre o Siqueira e Parangaba, foi erguida a capela de São Francisco de Assis, o centro do bairro.",
       "Como o padroeiro era o mesmo de Canindé e o lugar era pequeno, ficou Canindezinho. Canindé é uma arara azul e amarela e também um povo indígena cearense, os Kanindé.",
     ]),
-    75: so(75, "Um conjunto de vanguarda", [
-      "O Conjunto Ceará foi construído em 1977, com 996 casas padronizadas em 12 unidades de vizinhança, cada uma com 100 casas e uma escola.",
-      "Depois que os moradores conseguiram separar o conjunto do Granja Portugal, as unidades foram divididas em dois bairros: Conjunto Ceará I e II.",
-    ]),
+    75: { capitulos: [bairro("Um conjunto de vanguarda", [
+      "O Conjunto Ceará foi construído em 1977, com 996 casas padronizadas, num desenho de 12 unidades de vizinhança, cada uma com a sua escola.",
+      "Em 1989, depois da mobilização dos moradores, uma lei separou o conjunto do Granja Portugal e o tornou bairro. Mais tarde, as unidades foram divididas em dois: Conjunto Ceará I e II.",
+    ], [IP(75), DN_CCEARA])] },
     76: so(76, "Conjunto Esperança", [
       "Pequeno em área, o Conjunto Esperança fica na Regional 10, cercado pelo Canindezinho, Novo Mondubim, Mondubim, Aracapé e Parque Santa Rosa.",
     ]),
@@ -634,11 +650,11 @@
     91: { capitulos: [
       bairro("O campo de aviação", [
         "O nome vem da base aérea dos anos 1930: os pedreiros, carpinteiros e pintores da obra foram os primeiros moradores do então Campo de Aviação. Vinte e cinco ruas homenageiam militares mortos em acidentes aéreos ou heróis da Segunda Guerra.",
-        "O Mercado da Aerolândia, coberto com ferro fundido francês, é metade do antigo Mercado da Carne; a outra metade é o Mercado dos Pinhões, no Centro. Pela malha oficial, ele fica do outro lado da divisa, no Alto da Balança.",
+        "O Mercado da Aerolândia, coberto com ferro francês, é metade do antigo Mercado de Ferro do Centro; a outra metade é o Mercado dos Pinhões. Pela malha oficial, ele fica do outro lado da divisa, no Alto da Balança.",
       ], IP(91)),
       marco("mercadoAerolandia", "Mercado da Aerolândia", [
-        "Construído nos anos 1940 com metade da estrutura de ferro fundido importada da França para o antigo Mercado da Carne, é o símbolo que leva o nome do bairro — pela malha oficial, pousa logo na divisa, no Alto da Balança.",
-      ], [IP(91), OSM], { lat: -3.770367, lng: -38.51799 }),
+        "A estrutura veio de Orleans, na França, e fazia parte do Mercado de Ferro, montado no Centro em 1897. Ele foi desmontado em 1937: metade virou o Mercado dos Pinhões, e esta metade passou pelo Mercado São Sebastião antes de chegar aqui, em 1968, segundo o Diário do Nordeste (a ficha da Prefeitura fala nos anos 1940). Leva o nome do bairro, mas, pela malha oficial, fica logo depois da divisa, no Alto da Balança.",
+      ], [IP(91), DN_PINHOES, OSM], { lat: -3.770367, lng: -38.51799 }),
     ] },
     93: { capitulos: [
       bairro("A balança da BR-116", [
@@ -646,8 +662,8 @@
         "Parte dos moradores gostaria que o bairro fosse incorporado à Aerolândia.",
       ], IP(93)),
       marco("mercadoAerolandia", "Mercado da Aerolândia", [
-        "Construído nos anos 1940 com metade da estrutura de ferro do antigo Mercado da Carne, importada da França. Leva o nome do bairro vizinho, mas pela malha oficial fica aqui.",
-      ], [IP(91), OSM]),
+        "A estrutura veio de Orleans, na França, e fazia parte do Mercado de Ferro, montado no Centro em 1897. Ele foi desmontado em 1937: metade virou o Mercado dos Pinhões, e esta metade passou pelo Mercado São Sebastião antes de chegar aqui, em 1968, segundo o Diário do Nordeste (a ficha da Prefeitura fala nos anos 1940). Leva o nome do bairro vizinho, mas, pela malha oficial, fica no Alto da Balança.",
+      ], [IP(91), DN_PINHOES, OSM]),
     ] },
     94: so(94, "Bela Vista", [
       "O bairro surgiu em 1937 em volta da Capela de Nossa Senhora de Salete, dos padres holandeses. Cresceu depois dos anos 1950 e sobretudo com o Mercado Público, nos anos 1960.",
@@ -674,10 +690,10 @@
       "Nos anos 1930, um alemão comprou um sítio e o chamou de Glück-auf (“feliz regresso”). Ali foi construído, em 1947, o Jockey Club Cearense, o primeiro do Nordeste, com projeto do arquiteto húngaro Emílio Hinko.",
       "Por volta de 1800, havia ali o cemitério indígena Marupiara; as botijas com armas encontradas na obra do jóquei fizeram muita gente sair caçando tesouro.",
     ]),
-    103: so(103, "Da Pirocaia a Montese", [
-      "O lugar se chamava Pirocaia e tinha a água potável mais disputada da cidade. O nome atual homenageia a vitória brasileira em Montese, na Itália: foi dado por Raimundo Nonato Ximenes, um soldado cearense que, com a notícia, não precisou mais ir à guerra.",
+    103: { capitulos: [bairro("Da Pirocaia a Montese", [
+      "O lugar se chamava Pirocaia e tinha a água potável mais disputada da cidade. O nome atual homenageia a batalha de Montese, na Itália, que os brasileiros venceram na Segunda Guerra. Há duas versões de como chegou aqui. Numa, foi ideia de Raimundo Nonato Ximenes, soldado que treinava para embarcar quando a guerra acabou e ergueu uma casa de taipa na Estrada do Gado em 1946. Na outra, veio de uma campanha dos moradores, liderada por Manoel Marcelo de Oliveira. A lei que oficializou o nome é de 14 de abril de 1951.",
       "Desde a estrada do gado, o bairro tem vocação para o comércio, hoje nas avenidas Alberto Magno e Gomes de Matos.",
-    ]),
+    ], [IP(103), OPOVO_MONTESE])] },
     104: so(104, "Pan-Americano", [
       "A área era de sítios, depois loteados pela família Gentil. O nome veio depois da Segunda Guerra, pela vizinhança com a base militar americana do Pici.",
       "Parte das ruas tem nomes de estados brasileiros, e a praça da igreja de São Pio X é o ponto de encontro.",
@@ -717,8 +733,9 @@
         "Do bairro saíram campeões de surfe, como Tita Tavares e Fábio Silva.",
       ], IP(110)),
       marco("farolMucuripe", "Farol do Mucuripe", [
-        "Construído entre 1840 e 1846, guiou os barcos até os anos 1950 e virou o Museu do Jangadeiro. Está no brasão do Ceará e é tido como a segunda construção mais antiga da cidade.",
-      ], [IP(110), IP(26), OSM]),
+        "Construído entre 1840 e 1846, guiou os barcos até 1957 e depois abrigou o Museu do Jangadeiro. Está no brasão do Ceará e é tido como a segunda construção mais antiga da cidade.",
+        "Sem manutenção, perdeu a cúpula e foi interditado em 2019. Voltou a abrir em outubro de 2025, restaurado, e a comunidade reivindica participar da gestão.",
+      ], [IP(110), IP(26), DN_FAROL, OPOVO_FAROL, OSM]),
     ] },
     111: so(111, "O futuro era o ano 2000", [
       "Construído em 1970 como bairro-dormitório para quem trabalhava no Centro e na Aldeota, ganhou o nome do ano que então simbolizava a modernidade.",
@@ -728,10 +745,10 @@
       "O bairro era conhecido como Dunas. O nome homenageia o fundador da Padaria Imperial, que virou a M. Dias Branco, uma das maiores empresas de alimentos do país.",
       "Tem casarões, condomínios e uma das vistas mais bonitas da cidade, sobre as dunas e a Praia do Futuro.",
     ]),
-    115: so(115, "Do Pantanal a Ayrton Senna", [
+    115: { capitulos: [bairro("Do Pantanal a Ayrton Senna", [
       "Em julho de 1990, cerca de quatro mil famílias, lideradas por Liege Costa, ocuparam um terreno ao lado do Conjunto José Walter. A ocupação foi chamada de Pantanal, como a novela da época.",
-      "Em 2021, uma votação dos moradores mudou o nome para Planalto Ayrton Senna. A feira da Rua Quixadá é o orgulho do bairro.",
-    ]),
+      "O nome Planalto Ayrton Senna, em homenagem ao piloto, foi escolhido em votação pelos moradores. A ficha da Prefeitura data a votação de 2021, mas o bairro já aparece com esse nome no Censo de 2010. A feira da Rua Quixadá é o orgulho do lugar.",
+    ], [IP(115), IBGE2010])] },
     116: so(116, "As dunas de Lourdes", [
       "Criado em 2005, com a divisão da Praia do Futuro, é chamado pelos moradores de Dunas, pela vista do alto. O nome vem da paróquia de Nossa Senhora de Lourdes.",
       "Até os anos 2000 era quase vazio; a ocupação começou com o marco zero do bairro, a Cruz do Cruzeiro.",
@@ -780,7 +797,7 @@
     "92|Aeroporto Internacional Pinto Martins": ["1952", "o aeroporto passa a homenagear Pinto Martins"],
     "95|Arena Castelão": ["1973", "a inauguração, com um 0 a 0 entre Ceará e Fortaleza"],
     "53|Centro Administrativo Virgílio Távora": ["1987", "a sede do governo vai para o Cambeba"],
-    "65|Uma vila que virou bairro": ["1759", "nasce a Vila Nova Real de Messejana da América"],
+    "65|Uma vila que virou bairro": ["1760", "nasce a Vila Nova Real de Messejana da América"],
     "65|A lagoa, Iracema e a Matriz": ["2004", "a estátua de Iracema chega à lagoa"],
     "65|O cemitério mais antigo da cidade": ["1836", "abre o cemitério público"],
     "32|Da Praia do Peixe à Praia de Iracema": ["1947", "até este ano, o porto da cidade ficava aqui"],
@@ -798,7 +815,7 @@
     "40|Do Bairro Vermelho a Antônio Bezerra": ["1965", "o Bairro Vermelho muda de nome"],
     "47|Chácara Salubre": ["1802", "a construção da chácara"],
     "1|Do Alagadiço Grande a São Gerardo": ["1930", "o Alagadiço Grande vira São Gerardo"],
-    "5|Do curral da seca à Leste-Oeste": ["1932", "a seca e o Arraial Moura Brasil"],
+    "5|Do curral da seca à Leste-Oeste": ["1932", "a seca e os campos de concentração na cidade"],
     "6|O bairro mais antigo de Fortaleza": ["1604", "Pero Coelho funda o Forte de São Tiago"],
     "7|Um lugar para bem ficar": ["1918", "o palacete da família Gentil"],
     "14|Três mil coqueiros": ["1920", "Dionísio Torres compra as terras"],
@@ -809,7 +826,6 @@
     "26|Fazer alguém alegre": ["1629", "a ponta do Mucuripe já aparece nos mapas"],
     "34|O homem que vacinou a cidade": ["1901", "começa a vacinação de casa em casa"],
     "36|Cinco casas de palha": ["1912", "as cinco casas de palha dos pescadores"],
-    "37|Antes de Cabral": ["1500", "Pinzón ancora na Ponta do Mucuripe"],
     "42|Um conjunto de vanguarda": ["1977", "a entrega do Conjunto Ceará"],
     "75|Um conjunto de vanguarda": ["1977", "a entrega do Conjunto Ceará"],
     "45|A primeira casa popular": ["1952", "a doação do terreno da Casa Popular"],
@@ -824,6 +840,8 @@
     "97|De Marupiara a Demócrito Rocha": ["1967", "Marupiara vira Demócrito Rocha"],
     "101|O primeiro jóquei do Nordeste": ["1947", "a construção do Jockey Club Cearense"],
     "105|Beleza": ["1921", "Parangaba vira bairro de Fortaleza"],
+    "91|Mercado da Aerolândia": ["1897", "o Mercado de Ferro é montado no Centro"],
+    "93|Mercado da Aerolândia": ["1897", "o Mercado de Ferro é montado no Centro"],
     "110|Farol do Mucuripe": ["1846", "o farol fica pronto"],
     "111|O futuro era o ano 2000": ["1970", "a construção do bairro"],
     "115|Do Pantanal a Ayrton Senna": ["1990", "começa a ocupação"],
