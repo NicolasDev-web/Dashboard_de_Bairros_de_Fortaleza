@@ -6,16 +6,10 @@ import { STRAVA } from "../dados/rotas";
 import { TRANSPORTE } from "../dados/transporte";
 import type { Bairro, EquipBairro, Quartos } from "../dados/tipos";
 import { nf0, plural } from "../formato";
+import { PADRAO, situacao, teto, type Situacao } from "./financiamento";
 import type { Icone } from "./icones";
 
 /* As contas do "Onde morar": orçamento, nota de cada critério e compatibilidade. Não mexe na tela. */
-
-// ---------- orçamento: parcela de até 30% da renda, 30 anos, tabela Price ----------
-const JUROS_ANO = 0.105, PRESTACOES = 360, COMPROMETE = 0.30;
-export function teto(renda: number, entrada: number) {
-  const i = Math.pow(1 + JUROS_ANO, 1 / 12) - 1, parcela = renda * COMPROMETE;
-  return { parcela, total: (parcela * (1 - Math.pow(1 + i, -PRESTACOES))) / i + entrada };
-}
 
 // ---------- critérios: toda nota vira a posição do bairro entre os 121 (0 a 100) ----------
 export type Posicoes = Map<number, number>;
@@ -44,53 +38,62 @@ function lazer(p: Bairro): number | null {
 }
 
 export interface Criterio { id: string; nome: string; icone: Icone; pos: Posicoes }
-export interface Pergunta extends Criterio { pergunta: string; detalhe: string; legenda: string }
+export interface Pergunta extends Criterio { pergunta: string; detalhe: string; /** o que quer dizer pixel pequeno e pixel grande */ escala: [string, string] }
 export const CRITERIOS: Pergunta[] = [
   {
     id: "seguranca", nome: "Segurança", icone: "escudo",
     pergunta: "Quanto pesa a segurança na sua escolha?",
     detalhe: "Mortes violentas por habitante na área de segurança (AIS) do bairro, da SSPDS: 2019 a 2025, com peso maior nos anos recentes. O valor é o mesmo para todos os bairros de uma AIS.",
-    legenda: "Acendem os bairros mais seguros", pos: posicoes((p) => p.score_seguranca),
+    escala: ["menos seguro", "mais seguro"], pos: posicoes((p) => p.score_seguranca),
   },
   {
     id: "saude", nome: "Saúde", icone: "cruz",
     pergunta: "E ter hospital e posto de saúde por perto?",
     detalhe: "Distância até o hospital mais próximo e clínicas e postos no bairro e a 500 m dele (OpenStreetMap).",
-    legenda: "Acendem os bairros com mais saúde por perto", pos: posicoes(equip("saude")),
+    escala: ["saúde longe", "saúde perto"], pos: posicoes(equip("saude")),
   },
   {
     id: "lazer", nome: "Lazer", icone: "arvore",
     pergunta: "Parques, praças, praia e cultura importam?",
     detalhe: "Parques, quadras, academias, teatros, cinemas, shoppings e praia por perto (OpenStreetMap), área de praças por morador (URBIFOR, 2019) e o movimento de corrida e pedal do Strava.",
-    legenda: "Acendem os bairros com mais lazer", pos: posicoes(lazer),
+    escala: ["menos lazer", "mais lazer"], pos: posicoes(lazer),
   },
   {
     id: "infra", nome: "Infraestrutura", icone: "gota",
     pergunta: "Saneamento e serviços básicos são prioridade?",
     detalhe: "Esgoto em rede, água encanada e coleta de lixo nos domicílios (Censo 2022).",
-    legenda: "Acendem os bairros com melhor infraestrutura", pos: posicoes((p) => (p.score_saneamento_2022 + p.agua_2022 + p.lixo_2022) / 3),
+    escala: ["pior rede", "melhor rede"], pos: posicoes((p) => (p.score_saneamento_2022 + p.agua_2022 + p.lixo_2022) / 3),
   },
   {
     id: "mobilidade", nome: "Mobilidade", icone: "onibus",
     pergunta: "Quanto importa se locomover sem carro?",
     detalhe: "Paradas de ônibus, estações de metrô e VLT e quilômetros de ciclovia por perto (OpenStreetMap).",
-    legenda: "Acendem os bairros com mais transporte", pos: posicoes(equip("mobilidade")),
+    escala: ["menos transporte", "mais transporte"], pos: posicoes(equip("mobilidade")),
   },
   {
     id: "escolas", nome: "Escolas", icone: "livro",
     pergunta: "Escola, creche ou faculdade perto de casa?",
     detalhe: "Escolas, creches, faculdades e universidades no bairro e a 500 m dele (OpenStreetMap).",
-    legenda: "Acendem os bairros com mais escolas", pos: posicoes(equip("escolas")),
+    escala: ["menos escolas", "mais escolas"], pos: posicoes(equip("escolas")),
   },
   {
     id: "comercio", nome: "Comércio", icone: "sacola",
     pergunta: "E o comércio do dia a dia?",
     detalhe: "Supermercados, mercadinhos, padarias e farmácias por perto (OpenStreetMap).",
-    legenda: "Acendem os bairros com mais comércio", pos: posicoes(equip("comercio")),
+    escala: ["menos comércio", "mais comércio"], pos: posicoes(equip("comercio")),
   },
 ];
 export const DENSIDADE = posicoes((p) => p.densidade_2022);
 export const INDICE = posicoes((p) => p.indice);
+
+/** colocação do bairro num critério, de 1 a 121; quem empata fica com a mesma. null = sem dado */
+export function colocacao(pos: Posicoes, id: number): number | null {
+  const v = pos.get(id);
+  if (v == null) return null;
+  let n = 1;
+  for (const x of pos.values()) if (x > v) n++;
+  return n;
+}
 
 export const NIVEIS = [
   { rotulo: "Não importa", peso: 0, nota: "fica fora da conta" },
@@ -118,7 +121,6 @@ export function minutos(p: Bairro, destino: string): number | null {
 }
 
 // ---------- situação no orçamento ----------
-export type Situacao = "cabe" | "limite" | "fora" | "sem_preco";
 export const SITUACAO: Record<Situacao, { rotulo: string; classe: string }> = {
   cabe: { rotulo: "Cabe no orçamento", classe: "cabe" },
   limite: { rotulo: "No limite do orçamento", classe: "limite" },
@@ -127,7 +129,7 @@ export const SITUACAO: Record<Situacao, { rotulo: string; classe: string }> = {
 };
 export interface Orcamento { sit: Situacao; preco: { valor: number; fonte: string } | null; razao: number }
 
-function precoDoBairro(p: Bairro, quartos: Quartos): Orcamento["preco"] {
+export function precoDoBairro(p: Bairro, quartos: Quartos): Orcamento["preco"] {
   // amostra mínima do próprio PriceRadar (5 anúncios no bairro, 15 na regional); abaixo disso a mediana é ruído
   const minimo = PRECOS.min_amostra, b = PRECOS.bairros[p.id], r = PRECOS.regionais[p.regional];
   const tamanho = `${quartos} ${plural(quartos === "1" ? 1 : 2, "quarto")}`, daRegional = `da Regional ${p.regional}`;
@@ -145,7 +147,7 @@ export interface Resultado { p: Bairro; match: number; orc: Orcamento; partes: {
 /** as respostas de quem está usando a página e o que sai delas */
 export function criarRespostas() {
   const r = {
-    renda: 6000, entrada: 30000, quartos: "2" as Quartos,
+    renda: PADRAO.renda, entrada: PADRAO.entrada, quartos: PADRAO.quartos as Quartos,
     niveis: Object.fromEntries(CRITERIOS.map((c) => [c.id, null])) as Record<string, number | null>,
     ritmo: null as number | null, destino: null as string | null, deslocNivel: null as number | null,
   };
@@ -165,7 +167,7 @@ export function criarRespostas() {
     const preco = precoDoBairro(p, r.quartos);
     if (!preco) return { sit: "sem_preco", preco: null, razao: 0 };
     const razao = total / preco.valor;
-    return { sit: razao >= 1 ? "cabe" : razao >= 0.85 ? "limite" : "fora", preco, razao };
+    return { sit: situacao(razao), preco, razao };
   }
   function pontuar(): Resultado[] {
     const total = tetoTotal(), contam = ativos(), ritmo = r.ritmo != null ? RITMO[r.ritmo].v : 0;
@@ -209,6 +211,23 @@ export function criarRespostas() {
     irPara(d && TRANSPORTE.destinos.includes(d) ? d : null);
     return true;
   }
-  return { r, TRAJETO, nivelDe, peso, ativos, tetoTotal, irPara, orcamento, pontuar, paraHash, lerHash, essencial: (c: Criterio) => nivelDe(c) === ESSENCIAL };
+  /** a primeira pergunta respondida na página inicial: só orçamento, sem as notas (que são o que faz um link de resultado) */
+  function lerComeco(hash: string): boolean {
+    const h = new URLSearchParams(hash.slice(1)), renda = Number(h.get("r"));
+    if (h.has("n") || !(renda >= 500)) return false;
+    r.renda = Math.min(renda, 200000);
+    r.entrada = Math.max(0, Number(h.get("e")) || 0);
+    const q = h.get("q")?.replace("4 ", "4+") ?? "";
+    if (["1", "2", "3", "4+"].includes(q)) r.quartos = q as Quartos;
+    return true;
+  }
+  /** quem segue na disputa: cabe, está no limite ou não tem preço coletado. Se ninguém couber, todos */
+  function pareo(ranking = pontuar()): Resultado[] {
+    const dentro = ranking.filter((x) => x.orc.sit !== "fora");
+    return dentro.length ? dentro : ranking;
+  }
+  /** alguma resposta já ordena os bairros? */
+  const ordena = () => ativos().length > 0 || (r.ritmo != null && RITMO[r.ritmo].v !== 0);
+  return { r, TRAJETO, lerComeco, pareo, ordena, nivelDe, peso, ativos, tetoTotal, irPara, orcamento, pontuar, paraHash, lerHash, essencial: (c: Criterio) => nivelDe(c) === ESSENCIAL };
 }
 export type Respostas = ReturnType<typeof criarRespostas>;

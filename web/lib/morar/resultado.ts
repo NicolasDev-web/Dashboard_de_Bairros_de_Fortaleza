@@ -7,25 +7,29 @@ import { PRACAS } from "../dados/pracas";
 import { TRANSPORTE } from "../dados/transporte";
 import type { Bairro, FormaBairro, Quartos } from "../dados/tipos";
 import { css, el, escapar, type Filho, movimentoReduzido, porId, rampa } from "../dom";
-import { area, milhares, nf0, nfAte2, plural, reais, tempo } from "../formato";
+import { area, milhares as emMilhares, nf0, nfAte2, plural, reais as emReais, tempo } from "../formato";
 import { camadaSimples, criarMapa, DICA, type Camada } from "../mapa/base";
 import { chaoDaCidade, pontoDentro } from "../mapa/cidade";
 import { camadaHospitais } from "../mapa/hospitais";
 import { contar, doBairro, doDestino, emComum } from "../mapa/linhas";
 import { camadaPracas } from "../mapa/pracas";
-import { CRITERIOS, minutos, NIVEIS, nomeDestino, type Respostas, type Resultado, RITMO, SITUACAO } from "./contas";
+import { CRITERIOS, colocacao, minutos, NIVEIS, nomeDestino, type Respostas, type Resultado, RITMO, SITUACAO } from "./contas";
+import { rendaPara } from "./financiamento";
 import { icone, type Icone } from "./icones";
-import { rolar } from "../movimento";
+import { curvaCss, ms, rolar } from "../movimento";
+import type { Palco } from "./palco";
 
-const CURVA = "cubic-bezier(.2,.7,.1,1)";
 const POR_AIS = BAIRROS.reduce((m, p) => m.set(p.ais, (m.get(p.ais) ?? 0) + 1), new Map<string, number>());
 
-/** mapa, cards e ajustes do resultado */
-export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => void) {
+// o cifrão não se separa do número na quebra de linha
+const preso = (t: string) => t.replace(" ", "\u00a0"), milhares = (v: number) => preso(emMilhares(v)), reais = (v: number) => preso(emReais(v));
+
+/** o vencedor no palco e, embaixo, mapa, cards e ajustes */
+export function criarResultado(ciclo: Ciclo, resp: Respostas, palco: Palco, aoRefazer: (passo: number) => void) {
   const REDUZIR = movimentoReduzido();
   const { r, TRAJETO } = resp;
   const RAMPA = rampa(), COR = { escuro: css("--cobalto-escuro"), neutro: css("--neutro"), papel: css("--papel-claro"), branco: "#ffffff" };
-  const secao = porId("resultado"), cardsEl = porId("cards"), nav = document.querySelector(".nav")!;
+  const secao = porId("resultado"), cardsEl = porId("cards"), quiz = porId("quiz"), vencedorEl = porId("vencedor"), atrasEl = porId("logo-atras");
   let ranking: Resultado[] = [], porBairro = new Map<number, Resultado>(), sel: number | null = null, mostrarFora = false;
   let regua: [number, number] = [0, 100];
   let mapa: L.Map | null = null;
@@ -78,21 +82,17 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       color: escolhido ? COR.escuro : COR.branco, weight: escolhido ? 3 : 0.8, dashArray: fora ? "3 3" : undefined,
     };
   }
-  let pintura = 0; // uma pintura nova cancela a cascata da anterior
-  function pintarMapa(animar: boolean) {
-    const vez = ++pintura, cabem = ranking.filter((x) => x.orc.sit !== "fora"), notas = (cabem.length ? cabem : ranking).map((x) => x.match);
+  function pintarMapa() {
+    const cabem = ranking.filter((x) => x.orc.sit !== "fora"), notas = (cabem.length ? cabem : ranking).map((x) => x.match);
     regua = [Math.min(...notas), Math.max(...notas)];
-    ranking.forEach((x, i) => {
-      // dashArray vazio limpa o tracejado: o Leaflet ignora undefined
-      const pintar = () => { if (vez === pintura) formas.get(x.p.id)?.setStyle({ dashArray: "", ...limpo(estilo(x)) }); };
-      if (animar && !REDUZIR) depois(ciclo, 250 + i * 9, pintar); else pintar();
-    });
-    // os 5 melhores ganham um pino numerado que cai no lugar
+    // dashArray vazio limpa o tracejado: o Leaflet ignora undefined
+    for (const x of ranking) formas.get(x.p.id)?.setStyle({ dashArray: "", ...limpo(estilo(x)) });
+    // os 5 melhores ganham um pino numerado
     pinos.clearLayers();
     visiveis().slice(0, 5).forEach((x, i) => {
       L.marker(pontoDentro(x.p.id), {
         keyboard: false, zIndexOffset: 1000 - i,
-        icon: L.divIcon({ className: "pino-morar", html: `<span style="--i:${i};--d:${animar ? 900 : 60}ms">${i + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 30] }),
+        icon: L.divIcon({ className: "pino-morar", html: `<span style="--i:${i}">${i + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 30] }),
       }).on("click", () => selecionar(x.p.id, true)).addTo(pinos);
     });
   }
@@ -115,42 +115,132 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     const behavior = REDUZIR ? "auto" : "smooth";
     if (!centralizar) { cards().find((c) => Number(c.dataset.id) === id)?.scrollIntoView({ behavior, block: "nearest" }); return; }
     const forma = formas.get(id);
-    if (forma) mapa?.flyToBounds(forma.getBounds(), { padding: [60, 60], maxZoom: 14, duration: REDUZIR ? 0 : 0.8 });
+    if (forma) mapa?.flyToBounds(forma.getBounds(), { padding: [60, 60], maxZoom: 14, duration: REDUZIR ? 0 : ms("cena") / 1000 });
     if (innerWidth <= 1080) porId("mapa-morar").scrollIntoView({ behavior, block: "center" });
   }
 
   // ---------- desenho ----------
-  function render(animar: boolean) {
+  function render() {
     // guarda onde cada card estava, para animar a troca de posição
     const antes = new Map(cards().map((c) => [c.dataset.id, { topo: c.getBoundingClientRect().top, match: Number(c.dataset.match) }]));
     ranking = resp.pontuar();
     porBairro = new Map(ranking.map((x) => [x.p.id, x]));
-    pintarMapa(animar);
+    const todos = visiveis(), lista = todos.slice(0, 10);
+    vencedor(todos);
+    pintarMapa();
     resumo(); legenda(); avisos();
-
-    const lista = visiveis().slice(0, 10);
-    cardsEl.replaceChildren(...lista.map((x, i) => card(x, i, lista[1]?.p)));
+    porId("lista-titulo").textContent = lista.length > 1 ? `Os ${lista.length} que mais combinam` : lista.length ? "O único no páreo" : "Mude uma resposta e veja quem entra";
+    secao.classList.toggle("vazia", !lista.length);
+    cardsEl.replaceChildren(...lista.map(card));
     if (!lista.length) cardsEl.append(el("li", { class: "card-vazio" }, [el("b", { texto: "Nenhum bairro cabe nesse orçamento." }), " Ajuste a renda ou a entrada, ou ligue “Mostrar fora do orçamento”."]));
 
-    cards().forEach((c, i) => {
-      const num = c.querySelector(".card-match b")!, velho = antes.get(c.dataset.id), match = Number(c.dataset.match);
-      const contarAte = (dur: number) => rolar(num, velho?.match ?? 0, match, (v) => nf0.format(v), dur);
-      if (REDUZIR) { contarAte(0); return; }
-      if (animar) { c.classList.add("entra"); c.style.setProperty("--i", String(i)); depois(ciclo, 500 + i * 90, () => contarAte(900)); return; }
-      contarAte(500);
-      if (!velho) { c.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: CURVA }); return; }
+    cards().forEach((c) => {
+      const velho = antes.get(c.dataset.id), match = Number(c.dataset.match);
+      // na chegada os cards já estão prontos; nos ajustes, trocam de lugar à vista de todos
+      rolar(c.querySelector(".card-match b")!, antes.size ? velho?.match ?? 0 : match, match, (v) => nf0.format(v));
+      if (REDUZIR || !antes.size) return;
+      if (!velho) { c.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: ms("media"), easing: curvaCss("entrar") }); return; }
       const dy = velho.topo - c.getBoundingClientRect().top;
-      if (dy) c.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 560, easing: CURVA });
+      if (dy) c.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: ms("lenta"), easing: curvaCss("mover") });
     });
     gravar();
+  }
+
+  // ---------- o vencedor, no palco ----------
+  /** o bairro que o orçamento chega mais perto de pagar */
+  const maisPerto = () => ranking.filter((x) => x.orc.preco).sort((a, b) => b.orc.razao - a.orc.razao)[0] as Resultado | undefined;
+  let noPalco: { id: number; match: number } | null = null;
+  function vencedor(lista: Resultado[]) {
+    const [x, segundo] = lista, t = resp.tetoTotal();
+    const mudou = noPalco?.id !== x?.p.id;
+    if (!x) {
+      const perto = maisPerto();
+      atrasEl.replaceChildren();
+      palco.resultado([], perto);
+      const preco = perto?.orc.preco?.valor;
+      const mostrar = el("button", { type: "button", class: "botao botao-claro" }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "→" }), "Ver quem combina, sem olhar o preço"]);
+      mostrar.addEventListener("click", () => { ctlFora.checked = mostrarFora = true; render(); });
+      const orcar = el("button", { type: "button", class: "botao botao-contorno-claro" }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "←" }), "Mudar o orçamento"]);
+      orcar.addEventListener("click", () => refazer(1));
+      vencedorEl.replaceChildren(
+        el("p", { class: "rotulo" }, [el("span", { class: "rotulo-marca", "aria-hidden": "true" }), "Seu resultado"]),
+        el("h1", { id: "res-titulo", class: "vencedor-nome longo", tabindex: "-1", texto: `Nenhum bairro cabe em ${milhares(t)}` }),
+        el("p", { class: "vencedor-sintese" }, perto && preco ? [
+          "Quem chega mais perto é ", el("a", { href: paginaDo(perto.p), texto: perto.p.nome }), `, com preço mediano de ${milhares(preco)}. Com a mesma entrada, ele caberia numa renda de ${reais(rendaPara(preco, r.entrada))} por mês.`,
+        ] : []),
+        el("div", { class: "vencedor-acoes" }, [mostrar, orcar]),
+      );
+      noPalco = null;
+      return;
+    }
+    const { p, orc } = x, match = Math.round(x.match), sit = SITUACAO[orc.sit];
+    logoAtras(x, lista.slice(1, 5)); // antes do palco: esta lista muda a altura que sobra para a cidade
+    palco.resultado(lista);
+    const numero = el("b", { texto: nf0.format(match) });
+    vencedorEl.replaceChildren(
+      el("p", { class: "rotulo" }, [el("span", { class: "rotulo-marca", "aria-hidden": "true" }), mostrarFora ? "Seu primeiro lugar entre os 121 bairros" : segundo ? `Seu primeiro lugar entre ${lista.length} bairros no páreo` : "O único no páreo com esse orçamento"]),
+      el("h1", { id: "res-titulo", class: `vencedor-nome${p.nome.length > 22 || p.nome.split(/[ -]/).some((w) => w.length > 11) ? " longo" : ""}`, tabindex: "-1", texto: p.nome }),
+      el("div", { class: "vencedor-nota" }, [
+        el("p", { class: "vencedor-match" }, [numero, el("span", { texto: "% compatível" })]),
+        el("p", { class: "vencedor-sintese", texto: sintese(p) }),
+      ]),
+      el("ul", { class: "porques", "aria-label": `Por que ${p.nome}` }, porques(x)),
+      el("p", { class: "vencedor-preco" }, [
+        el("span", { class: `selo selo-${sit.classe}`, texto: sit.rotulo }), " ",
+        orc.preco ? [`≈ ${milhares(orc.preco.valor)}`, `, ${orc.preco.fonte}`].join("") : "sem anúncios suficientes",
+      ]),
+      el("div", { class: "vencedor-acoes" }, [
+        el("a", { class: "botao botao-claro", href: paginaDo(p) }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "→" }), "Conhecer o bairro"]),
+        segundo && el("a", { class: "botao botao-contorno-claro", href: `/comparar?a=${slug(p.nome)}&b=${slug(segundo.p.nome)}` }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "=" }), `Comparar com ${segundo.p.nome}`]),
+      ]),
+    );
+    rolar(numero, noPalco ? noPalco.match : 0, match, (v) => nf0.format(v));
+    if (mudou && noPalco && !REDUZIR) vencedorEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms("media"), easing: curvaCss("entrar") });
+    noPalco = { id: p.id, match };
+  }
+
+  /** até três motivos, na ordem do que mais somou na conta, e o ponto fraco */
+  function porques(x: Resultado): HTMLElement[] {
+    const { p } = x, semPrioridade = !x.partes.length;
+    const partes = semPrioridade ? CRITERIOS.map((c) => ({ c, v: c.pos.get(p.id) ?? 50, w: 1 })) : x.partes;
+    const lugar = (y: (typeof partes)[number]) => {
+      const m = y.c === TRAJETO && r.destino ? minutos(p, r.destino) : null;
+      if (y.c === TRAJETO) return m == null ? "sem rota de ônibus em até 2h30" : `${tempo(m)} de ônibus até ${nomeDestino(r.destino)}`;
+      return `${colocacao(y.c.pos, p.id) ?? "?"}º de ${BAIRROS.length} bairros`;
+    };
+    const item = (y: (typeof partes)[number], classe: string, rotulo: string) => el("li", { class: classe }, [
+      icone(y.c.icone, "px-mini"), el("b", { texto: y.c.nome }), el("span", { texto: lugar(y) }), el("small", { texto: rotulo }),
+    ]);
+    const nivel = (y: (typeof partes)[number]) => (semPrioridade ? "mesmo peso para todos" : `você marcou “${NIVEIS[resp.nivelDe(y.c) ?? 0].rotulo.toLowerCase()}”`);
+    const fortes = [...partes].filter((y) => y.v >= 55).sort((a, b) => b.v * b.w - a.v * a.w).slice(0, 3);
+    const fraco = [...partes].filter((y) => y.v < 40 && !fortes.includes(y)).sort((a, b) => b.w * (100 - b.v) - a.w * (100 - a.v))[0];
+    return [...fortes.map((y) => item(y, "", nivel(y))), ...(fraco ? [item(fraco, "porem", "o ponto fraco dele")] : [])];
+  }
+
+  /** do segundo ao quinto, embaixo da cidade; passar por cima acende o bairro */
+  function logoAtras(x: Resultado, seguintes: Resultado[]) {
+    if (!seguintes.length) { atrasEl.replaceChildren(); return; }
+    const [s] = seguintes, dif = Math.round(x.match) - Math.round(s.match);
+    const vantagem = s.partes.map((y, k) => ({ c: y.c, d: (y.v - x.partes[k].v) * y.w, v: y.v - x.partes[k].v })).filter((y) => y.v >= 10).sort((a, b) => b.d - a.d)[0]?.c.nome.toLowerCase();
+    atrasEl.replaceChildren(
+      el("p", { class: "atras-titulo" }, [
+        dif ? `${s.p.nome} ficou ${dif} ${plural(dif, "ponto", "pontos")} atrás` : `${s.p.nome} quase empatou`,
+        vantagem ? `, mas vai melhor em ${vantagem}.` : ".",
+      ]),
+      el("ol", { start: 2 }, seguintes.map((y, i) => {
+        const a = el("a", { href: paginaDo(y.p) }, [el("i", { "aria-hidden": "true", texto: i + 2 }), el("span", { texto: y.p.nome }), el("b", { texto: `${nf0.format(y.match)}%` })]);
+        a.addEventListener("pointerenter", () => palco.focar(y.p.id));
+        a.addEventListener("pointerleave", () => palco.focar(null));
+        return el("li", {}, a);
+      })),
+    );
   }
   function gravar() {
     const h = resp.paraHash();
     if (location.hash !== h) history.replaceState(null, "", h);
   }
 
-  /** o primeiro lugar sai em destaque, com a frase-síntese e a comparação com o `segundo` */
-  function card(x: Resultado, i: number, segundo?: Bairro): HTMLElement {
+  function card(x: Resultado, i: number): HTMLElement {
     const { p, orc } = x, sit = SITUACAO[orc.sit];
     const fortes = [...x.partes].sort((a, b) => b.v * b.w - a.v * a.w).filter((y) => y.v >= 60).slice(0, 2).map((y) => y.c.nome.toLowerCase());
     const fraco = [...x.partes].filter((y) => y.v < 40).sort((a, b) => b.w - a.w || a.v - b.v)[0]?.c.nome.toLowerCase();
@@ -160,30 +250,30 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       el("span", { class: "barra-trilho" }, el("i", { style: `--v:${v / 100};--k:${k}` })),
       el("span", { class: "barra-valor", texto: nf0.format(v) }),
     ]));
-    const li = el("li", { class: i ? "card" : "card card-primeiro", "data-id": p.id, "data-match": Math.round(x.match), "aria-current": String(sel === p.id), tabindex: 0 }, [
+    const li = el("li", { class: "card", "data-id": p.id, "data-match": Math.round(x.match), "aria-current": String(sel === p.id), tabindex: 0 }, [
       el("div", { class: "card-topo" }, [
         el("span", { class: "card-pos", texto: String(i + 1).padStart(2, "0") }),
         el("div", { class: "card-nome" }, [el("h3", { texto: p.nome }), el("p", { texto: `Regional ${p.regional} · ${nf0.format(p.pop_2022)} moradores` })]),
-        el("p", { class: "card-match" }, [el("b", { texto: "0" }), el("small", { texto: "% compatível" })]),
+        el("p", { class: "card-match" }, [el("b", { texto: nf0.format(x.match) }), el("small", { texto: "% compatível" })]),
       ]),
-      !i && el("p", { class: "card-sintese", texto: sintese(p) }),
       el("div", { class: "card-orc" }, [
         el("span", { class: `selo selo-${sit.classe}`, texto: sit.rotulo }),
         el("span", { class: "card-preco" }, orc.preco ? [`≈ ${milhares(orc.preco.valor)}`, el("small", { texto: ` ${orc.preco.fonte}` })] : el("small", { texto: "sem anúncios suficientes" })),
       ]),
-      barras.length > 0 && el("ul", { class: "card-barras" }, barras),
-      linhaTrajeto(p), linhaLinhas(p),
-      resp.peso(CRITERIOS[0]) > 0 && el("p", { class: "card-ais" }, `Segurança medida pela ${p.ais}, igual para os ${POR_AIS.get(p.ais)} bairros dela`),
-      linhaPracas(p),
+      i < 3 && barras.length > 0 && el("ul", { class: "card-barras" }, barras),
+      linhaTrajeto(p),
+      el("details", { class: "card-mais" }, [
+        el("summary", { texto: i < 3 || !barras.length ? "Ônibus, praças e segurança" : "Notas, ônibus, praças e segurança" }),
+        i >= 3 && barras.length > 0 && el("ul", { class: "card-barras" }, barras), // do quarto em diante, a lista fica curta
+        linhaLinhas(p), linhaPracas(p),
+        el("p", { class: "card-ais" }, `Segurança medida pela ${p.ais}, igual para os ${POR_AIS.get(p.ais)} bairros dela`),
+      ]),
       el("div", { class: "card-pe" }, [
         el("p", { texto: leitura || "Equilibrado nos critérios escolhidos" }),
-        el("div", { class: "card-links" }, [
-          el("a", { class: i ? "link-botao" : "botao botao-cheio", href: paginaDo(p), texto: "Página do bairro" }),
-          !i && segundo && el("a", { class: "botao botao-contorno", href: `/comparar?a=${slug(p.nome)}&b=${slug(segundo.nome)}`, texto: `Comparar com ${segundo.nome}` }),
-        ]),
+        el("a", { class: "link-botao", href: paginaDo(p), texto: "Página do bairro" }),
       ]),
     ]);
-    const noLink = (e: Event) => !!(e.target as Element).closest("a");
+    const noLink = (e: Event) => !!(e.target as Element).closest("a, summary");
     li.addEventListener("click", (e) => { if (!noLink(e)) selecionar(p.id, true); });
     li.addEventListener("keydown", (e) => { if (e.key === "Enter" && !noLink(e)) selecionar(p.id, true); });
     li.addEventListener("mouseenter", () => realcar(p.id));
@@ -248,8 +338,8 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
   function avisos() {
     const cabem = quantosCabem(), aviso = porId("res-aviso");
     aviso.replaceChildren();
-    if (cabem >= 3) return;
-    const t = milhares(resp.tetoTotal()), perto = ranking.filter((x) => x.orc.preco).sort((a, b) => b.orc.razao - a.orc.razao)[0];
+    if (cabem >= 3 || !visiveis().length) return; // sem ninguém na lista, o palco já explica
+    const t = milhares(resp.tetoTotal()), perto = maisPerto();
     aviso.append(el("p", { class: "aviso-orc" }, [
       el("b", { texto: cabem ? `Só ${cabem} ${plural(cabem, "bairro cabe", "bairros cabem")} num teto de ${t}. ` : `Nenhum bairro cabe num teto de ${t}. ` }),
       perto?.orc.preco ? `O mais perto é ${perto.p.nome}, com mediana de ${milhares(perto.orc.preco.valor)}. ` : "",
@@ -262,7 +352,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
   function grupo(nome: string, ic: Icone, opcoes: string[], atual: number | null, aoMudar: (i: number) => void): HTMLElement {
     const botoes = opcoes.map((o, i) => {
       const b = el("button", { type: "button", "aria-pressed": String(atual === i), texto: o });
-      b.addEventListener("click", () => { botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); aoMudar(i); render(false); });
+      b.addEventListener("click", () => { botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); aoMudar(i); render(); });
       return b;
     });
     return el("div", { class: "ajuste" }, [
@@ -276,7 +366,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
       c.addEventListener("change", () => {
         const v = +c.value.replace(/\D/g, "");
         if (v >= minimo) r[chave] = v;
-        c.value = nf0.format(r[chave]); render(false);
+        c.value = nf0.format(r[chave]); render();
       });
       return el("label", {}, [el("span", { texto: rotulo }), c]);
     };
@@ -290,7 +380,7 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     destino.addEventListener("change", () => {
       resp.irPara(destino.value || null);
       if (r.destino && !r.deslocNivel) r.deslocNivel = 2;
-      montarAjustes(); render(false);
+      montarAjustes(); render();
       ajustesEl.querySelector<HTMLElement>(".ajuste-destino")?.focus();
     });
     ajustesEl.replaceChildren(
@@ -313,18 +403,22 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
     const abrir = !!ajustesEl.hidden;
     if (abrir) montarAjustes();
     abrirAjustes(abrir);
-    if (abrir && !REDUZIR) ajustesEl.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: CURVA });
+    if (abrir && !REDUZIR) ajustesEl.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: ms("media"), easing: curvaCss("entrar") });
   });
   const ctlFora = porId<HTMLInputElement>("ctl-fora");
-  ctlFora.addEventListener("change", () => { mostrarFora = ctlFora.checked; render(false); });
-  porId("refazer").addEventListener("click", () => {
-    secao.hidden = true; secao.classList.remove("pronto");
-    nav.classList.remove("clara");
+  ctlFora.addEventListener("change", () => { mostrarFora = ctlFora.checked; render(); });
+  function refazer(passo = 1) {
+    secao.hidden = vencedorEl.hidden = true;
+    vencedorEl.classList.remove("pronto");
+    atrasEl.replaceChildren(); cardsEl.replaceChildren();
+    noPalco = null;
+    ctlFora.checked = mostrarFora = false;
     abrirAjustes(false);
     history.replaceState(null, "", location.pathname);
-    window.scrollTo(0, 0);
-    aoRefazer();
-  });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    aoRefazer(passo);
+  }
+  porId("refazer").addEventListener("click", () => refazer());
   const copiarTxt = porId("copiar-texto"), COPIAR = copiarTxt.textContent;
   porId("copiar").addEventListener("click", async () => {
     gravar();
@@ -335,19 +429,18 @@ export function criarResultado(ciclo: Ciclo, resp: Respostas, aoRefazer: () => v
 
   return {
     abrir() {
-      porId("quiz").hidden = true;
-      secao.hidden = false;
-      nav.classList.add("clara");
-      window.scrollTo(0, 0);
+      porId("quiz-texto").hidden = true;
+      secao.hidden = vencedorEl.hidden = false;
+      quiz.classList.add("com-resultado"); // a cidade muda de altura: remonta antes de marcar os números
+      window.scrollTo({ top: 0, behavior: "instant" });
       sel = null;
+      palco.montar();
       if (mapa) mapa.invalidateSize(); else mapa = montarMapa();
       mostrarFora = ctlFora.checked;
-      render(true);
-      requestAnimationFrame(() => secao.classList.add("pronto"));
-      const titulo = porId("res-titulo");
-      titulo.setAttribute("tabindex", "-1");
-      titulo.focus({ preventScroll: true });
+      render();
+      requestAnimationFrame(() => vencedorEl.classList.add("pronto"));
+      porId("res-titulo").focus({ preventScroll: true });
     },
-    redimensionar() { mapa?.invalidateSize(); },
+    redimensionar() { mapa?.invalidateSize(); if (!secao.hidden) palco.resultado(visiveis(), maisPerto()); },
   };
 }
