@@ -1,8 +1,11 @@
+import { ChamadaMorar } from "@/components/ChamadaMorar";
 import { Ir } from "@/components/Ir";
 import { Menu } from "@/components/Menu";
 import { LigarPainel } from "@/components/Ligar";
 import { indiceMarcos } from "@/lib/dados/historias";
 import { meta } from "@/lib/meta";
+import { azulejos } from "@/lib/morar/azulejos";
+import "@/estilos/chamada-morar.css";
 
 export const metadata = meta({
   titulo: "Bairros de Fortaleza",
@@ -18,7 +21,7 @@ export default function Painel() {
   return (
     <div className="pagina-painel">
       <a className="skip" href="#mapa">Pular para o mapa</a>
-      <Menu atual="/" secoes={[["#mapa", "Mapa dos bairros"], ["#trajeto", "Tempo de ônibus"], ["#evolucao", "Evolução 2010–2022"], ["#precos", "Preço do m²"], ["#analises", "Mais análises"], ["#metodo", "De onde vêm os números"]]} />
+      <Menu atual="/" secoes={[["#quiz", "Que bairro combina com você"], ["#mapa", "Mapa dos bairros"], ["#trajeto", "Tempo de ônibus"], ["#evolucao", "Evolução 2010–2022"], ["#precos", "Preço do m²"], ["#analises", "Mais análises"], ["#metodo", "De onde vêm os números"]]} />
       {/* Abertura: a cidade em pixels */}
       <section className="hero" aria-labelledby="hero-titulo">
         <div className="hero-texto">
@@ -27,9 +30,9 @@ export default function Painel() {
           <div className="hero-pe">
             <p className="hero-lede">Um índice que junta renda, saneamento e segurança de cada bairro da cidade, e mostra quanto cada um mudou entre 2010 e 2022.</p>
             <div className="hero-acoes">
-              <a className="botao botao-claro" href="#mapa"><span className="botao-icone" aria-hidden="true">+</span>Explorar o mapa</a>
+              <Ir className="botao botao-claro" href="/onde-morar"><span className="botao-icone" aria-hidden="true">?</span>Descobrir o meu bairro</Ir>
+              <a className="botao botao-contorno-claro" href="#mapa"><span className="botao-icone" aria-hidden="true">+</span>Explorar o mapa</a>
               <a className="botao botao-contorno-claro" href="#evolucao"><span className="botao-icone" aria-hidden="true">↳</span>Ver a evolução</a>
-              <Ir className="botao botao-contorno-claro" href="/onde-morar"><span className="botao-icone" aria-hidden="true">?</span>Descobrir onde morar</Ir>
             </div>
           </div>
         </div>
@@ -45,6 +48,8 @@ export default function Painel() {
           </figcaption>
         </figure>
       </section>
+      {/* O quiz "Onde morar" começa aqui: a primeira pergunta já se responde */}
+      <ChamadaMorar azulejos={azulejos()} />
       {/* Frase que se revela com a rolagem */}
       <section className="frase" aria-label="Resumo">
         <div className="frase-fixa">
