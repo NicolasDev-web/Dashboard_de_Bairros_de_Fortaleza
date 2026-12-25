@@ -168,6 +168,15 @@ test("link com um bairro oferece vizinhos e parecidos; link inválido não quebr
   }
 });
 
+test("trocar um lado pelos vizinhos do fim da página volta à resposta", async ({ page }) => {
+  await page.goto("/comparar?a=messejana&b=pici");
+  await pronta(page);
+  await page.locator(".cmp-trocas .lado-b button").first().click();
+  await expect.poll(() => new URL(page.url()).search).toMatch(/^\?a=messejana&b=(?!pici)/);
+  await expect(page.locator(".cmp-formas")).toBeInViewport();
+  await expect(lugar(page, "a")).toHaveValue("Messejana");
+});
+
 test("os atalhos do começo saem dos dados e abrem o par", async ({ page }) => {
   await page.goto("/comparar");
   const atalho = page.locator(".cmp-atalhos button", { hasText: "A maior e a menor renda" });

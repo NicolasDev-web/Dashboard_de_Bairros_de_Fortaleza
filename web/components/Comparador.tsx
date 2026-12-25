@@ -43,9 +43,9 @@ export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: str
     if (na) q.set("a", na);
     if (nb) q.set("b", nb);
     window.history.pushState(null, "", `/comparar${q.size ? `?${q}` : ""}`);
-    // quem trocou lá de baixo volta para ver o resultado
-    if (raiz.current && raiz.current.getBoundingClientRect().top < -40 && !matchMedia("(min-width: 981px)").matches) raiz.current.scrollIntoView({ block: "start" });
   }
+  /** quem trocou pelos botões do fim da página volta para ver a resposta; pelo mapa, continua onde está lendo */
+  const subir = () => raiz.current?.scrollIntoView({ block: "start" });
   function escolher(lado: Lado, slug: string, peloTeclado = false) {
     const [sa, sb] = agora();
     setArmado(null);
@@ -92,8 +92,8 @@ export function Quadro({ mapa, sa = null, sb = null }: { mapa: MapaCmp; sa?: str
             <Tabela a={da} b={db} base={base} />
             <section className="cmp-trocas" aria-labelledby="t-trocas">
               <h2 id="t-trocas">Trocar só um lado</h2>
-              <Sugestoes de={da} fora={b[0]} lado="a" nome={nome} titulo={`No lugar de ${a[1]}`} aoLevar={(s) => escolher("a", s)} />
-              <Sugestoes de={db} fora={a[0]} lado="b" nome={nome} titulo={`No lugar de ${b[1]}`} aoLevar={(s) => escolher("b", s)} />
+              <Sugestoes de={da} fora={b[0]} lado="a" nome={nome} titulo={`No lugar de ${a[1]}`} aoLevar={(s) => { escolher("a", s); subir(); }} />
+              <Sugestoes de={db} fora={a[0]} lado="b" nome={nome} titulo={`No lugar de ${b[1]}`} aoLevar={(s) => { escolher("b", s); subir(); }} />
             </section>
             <div className="cmp-acoes"><Compartilhar titulo={`${a[1]} e ${b[1]}, lado a lado`} /><Ir className="botao botao-contorno" href={`/bairro/${a[0]}`}>Página de {a[1]}</Ir><Ir className="botao botao-contorno" href={`/bairro/${b[0]}`}>Página de {b[1]}</Ir></div>
           </>

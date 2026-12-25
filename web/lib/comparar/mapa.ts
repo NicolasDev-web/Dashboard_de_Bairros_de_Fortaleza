@@ -80,7 +80,7 @@ function pares(): Par[] {
 export function mapaDoComparador(): MapaCmp {
   const b = chao as unknown as MapaBase, trocar = (l: [number, number][]) => l.map(([la, lo]) => naFolha([lo, la]));
   // o mar acaba logo depois da cidade; em tela larga a costa precisa seguir no mesmo rumo
-  const costa: [number, number][] = [[-4.3, -37.98], ...b.mar, [-4.3, -37.9]];
+  const costa = [[-4.3, -37.98], ...b.mar.map(([la, lo]) => [la, lo > -38 ? -36 : lo]), [-4.3, -36]] as [number, number][];
   const perto = (l: Ponto[], borda: number) => l.some(([x, y]) => x > -borda && x < LARG + borda && y > -borda && y < ALT + borda);
   const agua = b.agua.map((aneis) => trocar(aneis[0])).filter((l) => perto(l, 100)).filter((l) => { const c = caixa(l); return Math.max(c[2] - c[0], c[3] - c[1]) > 18; });
   return {

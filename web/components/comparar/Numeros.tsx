@@ -63,7 +63,7 @@ function Linha({ l, a, b, base, ativa, visto, aoVer }: { l: Indicador; a: Dado; 
 export function Tabela({ a, b, base }: { a: Dado; b: Dado; base: Base }) {
   const coluna = (r: Dado, l: Indicador, ganhou: boolean) => {
     const v = l.de(r);
-    return <td className={ganhou ? "melhor" : undefined}>{v == null ? falta(l, r) : l.texto(v)}{v != null && l.pos && ` (${l.pos(r)}º)`}{ganhou && <span className="sr"> (melhor)</span>}</td>;
+    return <td className={ganhou ? "melhor" : undefined}>{v == null ? falta(l, r) : l.texto(v)}{v != null && l.pos && ` (${l.pos(r)}º de ${base.bairros.length})`}{ganhou && <span className="sr"> (melhor)</span>}</td>;
   };
   const cabeca = (r: Dado, qual: string) => <th scope="col" className={qual}><Ir href={`/bairro/${r.slug}`}>{r.nome}</Ir></th>;
   return (
