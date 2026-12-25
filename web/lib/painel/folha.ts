@@ -15,6 +15,7 @@ export function criarFolha(ciclo: Ciclo, box: HTMLElement, aoFechar: () => void)
     if (!cheia) box.scrollTop = 0;
   }
   celular.addEventListener("change", aplicar, { signal: ciclo.signal });
+  box.classList.add("folha-fora"); // quem chega por um link começa longe do mapa: a folha espera a página rolar até ele
   const io = new IntersectionObserver(([e]) => box.classList.toggle("folha-fora", !e.isIntersecting), { rootMargin: "-35% 0px -35% 0px" });
   io.observe(porId("mapa"));
   ciclo.aoEncerrar(() => io.disconnect());

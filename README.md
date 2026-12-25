@@ -79,8 +79,12 @@ O mapa é pintado em seis faixas com o mesmo número de bairros, e a legenda mos
 
 ### O bairro em 3D
 
-A ficha de cada bairro tem o botão "Conhecer o bairro em 3D", que abre um tour em tela cheia (`web/lib/tour/`). O contorno do bairro sobe do mapa em 3D, as miniaturas dos marcos (`web/public/marcos/*.glb`, 30 modelos low-poly) pousam em cima e a câmera percorre os capítulos da história, com pinos nos outros pontos importantes. O texto e as fontes de cada capítulo ficam em `web/content/historias.json`, e `#b3d=ID` no endereço abre o tour direto. O three.js só é baixado na primeira abertura; sem WebGL, a camada mostra só o texto. Depois de mexer nas histórias, rode `npm run historias`: ele confere se todo bairro tem história com fonte e se cada pino cai dentro do próprio bairro.
+A ficha de cada bairro tem o botão "Conhecer o bairro em 3D", que abre um tour em tela cheia (`web/lib/tour/`). O contorno do bairro sai do mapa, vai ao centro da tela e vira a laje; ao fechar, faz o caminho de volta. Sobre a laje ficam as ruas, as praças, a mata, a areia e a água (etapa 19, um arquivo de até 28 KB por bairro). As miniaturas dos marcos (`web/public/marcos/*.glb`, 30 modelos low-poly) pousam em cima e a câmera percorre os capítulos da história, com pinos nos outros pontos importantes. O texto e as fontes de cada capítulo ficam em `web/content/historias.json`, e `#b3d=ID` no endereço abre o tour direto (com `&marco=CHAVE`, já no capítulo do marco). O three.js só é baixado na primeira abertura, ou quando o ponteiro para sobre o botão; se algo não baixar, o tour oferece tentar de novo, e sem WebGL a camada mostra só o texto. Depois de mexer nas histórias, rode `npm run historias`: ele confere se todo bairro tem história com fonte e se cada pino cai dentro do próprio bairro.
 
+
+### Movimento
+
+O site usa cinco durações e três curvas, em `web/estilos/base.css` (`--t-*` e `--curva-*`); o JS lê os mesmos valores por `web/lib/movimento.ts`. Com movimento reduzido no sistema, nada desliza nem voa.
 
 ## Pipeline de dados
 
@@ -108,6 +112,7 @@ MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas
 .venv/Scripts/python scripts/16_seguranca.py          # página A violência em Fortaleza: AIS, horário e vítimas (SSPDS) -> web/data/seguranca.json
 .venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> web/data/relatorio_viario.json
 .venv/Scripts/python scripts/18_mapa_base.py          # mar, água e avenidas do mapa (OpenStreetMap) -> web/public/dados/mapa_base.json
+.venv/Scripts/python scripts/19_maquete.py            # ruas, praças, mata, areia e água da laje 3D -> web/public/dados/maquete/<id>.json
 ```
 
 A etapa 6 lê a saída da 8: se mexer nas regionais, rode a 8 e depois a 6.

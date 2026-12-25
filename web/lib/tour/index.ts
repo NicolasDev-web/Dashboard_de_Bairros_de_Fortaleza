@@ -69,7 +69,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     capa: false, // tela de título, antes do primeiro capítulo
     mexeu: false, // a pessoa girou a maquete neste capítulo: nada que chegue atrasado mexe na câmera dela
     discos: new Set<Disco>(), // lugares guardados para as miniaturas que ainda não chegaram
-    bairro: null as { id: number; topo: Three.Vector3[] } | null, saindo: false,
+    bairro: null as { id: number; topo: Three.Vector3[]; raio: number } | null, saindo: false,
   };
   const voo = criarVoo();
   const ui = montarUI();
@@ -129,7 +129,8 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     const capa = el("section", { class: "b3d-capa", "aria-label": "Abertura", hidden: "" }, [capaLocal, capaNome, capaFrase, el("div", { class: "b3d-capa-acao" }, [comecar, capaSobre])]);
     const aviso = el("p", { class: "b3d-aviso", role: "status" });
     const dica = el("p", { class: "b3d-dica", texto: "Arraste para girar a maquete. As setas mudam de capítulo; Esc fecha." });
-    dlg.replaceChildren(el("div", { class: "b3d-fundo" }), palco, voo.tela, etiquetas, el("header", { class: "b3d-topo" }, [fechar]), capa, painel, aviso, dica);
+    const credito = el("p", { class: "b3d-credito" }, ["Prefeitura de Fortaleza · ", el("a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener", texto: "© OpenStreetMap" })]);
+    dlg.replaceChildren(el("div", { class: "b3d-fundo" }), palco, voo.tela, etiquetas, el("header", { class: "b3d-topo" }, [fechar]), capa, painel, aviso, el("div", { class: "b3d-pe" }, [dica, credito]));
 
     fechar.addEventListener("click", sair);
     comecar.addEventListener("click", () => irPara(0));
@@ -452,7 +453,6 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     if (!montarCena()) { falhou("Este navegador não abre a maquete 3D. A história continua aqui."); return; }
     await noCentro;
     if (estado.vez !== vez) return;
-    redimensionar();
     const cor = montarMaquete(f, vez, noCentro ? LENTA : 0);
     ligarLaco();
     if (!noCentro) return;
@@ -536,7 +536,8 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     const fracBase = Math.max(0.15, 0.33 / Math.sqrt(Math.max(1, marcos.length)) * (marcos.length > 1 ? 1.15 : 1));
     const posMarco = new Map<string, Three.Vector3>();
     const anel = f.geometry.coordinates[0].map(([lon, lat]) => b.pr.xz(lon, lat));
-    estado.bairro = { id: f.properties.id, topo: anel.map(([x, z]) => new THREE.Vector3(x, 0, z)) };
+    estado.bairro = { id: f.properties.id, topo: anel.map(([x, z]) => new THREE.Vector3(x, 0, z)), raio: Math.max(...anel.map(([x, z]) => Math.hypot(x, z))) };
+    redimensionar(); // a névoa e a distância dependem do raio
     const reais = marcos.map((c) => b.pr.xz(c.lng ?? MARCOS[c.marco].lng, c.lat ?? MARCOS[c.marco].lat));
     const { posicoes, r: raioEfetivo } = assentar(reais, anel, (fracBase * S) / 2);
     const frac = (raioEfetivo * 2) / S;
@@ -578,7 +579,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
       const m = MARCOS[c.marco], pos = posMarco.get(c.marco)!, rotulo = m.rotulo || m.nome;
       const slot = new THREE.Group();
       slot.position.copy(pos);
-      const disco: Disco = new THREE.Mesh(new THREE.CircleGeometry(raioEfetivo * 0.94, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
+      const disco: Disco = new THREE.Mesh(new THREE.CircleGeometry(raioEfetivo * 0.94, 64), new THREE.MeshBasicMaterial({ color: 0x2f37c4, transparent: true, opacity: 0, depthWrite: false }));
       disco.rotation.x = -Math.PI / 2;
       disco.position.set(pos.x, ALT + 0.25, pos.z);
       b.grupo.add(slot, disco);
@@ -652,8 +653,9 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
   }
 
   function raioGeral() {
-    // a vista geral enquadra o bairro inteiro; em tela estreita, afasta até caber na largura
-    return S * Math.max(1.75, 0.62 / (Math.tan((16 * Math.PI) / 180) * estado.aspecto));
+    // a vista geral enquadra o bairro inteiro, em qualquer ângulo do giro; em tela estreita, afasta até caber na largura
+    const raio = estado.bairro?.raio ?? S * 0.55;
+    return Math.max(S * 1.75, (raio * 1.18) / (Math.tan((16 * Math.PI) / 180) * estado.aspecto));
   }
 
   function vistaDoCapitulo(c: Capitulo): Vista {
@@ -817,7 +819,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
     }
 
     // o lugar da miniatura que ainda não chegou respira
-    for (const d of estado.discos) d.material.opacity = REDUZIR ? 0.45 : 0.4 + 0.2 * Math.sin(agora / 320);
+    for (const d of estado.discos) d.material.opacity = REDUZIR ? 0.3 : 0.28 + 0.12 * Math.sin(agora / 320);
 
     renderer.render(scene, camera);
 
@@ -831,8 +833,10 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
       v.project(camera);
       const atras = v.z > 1;
       const ativo = !estado.capa && (a.marco ? c.marco === a.marco : a.cap === estado.cap);
-      const visivel = !atras && (a.pronto && a.obj.visible);
-      a.x = ((v.x + 1) / 2) * w; a.y = ((1 - v.y) / 2) * h;
+      const visivel = !atras && (a.pronto && a.obj.visible) && Math.abs(v.x) < 1.02;
+      // perto da borda, a etiqueta encosta nela em vez de ser cortada
+      const meia = (a.et.offsetWidth || 120) / 2 + 8;
+      a.x = Math.max(meia, Math.min(w - meia, ((v.x + 1) / 2) * w)); a.y = ((1 - v.y) / 2) * h;
       a.et.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%)`;
       a.et.classList.toggle("ativa", ativo);
       a.ativo = ativo; a.visivel = visivel;

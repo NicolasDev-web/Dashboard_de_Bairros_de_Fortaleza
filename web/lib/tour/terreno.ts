@@ -44,15 +44,18 @@ export function lugaresDasArvores(d: Maquete, contorno: P[], livres: { x: number
   const k = S / GRADE, saida: { x: number; z: number; t: number; mata: boolean }[] = [];
   // sorteio fixo pelo lugar: a mesma praça tem sempre as mesmas árvores
   const sorte = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
-  const cabe = (x: number, z: number) => dentro(x, z, contorno) && !livres.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 1);
+  const emPontos = (aneis: number[][]) => aneis.map((a) => { const r: P[] = []; for (let i = 0; i < a.length; i += 2) r.push([a[i] * k, a[i + 1] * k]); return r; });
+  // com buracos e partes, está dentro quem cruza um número ímpar de anéis
+  const naForma = (x: number, z: number, formas: P[][]) => formas.reduce((n, f) => n + Number(dentro(x, z, f)), 0) % 2 === 1;
+  const aguas = (d.agua ?? []).map(emPontos); // o parque da lagoa inclui a lagoa
+  const cabe = (x: number, z: number) => dentro(x, z, contorno) && !aguas.some((a) => naForma(x, z, a)) && !livres.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 1);
   for (const [nome, passo] of [["praca", 2.7], ["parque", 3.6], ["mata", 3], ["mangue", 3.2]] as const) for (const aneis of d[nome] ?? []) {
-    const formas = aneis.map((a) => { const r: P[] = []; for (let i = 0; i < a.length; i += 2) r.push([a[i] * k, a[i + 1] * k]); return r; });
+    const formas = emPontos(aneis);
     const xs = formas[0].map((p) => p[0]), zs = formas[0].map((p) => p[1]), mata = nome === "mata" || nome === "mangue";
-    const naForma = (x: number, z: number) => formas.reduce((n, f) => n + Number(dentro(x, z, f)), 0) % 2 === 1;
     let postas = 0;
     for (let i = Math.floor(Math.min(...xs) / passo); i * passo <= Math.max(...xs); i++) for (let j = Math.floor(Math.min(...zs) / passo); j * passo <= Math.max(...zs); j++) {
       const x = (i + sorte(i, j) * 0.8) * passo, z = (j + sorte(j, i + 7) * 0.8) * passo;
-      if (!naForma(x, z) || !cabe(x, z)) continue;
+      if (!naForma(x, z, formas) || !cabe(x, z)) continue;
       saida.push({ x, z, t: 0.75 + sorte(x, z) * 0.55, mata });
       postas++;
     }

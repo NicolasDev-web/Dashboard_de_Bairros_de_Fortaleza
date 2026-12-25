@@ -787,7 +787,7 @@ html.b3d-aberto { overflow: hidden; }
 .b3d-capa > :nth-child(2) { animation-delay: 60ms; } .b3d-capa > :nth-child(3) { animation-delay: 120ms; } .b3d-capa > :nth-child(4) { animation-delay: 180ms; }
 .b3d-capa[hidden] > * { animation: none; }
 .b3d-capa-local { font-size: var(--fs-16); color: rgba(255, 255, 255, .8); }
-.b3d-capa-nome { margin: var(--e-12) 0 var(--e-24); font-size: var(--fs-104); line-height: .92; letter-spacing: -0.055em; font-weight: 450; text-wrap: balance; }
+.b3d-capa-nome { margin: var(--e-12) 0 var(--e-24); font-size: clamp(var(--fs-64), 7.4vw, var(--fs-104)); line-height: .92; letter-spacing: -0.055em; font-weight: 450; text-wrap: balance; }
 .b3d-capa-nome.longo { font-size: var(--fs-64); line-height: .98; letter-spacing: -0.045em; }
 .b3d-capa-frase { font-size: var(--fs-20); line-height: 1.4; max-width: 34ch; text-wrap: pretty; }
 .b3d-capa-acao { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-12) var(--e-24); margin-top: var(--e-32); pointer-events: auto; }
@@ -864,14 +864,16 @@ html.b3d-aberto { overflow: hidden; }
 .b3d-tentar { margin-left: var(--e-8); padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--raio); background: rgba(24, 29, 128, .6); color: var(--branco); cursor: pointer; }
 .b3d-tentar:hover { background: rgba(255, 255, 255, .16); }
 /* com a maquete já na tela, o recado das miniaturas vai para o canto */
-.b3d-aviso-canto { left: auto; right: var(--g); top: auto; bottom: 46px; transform: none; }
-.b3d-dica { position: absolute; z-index: 2; right: var(--g); bottom: 22px; font-size: var(--fs-12); opacity: .65; pointer-events: none; }
-.b3d-so-texto .b3d-palco, .b3d-so-texto .b3d-dica { display: none; }
+.b3d-aviso-canto { left: auto; right: var(--g); top: auto; bottom: 72px; transform: none; padding: var(--e-8) var(--e-12); margin-right: -12px; border-radius: var(--raio); background: rgba(24, 29, 128, .72); opacity: 1; }
+.b3d-pe { position: absolute; z-index: 2; right: calc(var(--g) - 12px); bottom: 12px; padding: var(--e-8) var(--e-12); border-radius: var(--raio); background: rgba(24, 29, 128, .72); font-size: var(--fs-12); text-align: right; pointer-events: none; }
+.b3d-credito { color: rgba(255, 255, 255, .8); }
+.b3d-credito a { pointer-events: auto; }
+.b3d-so-texto .b3d-palco, .b3d-so-texto .b3d-pe { display: none; }
 .b3d-so-texto .b3d-aviso { top: auto; bottom: 22px; left: auto; right: var(--g); transform: none; max-width: 40ch; text-align: right; }
 
 @media (max-width: 820px) {
   .b3d::before { display: none; }
-  .b3d-aviso-canto { top: 24px; right: auto; left: var(--g); bottom: auto; }
+  .b3d-aviso-canto { top: 72px; right: auto; left: 12px; bottom: auto; margin: 0; }
   .b3d-topo { top: 12px; right: 12px; }
   .b3d-capa { left: 0; right: 0; top: auto; width: auto; padding: 72px 18px 22px; background: linear-gradient(rgba(24, 29, 128, 0), rgba(24, 29, 128, .92) 40%); }
   .b3d-capa-nome { font-size: var(--fs-64); margin-bottom: var(--e-12); }
@@ -890,6 +892,7 @@ html.b3d-aberto { overflow: hidden; }
   .b3d-corpo p:first-child { font-size: var(--fs-16); }
   .b3d-corpo p { font-size: var(--fs-14); }
   .b3d-dica { display: none; }
+  .b3d-pe { top: 12px; right: auto; left: 12px; bottom: auto; max-width: calc(100% - 76px); text-align: left; }
   .b3d-so-texto .b3d-painel { top: 64px; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {

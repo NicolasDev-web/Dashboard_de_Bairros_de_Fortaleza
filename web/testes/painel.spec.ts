@@ -64,6 +64,8 @@ test("de um bairro para outro a ficha não pisca: fica aberta como estava e com 
   await expect(ficha.locator("h3")).toHaveText("Edson Queiroz");
   await ficha.evaluate((n) => { n.querySelector<HTMLDetailsElement>(".ficha-mais")!.open = true; });
   const parecido = ficha.locator(".ficha-chips button").first(), nome = (await parecido.textContent())!;
+  await expect(ficha).not.toHaveClass(/folha-fora/); // no celular, a folha só sobe quando a página chega ao mapa
+  await expect(parecido).toBeVisible();
   await parecido.focus();
   await parecido.press("Enter");
   await expect(ficha.locator("h3").first()).toHaveText(nome);
