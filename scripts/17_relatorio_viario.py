@@ -10,6 +10,8 @@ Saída: dashboard/relatorio_viario.js
 import json
 from pathlib import Path
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 ENTRADA = ROOT / "data/raw/relatorio_viario_2023.json"
 SAIDA = ROOT / "dashboard/relatorio_viario.js"
@@ -39,8 +41,7 @@ def main() -> None:
         "homens_pct_2023": sem_notas(r["homens_pct_2023"]),
         "comparacao": r["comparacao_100mil"]["lugares"],
     }
-    SAIDA.write_text("window.RELATORIO_VIARIO = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                     encoding="utf-8")
+    gravar("relatorio_viario", dados)
     print(f"mortes {min(mortos)}–{max(mortos)}: {mortos[min(mortos)]} → {mortos[max(mortos)]}; "
           f"2023 por usuário: {usuario}")
     print(f"-> {SAIDA.relative_to(ROOT)}")

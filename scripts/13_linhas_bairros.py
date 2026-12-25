@@ -29,12 +29,13 @@ Saídas:
 """
 import argparse
 import importlib.util
-import json
 from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString, box
+
+from saida_js import gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/transporte"
@@ -163,14 +164,13 @@ def main() -> None:
     bairros_saida = {str(k): {"linhas": v, "paradas": int(paradas_no_bairro.get(k, 0))} for k, v in por_bairro.items()}
     dados = {"meta": {"fontes": fontes, "raio_m": RAIO_M, "raio_polo_m": RAIO_POLO_M, "paradas": len(paradas)},
              "linhas": linhas_saida, "bairros": bairros_saida, "polos": por_polo}
-    OUT_JS.write_text("window.LINHAS = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    OUT_TRACADOS.write_text("window.LINHAS_TRACADOS = " + json.dumps({str(k): v for k, v in tracados.items()}, separators=(",", ":")) + ";\n",
-                            encoding="utf-8")
+    gravar("linhas", dados)
+    gravar("linhas_tracados", {str(k): v for k, v in tracados.items()})
     pll = paradas.to_crs(4326)
     # paradas sem nome no GTFS (a ARCE tem "Stop 86099") ganham o nome da parada mais próxima
     nomes = T.nomear_paradas({k: [n, g.y, g.x] for k, (n, g) in enumerate(zip(pll.nome, pll.geometry))})
     lista = [[round(g.y, 5), round(g.x, 5), nomes[k][0], l] for k, (g, l) in enumerate(zip(pll.geometry, pll.linhas))]
-    OUT_PARADAS.write_text("window.PARADAS = " + json.dumps(lista, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    gravar("paradas", lista)
 
     nome = dict(zip(b.bairro_id, b.nome))
     linhas_csv = pd.DataFrame([{"bairro_id": k, "bairro": nome[k], "paradas": paradas_no_bairro.get(k, 0),

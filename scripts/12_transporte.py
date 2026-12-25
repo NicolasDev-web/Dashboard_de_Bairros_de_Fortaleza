@@ -61,6 +61,8 @@ import pandas as pd
 import requests
 from shapely.geometry import LineString, Point
 
+from saida_js import gravar, gravar_rotas
+
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
 SETORES = ROOT / "data/geo/setores_2022_fortaleza.gpkg"
@@ -527,10 +529,8 @@ def gravar(meta: dict, polos: gpd.GeoDataFrame, destinos: gpd.GeoDataFrame, temp
         "linhas": linhas,
         "tempos": tempos,
     }
-    OUT_JS.write_text("window.TRANSPORTE = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                      encoding="utf-8")
-    OUT_LINHAS.write_text("window.TRANSPORTE_LINHAS = " + json.dumps(tracados, separators=(",", ":")) + ";\n",
-                          encoding="utf-8")
+    gravar("transporte", dados)
+    gravar("transporte_linhas", tracados)
 
 
 def meta_base(dia: dt.date, dia_rotulo: str, feeds: list[str], gtfs: list[dict],
@@ -712,9 +712,7 @@ def main() -> None:
                             usadas.add(p[1])
                             for k in (p[4], p[5]):
                                 nomes[k] = paradas.get(k, ["", None, None])
-            corpo = json.dumps({"rotas": dests, "paradas": nomes}, ensure_ascii=False, separators=(",", ":"))
-            arq.write_text(
-                f"(window.ROTAS_TP = window.ROTAS_TP || {{}})[{json.dumps(o)}] = {corpo};\n", encoding="utf-8")
+            gravar_rotas(o, {"rotas": dests, "paradas": nomes})
             passou = (dt.datetime.now() - inicio).total_seconds() / 60
             print(f"  {i + 1}/{len(origens)} {o}: {sum(map(len, dests.values()))} opções, {passou:.0f} min "
                   f"(faltam ~{passou / (i + 1) * (len(origens) - i - 1):.0f})", flush=True)

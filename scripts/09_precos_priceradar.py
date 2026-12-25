@@ -32,7 +32,6 @@ dashboard/precos.js.
 """
 import argparse
 import asyncio
-import json
 import os
 import sqlite3
 import sys
@@ -43,6 +42,8 @@ from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
+
+from saida_js import gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
@@ -412,8 +413,7 @@ def exportar(df: pd.DataFrame, diag: dict) -> None:
         "regionais": registros(rr, "regional"),
         "bairros": registros(rb, "bairro_id"),
     }
-    OUT_JS.write_text("window.PRECOS = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                      encoding="utf-8")
+    gravar("precos", dados)
 
     t = rr[rr.quartos == "todos"].sort_values("mediana", ascending=False)
     print(f"\n{len(df)} anúncios usados de {diag['coletados']} coletados; método: {diag['metodo']}")

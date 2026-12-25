@@ -10,6 +10,8 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dashboard/data.js"
 MINUSCULAS = {"de", "do", "da", "dos", "das", "e"}
@@ -96,8 +98,7 @@ def main() -> None:
                .to_dict(orient="records"),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("window.DADOS = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                   encoding="utf-8")
+    gravar("data", dados)
     print(f"{len(feats)} bairros -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1024:.0f} KB)")
     print(cidade)
     print(sorted(f["properties"]["nome"] for f in feats)[:200:12])

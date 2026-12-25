@@ -25,7 +25,6 @@ Saídas:
 import argparse
 import csv
 import importlib.util
-import json
 import math
 import os
 import sys
@@ -40,6 +39,8 @@ import requests
 import shapely
 from shapely import wkt
 from shapely.ops import substring
+
+from saida_js import gravar
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/mapbox"
@@ -201,8 +202,7 @@ def gerar(p: gpd.GeoDataFrame, g: pd.DataFrame) -> None:
                        "kmh_livre": round(float(np.average(x.kmh_livre, weights=x.comp_m)), 1)}
     dados = {"dias": sorted(pd.read_csv(COLETA).dia.unique().tolist()), "horas": PERIODOS, "cidade": cidade,
              "n_pedacos": len(trechos), "km": round(sum(t["km"] for t in trechos)), "trechos": trechos}
-    SAIDA.write_text("window.LENTIDAO = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                     encoding="utf-8")
+    gravar("lentidao", dados)
     print(f"{len(trechos)} pedaços ({dados['km']} km) -> {SAIDA.relative_to(ROOT)} ({SAIDA.stat().st_size / 1024:.0f} KB)")
     for per, v in cidade.items():
         print(f"  {per}: fator médio {v['fator']:.2f}, {v['kmh']} km/h (livre {v['kmh_livre']} km/h)")

@@ -34,6 +34,8 @@ import numpy as np
 import osmnx as ox
 import pandas as pd
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
 CACHE = ROOT / "data/cache/osm"
@@ -191,8 +193,7 @@ def main() -> None:
         "hospitais": pontos_mapa.get("hospital", []),
         "estacoes": pontos_mapa.get("estacao", []),
     }
-    OUT_JS.write_text("window.EQUIP = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                      encoding="utf-8")
+    gravar("equipamentos", dados)
     print(t.sort_values("saude", ascending=False)[["nome"] + notas].head(8).to_string(index=False))
     print(f"-> {OUT_CSV.relative_to(ROOT)}, {OUT_JS.relative_to(ROOT)} ({OUT_JS.stat().st_size / 1024:.0f} KB)")
 

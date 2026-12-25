@@ -44,6 +44,8 @@ from pyproj import Transformer
 from shapely.geometry import mapping
 from shapely.ops import linemerge, unary_union
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from importlib import import_module  # noqa: E402
@@ -298,8 +300,7 @@ def main() -> None:
         .to_file(PROC / "rotas_strava.geojson", driver="GeoJSON")
 
     saida["bairros"] = {int(r.bairro_id): [r.strava_run, r.strava_ride] for r in pb.itertuples()}
-    OUT_JS.write_text("window.ROTAS = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                      encoding="utf-8")
+    gravar("rotas", saida)
     print(f"\n-> {OUT_JS.relative_to(ROOT)} ({OUT_JS.stat().st_size / 1024:.0f} KB)")
 
 

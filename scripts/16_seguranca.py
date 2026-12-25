@@ -24,6 +24,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 SAIDA = ROOT / "dashboard/seguranca.js"
 UTM = "EPSG:31984"
@@ -332,8 +334,7 @@ def main() -> None:
         "corrente": ano_corrente(),
         **det,
     }
-    SAIDA.write_text("window.SEGURANCA = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                     encoding="utf-8")
+    gravar("seguranca", dados)
     print(df[["ais", "pop", "cvli_taxa", "cvp_taxa", "renda", "idh", "saneamento", "negros"]].to_string(index=False))
     if raca:
         print("raça (SIM):", {k: v for k, v in raca.items() if k not in ("serie", "pop")})

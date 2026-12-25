@@ -23,6 +23,8 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 ENTRADA = ROOT / "data/raw/pracas_urbifor_2019.geojson"
 BAIRROS = ROOT / "data/geo/bairros_fortaleza.geojson"
@@ -118,8 +120,7 @@ def main() -> None:
                     for _, r in t.iterrows()},
         "geojson": {"type": "FeatureCollection", "features": feats},
     }
-    OUT_JS.write_text("window.PRACAS = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                      encoding="utf-8")
+    gravar("pracas", dados)
 
     print(f"{len(p)} praças, {total / 1e6:.2f} km², {total / habitantes:.2f} m² por morador")
     print(f"bairro refeito pela posição: {len(mudou)} praças caem em outro bairro que o do cadastro "

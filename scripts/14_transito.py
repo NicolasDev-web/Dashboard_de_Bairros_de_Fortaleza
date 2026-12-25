@@ -31,6 +31,8 @@ import requests
 from shapely import wkt
 from shapely.geometry import Point
 
+from saida_js import gravar
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/amc"
 SAIDA = ROOT / "dashboard/transito.js"
@@ -324,8 +326,7 @@ def main() -> None:
                      for r in quad.itertuples()],
         "sinistros_vias": por_via[["via", "n", "mortos"]].to_dict(orient="records"),
     }
-    SAIDA.write_text("window.TRANSITO = " + json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + ";\n",
-                     encoding="utf-8")
+    gravar("transito", dados)
     print(f"{len(rad)} radares em {len(pontos)} pontos de medição, {len(corredores)} trechos de corredor")
     print("ranking:", *(f"{r['via']}: {r['vmd']:,}" for r in ranking[:8]), sep="\n  ")
     print(f"sinistros {ANOS_SIN[0]}–{ANOS_SIN[-1]}: {n_rec}, pontos críticos: {len(quad)}")
