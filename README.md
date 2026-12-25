@@ -26,6 +26,8 @@ Um dashboard que compara os 121 bairros de Fortaleza por renda, saneamento e seg
 | Página | O que mostra |
 |---|---|
 | Mapa dos bairros (`/`) | índice, evolução 2010–2022, preço do m², rotas do Strava, ônibus |
+| Página do bairro (`/bairro/messejana`) | os números, o que mudou, a história com fontes e os bairros parecidos; uma para cada um dos 121 |
+| Comparar (`/comparar`) | dois bairros lado a lado |
 | Onde morar (`/onde-morar`) | questionário de 9 perguntas e os bairros mais compatíveis |
 | Trânsito (`/transito`) | volume, lentidão e sinistros nas avenidas |
 | Segurança (`/seguranca`) | violência por AIS, horário e perfil das vítimas |
@@ -56,6 +58,12 @@ Os dados já vêm prontos: `web/data/*.json` vai junto com a página e `web/publ
 ### O mapa dos bairros
 
 `/`: o painel principal, com o índice, a evolução 2010–2022 e o preço do m². A camada do Strava precisa de internet.
+
+O mapa é pintado em seis faixas com o mesmo número de bairros, e a legenda mostra os cortes. O mar, a água, as avenidas e os nomes delas vêm do OpenStreetMap (etapa 18). A ficha de um bairro mostra a posição dele no índice e a faixa em que ela varia quando cada eixo pesa de 20% a 60%; no celular, sobe de baixo da tela.
+
+### A página do bairro e o comparador
+
+`/bairro/<nome>` sai pronta do build, com título, descrição e imagem de prévia próprios, e entra no `sitemap.xml`. `/comparar?a=<nome>&b=<nome>` põe dois bairros lado a lado. A busca do menu (atalho `/`) leva a qualquer bairro. As contas comuns a todas as páginas (índice, posição, faixa, frase-síntese, parecidos) ficam em `web/lib/bairro.ts`.
 
 ### Onde morar
 
@@ -99,6 +107,7 @@ MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas
                                                        #   --da-tabela refaz a página sem consultar a Mapbox
 .venv/Scripts/python scripts/16_seguranca.py          # página A violência em Fortaleza: AIS, horário e vítimas (SSPDS) -> web/data/seguranca.json
 .venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> web/data/relatorio_viario.json
+.venv/Scripts/python scripts/18_mapa_base.py          # mar, água e avenidas do mapa (OpenStreetMap) -> web/public/dados/mapa_base.json
 ```
 
 A etapa 6 lê a saída da 8: se mexer nas regionais, rode a 8 e depois a 6.

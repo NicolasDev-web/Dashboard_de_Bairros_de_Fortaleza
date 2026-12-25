@@ -1,0 +1,66 @@
+import { expect, test } from "./base";
+
+test("a busca do menu acha sem acento e leva à página do bairro", async ({ page }) => {
+  await page.goto("/seguranca");
+  await expect(page.locator("#ranking-onde li").first()).toBeAttached();
+  await page.keyboard.press("/");
+  const campo = page.locator(".folha-menu input");
+  await expect(campo).toBeFocused();
+  await campo.fill("coco");
+  await expect(page.locator(".folha-bairros .busca-ir").first()).toContainText("Cocó");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/bairro/coco");
+  await expect(page.locator("h1")).toHaveText("Cocó");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("no painel, a busca também mostra o bairro no mapa", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#ranking-lista li").first()).toBeAttached();
+  await page.locator(".nav-bt").first().click();
+  await page.locator(".folha-menu input").fill("messej");
+  await page.locator(".folha-bairros a", { hasText: "ver no mapa" }).first().click();
+  await expect(page.locator("#ficha h3").first()).toHaveText("Messejana");
+});
+
+test("a página do bairro traz números, história com fontes e prévia própria", async ({ page, request }) => {
+  await page.goto("/bairro/messejana");
+  await expect(page.locator(".b-pos")).toContainText("99º");
+  await expect(page.locator(".b-capitulos article").first()).toBeVisible();
+  expect(await page.locator(".b-fontes a").count()).toBeGreaterThan(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/bairro\/messejana$/);
+  const og = new URL((await page.locator('meta[property="og:image"]').first().getAttribute("content"))!);
+  const img = await request.get(og.pathname + og.search);
+  expect(img.headers()["content-type"]).toBe("image/png");
+  expect((await request.get("/bairro/nao-existe")).status()).toBe(404);
+});
+
+test("o sitemap lista os 121 bairros", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml.match(/\/bairro\//g)).toHaveLength(121);
+});
+
+test("o comparador abre pelo link, troca os lados e muda o endereço", async ({ page }) => {
+  await page.goto("/comparar?a=meireles&b=bom-jardim");
+  await expect(page.locator(".cmp thead")).toContainText("Meireles");
+  await expect(page.locator(".cmp tbody tr")).toHaveCount(12);
+  await page.getByRole("button", { name: "Trocar os dois de lado" }).click();
+  await page.waitForURL("**/comparar?a=bom-jardim&b=meireles");
+  await page.locator("#cmp-a").selectOption("aldeota");
+  await page.waitForURL("**/comparar?a=aldeota&b=meireles");
+  // Aldeota e Meireles ficam na mesma área de segurança: ninguém leva o destaque
+  await expect(page.locator(".cmp-resumo")).toContainText("a taxa de violência é a mesma");
+  await expect(page.locator(".cmp tr.violencia .melhor")).toHaveCount(0);
+});
+
+test("no celular a ficha vira folha: abre, cresce e fecha", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#b=65");
+  const ficha = page.locator("#ficha");
+  await expect(ficha).toHaveClass(/folha/);
+  await page.locator(".folha-puxador").click();
+  await expect(ficha).toHaveClass(/folha-cheia/);
+  await page.locator(".ficha-fechar").click();
+  await expect(ficha).not.toHaveClass(/folha/);
+  await expect(page.locator("#ficha h3")).toHaveText("Escolha um bairro");
+});
