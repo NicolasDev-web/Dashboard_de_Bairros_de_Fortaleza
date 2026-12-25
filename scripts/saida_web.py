@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACOTE = ROOT / "web/data"
 SOB_DEMANDA = ROOT / "web/public/dados"
 ROTAS = SOB_DEMANDA / "rotas"
+MAQUETES = SOB_DEMANDA / "maquete"
 
 NOMES = {"data", "rotas", "precos", "equipamentos", "pracas", "transporte", "transporte_linhas", "linhas",
          "linhas_tracados", "paradas", "transito", "lentidao", "seguranca", "relatorio_viario", "mapa_base"}
@@ -54,3 +55,10 @@ def caminho_rotas(origem: str) -> Path:
 
 def gravar_rotas(origem: str, dados) -> None:
     _escrever(caminho_rotas(origem), dados)
+
+
+def gravar_maquete(bairro: int, dados) -> Path:
+    """O que a laje do bairro mostra no tour 3D; um arquivo por bairro, baixado ao abrir o tour."""
+    arquivo = MAQUETES / f"{bairro}.json"
+    _escrever(arquivo, dados)
+    return arquivo

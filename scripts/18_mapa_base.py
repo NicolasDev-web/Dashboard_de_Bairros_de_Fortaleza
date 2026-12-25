@@ -101,25 +101,26 @@ def emendar(partes: list[list[Ponto]], virar: bool = True) -> list[list[Ponto]]:
     return prontas
 
 
-def simplificar(l: list[Ponto], tol: float) -> list[Ponto]:
-    """Douglas-Peucker, com a tolerância em metros."""
+def simplificar(l: list[Ponto], tol: float, escala: tuple[float, float] = (KX, KY)) -> list[Ponto]:
+    """Douglas-Peucker. De fábrica recebe lon/lat com tolerância em metros; escala (1, 1) serve a pontos já no plano."""
+    kx, ky = escala
     if len(l) < 3:
         return l
     manter = [False] * len(l)
     manter[0] = manter[-1] = True
     pilha = [(0, len(l) - 1)]
     if l[0] == l[-1]:  # anel: abre no ponto mais distante, senão a corda tem tamanho zero
-        k = max(range(len(l)), key=lambda i: dist(l[0], l[i]))
+        k = max(range(len(l)), key=lambda i: math.hypot((l[i][0] - l[0][0]) * kx, (l[i][1] - l[0][1]) * ky))
         manter[k] = True
         pilha = [(0, k), (k, len(l) - 1)]
     while pilha:
         a, b = pilha.pop()
-        ax, ay = l[a][0] * KX, l[a][1] * KY
-        dx, dy = l[b][0] * KX - ax, l[b][1] * KY - ay
+        ax, ay = l[a][0] * kx, l[a][1] * ky
+        dx, dy = l[b][0] * kx - ax, l[b][1] * ky - ay
         n = math.hypot(dx, dy) or 1
         pior, k = 0.0, -1
         for i in range(a + 1, b):
-            d = abs((l[i][0] * KX - ax) * dy - (l[i][1] * KY - ay) * dx) / n
+            d = abs((l[i][0] * kx - ax) * dy - (l[i][1] * ky - ay) * dx) / n
             if d > pior:
                 pior, k = d, i
         if pior > tol:
