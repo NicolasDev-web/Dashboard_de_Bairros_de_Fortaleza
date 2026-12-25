@@ -17,7 +17,9 @@ export async function chaoDaCidade(mapa: L.Map): Promise<void> {
   const mar = painelDoMapa(mapa, "mar", 350), agua = painelDoMapa(mapa, "agua", 405), vias = painelDoMapa(mapa, "vias", 407), nomes = painelDoMapa(mapa, "nomesVias", 408);
   for (const p of [mar, agua, vias, nomes]) mapa.getPane(p)!.style.pointerEvents = "none";
   const fixo = { interactive: false, stroke: false, fillOpacity: 1 };
-  L.polygon(b.mar, { ...fixo, pane: mar, className: "mapa-mar" }).addTo(mapa);
+  // o recorte do mar acaba logo depois da cidade, e a borda apareceria na tela cheia: a costa segue reta para sudeste
+  const [a, q] = b.mar, K = 45, longe: Par = [a[0] + (a[0] - q[0]) * K, a[1] + (a[1] - q[1]) * K];
+  L.polygon([longe, ...b.mar.slice(0, -2), [b.mar.at(-2)![0], -37], [longe[0], -37]], { ...fixo, pane: mar, className: "mapa-mar" }).addTo(mapa);
   for (const a of b.agua) L.polygon(a, { ...fixo, pane: agua, className: "mapa-agua" }).addTo(mapa);
   L.polyline(b.vias, { interactive: false, pane: vias, className: "mapa-via", renderer: L.svg({ pane: vias }) }).addTo(mapa);
   mapa.attributionControl?.addAttribution('ruas e água: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
@@ -43,7 +45,7 @@ export function pontoDentro(id: number): Par {
   return melhor;
 }
 
-type Caixa = [x0: number, y0: number, x1: number, y1: number];
+export type Caixa = [x0: number, y0: number, x1: number, y1: number];
 /** trecho do bairro, de oeste a leste, na latitude dada e passando por `x` */
 function vao(anel: number[][], y: number, x: number): [number, number] | null {
   const cortes: number[] = [];
@@ -67,7 +69,9 @@ export function nomesDosBairros(mapa: L.Map, ocupados: () => { ponto: Par; larg:
     const m = L.marker(ponto, { pane, interactive: false, keyboard: false, icon: L.divIcon({ className: "nome-bairro", html: `<span>${escapar(p.nome)}</span>`, iconSize: [0, 0] }) });
     return { p, m, ponto, anel: f.geometry.coordinates[0], larg: p.nome.length * 6.4 + 6 };
   });
+  let letreiros: Caixa[] = [];
   function colocar() {
+    letreiros = [];
     const postos: Caixa[] = ocupados().map(({ ponto, larg, alt }) => {
       const c = mapa.latLngToLayerPoint(ponto);
       return [c.x - larg / 2, c.y - alt / 2, c.x + larg / 2, c.y + alt / 2];
@@ -85,14 +89,20 @@ export function nomesDosBairros(mapa: L.Map, ocupados: () => { ponto: Par; larg:
         const x = d - e < larg ? c.x : Math.max(e + larg / 2, Math.min(d - larg / 2, c.x)), y = c.y + dy;
         const cx: Caixa = [x - larg / 2, y - 8, x + larg / 2, y + 8];
         if (postos.some((q) => cx[0] < q[2] && cx[2] > q[0] && cx[1] < q[3] && cx[3] > q[1])) continue;
-        postos.push(cx); lugar = L.point(x, y); break;
+        postos.push(cx); letreiros.push(cx); lugar = L.point(x, y); break;
       }
       if (!lugar) { m.remove(); continue; }
-      m.setLatLng(mapa.layerPointToLatLng(lugar)).addTo(mapa).getElement()?.classList.toggle("claro", escuro(p));
+      m.setLatLng(mapa.layerPointToLatLng(lugar)).addTo(mapa);
+      const no = m.getElement();
+      no?.classList.toggle("claro", escuro(p)); no?.classList.toggle("escolhido", p.id === sel);
     }
   }
   mapa.on("zoomend", colocar);
-  return { atualizar(e: (p: Bairro) => boolean, selecionado: number | null) { escuro = e; sel = selecionado; colocar(); } };
+  return {
+    atualizar(e: (p: Bairro) => boolean, selecionado: number | null) { escuro = e; sel = selecionado; colocar(); },
+    /** onde os nomes estão agora, em pontos da camada do mapa */
+    caixas: () => letreiros,
+  };
 }
 
 /** Limite das áreas de segurança (AIS). A malha simplificada não repete os mesmos vértices nos dois lados da divisa,

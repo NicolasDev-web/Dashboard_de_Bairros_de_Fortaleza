@@ -98,32 +98,32 @@ export default function Painel() {
               <div className="camadas-painel" id="camadas-painel" hidden>
                 <p className="camadas-sec">Sobre o mapa</p>
                 <label className="camada-item" id="chave-marcos">
-                  <span className="camada-amostra amostra-marco" aria-hidden="true" />
-                  <span className="camada-nome">Monumentos 3D<small id="marcos-sub">clique para abrir a maquete</small></span>
+                  <span className="camada-amostra amostra-marcos" aria-hidden="true" />
+                  <span className="camada-nome">Monumentos 3D<small id="marcos-sub">30 na cidade</small><small className="camada-dica">de perto, o retrato da maquete</small></span>
                   <input type="checkbox" id="ctl-marcos" defaultChecked />
-                  <span className="chave-trilho chave-marco" aria-hidden="true" />
+                  <span className="chave-trilho" aria-hidden="true" />
                 </label>
-              <label className="camada-item" id="chave-paradas">
-                  <span className="camada-amostra amostra-parada" aria-hidden="true" />
-                  <span className="camada-nome">Paradas de ônibus<small id="paradas-sub">ETUFOR, metropolitanas e metrô</small></span>
+                <label className="camada-item" id="chave-paradas">
+                  <span className="camada-amostra amostra-paradas" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+                  <span className="camada-nome">Paradas de ônibus<small id="paradas-sub">ETUFOR, ARCE e metrô</small><small className="camada-dica">quadrado escuro: mais paradas</small></span>
                   <input type="checkbox" id="ctl-paradas" />
                   <span className="chave-trilho" aria-hidden="true" />
                 </label>
-              <label className="camada-item" id="chave-pracas">
-                  <span className="camada-amostra amostra-praca" aria-hidden="true" />
-                  <span className="camada-nome">Praças<small id="pracas-sub">URBIFOR, 2019</small></span>
+                <label className="camada-item" id="chave-pracas">
+                  <span className="camada-amostra amostra-pracas" aria-hidden="true" />
+                  <span className="camada-nome">Praças<small id="pracas-sub">URBIFOR, 2019</small><small className="camada-dica">de perto, o contorno e o nome</small></span>
                   <input type="checkbox" id="ctl-pracas" />
-                  <span className="chave-trilho chave-praca" aria-hidden="true" />
+                  <span className="chave-trilho" aria-hidden="true" />
                 </label>
-              <label className="camada-item" id="chave-hospitais">
-                  <span className="camada-amostra amostra-hosp" aria-hidden="true" />
-                  <span className="camada-nome">Hospitais<small id="hospitais-sub">OpenStreetMap</small></span>
+                <label className="camada-item" id="chave-hospitais">
+                  <span className="camada-amostra amostra-hospitais" aria-hidden="true" />
+                  <span className="camada-nome">Hospitais<small id="hospitais-sub">OpenStreetMap</small><small className="camada-dica">de perto, o nome</small></span>
                   <input type="checkbox" id="ctl-hospitais" />
                   <span className="chave-trilho" aria-hidden="true" />
                 </label>
-              <label className="camada-item">
+                <label className="camada-item" id="chave-strava">
                   <span className="camada-amostra amostra-strava" aria-hidden="true" />
-                  <span className="camada-nome">Calor do Strava<small>corrida e pedal</small></span>
+                  <span className="camada-nome">Calor do Strava<small id="strava-sub">corrida e pedal</small><small className="camada-dica">linha clara: mais gente passa</small></span>
                   <input type="checkbox" id="ctl-strava" />
                   <span className="chave-trilho" aria-hidden="true" />
                 </label>

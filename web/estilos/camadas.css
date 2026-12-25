@@ -1,0 +1,36 @@
+/* O que só aparece com uma camada ligada ou de perto. Baixado quando alguém mexe nas camadas (lib/mapa/estilo.ts). */
+/* de perto, com espaço: o retrato da maquete, pousado no lugar do monumento */
+.marco-pin img { left: 50%; top: 50%; width: 76px; max-width: none; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.5); filter: drop-shadow(0 6px 5px rgba(21, 24, 79, .4)); transition: transform var(--t-media) var(--curva-entrar), opacity var(--t-rapida); }
+.marco-pin.perto.com-foto img { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.marco-pin.perto.com-foto:hover img, .marco-pin.perto.com-foto:focus-visible img { transform: translate(-50%, -56%) scale(1.14); }
+.marco-pin.perto.com-foto span { opacity: 0; }
+
+/* nome de hospital, praça ou monumento: a cor diz de qual camada é, o halo o separa das ruas */
+.nome-lugar span { position: absolute; font-size: var(--fs-12); font-weight: 500; line-height: 14px; text-align: center; color: var(--cobalto-escuro); text-shadow: 0 0 3px var(--branco), 0 0 3px var(--branco), 0 0 2px var(--branco); }
+.nome-pracas span { color: color-mix(in srgb, var(--praca) 55%, var(--tinta)); }
+.nome-marcos span { color: var(--perda-texto); background: var(--branco); border-radius: var(--raio-p); text-shadow: none; }
+.com-strava .nome-lugar:not(.nome-marcos) span { color: var(--branco); text-shadow: 0 0 3px var(--tinta), 0 0 3px var(--tinta), 0 0 2px var(--tinta); }
+.recuado .nome-bairro span { color: var(--tinta); font-weight: 400; text-shadow: 0 0 3px var(--papel-claro), 0 0 3px var(--papel-claro); }
+.com-grade .nome-bairro span, .recuado .nome-bairro.escolhido span { padding: 1px 4px; background: rgba(245, 245, 249, .86); border-radius: var(--raio-p); color: var(--tinta); text-shadow: none; }
+/* a cidade inteira numa tela pequena: marcas menores, para não se amontoarem */
+.longe .hosp-pin i { scale: .68; }
+/* nomes de avenida e de lugares disputam o mesmo espaço: com hospitais ou praças ligados, ficam os lugares */
+.recuado:not(.com-grade) .nome-via { display: none; }
+.sobre-parada, .sobre-parada .leaflet-interactive { cursor: pointer; }
+
+/* legendas da grade de paradas e do calor do Strava */
+.legenda-grade > div { display: flex; gap: 12px; }
+.legenda-grade span { display: grid; justify-items: center; gap: 4px; min-width: 20px; color: var(--tinta-2); white-space: nowrap; }
+.legenda-grade i { width: calc(18px * var(--t)); height: calc(18px * var(--t)); margin: auto; }
+.legenda-grade span { grid-template-rows: 18px auto; }
+.legenda-calor { width: min(260px, 64vw); height: 10px; border-radius: 1px; background: linear-gradient(90deg, #0d1033, var(--s5) 40%, var(--s1) 75%, var(--branco)); }
+
+/* vista noturna: o que flutua sobre o mapa escurece junto */
+.legenda, .camadas-botao, .tela-botao { transition: background-color var(--t-lenta), color var(--t-lenta), border-color var(--t-lenta); }
+.noite .legenda, .noite .camadas-botao, .noite .tela-botao { background: rgba(21, 24, 79, .92); border-color: rgba(255, 255, 255, .28); color: var(--branco); }
+.noite .legenda { --tinta-2: var(--tinta-clara); --tinta-3: var(--tinta-clara); }
+.noite .camadas-botao:hover, .noite .tela-botao:hover, .noite .camadas-botao[aria-expanded="true"] { background: var(--cobalto-escuro); border-color: var(--branco); }
+.noite .leaflet-control-attribution { background: rgba(21, 24, 79, .8) !important; color: var(--branco); }
+.noite .leaflet-control-zoom a { background: var(--tinta); color: var(--branco); border-color: rgba(255, 255, 255, .28); }
+.noite .leaflet-control-attribution a { color: var(--tinta-clara); }
+@media (max-width: 820px) { .noite .legenda { bottom: 46px; } } /* o crédito do Strava ocupa duas linhas */
