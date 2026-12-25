@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import type { Page } from "@playwright/test";
 import { abrirFicha, expect, test } from "./base";
 
 test("escolher um bairro abre a ficha e mexer nos pesos não a recria", async ({ page }) => {
@@ -80,4 +83,302 @@ test("na evolução, as barras chegam ao lugar da medida nova", async ({ page })
   await page.locator('#ctl-evo button[data-v="var_saneamento_pp"]').click();
   // no fim do deslize, as barras estão de novo em fila, da esquerda para a direita
   await expect.poll(async () => { const v = await xs(); return v.every((x, i) => Math.abs(x - antes[i]) < 0.5); }).toBe(true);
+});
+
+// ---------- camadas ----------
+const ler = (nome: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`../data/${nome}.json`, import.meta.url)), "utf8"));
+const linhas = ler("linhas") as { bairros: Record<string, { linhas: number[]; paradas: number }> };
+const pracas = ler("pracas") as { cidade: { n: number }; bairros: Record<string, { n: number }> };
+const PARADAS = Object.values(linhas.bairros).reduce((a, b) => a + b.paradas, 0).toLocaleString("pt-BR");
+const pronta = (page: Page) => expect(page.locator("#legenda")).toContainText("Índice"); // a página já está ligada
+/** a chave fica escondida atrás do desenho dela: o clique vai pelo teclado, como faria quem não usa o mouse */
+async function chave(page: Page, nome: string) {
+  if (await page.locator("#camadas-painel").isHidden()) await page.locator("#camadas-botao").click();
+  await page.locator(`#ctl-${nome}`).press("Space");
+}
+const forca = (page: Page) => page.locator("#mapa-leaflet .bairro-forma").first().evaluate((n) => Number(n.getAttribute("fill-opacity")));
+
+test("com uma camada ligada o fundo recua, e volta quando ela sai", async ({ page }) => {
+  await page.goto("/");
+  await pronta(page);
+  const antes = await forca(page);
+  await chave(page, "paradas");
+  await expect(page.locator(".grade-paradas")).toBeVisible(); // de longe, a grade
+  expect(await forca(page)).toBeLessThan(antes / 2);
+  await expect(page.locator("#legenda")).toContainText("quadrado de 400 m");
+  await chave(page, "paradas");
+  await expect(page.locator(".grade-paradas")).toHaveCount(0);
+  expect(await forca(page)).toBe(antes);
+});
+
+test("o painel de camadas diz o total da cidade e quantos há no bairro", async ({ page }) => {
+  await abrirFicha(page, 10);
+  await page.locator("#camadas-botao").click();
+  await expect(page.locator("#paradas-sub")).toHaveText(`${PARADAS} na cidadeCentro: ${linhas.bairros["10"].paradas}`);
+  await expect(page.locator("#pracas-sub")).toHaveText(`${pracas.cidade.n} na cidadeCentro: ${pracas.bairros["10"].n}`);
+  await expect(page.locator("#hospitais-sub")).toHaveText(/^87 na cidadeCentro: [1-9]\d*$/);
+  await expect(page.locator("#marcos-sub")).toHaveText(/^30 na cidadeCentro: [1-9]\d*$/);
+});
+
+test("de perto, a parada abre as linhas dela, a praça tem nome e o monumento vira retrato", async ({ page }) => {
+  const fotos: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/marcos/retratos/")) fotos.push(r.url()); });
+  await page.goto("/");
+  await pronta(page);
+  await page.waitForTimeout(500);
+  expect(fotos).toEqual([]); // na cidade inteira, nenhuma foto é baixada
+  await page.goto("/#tela=passear");
+  await expect(page.locator(".marco-pin.perto.com-foto").first()).toBeVisible();
+  expect(fotos.length).toBeGreaterThan(0);
+  await expect(page.locator(".nome-pracas").first()).toBeAttached();
+  // nenhum nome de lugar encosta em outro
+  const batidas = await page.locator(".nome-lugar span").evaluateAll((ns) => {
+    const rs = ns.map((n) => n.getBoundingClientRect());
+    return rs.flatMap((a, i) => rs.slice(i + 1).filter((b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1)).length;
+  });
+  expect(batidas).toBe(0);
+});
+
+// ---------- tela cheia ----------
+const secao = (page: Page) => page.locator("#mapa");
+const botaoTela = (page: Page) => page.locator("#tela-botao");
+const endereco = (page: Page) => page.evaluate(() => location.hash);
+const nativa = (page: Page) => page.evaluate(() => !!document.fullscreenElement);
+async function abrirTela(page: Page) {
+  await page.goto("/");
+  await pronta(page);
+  await botaoTela(page).scrollIntoViewIfNeeded();
+  await botaoTela(page).click();
+  await telaPronta(page);
+}
+async function telaPronta(page: Page) {
+  await expect(secao(page)).toHaveClass(/\btela\b/);
+  await expect(secao(page)).not.toHaveClass(/chegando/);
+  await expect(page.locator("#vistas")).toBeVisible();
+}
+async function telaFechada(page: Page) {
+  await expect(secao(page)).not.toHaveClass(/\btela\b/);
+  await expect(page.locator("#vistas")).toHaveCount(0);
+}
+const vista = (page: Page, nome: string) => page.locator("#vistas").getByRole("button", { name: nome });
+
+for (const [saida, sair] of [
+  ["botão", (page: Page) => botaoTela(page).click()],
+  ["Esc", (page: Page) => page.keyboard.press("Escape")],
+  ["voltar do navegador", (page: Page) => page.goBack()],
+] as const) {
+  test(`a tela cheia ocupa a janela e sai por ${saida}`, async ({ page }) => {
+    await page.goto("/");
+    await pronta(page);
+    await botaoTela(page).scrollIntoViewIfNeeded();
+    const mapa = page.locator("#mapa-leaflet"), antes = (await mapa.boundingBox())!, rolagem = await page.evaluate(() => scrollY);
+    await botaoTela(page).click();
+    await telaPronta(page);
+    expect(await endereco(page)).toBe("#tela=livre");
+    const cheia = (await mapa.boundingBox())!, janela = await page.evaluate(() => [innerWidth, innerHeight]);
+    expect([cheia.x, cheia.y, Math.round(cheia.width), Math.round(cheia.height)]).toEqual([0, 0, ...janela]);
+    expect(await page.evaluate(() => document.getElementById("mapa")!.contains(document.activeElement))).toBe(true);
+    await sair(page);
+    await telaFechada(page);
+    expect(await endereco(page)).toBe("");
+    expect(await nativa(page)).toBe(false);
+    await expect(botaoTela(page)).toBeFocused();
+    await expect(botaoTela(page)).toHaveAccessibleName("Ver o mapa em tela cheia");
+    await expect(page.locator("[inert]")).toHaveCount(0);
+    await expect.poll(async () => { const d = (await mapa.boundingBox())!; return [d.width, d.height].map(Math.round); }).toEqual([antes.width, antes.height].map(Math.round));
+    expect(Math.abs((await page.evaluate(() => scrollY)) - rolagem)).toBeLessThan(2);
+  });
+}
+
+test("as quatro vistas ligam as camadas delas e dizem um número dos dados", async ({ page }) => {
+  await abrirTela(page);
+  const ligadas = () => page.locator("#camadas-painel input:checked").evaluateAll((ns) => ns.map((n) => n.id.slice(4)).sort());
+  const frase = page.locator(".vistas-frase"), escolher = async (nome: string) => {
+    await vista(page, nome).click();
+    await expect(vista(page, nome)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('#vistas [aria-pressed="true"]')).toHaveCount(1);
+    expect(await endereco(page)).toBe(`#tela=${nome.toLowerCase()}`);
+  };
+  await expect(frase).toHaveAttribute("aria-live", "polite"); // a troca é anunciada
+  await escolher("Morar");
+  expect(await ligadas()).toEqual(["hospitais", "pracas"]);
+  await expect(frase).toContainText(/\d+ dos 20 bairros/);
+  await expect(page.locator(".hosp-pin").first()).toBeAttached();
+  await escolher("Circular");
+  expect(await ligadas()).toEqual(["paradas"]);
+  await expect(frase).toContainText(`${PARADAS} paradas`);
+  await expect(page.locator(".grade-paradas")).toBeVisible();
+  await escolher("Passear");
+  expect(await ligadas()).toEqual(["marcos", "pracas"]);
+  await expect(frase).toContainText(`${pracas.cidade.n} praças`);
+  await expect(page.locator(".marco-pin.perto").first()).toBeAttached(); // o mapa se aproximou
+  await escolher("Correr");
+  expect(await ligadas()).toEqual(["strava"]);
+  await expect(frase).toContainText(/\d+ km é a soma das 10 rotas/);
+  await expect(secao(page)).toHaveClass(/noite/);
+  await expect(page.locator(".rota-num")).toHaveCount(10);
+  await expect(page.locator(".leaflet-control-attribution").first()).toContainText("Strava Global Heatmap");
+});
+
+test("mexer numa camada sai da vista sem apagar o que está no mapa", async ({ page }) => {
+  await page.goto("/#tela=morar");
+  await telaPronta(page);
+  await expect(vista(page, "Morar")).toHaveAttribute("aria-pressed", "true");
+  await chave(page, "pracas");
+  await expect(page.locator('#vistas [aria-pressed="true"]')).toHaveCount(0);
+  expect(await endereco(page)).toBe("#tela=livre");
+  await expect(page.locator("#ctl-hospitais")).toBeChecked();
+  await expect(page.locator(".hosp-pin").first()).toBeAttached();
+});
+
+test("na tela cheia, busca, ficha e tour abrem, e o Esc fecha um de cada vez", async ({ page }) => {
+  await abrirTela(page);
+  await page.keyboard.press("/");
+  await expect(page.locator("#busca")).toBeFocused();
+  await page.locator("#busca").fill("edson");
+  await page.locator("#ranking-lista button").first().click();
+  const ficha = page.locator("#ficha");
+  await expect(ficha.locator("h3").first()).toHaveText("Edson Queiroz");
+  await expect(page.locator("#ranking-lista")).toBeHidden();
+  await expect.poll(() => endereco(page)).toBe("#tela=livre&b=57");
+  await ficha.locator(".ficha-3d").press("Enter");
+  const tour = page.locator("#b3d");
+  await expect(tour).toHaveAttribute("open", "");
+  await expect(tour).not.toHaveClass(/b3d-voando/, { timeout: 20_000 });
+  await expect(page.locator(".b3d-capa-nome")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tour).not.toHaveAttribute("open", "", { timeout: 15_000 });
+  await expect(secao(page)).toHaveClass(/\btela\b/);
+  await expect.poll(() => endereco(page)).toBe("#tela=livre&b=57"); // o endereço volta a ser o da tela cheia
+  await page.locator("#camadas-botao").click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#camadas-painel")).toBeHidden();
+  await expect(ficha.locator(".ficha-corpo")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(ficha.locator(".ficha-corpo")).toHaveCount(0);
+  await expect(secao(page)).toHaveClass(/\btela\b/);
+  await page.keyboard.press("Escape");
+  await telaFechada(page);
+});
+
+test("voltar do navegador com o tour aberto fecha só o tour", async ({ page }) => {
+  await abrirTela(page);
+  await page.locator("#busca").fill("papicu");
+  await page.locator("#ranking-lista button").first().click();
+  await page.locator(".ficha-3d").press("Enter");
+  const tour = page.locator("#b3d");
+  await expect(tour).toHaveAttribute("open", "");
+  await expect(tour).not.toHaveClass(/b3d-voando/, { timeout: 20_000 });
+  await page.evaluate(() => history.back());
+  await expect(tour).not.toHaveAttribute("open", "", { timeout: 15_000 });
+  await expect(secao(page)).toHaveClass(/\btela\b/);
+  await expect.poll(() => endereco(page)).toBe("#tela=livre&b=27");
+});
+
+test("o link da tela cheia abre a vista e o bairro", async ({ page }) => {
+  await page.goto("/#tela=circular&b=22");
+  await telaPronta(page);
+  await expect(vista(page, "Circular")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#ficha h3").first()).toHaveText("Joaquim Távora");
+  await expect(page.locator(".vistas-dono")).toHaveText("Joaquim Távora");
+  await expect(page.locator(".vistas-frase b")).toHaveText(String(linhas.bairros["22"].linhas.length));
+  await expect(page.locator(".leaflet-linhasBairro-pane path").first()).toBeAttached(); // as linhas do bairro no mapa
+  await botaoTela(page).click();
+  await telaFechada(page);
+  expect(await endereco(page)).toBe("");
+});
+
+test("endereço com vista ou bairro que não existe abre o mapa livre", async ({ page }) => {
+  await page.goto("/#tela=nadar&b=999");
+  await telaPronta(page);
+  await expect(page.locator('#vistas [aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator("#ficha .ficha-corpo")).toHaveCount(0);
+});
+
+for (const caso of ["não existe", "é recusada"]) {
+  test(`quando a tela cheia do navegador ${caso}, o mapa ocupa a página do mesmo jeito`, async ({ page }) => {
+    await page.addInitScript((recusa) => {
+      if (recusa) Element.prototype.requestFullscreen = () => Promise.reject(new TypeError("recusado"));
+      else Object.defineProperty(Document.prototype, "fullscreenEnabled", { get: () => undefined });
+    }, caso === "é recusada");
+    await abrirTela(page);
+    expect(await nativa(page)).toBe(false);
+    const caixa = (await page.locator("#mapa-leaflet").boundingBox())!;
+    expect([Math.round(caixa.width), Math.round(caixa.height)]).toEqual(await page.evaluate(() => [innerWidth, innerHeight]));
+    await page.keyboard.press("Escape");
+    await telaFechada(page);
+  });
+}
+
+test("sair da tela cheia pelo navegador também sai da nossa", async ({ page }) => {
+  await abrirTela(page);
+  test.skip(!(await nativa(page)), "este navegador de teste não abre a tela cheia nativa");
+  await page.evaluate(() => document.exitFullscreen());
+  await telaFechada(page);
+  expect(await endereco(page)).toBe("");
+});
+
+test("com movimento reduzido, a tela cheia troca direto", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const w = window as unknown as { cortes: number }; w.cortes = 0;
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (q, o) { if (this.id === "mapa") w.cortes++; return original.call(this, q, o); };
+  });
+  await abrirTela(page);
+  await page.keyboard.press("Escape");
+  await telaFechada(page);
+  expect(await page.evaluate(() => (window as unknown as { cortes: number }).cortes)).toBe(0);
+});
+
+test("sem o movimento reduzido, a caixa cresce e encolhe", async ({ page }) => {
+  await page.goto("/");
+  await pronta(page);
+  await botaoTela(page).scrollIntoViewIfNeeded();
+  const cortes = () => page.evaluate(() => new Promise<string[]>((ok) => {
+    const s = document.getElementById("mapa")!;
+    const olhar = () => { const a = s.getAnimations().find((x) => x instanceof Animation && !(x instanceof CSSTransition)); if (a) ok((a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.clipPath))); else requestAnimationFrame(olhar); };
+    olhar();
+    document.getElementById("tela-botao")!.click();
+  }));
+  const [de, ate] = await cortes();
+  expect(de).not.toBe(ate);
+  expect(ate).toMatch(/^inset\(0px/);
+  await telaPronta(page);
+  expect((await cortes())[0]).toMatch(/^inset\(0px/); // a saída faz o caminho inverso
+  await telaFechada(page);
+});
+
+test("só com o teclado: entra, escolhe vista, anda sem sair do mapa e volta ao botão", async ({ page }) => {
+  await page.goto("/");
+  await pronta(page);
+  await botaoTela(page).focus();
+  await page.keyboard.press("Enter");
+  await telaPronta(page);
+  await expect(vista(page, "Morar")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(vista(page, "Circular")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(vista(page, "Circular")).toHaveAttribute("aria-pressed", "true");
+  const fora = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, summary")]
+    .filter((n) => !n.closest("#mapa, [inert], dialog") && n.checkVisibility()).length);
+  expect(fora).toBe(0); // o resto da página não recebe foco
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest("#mapa"))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  if (await secao(page).evaluate((n) => n.classList.contains("tela") && !n.classList.contains("saindo"))) await page.keyboard.press("Escape"); // o primeiro fechou a busca
+  await telaFechada(page);
+  await expect(botaoTela(page)).toBeFocused();
+});
+
+test("no celular, nada da tela cheia fica com menos de 44 px nem rola para o lado", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "medida de toque");
+  await page.goto("/#tela=morar&b=57");
+  await telaPronta(page);
+  const pequenos = await page.locator("#mapa").locator("#tela-botao, #camadas-botao, #vistas button, .leaflet-control-zoom a, #busca").evaluateAll((ns) =>
+    ns.map((n) => [n.id || n.textContent, Math.round(n.getBoundingClientRect().height)] as const).filter(([, h]) => h < 42));
+  expect(pequenos).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
