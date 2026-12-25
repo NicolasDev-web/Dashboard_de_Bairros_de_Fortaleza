@@ -42,3 +42,43 @@ test("sem rede para as rotas, o tempo continua e a página avisa", async ({ page
   await expect(page.locator("#tj-resultado")).toContainText("Não deu para baixar o passo a passo");
   await expect(page.locator("#tj-resultado .tj-tempo")).toContainText(/\d/);
 });
+
+test("o ranking desliza até a ordem nova, e a ordem está certa no fim", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#legenda")).toContainText("Índice");
+  const lista = page.locator("#ranking-lista");
+  await lista.scrollIntoViewIfNeeded();
+  const deslizando = await page.evaluate(() => {
+    document.querySelector<HTMLElement>('#ctl-indicador button[data-v="renda"]')!.click();
+    return [...document.querySelectorAll("#ranking-lista li")].filter((li) => li.getAnimations().length).length;
+  });
+  expect(deslizando).toBeGreaterThan(3);
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("#ranking-lista li")].filter((li) => li.getAnimations().length).length)).toBe(0);
+  const posicoes = await lista.locator(".rk-pos").allInnerTexts();
+  expect(posicoes.slice(0, 5)).toEqual(["1", "2", "3", "4", "5"]);
+});
+
+test("de um bairro para outro a ficha não pisca: fica aberta como estava e com o foco dentro", async ({ page }) => {
+  await page.goto("/#b=57");
+  const ficha = page.locator("#ficha");
+  await expect(ficha.locator("h3")).toHaveText("Edson Queiroz");
+  await ficha.evaluate((n) => { n.querySelector<HTMLDetailsElement>(".ficha-mais")!.open = true; });
+  const parecido = ficha.locator(".ficha-chips button").first(), nome = (await parecido.textContent())!;
+  await parecido.focus();
+  await parecido.press("Enter");
+  await expect(ficha.locator("h3").first()).toHaveText(nome);
+  await expect(ficha).not.toHaveClass(/entrando/);
+  await expect(ficha.locator("h3").first()).toBeFocused();
+  expect(await ficha.evaluate((n) => n.querySelector<HTMLDetailsElement>(".ficha-mais")!.open)).toBe(true);
+});
+
+test("na evolução, as barras chegam ao lugar da medida nova", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#linhas").scrollIntoViewIfNeeded();
+  const xs = () => page.evaluate(() => [...document.querySelectorAll("#linhas .barra-evo")].map((r) => +r.getAttribute("x")!));
+  await page.waitForTimeout(400);
+  const antes = await xs();
+  await page.locator('#ctl-evo button[data-v="var_saneamento_pp"]').click();
+  // no fim do deslize, as barras estão de novo em fila, da esquerda para a direita
+  await expect.poll(async () => { const v = await xs(); return v.every((x, i) => Math.abs(x - antes[i]) < 0.5); }).toBe(true);
+});

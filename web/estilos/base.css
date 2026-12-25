@@ -427,7 +427,7 @@ input[type="range"] { accent-color: var(--cobalto); width: 110px; }
 .regua { position: relative; height: 34px; margin-top: var(--e-12); }
 .regua::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 12px; background: repeating-linear-gradient(90deg, var(--s1) 0 1px, transparent 1px calc(100% / 121)); }
 .regua i { position: absolute; }
-.regua-faixa { top: 2px; height: 16px; background: rgba(47, 55, 196, .22); border-radius: 1px; }
+.regua-faixa { top: 2px; height: 16px; background: rgba(47, 55, 196, .22); border-radius: 1px; transition: left var(--t-lenta) var(--curva-mover), width var(--t-lenta) var(--curva-mover); }
 .regua-pino { top: 0; width: 4px; height: 20px; margin-left: -2px; background: var(--cobalto-escuro); border-radius: 1px; box-shadow: 0 0 0 2px var(--branco); transition: left var(--t-media) var(--curva-mover); }
 .regua span { position: absolute; bottom: 0; left: 0; font-size: var(--fs-12); line-height: 1; color: var(--tinta-3); }
 .regua span + span { left: auto; right: 0; }
@@ -506,7 +506,7 @@ input[type="range"] { accent-color: var(--cobalto); width: 110px; }
 .rk-pos { font-family: var(--mono); font-size: var(--fs-12); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .rk-nome { line-height: 1.25; }
 .rk-barra { height: 4px; background: var(--papel); border-radius: 1px; overflow: hidden; }
-.rk-barra i { display: block; height: 100%; background: var(--cobalto); }
+.rk-barra i { display: block; height: 100%; background: var(--cobalto); transition: width var(--t-lenta) var(--curva-mover); }
 .rk-barra i.menos { background: var(--perda); margin-left: auto; }
 .rk-barra i.violencia { background: var(--v5); }
 .rk-valor { font-family: var(--mono); font-size: var(--fs-12); text-align: right; white-space: nowrap; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
@@ -748,11 +748,21 @@ html.b3d-aberto { overflow: hidden; }
 .b3d {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: var(--cobalto-fundo); color: var(--branco);
+  background: none; color: var(--branco);
 }
-.b3d[open] { animation: b3d-abre var(--t-lenta) var(--curva-entrar); }
+/* o fundo é uma camada à parte: na entrada e na saída, o contorno do bairro voa por cima dele, com o mapa ainda à vista */
+.b3d-fundo { position: absolute; inset: 0; background: var(--cobalto-fundo); }
+.b3d[open] > *, .b3d[open]::before { animation: b3d-abre var(--t-lenta) var(--curva-entrar); }
+.b3d[open] > .b3d-voo { animation: none; }
 @keyframes b3d-abre { from { opacity: 0; } }
-.b3d::backdrop { background: var(--cobalto-fundo); }
+.b3d::backdrop { background: none; }
+.b3d-voo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity var(--t-rapida); }
+.b3d-voo-forma { stroke: var(--branco); stroke-width: 1.5; stroke-linejoin: round; transition: fill var(--t-lenta); }
+.b3d-palco, .b3d-etiquetas { transition: opacity var(--t-media); }
+.b3d-voando .b3d-palco, .b3d-voando .b3d-etiquetas, .b3d-voando .b3d-aviso { opacity: 0; }
+.b3d-saindo > *, .b3d-saindo::before { opacity: 0; transition: opacity var(--t-media) var(--curva-sair); }
+.b3d-saindo > .b3d-fundo { transition: opacity var(--t-lenta) var(--curva-sair); }
+.b3d-saindo { pointer-events: none; }
 .b3d-palco { position: absolute; inset: 0; touch-action: none; }
 .b3d-palco canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .b3d-palco canvas:active { cursor: grabbing; }
@@ -766,6 +776,22 @@ html.b3d-aberto { overflow: hidden; }
 .b3d-etiqueta-marco { background: rgba(255, 255, 255, .88); color: var(--cobalto); }
 .b3d-etiqueta.ativa { background: var(--perda-texto); color: var(--branco); }
 .b3d-etiqueta[hidden] { display: none; }
+
+/* tela de título */
+.b3d-capa {
+  position: absolute; z-index: 2; left: var(--g); top: 0; bottom: 0; width: min(560px, 44vw);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--e-64) 0; pointer-events: none;
+}
+.b3d-capa[hidden], .b3d-na-capa .b3d-painel { visibility: hidden; }
+.b3d-capa > * { animation: b3d-texto var(--t-lenta) var(--curva-entrar) both; }
+.b3d-capa > :nth-child(2) { animation-delay: 60ms; } .b3d-capa > :nth-child(3) { animation-delay: 120ms; } .b3d-capa > :nth-child(4) { animation-delay: 180ms; }
+.b3d-capa[hidden] > * { animation: none; }
+.b3d-capa-local { font-size: var(--fs-16); color: rgba(255, 255, 255, .8); }
+.b3d-capa-nome { margin: var(--e-12) 0 var(--e-24); font-size: var(--fs-104); line-height: .92; letter-spacing: -0.055em; font-weight: 450; text-wrap: balance; }
+.b3d-capa-nome.longo { font-size: var(--fs-64); line-height: .98; letter-spacing: -0.045em; }
+.b3d-capa-frase { font-size: var(--fs-20); line-height: 1.4; max-width: 34ch; text-wrap: pretty; }
+.b3d-capa-acao { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-12) var(--e-24); margin-top: var(--e-32); pointer-events: auto; }
+.b3d-capa-sobre { font-size: var(--fs-14); color: rgba(255, 255, 255, .8); }
 
 /* o texto fica direto sobre a cena, numa coluna com véu cobalto; o ano do capítulo é desenhado em pixels */
 .b3d::before {
@@ -835,6 +861,8 @@ html.b3d-aberto { overflow: hidden; }
   font-size: var(--fs-14); opacity: .85;
 }
 .b3d-aviso[hidden] { display: none; }
+.b3d-tentar { margin-left: var(--e-8); padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--raio); background: rgba(24, 29, 128, .6); color: var(--branco); cursor: pointer; }
+.b3d-tentar:hover { background: rgba(255, 255, 255, .16); }
 /* com a maquete já na tela, o recado das miniaturas vai para o canto */
 .b3d-aviso-canto { left: auto; right: var(--g); top: auto; bottom: 46px; transform: none; }
 .b3d-dica { position: absolute; z-index: 2; right: var(--g); bottom: 22px; font-size: var(--fs-12); opacity: .65; pointer-events: none; }
@@ -845,6 +873,12 @@ html.b3d-aberto { overflow: hidden; }
   .b3d::before { display: none; }
   .b3d-aviso-canto { top: 24px; right: auto; left: var(--g); bottom: auto; }
   .b3d-topo { top: 12px; right: 12px; }
+  .b3d-capa { left: 0; right: 0; top: auto; width: auto; padding: 72px 18px 22px; background: linear-gradient(rgba(24, 29, 128, 0), rgba(24, 29, 128, .92) 40%); }
+  .b3d-capa-nome { font-size: var(--fs-64); margin-bottom: var(--e-12); }
+  .b3d-capa-nome.longo { font-size: var(--fs-40); }
+  .b3d-capa-frase { font-size: var(--fs-16); }
+  .b3d-capa-acao { margin-top: var(--e-16); }
+  .b3d-tentar { min-height: 44px; }
   .b3d-painel {
     left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 52svh;
     padding: 16px 18px 14px; gap: 12px; border-radius: 14px 14px 0 0;
@@ -860,6 +894,21 @@ html.b3d-aberto { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .b3d-conteudo.entrando .b3d-titulo, .b3d-conteudo.entrando .b3d-corpo, .b3d-conteudo.entrando .b3d-destaque rect { animation: none !important; }
+}
+
+/* ---------- troca de página ---------- */
+/* os links da ficha e dos cartões carregam a página inteira; os do menu, só o miolo. As duas trocas têm a mesma cara */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: menu; }
+.ficha h3, .b-topo h1 { view-transition-name: nome-do-bairro; } /* o nome vai da ficha para o título da página */
+::view-transition-group(*) { animation-duration: var(--t-lenta); animation-timing-function: var(--curva-mover); }
+::view-transition-old(root), ::view-transition-old(.pagina) { animation: pagina-sai var(--t-rapida) var(--curva-sair) both; }
+::view-transition-new(root), ::view-transition-new(.pagina) { animation: pagina-entra var(--t-lenta) var(--curva-entrar) both; }
+@keyframes pagina-sai { to { opacity: 0; } }
+@keyframes pagina-entra { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* ---------- responsivo ---------- */

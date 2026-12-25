@@ -7,21 +7,6 @@ export type P = [number, number];
 export const S = 200; // maior extensão do bairro, em unidades da cena
 export const ALT = 7; // altura da laje do bairro
 
-/** Curva da casa (--curva: cubic-bezier(.2, .7, .1, 1)) resolvida por Newton */
-function bezier(x1: number, y1: number, x2: number, y2: number) {
-  const b = (u: number, a: number, c: number) => 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * c + u * u * u;
-  const db = (u: number, a: number, c: number) => 3 * (1 - u) * (1 - u) * a + 6 * (1 - u) * u * (c - a) + 3 * u * u * (1 - c);
-  return (t: number) => {
-    let u = t;
-    for (let i = 0; i < 8; i++) {
-      const x = b(u, x1, x2) - t, d = db(u, x1, x2);
-      if (Math.abs(x) < 1e-5 || Math.abs(d) < 1e-6) break;
-      u -= x / d;
-    }
-    return b(Math.min(1, Math.max(0, u)), y1, y2);
-  };
-}
-export const CURVA = bezier(0.2, 0.7, 0.1, 1);
 export const MOLA = (t: number) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }; // easeOutBack
 
 /** lon/lat -> unidades da cena */
@@ -34,6 +19,8 @@ export function projecao(f: FormaBairro) {
   const ext = Math.max((x1 - x0) * kx, (y1 - y0) * ky);
   const k = S / ext; // unidades por metro
   return {
+    /** unidades da cena por metro */
+    metro: k,
     xz: (lon: number, lat: number): P => [(lon - lon0) * kx * k, -(lat - lat0) * ky * k],
   };
 }

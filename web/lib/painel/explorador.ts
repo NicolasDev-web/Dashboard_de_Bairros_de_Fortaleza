@@ -7,6 +7,7 @@ import { PRACAS } from "../dados/pracas";
 import type { Ano, Bairro, FormaBairro, IndiceMarcos } from "../dados/tipos";
 import { css, el, movimentoReduzido, porId, segmentado } from "../dom";
 import { nf0 } from "../formato";
+import { curvaCss, ms } from "../movimento";
 import { criarMapa, DICA, painelDoMapa, type Camada } from "../mapa/base";
 import { chaoDaCidade, limitesDasAis, nomesDosBairros } from "../mapa/cidade";
 import { camadaHospitais } from "../mapa/hospitais";
@@ -19,7 +20,7 @@ import { criarIndicadores, type Eixo, type Indicador, type Pesos } from "./indic
 import { criarRanking } from "./ranking";
 import { criarRotas } from "./rotas";
 
-interface Opcoes { pesos: Pesos; marcos: IndiceMarcos; abrirTour(id: number, marco?: string): void; sairDe(id: number): void }
+interface Opcoes { pesos: Pesos; marcos: IndiceMarcos; abrirTour(id: number, marco?: string): void; prepararTour(id: number): void; sairDe(id: number): void }
 
 /** mapa dos bairros, com camadas, legenda, ficha e ranking */
 export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
@@ -64,7 +65,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   mapa.fitBounds(camada.getBounds(), { padding: [12, 12] });
   void chaoDaCidade(mapa);
   const divisas = limitesDasAis(mapa);
-  const cMarcos = camadaMarcos(mapa, op.marcos, (id, marco) => { selecionar(id, false); op.abrirTour(id, marco); });
+  const cMarcos = camadaMarcos(mapa, op.marcos, (id, marco) => { selecionar(id, false); op.abrirTour(id, marco); }, op.prepararTour);
   const nomes = nomesDosBairros(mapa, () => [
     ...divisas.ocupados(),
     ...(cMarcos.ligada ? Object.values(op.marcos.marcos).map((m) => ({ ponto: [m.lat, m.lng] as [number, number], larg: 16, alt: 16 })) : []),
@@ -105,7 +106,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   function abrirCamadas(abrir: boolean) {
     camadasPainel.hidden = !abrir;
     camadasBt.setAttribute("aria-expanded", String(abrir));
-    if (abrir && !REDUZIR) camadasPainel.animate([{ opacity: 0, transform: "translateY(-6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.1,1)" });
+    if (abrir && !REDUZIR) camadasPainel.animate([{ opacity: 0, transform: "translateY(-6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: ms("media"), easing: curvaCss("entrar") });
   }
   camadasBt.addEventListener("click", () => abrirCamadas(!!camadasPainel.hidden));
   document.addEventListener("click", (e) => { if (!camadasPainel.hidden && !camadasCaixa.contains(e.target as Node)) abrirCamadas(false); }, { signal: ciclo.signal });
@@ -146,7 +147,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   }
 
   // ---------- ficha e ranking ----------
-  const ficha = criarFicha(ciclo, { pesos: op.pesos, marcos: op.marcos.porBairro, camadaLinhas, paneLinhas, abrirTour: op.abrirTour, sairDe: op.sairDe, escolher: (id) => selecionar(id, true), fechar: limpar });
+  const ficha = criarFicha(ciclo, { pesos: op.pesos, marcos: op.marcos.porBairro, camadaLinhas, paneLinhas, abrirTour: op.abrirTour, prepararTour: op.prepararTour, sairDe: op.sairDe, escolher: (id) => selecionar(id, true), fechar: limpar });
   const ranking = criarRanking((id) => selecionar(id, true));
 
   function selecionar(id: number, centralizar: boolean) {
@@ -158,7 +159,7 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
     const forma = formas.get(id);
     if (centralizar && forma) {
       mostrarMapa();
-      mapa.flyToBounds(forma.getBounds(), { padding: [60, 60], maxZoom: 14, duration: REDUZIR ? 0 : 0.8 });
+      mapa.flyToBounds(forma.getBounds(), { padding: [60, 60], maxZoom: 14, duration: REDUZIR ? 0 : ms("cena") / 1000 });
     }
   }
 
@@ -201,6 +202,15 @@ export function criarExplorador(ciclo: Ciclo, op: Opcoes) {
   atualizar();
   contarCamadas();
   return {
+    /** o contorno do bairro como está na tela, para o tour 3D sair dele; null se a maior parte está fora da vista */
+    noMapa(id: number) {
+      const f = DADOS.geojson.features.find((g) => g.properties.id === id), r = caixa.getBoundingClientRect();
+      if (!f || !r.width) return null;
+      const pontos = f.geometry.coordinates[0].map(([lo, la]): [number, number] => { const c = mapa.latLngToContainerPoint([la, lo]); return [r.left + c.x, r.top + c.y]; });
+      const x0 = Math.max(0, r.left), x1 = Math.min(innerWidth, r.right), y0 = Math.max(0, r.top), y1 = Math.min(innerHeight, r.bottom);
+      const vistos = pontos.filter(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1).length;
+      return vistos >= pontos.length * 0.6 ? { pontos, cor: regua.cor(f.properties) } : null;
+    },
     /** seleciona um bairro vindo de outra parte da página e rola até o mapa */
     mostrar(id: number) {
       if (!POR_ID.has(id)) return;

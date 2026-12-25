@@ -111,3 +111,8 @@ export type Historias = Record<string, { capitulos: Capitulo[] }>;
 export type Marcos = Record<string, Marco>;
 /** o que o mapa precisa saber das histórias sem baixar os textos: marcos de cada bairro e o bairro de cada marco */
 export interface IndiceMarcos { marcos: Marcos; porBairro: Record<string, number>; bairroDoMarco: Record<string, number> }
+
+type Areas = "agua" | "areia" | "mata" | "mangue" | "mato" | "parque" | "praca";
+/** O chão da maquete de um bairro (scripts/19_maquete.py), em 1/4000 da maior extensão dele, a partir do centro, com x
+    para leste e y para o sul. Cada linha ou anel é uma lista corrida x, y, x, y… Classes de rua: expressa, arterial, coletora e local. */
+export interface Maquete extends Partial<Record<Areas, number[][][]>> { ruas: Partial<Record<"e" | "a" | "c" | "l", number[][]>> }

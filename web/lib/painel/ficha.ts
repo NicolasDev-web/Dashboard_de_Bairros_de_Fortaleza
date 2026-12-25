@@ -11,6 +11,7 @@ import type { Bairro } from "../dados/tipos";
 import { el, porId, svg, type Filho } from "../dom";
 import { nf0, nf1, nfAte2, plural, reais, sinal, tempo } from "../formato";
 import { contorno } from "../geo";
+import { ms, rolar } from "../movimento";
 import * as Linhas from "../mapa/linhas";
 import { minutosAteOCentro } from "../resumo";
 import { criarFolha } from "./folha";
@@ -22,6 +23,7 @@ interface Opcoes {
   /** grupo do mapa onde as linhas do bairro são desenhadas */
   camadaLinhas: L.LayerGroup; paneLinhas: string;
   abrirTour(id: number): void;
+  prepararTour(id: number): void;
   sairDe(id: number): void;
   escolher(id: number): void;
   fechar(): void;
@@ -38,16 +40,25 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
 
   function limparLinhas() { op.camadaLinhas.clearLayers(); linhasDe = null; }
 
-  /** só o número e a posição: refazer a ficha inteira a cada passo do controle a fazia piscar */
-  function atualizarIndice() {
+  /** só o número e a posição: refazer a ficha inteira a cada passo do controle a fazia piscar. `de`: rola a partir desta nota */
+  function atualizarIndice(de?: number) {
     if (!atual || !vivo) return;
-    const pos = posicao(atual, op.pesos);
-    vivo.indice.data = nf0.format(indice(atual, op.pesos));
+    const pos = posicao(atual, op.pesos), nota = indice(atual, op.pesos);
+    rolar(vivo.indice, de ?? nota, nota, (v) => nf0.format(v));
     vivo.pos.textContent = `${pos}º de ${N}`;
     vivo.pino.style.left = `${((pos - 0.5) / N) * 100}%`;
   }
 
+  /** o que a ficha mostra agora, para a próxima partir daí: larguras das barras, posição, nota e o que estava aberto */
+  function retrato() {
+    return {
+      nota: indice(atual!, op.pesos), pino: vivo!.pino.style.left, barras: [...box.querySelectorAll<HTMLElement>(".barra i")].map((i) => i.style.width),
+      faixa: box.querySelector<HTMLElement>(".regua-faixa")!.style.cssText, aberto: !!box.querySelector<HTMLDetailsElement>(".ficha-mais")?.open, foco: box.contains(document.activeElement),
+    };
+  }
+
   function mostrar(id: number | null) {
+    const antes = atual && vivo && id != null && id !== atual.id ? retrato() : null;
     atual = id == null ? null : POR_ID.get(id) ?? null;
     if (linhasDe !== null && linhasDe !== id) limparLinhas();
     if (!atual) {
@@ -65,7 +76,7 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
     const corpo: Filho[] = [
       el("header", { class: "ficha-cabeca" }, [
         el("p", { class: "ficha-local", texto: `Regional ${p.regional} · ${nf0.format(p.pop_2022)} moradores` }),
-        el("h3", { texto: p.nome }),
+        el("h3", { tabindex: "-1", texto: p.nome }),
         el("p", { class: "ficha-sintese", texto: sintese(p) }),
       ]),
       el("div", { class: "ficha-indice" }, [
@@ -91,9 +102,21 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
       maisNumeros(p),
     ];
     box.replaceChildren(folha.cabo(p.nome), el("div", { class: "ficha-corpo" }, corpo));
-    atualizarIndice();
+    atualizarIndice(antes?.nota);
     folha.abrir();
-    box.classList.remove("entrando"); void box.offsetWidth; box.classList.add("entrando");
+    box.classList.toggle("entrando", !antes);
+    if (!antes) return;
+    // de um bairro para outro a ficha fica no lugar: as barras e a régua deslizam do valor anterior ao novo
+    const faixaEl = box.querySelector<HTMLElement>(".regua-faixa")!, novas = [...box.querySelectorAll<HTMLElement>(".barra i")];
+    const alvo = { pino: vivo.pino.style.left, faixa: faixaEl.style.cssText, barras: novas.map((i) => i.style.width) };
+    vivo.pino.style.left = antes.pino; faixaEl.style.cssText = antes.faixa;
+    novas.forEach((i, k) => { i.style.width = antes.barras[k] ?? alvo.barras[k]; });
+    void box.offsetWidth;
+    vivo.pino.style.left = alvo.pino; faixaEl.style.cssText = alvo.faixa;
+    novas.forEach((i, k) => { i.style.width = alvo.barras[k]; });
+    if (antes.aberto) box.querySelector<HTMLDetailsElement>(".ficha-mais")!.open = true;
+    // quem estava com o foco dentro da ficha (nos bairros parecidos, por exemplo) continua nela
+    if (antes.foco) box.querySelector<HTMLElement>("h3")!.focus({ preventScroll: true });
   }
 
   function listaEixos(p: Bairro) {
@@ -140,6 +163,11 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
       el("span", {}, [el("b", { texto: "Conhecer o bairro em 3D" }), el("small", { texto: n ? `a história e ${n} ${plural(n, "marco")} em maquete` : "a história contada sobre a maquete" })]),
     ]);
     bt.addEventListener("click", () => op.abrirTour(p.id));
+    // só passar por cima não basta: espera o ponteiro parar um instante
+    let espera = 0;
+    bt.addEventListener("pointerenter", () => { espera = window.setTimeout(() => op.prepararTour(p.id), ms("toque")); });
+    bt.addEventListener("pointerleave", () => clearTimeout(espera));
+    bt.addEventListener("focus", () => op.prepararTour(p.id));
     return bt;
   }
 
@@ -198,5 +226,5 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
     ]);
   }
 
-  return { mostrar, atualizarIndice };
+  return { mostrar, atualizarIndice: () => atualizarIndice() };
 }

@@ -3,13 +3,18 @@
    baixados quando alguém abre o tour; o three.js vem logo depois, com a história já na tela. */
 import type * as Three from "three";
 import type { OrbitControls as Orbita } from "three/addons/controls/OrbitControls.js";
+import { baixar } from "../baixar";
+import { sintese } from "../bairro";
 import type { Ciclo } from "../ciclo";
 import { BAIRROS, FORMAS, nomeBairro } from "../dados/bairros";
 import { HISTORIAS, MARCOS } from "../dados/historias";
-import type { Bairro, Capitulo, FormaBairro } from "../dados/tipos";
+import type { Bairro, Capitulo, FormaBairro, Maquete } from "../dados/tipos";
 import { el, movimentoReduzido, rampa } from "../dom";
-import { nf0 } from "../formato";
-import { ALT, assentar, CURVA, MOLA, type P, pixels, projecao, S } from "./forma";
+import { nf0, plural } from "../formato";
+import { curva, ms } from "../movimento";
+import { ALT, assentar, MOLA, type P, pixels, projecao, S } from "./forma";
+import { lugaresDasArvores, pintarChao, plantar } from "./terreno";
+import { criarVoo, type NoMapa, type Ponto } from "./voo";
 
 const FUNDO = 0x2a31b8; // --cobalto-fundo
 
@@ -24,6 +29,7 @@ interface Pino {
   g: Three.Group; topo: number;
   cabeca: Three.Mesh; aro: Three.Mesh<Three.RingGeometry, Three.MeshBasicMaterial>;
 }
+type Disco = Three.Mesh<Three.CircleGeometry, Three.MeshBasicMaterial>;
 interface Alvo {
   marco?: string; cap?: number; obj: Three.Object3D; alto: number; et: HTMLElement; pronto: boolean;
   x: number; y: number; ativo: boolean; visivel: boolean;
@@ -31,8 +37,13 @@ interface Alvo {
 
 const FORA_DA_TELA = { x: 0, y: 0, ativo: false, visivel: false }; // até o primeiro quadro
 
-export interface Tour { abrir(id: number, marco?: string | null): Promise<void> }
+export interface Tour {
+  abrir(id: number, marco?: string | null): Promise<void>;
+  /** baixa o que o tour deste bairro vai precisar, sem abrir nada */
+  preparar(id: number): void;
+}
 
+const celular = () => window.matchMedia("(max-width: 820px)").matches;
 const ehMalha = (o: Three.Object3D): o is Three.Mesh => (o as Three.Mesh).isMesh === true;
 const ehPadrao = (m: Three.Material): m is Three.MeshStandardMaterial => (m as Three.MeshStandardMaterial).isMeshStandardMaterial === true;
 const materiais = (o: Three.Object3D): Three.Material[] => {
@@ -40,8 +51,10 @@ const materiais = (o: Three.Object3D): Three.Material[] => {
   return !m ? [] : Array.isArray(m) ? m : [m];
 };
 
-export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
+/** `noMapa` diz onde o contorno do bairro está na tela; null se o mapa não está à vista */
+export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: number) => NoMapa | null): Tour {
   const REDUZIR = movimentoReduzido();
+  const ENTRAR = curva("entrar"), MOVER = curva("mover"), CENA = ms("cena"), LENTA = ms("lenta");
   const RAMPA = rampa();
   let T: typeof import("./three") | null = null;
   let R: Cena | null = null;
@@ -49,18 +62,28 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     vez: 0, // cresce a cada abertura e a cada saída: o que chega atrasado confere se ainda é a vez dele
     caps: [] as Capitulo[], cap: 0, aspecto: 1.6, rodando: false, sujo: true, frac: 0.3,
     grupo: null as Three.Group | null, alvos: [] as Alvo[], luz: null as Luz | null, origem: null as HTMLElement | null,
-    tween: null as { t0: number; d: number; de: Pose; para: Pose } | null,
+    tween: null as { t0: number; d: number; arco: number; de: Pose; para: Pose } | null,
     entrada: [] as { t0: number; d: number; f: (t: number) => void }[],
     pinos: null as Map<number, Pino> | null, posMarco: null as Map<string, Three.Vector3> | null,
+    cor: "#ffffff", // a tampa da laje
+    capa: false, // tela de título, antes do primeiro capítulo
+    mexeu: false, // a pessoa girou a maquete neste capítulo: nada que chegue atrasado mexe na câmera dela
+    discos: new Set<Disco>(), // lugares guardados para as miniaturas que ainda não chegaram
+    bairro: null as { id: number; topo: Three.Vector3[] } | null, saindo: false,
   };
+  const voo = criarVoo();
   const ui = montarUI();
   ciclo.aoEncerrar(() => { if (dlg.open) { dlg.close(); aoFechar(); } });
 
-  /** recado sobre a maquete; no canto quando já há o que ver atrás dele */
-  function avisar(texto: string | null, canto = false) {
+  /** recado sobre a maquete; no canto quando já há o que ver atrás dele, com "Tentar de novo" se algo falhou */
+  function avisar(texto: string | null, { canto = false, tentar }: { canto?: boolean; tentar?: () => void } = {}) {
     ui.aviso.hidden = texto == null;
-    ui.aviso.textContent = texto;
+    ui.aviso.replaceChildren(texto ?? "");
     ui.aviso.classList.toggle("b3d-aviso-canto", canto);
+    if (!tentar) return;
+    const bt = el("button", { type: "button", class: "b3d-tentar", texto: "Tentar de novo" });
+    bt.addEventListener("click", tentar);
+    ui.aviso.append(" ", bt);
   }
 
   // o reflexo dos materiais depende do renderer: por isso o cache de miniaturas vive junto com o tour
@@ -100,13 +123,19 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       conteudo,
       el("div", { class: "b3d-nav" }, [ant, prox]),
     ]);
+    const capaLocal = el("p", { class: "b3d-capa-local" }), capaNome = el("p", { class: "b3d-capa-nome" }), capaFrase = el("p", { class: "b3d-capa-frase" });
+    const comecar = el("button", { type: "button", class: "botao botao-claro b3d-comecar" }, [el("span", { class: "botao-icone", "aria-hidden": "true", texto: "→" }), "Começar"]);
+    const capaSobre = el("p", { class: "b3d-capa-sobre" });
+    const capa = el("section", { class: "b3d-capa", "aria-label": "Abertura", hidden: "" }, [capaLocal, capaNome, capaFrase, el("div", { class: "b3d-capa-acao" }, [comecar, capaSobre])]);
     const aviso = el("p", { class: "b3d-aviso", role: "status" });
     const dica = el("p", { class: "b3d-dica", texto: "Arraste para girar a maquete. As setas mudam de capítulo; Esc fecha." });
-    dlg.replaceChildren(palco, etiquetas, el("header", { class: "b3d-topo" }, [fechar]), painel, aviso, dica);
+    dlg.replaceChildren(el("div", { class: "b3d-fundo" }), palco, voo.tela, etiquetas, el("header", { class: "b3d-topo" }, [fechar]), capa, painel, aviso, dica);
 
-    fechar.addEventListener("click", () => dlg.close());
+    fechar.addEventListener("click", sair);
+    comecar.addEventListener("click", () => irPara(0));
+    dlg.addEventListener("cancel", (e) => { if (!estado.saindo) { e.preventDefault(); sair(); } });
     ant.addEventListener("click", () => irPara(estado.cap - 1));
-    prox.addEventListener("click", () => (estado.cap < estado.caps.length - 1 ? irPara(estado.cap + 1) : dlg.close()));
+    prox.addEventListener("click", () => (estado.cap < estado.caps.length - 1 ? irPara(estado.cap + 1) : sair()));
     dlg.addEventListener("close", aoFechar);
     dlg.addEventListener("keydown", (e) => {
       if ((e.target as Element).closest("input, select, textarea")) return;
@@ -126,7 +155,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       }
     }, { passive: false });
 
-    return { palco, etiquetas, nome, progresso, passo, destaque, titulo, texto, fonte, ant, prox, painel, aviso, conteudo };
+    return { palco, etiquetas, nome, progresso, passo, destaque, titulo, texto, fonte, ant, prox, painel, aviso, conteudo, capa, capaLocal, capaNome, capaFrase, capaSobre, comecar };
   }
 
   // -----------------------------------------------------------------------------------------------------
@@ -141,8 +170,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     } catch {
       return null;
     }
-    const celular = window.matchMedia("(max-width: 820px)").matches;
-    renderer.setPixelRatio(Math.min(celular ? 1.5 : 2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(celular() ? 1.5 : 2, window.devicePixelRatio || 1));
     renderer.toneMapping = THREE.NeutralToneMapping; // segura os brancos das fachadas sem mudar as cores
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.autoUpdate = false; // só quando algo se move (ver quadro)
@@ -159,7 +187,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     scene.add(new THREE.HemisphereLight(0xeef2ff, 0xc4b8a6, 2));
     const luz = new THREE.DirectionalLight(0xfff1dc, 2.9);
     luz.castShadow = true;
-    luz.shadow.mapSize.setScalar(celular ? 1024 : 2048);
+    luz.shadow.mapSize.setScalar(celular() ? 1024 : 2048);
     Object.assign(luz.shadow.camera, { near: 1, far: S * 4 });
     luz.shadow.bias = -0.0004;
     scene.add(luz, luz.target);
@@ -182,13 +210,13 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     sombra.receiveShadow = true;
     scene.add(sombra);
 
-    const camera = new THREE.PerspectiveCamera(32, 1, 1, S * 12);
+    const camera = new THREE.PerspectiveCamera(32, 1, 10, S * 12);
     const controls = new OrbitControls(camera, renderer.domElement);
     Object.assign(controls, {
       enableDamping: true, dampingFactor: 0.08, enablePan: false, enableZoom: false,
       minPolarAngle: 0.25, maxPolarAngle: 1.32, autoRotateSpeed: 0.5, rotateSpeed: 0.6,
     });
-    controls.addEventListener("start", () => { estado.tween = null; controls.autoRotate = false; });
+    controls.addEventListener("start", () => { estado.tween = null; estado.mexeu = true; controls.autoRotate = false; });
 
     R = { renderer, scene, camera, controls, luz, reflexo };
     const ro = new ResizeObserver(redimensionar);
@@ -270,6 +298,17 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     const branco = new THREE.Color(0xffffff);
     const tampa = new THREE.MeshStandardMaterial({ color: base.clone().lerp(branco, 0.6), roughness: 0.92 });
     const parede = new THREE.MeshStandardMaterial({ color: base.clone().lerp(branco, 0.15), roughness: 0.85 });
+    // as ruas entram como desenho sobre a tampa; o mapeamento já vem em unidades da cena
+    const vestir = (d: Maquete) => {
+      const t = new THREE.CanvasTexture(pintarChao(d, `#${tampa.color.getHexString()}`, pr.metro, celular() ? 2048 : 3072));
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = R!.renderer.capabilities.getMaxAnisotropy();
+      t.repeat.set(1 / S, 1 / S);
+      t.offset.set(0.5, 0.5);
+      tampa.map = t;
+      tampa.color.set(0xffffff);
+      tampa.needsUpdate = true;
+    };
     const laje = new THREE.Mesh(geo, [tampa, parede]);
     laje.castShadow = laje.receiveShadow = true;
     const contorno = new THREE.LineLoop(
@@ -300,7 +339,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     veu.position.y = 0.02;
     grupo.add(vizinhos, veu);
 
-    return { grupo, subir, pr, vizinhos, veu };
+    return { grupo, subir, pr, vizinhos, veu, vestir, cor: `#${tampa.color.getHexString()}` };
   }
 
   function pino() {
@@ -344,12 +383,22 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     return [...vistos.values()];
   }
 
+  /** baixa three.js, chão e miniaturas; quem chama trata a falha */
+  async function baixarTudo(id: number) {
+    const chao = baixar(`maquete/${id}`);
+    chao.catch(() => {}); // sem as ruas a laje fica lisa, e só
+    T ??= await import("./three");
+    for (const c of marcosDoBairro(HISTORIAS[id]?.capitulos ?? [])) carregarMarco(MARCOS[c.marco].arquivo).catch(() => {});
+  }
+
   async function abrir(id: number, marcoInicial: string | null = null): Promise<void> {
     const f = FORMAS.find((g) => g.properties.id === id);
-    if (!f) return;
+    if (!f || estado.saindo) return;
     const p = f.properties;
-    if (!dlg.open) {
+    const abrindo = !dlg.open, partida = abrindo && !REDUZIR ? noMapa(id) : null;
+    if (abrindo) {
       estado.origem = document.activeElement as HTMLElement | null;
+      dlg.classList.toggle("b3d-voando", !!partida);
       dlg.showModal();
       document.documentElement.classList.add("b3d-aberto");
     }
@@ -358,6 +407,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     estado.caps = capitulosDe(p);
     const idxMarco = marcoInicial ? estado.caps.findIndex((c) => c.tipo === "marco" && c.marco === marcoInicial) : -1;
     estado.cap = idxMarco >= 0 ? idxMarco : 0;
+    estado.mexeu = false;
     ui.nome.replaceChildren(p.nome, " ", el("small", { texto: `Regional ${p.regional}` }));
     dlg.setAttribute("aria-labelledby", "b3d-nome");
     ui.progresso.replaceChildren(...estado.caps.map((c, i) => {
@@ -367,40 +417,118 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     }));
     history.replaceState(null, "", idxMarco >= 0 ? `#b3d=${id}&marco=${marcoInicial}` : `#b3d=${id}`);
     mostrarTexto();
+    const nMarcos = marcosDoBairro(estado.caps).length;
+    ui.capaLocal.textContent = `Regional ${p.regional}`;
+    ui.capaNome.textContent = p.nome;
+    ui.capaNome.classList.toggle("longo", p.nome.split(/\s+/).some((w) => w.length > 9) || p.nome.length > 16);
+    ui.capaFrase.textContent = sintese(p);
+    ui.capaSobre.textContent = [`${estado.caps.length} capítulos`, nMarcos && `${nMarcos} ${plural(nMarcos, "maquete")}`].filter(Boolean).join(" · ");
+    mostrarCapa(idxMarco < 0); // quem chega por um marco vai direto a ele
 
     const vez = ++estado.vez;
-    avisar("Carregando a maquete…");
-    try {
-      T ??= await import("./three");
-      if (estado.vez !== vez) return;
-      if (!montarCena()) throw new Error("sem WebGL");
-    } catch (erro) {
-      if (estado.vez !== vez) return;
-      console.error("Maquete 3D indisponível", erro);
-      dlg.classList.add("b3d-so-texto");
-      avisar("Não deu para abrir a maquete 3D. A história continua aqui.");
-      return;
-    }
-    redimensionar();
-    montarMaquete(f, vez);
-    ligarLaco();
+    const noCentro = partida ? voarAoCentro(partida, f) : null;
+    await montar(f, vez, noCentro);
   }
 
-  function montarMaquete(f: FormaBairro, vez: number) {
+  /** baixa e monta a maquete; também é o que "Tentar de novo" chama */
+  async function montar(f: FormaBairro, vez: number, noCentro: Promise<void> | null = null): Promise<void> {
+    dlg.classList.remove("b3d-so-texto");
+    avisar("Carregando a maquete…");
+    const { id } = f.properties;
+    const falhou = (texto: string, tentar?: () => void) => {
+      voo.sumir();
+      dlg.classList.remove("b3d-voando");
+      dlg.classList.add("b3d-so-texto");
+      mostrarCapa(false);
+      avisar(texto, { tentar });
+    };
+    try { await baixarTudo(id); } catch (erro) {
+      if (estado.vez !== vez) return;
+      console.error("A maquete 3D não baixou", erro);
+      falhou("A maquete 3D não baixou. A história continua aqui.", () => void montar(f, vez));
+      return;
+    }
+    if (estado.vez !== vez) return;
+    if (!montarCena()) { falhou("Este navegador não abre a maquete 3D. A história continua aqui."); return; }
+    await noCentro;
+    if (estado.vez !== vez) return;
+    redimensionar();
+    const cor = montarMaquete(f, vez, noCentro ? LENTA : 0);
+    ligarLaco();
+    if (!noCentro) return;
+    // o contorno deita sobre o chão, no lugar exato da laje, e some quando ela começa a subir
+    voo.pintar(cor);
+    await voo.ir(() => tampaNaTela(0));
+    if (estado.vez !== vez) return;
+    dlg.classList.remove("b3d-voando");
+    voo.sumir();
+  }
+
+  /** o contorno sai do mapa e vai para o meio do espaço livre, visto de cima */
+  function voarAoCentro({ pontos, cor }: NoMapa, f: FormaBairro): Promise<void> {
+    const pr = projecao(f), w = dlg.clientWidth, h = dlg.clientHeight, l = livre(w, h);
+    const k = (Math.min(l.larg, l.alt) * 0.62) / S;
+    const destino = f.geometry.coordinates[0].map(([lon, lat]): Ponto => { const [x, z] = pr.xz(lon, lat); return [l.x + x * k, l.y + z * k]; });
+    voo.mostrar(pontos, cor);
+    return voo.ir(() => destino);
+  }
+
+  /** a parte da tela que o texto não cobre: ao lado dele ou, no celular, acima */
+  function livre(w: number, h: number) {
+    const p = ui.painel.getBoundingClientRect();
+    return w > 820 ? { x: (w + p.right) / 2, y: h / 2, larg: w - p.right, alt: h } : { x: w / 2, y: p.top / 2, larg: w, alt: p.top };
+  }
+
+  /** o contorno da laje na altura dada, em px da tela, pela câmera atual */
+  function tampaNaTela(altura: number): Ponto[] {
+    const { camera } = R!, w = ui.palco.clientWidth, h = ui.palco.clientHeight;
+    camera.updateMatrixWorld();
+    return estado.bairro!.topo.map((v) => { const q = v.clone().setY(altura).project(camera); return [((q.x + 1) / 2) * w, ((1 - q.y) / 2) * h]; });
+  }
+
+  /** fecha pelo caminho de volta: a laje vira contorno, e o contorno volta ao lugar dele no mapa */
+  async function sair() {
+    if (estado.saindo || !dlg.open) return;
+    if (REDUZIR) { dlg.close(); return; }
+    estado.saindo = true;
+    const vez = ++estado.vez;
+    document.documentElement.classList.remove("b3d-aberto");
+    const casa = estado.bairro && R && estado.grupo ? noMapa(estado.bairro.id) : null;
+    dlg.classList.add("b3d-saindo");
+    if (casa && R) {
+      const { camera, controls } = R, THREE = T!.THREE;
+      estado.rodando = false; // daqui em diante a câmera é deste voo, que endireita o norte enquanto sobe
+      const alvo = controls.target.clone(), esf = new THREE.Spherical().setFromVector3(camera.position.clone().sub(alvo));
+      const volta = Math.PI * 2, theta = esf.theta - volta * Math.round(esf.theta / volta);
+      const mirar = (k: number) => {
+        camera.position.setFromSpherical(new THREE.Spherical(esf.radius, esf.phi + (0.02 - esf.phi) * k, theta * (1 - k))).add(alvo);
+        camera.lookAt(alvo);
+        return tampaNaTela(ALT);
+      };
+      voo.mostrar(mirar(0), estado.cor);
+      voo.pintar(casa.cor);
+      await voo.ir(() => casa.pontos, mirar);
+    } else await new Promise((r) => setTimeout(r, ms("media")));
+    if (estado.vez === vez && dlg.open) dlg.close();
+  }
+
+  /** devolve a cor da tampa; `espera` segura a entrada enquanto o contorno ainda está voando */
+  function montarMaquete(f: FormaBairro, vez: number, espera: number): string {
     const { THREE } = T!;
     const { scene, camera, controls, renderer } = R!;
     const b = montarBairro(f);
     estado.grupo = b.grupo;
+    estado.cor = b.cor;
     scene.add(b.grupo);
-    const agora = performance.now();
+    const agora = performance.now() + (REDUZIR ? 0 : espera);
     const dur = REDUZIR ? 0 : 1;
 
     // a laje sobe do chão
     b.subir.scale.y = REDUZIR ? 1 : 0.001;
-    estado.entrada.push({ t0: agora, d: 1100 * dur, f: (t) => { b.subir.scale.y = Math.max(0.001, CURVA(t)); } });
+    estado.entrada.push({ t0: agora, d: CENA * dur, f: (t) => { b.subir.scale.y = Math.max(0.001, ENTRAR(t)); } });
     b.vizinhos.material.opacity = 0;
     b.veu.material.opacity = 0;
-    estado.entrada.push({ t0: agora, d: 900 * dur, f: (t) => { b.vizinhos.material.opacity = 0.32 * t; b.veu.material.opacity = 0.06 * t; } });
+    estado.entrada.push({ t0: agora, d: CENA * dur, f: (t) => { b.vizinhos.material.opacity = 0.32 * t; b.veu.material.opacity = 0.06 * t; } });
 
     // alvos de câmera e etiquetas: um por capítulo
     const marcos = marcosDoBairro(estado.caps);
@@ -408,10 +536,22 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     const fracBase = Math.max(0.15, 0.33 / Math.sqrt(Math.max(1, marcos.length)) * (marcos.length > 1 ? 1.15 : 1));
     const posMarco = new Map<string, Three.Vector3>();
     const anel = f.geometry.coordinates[0].map(([lon, lat]) => b.pr.xz(lon, lat));
+    estado.bairro = { id: f.properties.id, topo: anel.map(([x, z]) => new THREE.Vector3(x, 0, z)) };
     const reais = marcos.map((c) => b.pr.xz(c.lng ?? MARCOS[c.marco].lng, c.lat ?? MARCOS[c.marco].lat));
     const { posicoes, r: raioEfetivo } = assentar(reais, anel, (fracBase * S) / 2);
     const frac = (raioEfetivo * 2) / S;
     posicoes.forEach(([x, z], k) => posMarco.set(marcos[k].marco, new THREE.Vector3(x, ALT, z)));
+
+    // ruas e árvores: quase sempre já chegaram; se não, aparecem quando chegarem
+    baixar(`maquete/${f.properties.id}`).then((d) => {
+      if (estado.vez !== vez) return;
+      b.vestir(d);
+      const arvores = plantar(THREE, lugaresDasArvores(d, anel, posicoes.map(([x, z]) => ({ x, z, r: raioEfetivo })), celular() ? 420 : 1100), ALT);
+      b.subir.add(arvores);
+      estado.sujo = true;
+      renderer.shadowMap.needsUpdate = true;
+    }).catch(() => {});
+
     const pinos = new Map<number, Pino>();
     let ordem = 0;
     estado.caps.forEach((c, i) => {
@@ -424,7 +564,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
         const atraso = 1000 + ordem++ * 140;
         if (!REDUZIR) {
           g.visible = false;
-          estado.entrada.push({ t0: agora + atraso, d: 650, f: (t) => { g.visible = true; g.position.y = ALT + 40 * (1 - CURVA(t)); } });
+          estado.entrada.push({ t0: agora + atraso, d: LENTA, f: (t) => { g.visible = true; g.position.y = ALT + 40 * (1 - ENTRAR(t)); } });
         }
         const et = el("span", { class: "b3d-etiqueta", texto: c.rotulo || c.titulo });
         ui.etiquetas.append(et);
@@ -433,54 +573,82 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     });
     estado.pinos = pinos;
 
-    let faltam = marcos.length;
-    if (faltam) avisar(faltam > 1 ? "Carregando as miniaturas…" : "Carregando a miniatura…", true);
-    else avisar(null);
-    for (const c of marcos) {
-      const m = MARCOS[c.marco];
-      const pos = posMarco.get(c.marco)!;
+    // cada miniatura tem um disco guardando o lugar até ela pousar
+    const lugares = marcos.map((c) => {
+      const m = MARCOS[c.marco], pos = posMarco.get(c.marco)!, rotulo = m.rotulo || m.nome;
       const slot = new THREE.Group();
       slot.position.copy(pos);
-      b.grupo.add(slot);
-      const et = el("span", { class: "b3d-etiqueta b3d-etiqueta-marco", texto: m.rotulo || m.nome });
+      const disco: Disco = new THREE.Mesh(new THREE.CircleGeometry(raioEfetivo * 0.94, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
+      disco.rotation.x = -Math.PI / 2;
+      disco.position.set(pos.x, ALT + 0.25, pos.z);
+      b.grupo.add(slot, disco);
+      const et = el("span", { class: "b3d-etiqueta b3d-etiqueta-marco", texto: rotulo });
       ui.etiquetas.append(et);
-      const alvo: Alvo = { marco: c.marco, obj: slot, alto: m.altura * 1.15, et, pronto: false, ...FORA_DA_TELA };
+      const alvo: Alvo = { marco: c.marco, obj: slot, alto: 4, et, pronto: false, ...FORA_DA_TELA };
       estado.alvos.push(alvo);
-      carregarMarco(m.arquivo).then((cena) => {
-        if (estado.vez !== vez) return;
-        refletir(cena);
-        const modelo = cena.clone();
-        const caixa = new THREE.Box3().setFromObject(modelo);
-        const diam = Math.max(caixa.max.x - caixa.min.x, caixa.max.z - caixa.min.z);
-        const esc = (frac * S) / diam;
-        alvo.alto = (m.altura + 4) * esc;
-        alvo.pronto = true;
-        slot.add(modelo);
-        renderer.shadowMap.needsUpdate = true;
-        estado.sujo = true;
-        const t0 = Math.max(performance.now(), agora + 550 * dur);
-        if (REDUZIR) slot.scale.setScalar(esc);
-        else {
-          slot.scale.setScalar(0.0001);
-          estado.entrada.push({ t0, d: 900, f: (t) => { slot.scale.setScalar(Math.max(0.0001, esc * MOLA(t))); slot.position.y = pos.y + 18 * (1 - CURVA(t)); } });
-        }
-        if (estado.caps[estado.cap].marco === c.marco) voar(false);
-      }).catch(() => {
-        if (estado.vez !== vez) return;
-        et.textContent = `${m.rotulo || m.nome} (não carregou)`;
-        alvo.pronto = true; // a etiqueta aparece mesmo sem a miniatura
-        estado.sujo = true;
-      }).finally(() => { if (estado.vez === vez && --faltam === 0) avisar(null); });
-    }
+      return { c, m, pos, slot, disco, et, alvo, rotulo };
+    });
+    const pousar = (quais: typeof lugares) => {
+      let faltam = quais.length;
+      const falharam: typeof lugares = [];
+      if (faltam) avisar(faltam > 1 ? "Carregando as miniaturas…" : "Carregando a miniatura…", { canto: true });
+      else avisar(null);
+      for (const lugar of quais) {
+        const { c, m, pos, slot, disco, et, alvo, rotulo } = lugar;
+        et.textContent = rotulo;
+        et.classList.remove("falhou");
+        estado.discos.add(disco);
+        carregarMarco(m.arquivo).then((cena) => {
+          if (estado.vez !== vez) return;
+          refletir(cena);
+          const modelo = cena.clone();
+          const caixa = new THREE.Box3().setFromObject(modelo);
+          const diam = Math.max(caixa.max.x - caixa.min.x, caixa.max.z - caixa.min.z);
+          const esc = (frac * S) / diam;
+          alvo.alto = (m.altura + 4) * esc;
+          alvo.pronto = true;
+          slot.add(modelo);
+          renderer.shadowMap.needsUpdate = true;
+          estado.sujo = true;
+          const t0 = Math.max(performance.now(), agora + LENTA * dur);
+          const guardou = () => { estado.discos.delete(disco); disco.visible = false; };
+          if (REDUZIR) { slot.scale.setScalar(esc); guardou(); }
+          else {
+            slot.scale.setScalar(0.0001);
+            estado.entrada.push({ t0, d: CENA, f: (t) => {
+              slot.scale.setScalar(Math.max(0.0001, esc * MOLA(t)));
+              slot.position.y = pos.y + 18 * (1 - ENTRAR(t));
+              if (t > 0.5) guardou();
+            } });
+          }
+          if (!estado.capa && !estado.mexeu && estado.caps[estado.cap].marco === c.marco) voar(false);
+        }).catch((erro) => {
+          if (estado.vez !== vez) return;
+          console.error(`A miniatura ${m.arquivo} não carregou`, erro);
+          falharam.push(lugar);
+          et.textContent = `${rotulo} (não carregou)`;
+          alvo.pronto = true; // a etiqueta aparece mesmo sem a miniatura
+          estado.discos.delete(disco);
+          disco.material.opacity = 0.3;
+          estado.sujo = true;
+        }).finally(() => {
+          if (estado.vez !== vez || --faltam) return;
+          if (!falharam.length) { avisar(null); return; }
+          avisar(falharam.length > 1 ? `${falharam.length} miniaturas não carregaram.` : "Uma miniatura não carregou.", { canto: true, tentar: () => pousar(falharam) });
+        });
+      }
+    };
     estado.posMarco = posMarco;
     estado.frac = frac;
+    pousar(lugares);
 
     // câmera começa alta e longe e desce para a vista geral
     controls.target.set(0, ALT * 0.5, 0);
-    const r0 = raioGeral() * (REDUZIR ? 1 : 1.6);
-    camera.position.set(Math.sin(-0.5) * Math.sin(0.5) * r0, Math.cos(0.5) * r0, Math.cos(-0.5) * Math.sin(0.5) * r0);
+    const r0 = raioGeral() * (REDUZIR ? 1 : espera ? 1.15 : 1.6);
+    camera.position.setFromSphericalCoords(r0, espera ? 0.3 : 0.5, espera ? 0 : -0.5).add(controls.target);
     controls.update();
-    voar(true); // o texto do capítulo já entrou quando a camada abriu
+    voar(true, espera); // o texto do capítulo já entrou quando a camada abriu
+    return b.cor;
   }
 
   function raioGeral() {
@@ -490,6 +658,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
 
   function vistaDoCapitulo(c: Capitulo): Vista {
     const { THREE } = T!;
+    if (estado.capa) return { alvo: new THREE.Vector3(0, ALT * 0.5, 0), raio: raioGeral() * 1.02, polar: 0.72, giro: true, meia: S * 0.8 };
     const p = c.tipo === "marco" && c.marco ? estado.posMarco?.get(c.marco) : undefined;
     if (p && c.marco) {
       const r = estado.frac * S * 1.9 * Math.max(1, 1.2 / estado.aspecto);
@@ -504,7 +673,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
   }
 
   /** Leva a câmera ao alvo do capítulo atual, interpolando em coordenadas esféricas em volta do alvo */
-  function voar(instantaneo: boolean) {
+  function voar(instantaneo: boolean, espera = 0) {
     if (!R || !estado.grupo) return;
     const { THREE } = T!;
     const { camera, controls } = R;
@@ -528,14 +697,36 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       estado.tween = null;
       return;
     }
-    estado.tween = { t0: performance.now(), d: REDUZIR ? 1 : 1300, de, para };
+    // quanto mais longe, mais tempo; no caminho a câmera se afasta um pouco, para passar por cima do que há no meio
+    const passeio = de.alvo.distanceTo(para.alvo) / S;
+    const longe = passeio + Math.abs(para.esf.radius - de.esf.radius) / S / 2 + (Math.abs(para.esf.theta - de.esf.theta) + Math.abs(para.esf.phi - de.esf.phi)) / 3;
+    estado.tween = { t0: performance.now() + espera, d: REDUZIR ? 1 : Math.min(CENA * 1.5, LENTA + CENA * 0.7 * longe), arco: S * 0.45 * passeio, de, para };
   }
 
   function irPara(i: number) {
-    if (i < 0 || i >= estado.caps.length) return;
-    estado.cap = i;
-    mostrarTexto();
+    if (estado.saindo || i >= estado.caps.length) return;
+    estado.mexeu = false;
+    if (estado.capa || i < 0) {
+      // da capa só se vai ao primeiro capítulo, e dele se volta a ela
+      if (estado.capa && i < 0) return;
+      mostrarCapa(i < 0);
+      if (i >= 0) animarTexto();
+    } else {
+      estado.cap = i;
+      mostrarTexto();
+    }
     voar(false);
+  }
+
+  /** tela de título: nome grande e uma frase, com a maquete girando ao lado; o texto do capítulo espera atrás */
+  function mostrarCapa(sim: boolean) {
+    const era = estado.capa;
+    estado.capa = sim;
+    ui.capa.hidden = !sim;
+    dlg.classList.toggle("b3d-na-capa", sim);
+    ui.painel.inert = sim;
+    if (sim) { estado.cap = 0; ui.comecar.focus({ preventScroll: true }); }
+    else if (era) ui.prox.focus({ preventScroll: true });
   }
 
   function mostrarTexto() {
@@ -567,13 +758,13 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     );
     // link para uma seção da página: fecha a camada antes de rolar até ela
     for (const a of ui.fonte.querySelectorAll('a[href^="#"]')) a.addEventListener("click", () => dlg.close());
-    ui.ant.disabled = estado.cap === 0;
     ui.prox.lastElementChild!.textContent = estado.cap === n - 1 ? "Voltar ao mapa" : "Próximo";
     [...ui.progresso.children].forEach((b, k) => { b.setAttribute("aria-current", String(k === estado.cap)); b.classList.toggle("lido", k < estado.cap); });
-    ui.conteudo.classList.remove("entrando"); void ui.conteudo.offsetWidth; ui.conteudo.classList.add("entrando");
+    animarTexto();
     ui.conteudo.scrollTop = 0;
     estado.sujo = true;
   }
+  function animarTexto() { ui.conteudo.classList.remove("entrando"); void ui.conteudo.offsetWidth; ui.conteudo.classList.add("entrando"); }
 
   // -----------------------------------------------------------------------------------------------------
   // laço de render (só com a camada aberta)
@@ -597,11 +788,11 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
 
     const tw = estado.tween;
     if (tw) {
-      const t = Math.min(1, (agora - tw.t0) / tw.d);
-      const e = CURVA(t);
+      const t = Math.min(1, Math.max(0, (agora - tw.t0) / tw.d));
+      const e = MOVER(t);
       controls.target.lerpVectors(tw.de.alvo, tw.para.alvo, e);
       const s = new THREE.Spherical(
-        tw.de.esf.radius + (tw.para.esf.radius - tw.de.esf.radius) * e,
+        tw.de.esf.radius + (tw.para.esf.radius - tw.de.esf.radius) * e + tw.arco * Math.sin(Math.PI * e),
         tw.de.esf.phi + (tw.para.esf.phi - tw.de.esf.phi) * e,
         tw.de.esf.theta + (tw.para.esf.theta - tw.de.esf.theta) * e,
       );
@@ -613,17 +804,20 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       if (t >= 1) estado.tween = null;
     }
     if (controls.update()) mudou = true;
-    if (estado.pinos?.has(estado.cap) && !REDUZIR) mudou = true;
+    if ((estado.discos.size || (!estado.capa && estado.pinos?.has(estado.cap))) && !REDUZIR) mudou = true;
     if (!mudou) return;
 
     // pino do capítulo atual pulsa; os outros ficam discretos
     if (estado.pinos) for (const [i, { aro, cabeca }] of estado.pinos) {
-      const ativo = i === estado.cap;
+      const ativo = !estado.capa && i === estado.cap;
       const k = ativo && !REDUZIR ? 1 + 0.25 * Math.sin(agora / 260) : 1;
       aro.scale.setScalar(ativo ? k * 1.4 : 1);
       cabeca.scale.setScalar(ativo ? 1.25 : 0.85);
       aro.material.opacity = ativo ? 0.95 : 0.45;
     }
+
+    // o lugar da miniatura que ainda não chegou respira
+    for (const d of estado.discos) d.material.opacity = REDUZIR ? 0.45 : 0.4 + 0.2 * Math.sin(agora / 320);
 
     renderer.render(scene, camera);
 
@@ -636,7 +830,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       v.y += a.alto;
       v.project(camera);
       const atras = v.z > 1;
-      const ativo = a.marco ? c.marco === a.marco : a.cap === estado.cap;
+      const ativo = !estado.capa && (a.marco ? c.marco === a.marco : a.cap === estado.cap);
       const visivel = !atras && (a.pronto && a.obj.visible);
       a.x = ((v.x + 1) / 2) * w; a.y = ((1 - v.y) / 2) * h;
       a.et.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%)`;
@@ -672,6 +866,8 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     estado.alvos = [];
     estado.pinos = null;
     estado.posMarco = null;
+    estado.bairro = null;
+    estado.discos.clear();
     ui.etiquetas.replaceChildren();
     if (estado.grupo && R) {
       R.scene.remove(estado.grupo);
@@ -679,7 +875,7 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
       estado.grupo.traverse((o) => {
         if (o.userData.doMarco || !("geometry" in o)) return;
         (o.geometry as Three.BufferGeometry).dispose();
-        for (const m of materiais(o)) m.dispose();
+        for (const m of materiais(o)) { (m as Three.MeshBasicMaterial).map?.dispose(); m.dispose(); }
       });
     }
     estado.grupo = null;
@@ -689,11 +885,15 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement): Tour {
     estado.rodando = false;
     if (R) R.controls.autoRotate = false;
     limparBairro();
+    voo.sumir();
+    estado.saindo = false;
+    estado.capa = false;
+    dlg.classList.remove("b3d-saindo", "b3d-voando", "b3d-na-capa");
     estado.vez++; // o que ainda estiver baixando perde a vez
     document.documentElement.classList.remove("b3d-aberto");
     if (/^#b3d=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     if (estado.origem?.isConnected) estado.origem.focus();
   }
 
-  return { abrir };
+  return { abrir, preparar: (id) => { baixarTudo(id).catch(() => {}); } };
 }

@@ -1,7 +1,7 @@
 import { iniciar } from "../ciclo";
 import { DADOS, POR_ID } from "../dados/bairros";
 import type { IndiceMarcos } from "../dados/tipos";
-import { fraseQueAcende, numeros, porId } from "../dom";
+import { el, fraseQueAcende, numeros, porId } from "../dom";
 import { nf0, nf1, reais } from "../formato";
 import { criarAbertura } from "./abertura";
 import { criarEvolucao } from "./evolucao";
@@ -21,17 +21,25 @@ export const iniciarPainel = (marcos: IndiceMarcos): (() => void) => iniciar((ci
 
   // ---------- tour 3D: código, textos e three.js só são baixados quando alguém abre ----------
   let tour: Promise<Tour> | null = null;
+  const baixarTour = () => (tour ??= import("../tour").then((m) => m.criarTour(ciclo, porId<HTMLDialogElement>("b3d"), (id) => explorador?.noMapa(id) ?? null)));
   async function abrirTour(id: number, marco?: string) {
+    const aviso = porId("mapa-aviso");
     try {
-      tour ??= import("../tour").then((m) => m.criarTour(ciclo, porId<HTMLDialogElement>("b3d")));
-      await (await tour).abrir(id, marco ?? null);
+      await (await baixarTour()).abrir(id, marco ?? null);
+      if (aviso.querySelector(".tentar")) aviso.hidden = true;
     } catch (erro) {
       tour = null; // a próxima tentativa baixa de novo
       console.error("Não deu para abrir o tour", erro);
-      const aviso = porId("mapa-aviso");
+      const bt = el("button", { type: "button", class: "link-botao tentar", texto: "Tentar de novo" });
+      bt.addEventListener("click", () => void abrirTour(id, marco));
       aviso.hidden = false;
-      aviso.textContent = "Não deu para baixar o tour 3D. Confira a conexão e tente de novo.";
+      aviso.replaceChildren("Não deu para baixar o tour 3D. ", bt);
     }
+  }
+  /** quem para o ponteiro no botão deve abrir o tour: começa a baixar antes do clique, menos para quem economiza dados */
+  function prepararTour(id: number) {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    baixarTour().then((t) => t.preparar(id)).catch(() => { tour = null; });
   }
 
   ciclo.parte("frase", () => {
@@ -49,7 +57,7 @@ export const iniciarPainel = (marcos: IndiceMarcos): (() => void) => iniciar((ci
     requestAnimationFrame(() => hero.classList.add("pronto"));
   });
   ciclo.parte("mapa dos bairros", () => {
-    explorador = criarExplorador(ciclo, { pesos, marcos, abrirTour, sairDe: (id) => trajeto?.sairDe(id) });
+    explorador = criarExplorador(ciclo, { pesos, marcos, abrirTour, prepararTour, sairDe: (id) => trajeto?.sairDe(id) });
   });
   const aoRedimensionar: ((mudouLargura: boolean) => void)[] = [];
   ciclo.parte("evolução", () => {
