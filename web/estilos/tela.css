@@ -67,7 +67,7 @@ html.mapa-tela body { padding-right: var(--barra, 0); } /* a barra de rolagem so
 
 /* vista noturna */
 .tela.noite { background: #0d1033; }
-.noite .vistas, .noite.tela .controles .segmentado, .noite.tela #ranking, .noite.tela .busca input { background-color: rgba(21, 24, 79, .94); border-color: rgba(255, 255, 255, .28); color: var(--branco); }
+.noite .vistas, .noite.tela .controles .segmentado, .noite.tela #ranking, .noite.tela .busca input { background-color: rgb(21, 24, 79); border-color: rgba(255, 255, 255, .28); color: var(--branco); }
 .noite.tela .busca input::placeholder { color: var(--tinta-clara); }
 .noite.tela #ranking { --papel: rgba(255, 255, 255, .16); --cobalto: var(--s1); --tinta-2: var(--branco); --tinta-3: var(--tinta-clara); --linha: rgba(255, 255, 255, .28); }
 .noite .vistas-frase, .noite .vistas-dono, .noite .vistas-frase b, .noite.tela .controles button:not([aria-pressed="true"]) { color: var(--branco); }
