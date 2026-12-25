@@ -558,23 +558,84 @@
     ]
   },
   "14": {
+    "revisado": "2026-12",
+    "gancho": "Tem a maior cobertura de esgoto da cidade, 99% das casas, e 1.611 moradores a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Três mil coqueiros",
+        "titulo": "Televisão no coqueiral",
         "texto": [
-          "Em 1920, o farmacêutico Dionísio Torres comprou 75 hectares de terra árida e plantou três mil coqueiros em fileiras, o primeiro coqueiral planejado do Ceará. Ali criou a granja leiteira Estância Castelo, com gado holandês trazido do Uruguai; o loteamento veio em 1939.",
-          "Por ser alto, o terreno foi escolhido para a TV Ceará no fim dos anos 1950, e até hoje a maioria das emissoras fica no bairro."
+          "Em 26 de novembro de 1960, a TV Ceará, primeira emissora do estado, entrou no ar no meio de um coqueiral. O estúdio chegava a quase 60 graus, e muitas vezes o portão ficava aberto para a maquiagem não derreter. Nos fins de semana, gente ia até lá em romaria para cumprimentar os atores."
+        ],
+        "fonte": [
+          {
+            "nome": "Gilmar de Carvalho, A Televisão no Ceará (UFC), 2010",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/47532/1/2010_liv_fgccarvalho.pdf"
+          },
+          {
+            "nome": "O Povo, 2020: 60 anos da TV Ceará",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2020/11/25/60-anos-da-tv-ceara---nunca-mais-mudaremos-de-canal.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1960",
+          "legenda": "a TV Ceará entra no ar"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Três mil coqueiros",
+        "rotulo": "Praça João Dummar",
+        "lat": -3.7448,
+        "lng": -38.50327,
+        "texto": [
+          "O coqueiral era obra do farmacêutico Dionísio Torres. Em 1920, ele comprou 75 hectares, plantou três mil coqueiros em fileiras e abriu a granja Estância Castelo. Vendeu os lotes a partir de 1939. Doou também o terreno da praça em frente à TV, e o nome dela, João Dummar, saiu de uma votação por cupons de jornal."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/14.pdf"
+          },
+          {
+            "nome": "Gilmar de Carvalho, A Televisão no Ceará (UFC), 2010",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/47532/1/2010_liv_fgccarvalho.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ],
         "destaque": {
           "valor": "1920",
           "legenda": "Dionísio Torres compra as terras"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A vila que não saiu",
+        "rotulo": "Vila Vicentina",
+        "lat": -3.74402,
+        "lng": -38.5057,
+        "texto": [
+          "Em 1938, num terreno doado por ele, nasceu a Vila Vicentina, para idosos e viúvas pobres. Em 2016, com a área já vendida, máquinas começaram a derrubar casas, e os moradores resistiram. Em 2019, o Tribunal de Justiça decidiu que as famílias das 42 casas podiam ficar, enquanto o processo principal não era julgado."
+        ],
+        "fonte": [
+          {
+            "nome": "Samuel Franco Marques Leão, trabalho de graduação (UFC), 2025: a luta da Vila Vicentina",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/82130/3/2025_tcc_sfmleao.pdf"
+          },
+          {
+            "nome": "O Povo, 2019: 42 famílias da Vila Vicentina devem permanecer em suas casas",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2019/10/22/42-familias-da-vila-vicentina-devem-permanecer-em-suas-casas--decide-tjce.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1938",
+          "legenda": "nasce a Vila Vicentina"
         }
       }
     ]
@@ -663,20 +724,107 @@
     ]
   },
   "18": {
+    "revisado": "2026-12",
+    "gancho": "A renda de quem sustenta a casa subiu 41% acima da inflação desde 2010, a segunda maior alta da cidade: R$ 3.947 por mês.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Cabeça de jacaré",
+        "titulo": "Barco a vela no riacho",
         "texto": [
-          "Jacarecanga quer dizer “cabeça de jacaré” em tupi. O riacho, que os holandeses registraram em 1649 como Timbó, passou a ter esse nome. As terras férteis atraíram chácaras, mansões e a linha de bonde.",
-          "Com a seca de 1915, a ferrovia e as fábricas, o bairro se adensou: os mais pobres ficaram por aqui e a elite foi para a Aldeota."
+          "Em frente ao Morro do Ouro, o riacho Jacarecanga se abria numa lagoa onde se passeava de barco a vela. Nos anos 1980, uma estação de esgoto já tinha estragado o riacho. Os holandeses o registraram em 1649 com outro nome, Timbó; o atual quer dizer “cabeça de jacaré”."
         ],
         "fonte": [
+          {
+            "nome": "Fátima Maria Alencar Araripe, tese (UFC), 2007: Jacarecanga, patrimônio e memória",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/8647/1/2007_tese_fmaabezerra.pdf"
+          },
+          {
+            "nome": "Juan Nadson Marques Melo, dissertação (UFC), 2021: o palacete e a vila operária na Jacarecanga",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/58769/1/Diss_jnmmelo_2021.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/18.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1649",
+          "legenda": "os holandeses anotam o riacho"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Palacetes com nome no portão",
+        "rotulo": "Escola de Artes e Ofícios",
+        "lat": -3.72267,
+        "lng": -38.54193,
+        "texto": [
+          "Entre os anos 1920 e 1940, a Jacarecanga era o endereço chique da cidade. Uma das casas trazia no portão, em latim, “Festina Lente”: apressa-te devagar. O palacete de Thomaz Pompeu Sobrinho, terminado em 1929, tem um mirante no alto e hoje é a Escola de Artes e Ofícios."
+        ],
+        "fonte": [
+          {
+            "nome": "Juan Nadson Marques Melo, dissertação (UFC), 2021: o palacete e a vila operária na Jacarecanga",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/58769/1/Diss_jnmmelo_2021.pdf"
+          },
+          {
+            "nome": "Fátima Maria Alencar Araripe, tese (UFC), 2007: Jacarecanga, patrimônio e memória",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/8647/1/2007_tese_fmaabezerra.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1929",
+          "legenda": "fica pronto o palacete"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A vila da fábrica",
+        "rotulo": "Praça da Vila São José",
+        "lat": -3.718562,
+        "lng": -38.544925,
+        "texto": [
+          "Perto dos palacetes, a fábrica São José, de 1926, ergueu para os operários uma vila de 247 casas, com escola, clube e praça. A fábrica fechou em 1983 e virou ruína. Em 2017, abriu no terreno o Centro Fashion, com milhares de boxes de confecção. A vila continua lá."
+        ],
+        "fonte": [
+          {
+            "nome": "Juan Nadson Marques Melo, dissertação (UFC), 2021: o palacete e a vila operária na Jacarecanga",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/58769/1/Diss_jnmmelo_2021.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste: vilas antigas guardam o passado de uma Fortaleza operária",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/vilas-antigas-guardam-passado-de-uma-fortaleza-operaria-e-mantem-convivencia-afetiva-entre-vizinhos-1.3263560"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1926",
+          "legenda": "a fábrica São José é fundada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quem chegou, quem saiu",
+        "texto": [
+          "Com a seca de 1915, a Jacarecanga mudou, e as fontes contam isso de dois jeitos. Um estudo da UFC diz que famílias ricas trocaram o Centro pelo bairro. A ficha da Prefeitura diz que a seca, os trilhos e as fábricas trouxeram os mais pobres e empurraram a elite para a Aldeota."
+        ],
+        "fonte": [
+          {
+            "nome": "Juan Nadson Marques Melo, dissertação (UFC), 2021: o palacete e a vila operária na Jacarecanga",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/58769/1/Diss_jnmmelo_2021.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/18.pdf"
+          }
+        ],
+        "disputado": true
       }
     ]
   },
@@ -1055,15 +1203,95 @@
     ]
   },
   "31": {
+    "revisado": "2026-12",
+    "gancho": "É o bairro mais denso da cidade: 25.194 moradores por km².",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "A Grande Marcha do Pirambu",
+        "tipo": "ponto",
+        "titulo": "Quase cinco quilômetros a pé",
+        "rotulo": "Praça Nossa Senhora das Graças",
+        "lat": -3.71271,
+        "lng": -38.54845,
         "texto": [
-          "“Pirambu” quer dizer “peixe roncador” em tupi. O bairro cresceu com os retirantes da seca de 1932.",
-          "Quando duas famílias reivindicaram a terra onde já moravam mais de cinco mil pessoas, os moradores se organizaram com o padre Hélio Campos na Grande Marcha do Pirambu: cerca de 20 mil pessoas caminharam até o Centro, e a terra passou à União e à Igreja."
+          "No primeiro dia de 1962, depois da missa das 16 horas, uma multidão saiu do Pirambu e andou quase cinco quilômetros até a Praça da Sé. Um cartaz dizia: “É pecado mortal morrer de fome”. Na Jacarecanga, então bairro nobre, a polícia não queria deixar passar. O padre Hélio Campos negociou, e a marcha seguiu."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2021: há 60 anos, o Pirambu marchava por direito a moradia",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2021/12/28/ha-60-anos-o-pirambu-marchava-por-direto-a-moradia-e-justica-social.html"
+          },
+          {
+            "nome": "Raimundo Nonato Nogueira de Oliveira, Revista Bilros (Uece), 2013: a cidade e os insubmissos",
+            "url": "https://revistas.uece.br/index.php/bilros/article/download/7514/6273/29314"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1962",
+          "legenda": "a marcha chega à Praça da Sé"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "De quem era a terra",
+        "texto": [
+          "Retirantes da seca de 1932 ajudaram a formar o bairro. Mais tarde, duas famílias se disseram donas do chão. Os moradores começaram a se reunir em 1958, com o padre Hélio e com o Partido Comunista, que chegou a ter 17 células ali. Quantos marcharam, ninguém sabe ao certo: os relatos vão de 15 mil a 30 mil pessoas."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2021: há 60 anos, o Pirambu marchava por direito a moradia",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2021/12/28/ha-60-anos-o-pirambu-marchava-por-direto-a-moradia-e-justica-social.html"
+          },
+          {
+            "nome": "Raimundo Nonato Nogueira de Oliveira, Revista Bilros (Uece), 2013: a cidade e os insubmissos",
+            "url": "https://revistas.uece.br/index.php/bilros/article/download/7514/6273/29314"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/31.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O decreto e a avenida",
+        "texto": [
+          "Em 25 de maio de 1962, menos de cinco meses depois da marcha, o governo federal decretou a desapropriação da área, cerca de 1,5 km². A vitória não congelou o mapa: com a Avenida Leste-Oeste, em 1973, o Pirambu ganhou novos limites e ficou só com o lado do mar."
+        ],
+        "fonte": [
+          {
+            "nome": "Decreto do Conselho de Ministros nº 1.058, de 25 de maio de 1962",
+            "url": "https://www2.camara.leg.br/legin/fed/decmin/1960-1969/decretodoconselhodeministros-1058-25-maio-1962-353017-publicacaooriginal-1-pe.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/31.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1973",
+          "legenda": "a avenida muda os limites do bairro"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A força de se juntar",
+        "texto": [
+          "José Maria Tabosa, sapateiro, foi à primeira reunião aos 16 anos. Ele conta que a marcha animou outras lutas e que o bairro chegou a ter 123 associações. Hoje, lamenta, muita gente nova não conhece essa história. Quem trabalha com os mais novos ali é a Casa de Vovó Dedé, escola de artes."
+        ],
+        "citacao": {
+          "texto": "A gente sabia que tinha força e que tinha possibilidades.",
+          "autor": "José Maria Tabosa, sapateiro aposentado, em 2021"
+        },
+        "fonte": [
+          {
+            "nome": "O Povo, 2021: há 60 anos, o Pirambu marchava por direito a moradia",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2021/12/28/ha-60-anos-o-pirambu-marchava-por-direto-a-moradia-e-justica-social.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/31.pdf"
@@ -2451,13 +2679,57 @@
     ]
   },
   "75": {
+    "revisado": "2026-12",
+    "gancho": "Dos tempos do barro à rede: 98% das casas têm esgoto ligado. Em Fortaleza, são 72%.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Um conjunto de vanguarda",
+        "titulo": "Água para lavar os pés",
         "texto": [
-          "O Conjunto Ceará foi construído em 1977, com 996 casas padronizadas, num desenho de 12 unidades de vizinhança, cada uma com a sua escola.",
-          "Em 1989, depois da mobilização dos moradores, uma lei separou o conjunto do Granja Portugal e o tornou bairro. Mais tarde, as unidades foram divididas em dois: Conjunto Ceará I e II."
+          "José Barros Crisóstomo pensou duas vezes antes de aceitar a casa. Não havia estrada nem ônibus, e era preciso atravessar o conjunto levando água para limpar os pés de barro na chegada ao trabalho. Ficou. Sentiu falta de uma farmácia e abriu a primeira do lugar. A balança ainda estava lá quarenta anos depois."
+        ],
+        "citacao": {
+          "texto": "Não pode entrar sem se pesar nessa balança, ela tá aqui há 40 anos.",
+          "autor": "José Barros Crisóstomo, morador, em 2018"
+        },
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2018: Conjunto Ceará revê o passado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Sonho e pesadelo",
+        "texto": [
+          "As primeiras famílias chegaram em abril de 1977, antes da inauguração oficial, em novembro. A primeira etapa teve 966 ou 996 casas, conforme a fonte. Em abril de 1979, uma página inteira de O Povo dizia que ali o sonho da casa própria tinha virado pesadelo: faltavam energia, coleta de lixo, policiamento e ônibus."
+        ],
+        "fonte": [
+          {
+            "nome": "Angerlânia da Costa Barros, Fronteiras: Revista de História, 2021: o Conjunto Ceará e a habitação na ditadura",
+            "url": "https://www.redalyc.org/journal/5882/588272364009/html/"
+          },
+          {
+            "nome": "Evelize Teixeira de Oliveira Sousa, GeoUECE, 2014: o Conjunto Ceará",
+            "url": "https://revistas.uece.br/index.php/GeoUECE/article/download/6953/5848/27030"
+          },
+          {
+            "nome": "Diário do Nordeste, 2018: Conjunto Ceará revê o passado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/75.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um bairro no papel",
+        "texto": [
+          "O conjunto foi desenhado em 12 unidades de vizinhança e fazia parte do Granja Portugal. Os moradores pediram a separação e, em 11 de outubro de 1989, uma lei criou o bairro. Depois veio a divisão em Conjunto Ceará I e II, que muita gente continua tratando como um lugar só."
         ],
         "fonte": [
           {
@@ -2465,14 +2737,42 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/75.pdf"
           },
           {
-            "nome": "Diário do Nordeste: Conjunto Ceará revê o passado",
+            "nome": "Diário do Nordeste, 2018: Conjunto Ceará revê o passado",
             "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          },
+          {
+            "nome": "Angerlânia da Costa Barros, Fronteiras: Revista de História, 2021: o Conjunto Ceará e a habitação na ditadura",
+            "url": "https://www.redalyc.org/journal/5882/588272364009/html/"
           }
         ],
         "destaque": {
-          "valor": "1977",
-          "legenda": "a entrega do Conjunto Ceará"
+          "valor": "1989",
+          "legenda": "o conjunto vira bairro"
         }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Tem de tudo por perto",
+        "rotulo": "Terminal do Conjunto Ceará",
+        "lat": -3.772903,
+        "lng": -38.607631,
+        "texto": [
+          "O ponto de ônibus, que era sonho, virou terminal. O comércio, que começou com vizinhos abrindo o que faltava, também cresceu: somando as duas partes do conjunto, as empresas com registro passaram de 281, em 2004, para 4.087, em 2024."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2018: Conjunto Ceará revê o passado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          },
+          {
+            "nome": "O Povo, 2025: o mercado vivo da periferia",
+            "url": "https://mais.opovo.com.br/jornal/reportagem/2025/04/23/o-mercado-vivo-da-periferia.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
       }
     ]
   },
@@ -2644,13 +2944,70 @@
     ]
   },
   "83": {
+    "revisado": "2026-12",
+    "gancho": "São 62.440 moradores, e só 32% das casas têm esgoto em rede. Em Fortaleza, são 72%.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Amendoim de montão",
+        "tipo": "ponto",
+        "titulo": "O último trem, às 18 horas",
+        "rotulo": "Estação Mondubim",
+        "lat": -3.807577,
+        "lng": -38.577597,
         "texto": [
-          "O nome já aparece no mapa da expedição holandesa de Matias Beck a Maranguape. Vem de “mudubim”, amendoim: “amendoim de montão”.",
-          "Em 1875, ganhou uma estação da Estrada de Ferro de Baturité, que movimentou a economia. A lagoa do Mondubim, onde os indígenas pescavam e caçavam, ainda é o maior lazer dos moradores."
+          "Em 1971, uma coluna de jornal explicou por que os artistas Estrigas e Nice quase nunca iam às inaugurações noturnas: o último trem para o Mondubim saía às 18 horas. Naquele dia, os dois iam expor no Museu da Universidade, e parecia que a ferrovia tinha programado um trem especial, um pouco mais tarde."
+        ],
+        "fonte": [
+          {
+            "nome": "Luiza Helena Amorim Coelho Cavalcante, dissertação (UFC), 2023: Nice, Estrigas e o Minimuseu Firmeza",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/74267/3/2023_dis_lhaccavalcante.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1971",
+          "legenda": "o jornal explica a ausência do casal"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Um museu dentro de casa",
+        "rotulo": "Minimuseu Firmeza",
+        "lat": -3.809772,
+        "lng": -38.579366,
+        "texto": [
+          "Na véspera do Natal de 1969, o casal abriu o Minimuseu Firmeza no sítio onde morava, num Mondubim de chácaras de veraneio. Décadas depois, o muro do metrô isolou a casa dos trilhos, e uma alça de viaduto que cortaria o terreno só foi descartada após pressão. Em novembro de 2025, o conselho municipal reconheceu o museu como patrimônio cultural."
+        ],
+        "fonte": [
+          {
+            "nome": "Luiza Helena Amorim Coelho Cavalcante, dissertação (UFC), 2023: Nice, Estrigas e o Minimuseu Firmeza",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/74267/3/2023_dis_lhaccavalcante.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste: Minimuseu Firmeza, casa e sítio no Mondubim",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/minimuseu-firmeza-casa-sitio-no-mondubim-e-sede-da-arte-do-aconchego-e-merece-sua-visita-1.3324404"
+          },
+          {
+            "nome": "O Povo, 2025: Minimuseu Firmeza é reconhecido como patrimônio",
+            "url": "https://www.opovo.com.br/vidaearte/2025/11/13/minimuseu-firmeza-e-reconhecido-como-patrimonio-imaterial-de-fortaleza.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "o Minimuseu Firmeza abre as portas"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Amendoim e trilho",
+        "texto": [
+          "O nome já aparece no mapa da expedição holandesa de Matias Beck, no século XVII, e viria de “mudubim”, amendoim. Em 1875, o lugar ganhou uma estação da Estrada de Ferro de Baturité, que estimulou a economia. No centro da vila ergueu-se a igreja de Nossa Senhora do Perpétuo Socorro, perto de um chafariz."
         ],
         "fonte": [
           {
@@ -2660,8 +3017,25 @@
         ],
         "destaque": {
           "valor": "1875",
-          "legenda": "chega a estação da Estrada de Ferro de Baturité"
+          "legenda": "chega a estação de trem"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A lagoa do outro lado",
+        "texto": [
+          "A Lagoa do Mondubim, com o parque de 200 mil m² reformado em 2023, fica pela malha oficial no bairro vizinho, o Novo Mondubim. Para quem mora ali, a história é uma só. Em 2025, dez jovens entrevistaram 12 moradores com mais de 50 anos para guardar essas lembranças."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o Parque Urbano da Lagoa do Mondubim",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/parque-urbano-lagoa-do-mondubim-vira-lugar-de-lazer-cultura-e-natureza-na-periferia-de-fortaleza-1.3524873"
+          },
+          {
+            "nome": "O Povo, 2025: memória coletiva, de casa em casa",
+            "url": "https://mais.opovo.com.br/jornal/vidaearte/2025/08/29/memoria-coletiva.html"
+          }
+        ]
       }
     ]
   },
@@ -2735,45 +3109,198 @@
     ]
   },
   "88": {
+    "revisado": "2026-12",
+    "gancho": "O sítio de uma família hoje abriga 54.903 moradores: é o quinto bairro mais populoso da cidade.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Lagoa do atalho",
+        "titulo": "A Casa Grande no chão",
         "texto": [
-          "Passaré quer dizer “lagoa do atalho”: era o caminho mais curto entre as vilas de Messejana e Parangaba. O bairro nasceu da sesmaria da Lagoa do Passaré, de 1810; o sítio central foi comprado em 1942 pelo historiador e ex-prefeito Raimundo Girão.",
-          "Nos anos 1960, parte da área virou o zoológico Sargento Prata e o Horto Falconete Fialho, hoje o Parque Zoobotânico."
+          "Em 2004, a família Girão Brasil viu demolirem a Casa Grande do Sítio Passaré, erguida na segunda metade do século XIX. O sítio tinha sido comprado em 1942 pelo historiador e ex-prefeito Raimundo Girão e pelo sogro. Girão o chamava de “o refúgio das minhas covardias”."
         ],
+        "citacao": {
+          "texto": "Com o peito apertado e os olhos marcados pelas lágrimas da saudade, tivemos que ver, reduzidos a escombros, aquilo que representava quase duzentos anos na história da família.",
+          "autor": "Célvio Brasil Girão, no livro “Memória do Sítio Passaré”"
+        },
         "fonte": [
+          {
+            "nome": "O Povo, 2025: Passaré é sinônimo de afeto, laços e luta",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/20/bairros-de-fortaleza-passare-e-sinonimo-de-afeto-lacos-e-luta.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/88.pdf"
           }
         ],
         "destaque": {
-          "valor": "1810",
-          "legenda": "a sesmaria da Lagoa do Passaré"
+          "valor": "2004",
+          "legenda": "a Casa Grande é demolida"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O sítio em pedaços",
+        "rotulo": "Zoológico Sargento Prata",
+        "lat": -3.81261,
+        "lng": -38.53282,
+        "texto": [
+          "Nos anos 1960, a Prefeitura desapropriou parte da terra para fazer o zoológico e o horto. Na década seguinte, outras sete glebas viraram a sede do Banco do Nordeste, inaugurada em 1984. O zoológico reabriu em abril de 2026, depois de mais de dois anos fechado."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Passaré é sinônimo de afeto, laços e luta",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/20/bairros-de-fortaleza-passare-e-sinonimo-de-afeto-lacos-e-luta.html"
+          },
+          {
+            "nome": "O Povo, 2026: o Zoológico Sargento Prata reabre",
+            "url": "https://mais.opovo.com.br/jornal/dom/2026/04/12/zoologico-sargento-prata-reabre-neste-sabado-chuvoso-apos-mais-de-dois-anos-fechado.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1984",
+          "legenda": "o Banco do Nordeste inaugura a sede"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Casas vazias, gente sem casa",
+        "texto": [
+          "Um conjunto pronto ficou vazio por causa de uma disputa na Justiça, a menos de 300 metros do lixão. Em maio de 1987, famílias sem moradia o ocuparam. Ficaram cerca de um ano, até ganhar o direito de construir 520 casas ali perto. Ergueram tudo em mutirão, e assim nasceu o Jardim União."
+        ],
+        "fonte": [
+          {
+            "nome": "Maria Adriana Martins dos Santos, dissertação (Uece), 2015: os condomínios fechados e o Passaré",
+            "url": "https://www.uece.br/wp-content/uploads/sites/60/2020/02/maria_adriana_martins_dossantos.pdf"
+          },
+          {
+            "nome": "O Povo, 2025: Passaré é sinônimo de afeto, laços e luta",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/20/bairros-de-fortaleza-passare-e-sinonimo-de-afeto-lacos-e-luta.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1987",
+          "legenda": "famílias ocupam o conjunto vazio"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O lixão tinha outro endereço",
+        "rotulo": "Antigo lixão do Jangurussu",
+        "lat": -3.824866,
+        "lng": -38.525694,
+        "texto": [
+          "A rampa que a cidade chama de lixão do Jangurussu fica, pela malha da Prefeitura, dentro do Passaré. De 1978 a 1998, o lixo de Fortaleza formou ali um morro de quase 40 metros, à beira do Cocó. O nome do bairro vizinho pegou, e o endereço certo costuma se perder."
+        ],
+        "fonte": [
+          {
+            "nome": "Costa e outros, Revista do Regne (UFRN), 2016: riscos no antigo lixão do Jangurussu",
+            "url": "https://periodicos.ufrn.br/revistadoregne/article/download/10527/7454/29763"
+          },
+          {
+            "nome": "O Povo, 2025: Passaré é sinônimo de afeto, laços e luta",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/20/bairros-de-fortaleza-passare-e-sinonimo-de-afeto-lacos-e-luta.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1998",
+          "legenda": "a rampa deixa de receber lixo"
         }
       }
     ]
   },
   "89": {
+    "revisado": "2026-12",
+    "gancho": "Foi o bairro que mais ganhou gente em Fortaleza: 21.217 moradores a mais entre 2010 e 2022.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O maior conjunto da América Latina",
+        "titulo": "Lata d’água na cabeça",
         "texto": [
-          "A Prefeitura comprou as terras em 1960 para atender à falta de moradia. O Conjunto José Walter, desenhado por Marrocos Aragão como uma cidade planejada, ficou pronto em 1970 e foi considerado o maior conjunto habitacional da América Latina.",
-          "O nome homenageia o ex-prefeito José Walter Cavalcante. As festas juninas do bairro já reuniram mais de 600 mil pessoas."
+          "Em janeiro de 1978, Herialdo Maia da Cunha, da Rua 15, contava ao jornal que, em oito anos de conjunto, só tinha conseguido encher a caixa-d’água duas vezes. No rádio do carro começou a tocar “Lata d’água na cabeça”. Ele aproveitou: a situação dos moradores era essa aí. Na rua inteira, só três casas não tinham cacimba."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/89.pdf"
+            "nome": "Marise Magalhães Olímpio, dissertação (UFC), 2011: A Sétima Cidade",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/3393/1/2011_Dis_MMOlimpio.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A Festa da Água",
+        "texto": [
+          "Na noite de 24 de setembro de 1981, o sistema Pacoti-Riachão foi inaugurado ali mesmo. Quando a válvula abriu, a água saiu em jatos fortes, e muita gente tomou banho dançando, entre escolas de samba, blocos e maracatu. Um morador que viveu aquela noite resume: dali em diante, “num faltou mais água não, graças a Deus”."
+        ],
+        "fonte": [
+          {
+            "nome": "Marise Magalhães Olímpio, dissertação (UFC), 2011: A Sétima Cidade",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/3393/1/2011_Dis_MMOlimpio.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1981",
+          "legenda": "a água chega, com festa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Casa tirada do saco",
+        "rotulo": "Praça da 3ª Etapa",
+        "lat": -3.8378,
+        "lng": -38.55864,
+        "texto": [
+          "A primeira etapa ficou pronta em 20 de março de 1970, com 1.208 casas; no fim, seriam mais de quatro mil. As casas eram sorteadas, com a mão dentro de um saco. No desenho de Marrocos Aragão, as avenidas têm letras e as ruas, números. O quintal, disse o ex-prefeito, era porque todo cearense gosta de criar galinha."
+        ],
+        "fonte": [
+          {
+            "nome": "Marise Magalhães Olímpio, dissertação (UFC), 2011: A Sétima Cidade",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/3393/1/2011_Dis_MMOlimpio.pdf"
+          },
+          {
+            "nome": "O Povo, 2020: o Conjunto José Walter completa 50 anos",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2020/03/20/conjunto-jose-walter-completa-50-anos.html"
+          },
+          {
+            "nome": "O Povo, 2020: entrevista com o ex-prefeito José Walter",
+            "url": "https://mais.opovo.com.br/reportagensexclusivas/2020/03/19/ex-prefeito-jose-walter---fortaleza-era-uma-cidade-abandonada--mas-hoje-mudou-muito.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ],
         "destaque": {
           "valor": "1970",
-          "legenda": "o Conjunto José Walter fica pronto"
+          "legenda": "a primeira etapa é inaugurada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O prefeito que virou bairro",
+        "texto": [
+          "O lugar se chamava Núcleo Habitacional do Mondubim. Em janeiro de 1971, uma lei lhe deu o nome de José Walter Cavalcante, que estava vivo e no cargo. Ele morreu em julho de 2025, aos 97 anos. Perto dali, uma ocupação do MST daria origem a outro conjunto, o Residencial Cidade Jardim."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: o prefeito que criou o bairro e lhe deu o nome",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-jose-walter-o-prefeito-que-criou-e-emprestou-o-nome-para-bairro-de-fortaleza-1.3676952"
+          },
+          {
+            "nome": "Araújo, Silva e Amorim, Revista Pensar Geografia (Uern), 2022: o bairro José Walter",
+            "url": "https://periodicos.apps.uern.br/index.php/PGEO/article/download/3719/3507/13684"
+          }
+        ],
+        "destaque": {
+          "valor": "1971",
+          "legenda": "o conjunto recebe o nome do prefeito"
         }
       }
     ]
@@ -3239,20 +3766,95 @@
     ]
   },
   "107": {
+    "revisado": "2026-12",
+    "gancho": "Em 2010, 16% das casas tinham esgoto em rede. Em 2022, eram 73%.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O serrote e a lagoa",
+        "titulo": "A lata e a lamparina",
         "texto": [
-          "O povoamento começou por volta de 1920, em volta da Lagoa da Rosinha. O nome vem de um serrote, uma pequena elevação, que, como a lagoa, foi alterado pela construção do aeroporto.",
-          "Nos anos 1980, a passeata das latas vazias e da lamparina, contra a falta de água e de luz, repercutiu em toda a cidade."
+          "Em 1980 ou 1981, moradores da Serrinha, mulheres na maioria, saíram às ruas batendo panelas, com latas nas mãos. A lata era pela água que não chegava. A lamparina, pela luz. A caminhada ficou conhecida na cidade inteira."
         ],
+        "citacao": {
+          "texto": "A gente fez a caminhada da lata e da lamparina porque não existia luz, não existia água.",
+          "autor": "Maria das Dores, a Dorinha, moradora"
+        },
         "fonte": [
+          {
+            "nome": "Elane Mendonça Conde Carneiro, dissertação (Uece), 2016: mulheres em resistência na Serrinha",
+            "url": "https://www.uece.br/masswp/wp-content/uploads/sites/50/2016/05/elane_dissertacao.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/107.pdf"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A escola dos operários",
+        "texto": [
+          "Em 1940, a Serrinha ganhou sua primeira escola, a São Pedro. Cinco operários a mantinham, num espaço cedido por seu Miguel, dono de uma mercearia, e a professora Heloísa Ferreira Lima dava aula como voluntária."
+        ],
+        "fonte": [
+          {
+            "nome": "Elane Mendonça Conde Carneiro, dissertação (Uece), 2016: mulheres em resistência na Serrinha",
+            "url": "https://www.uece.br/masswp/wp-content/uploads/sites/50/2016/05/elane_dissertacao.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1940",
+          "legenda": "abre a Escola São Pedro"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Vizinha do aeroporto",
+        "rotulo": "Lagoa da Itaperaoba",
+        "lat": -3.78374,
+        "lng": -38.55194,
+        "texto": [
+          "A Base Aérea, em 1942, e as obras do aeroporto, nos anos 1990, tiraram famílias de casa. O serrote que deu nome ao bairro foi alterado pelas obras, e a Lagoa da Rosinha sumiu: em 2009, um atacadão foi erguido onde ela ficava, apesar dos protestos. Das lagoas antigas, resta a da Itaperaoba."
+        ],
+        "fonte": [
+          {
+            "nome": "Elane Mendonça Conde Carneiro, dissertação (Uece), 2016: mulheres em resistência na Serrinha",
+            "url": "https://www.uece.br/masswp/wp-content/uploads/sites/50/2016/05/elane_dissertacao.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/107.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1942",
+          "legenda": "a Base Aérea remove famílias"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O verde em disputa",
+        "texto": [
+          "Em novembro de 2024, a Câmara tirou da proteção ambiental 80 hectares de área verde perto do aeroporto, por 22 votos a 8. Em abril de 2025, o novo prefeito pediu aos vereadores a revogação de quatro leis desse tipo, e a lista incluía a Serrinha."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2024: o projeto que permite construir em área verde da Serrinha",
+            "url": "https://www.opovo.com.br/noticias/politica/2024/11/28/entenda-o-pl-aprovado-pela-camara-que-permite-construcao-em-area-verde-da-serrinha.html"
+          },
+          {
+            "nome": "O Povo, 2025: prefeito pede a revogação de quatro leis sobre áreas verdes",
+            "url": "https://mais.opovo.com.br/colunistas/catalina-leite/2025/04/10/evandro-pede-revogacao-de-4-leis-que-extinguiam-6-areas-verdes-em-fortaleza.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2024",
+          "legenda": "a Câmara muda a regra da área verde"
+        }
       }
     ]
   },
