@@ -882,33 +882,67 @@
     ]
   },
   "22": {
+    "revisado": "2026-12",
+    "gancho": "Tem 2.512 moradores a menos que em 2010 e um parque que os vizinhos defendem há três décadas.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O primeiro bonde",
-        "texto": [
-          "Em 1880, passou por aqui a primeira linha de bonde da Companhia Ferro Carril do Ceará, de 4 km, entre a estrada de Messejana e o Centro. A estação ficava onde hoje está o mercado do bairro.",
-          "O nome, dos anos 1930, homenageia Joaquim Távora, engenheiro e militar de uma família tradicional da política cearense, que participou das revoltas tenentistas dos anos 1920."
-        ],
-        "fonte": [
-          {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/22.pdf"
-          }
-        ],
-        "destaque": {
-          "valor": "1880",
-          "legenda": "a primeira linha de bonde de Fortaleza"
-        }
-      },
-      {
         "tipo": "ponto",
+        "titulo": "Caminhões de entulho",
         "rotulo": "Parque Rio Branco",
         "lat": -3.7517271,
         "lng": -38.5189216,
-        "titulo": "Parque Rio Branco",
         "texto": [
-          "Com 7 hectares de verde, o Parque Rio Branco é símbolo das lutas ambientais na capital."
+          "Em 1995, o Parque Rio Branco tinha decreto, mas a obra não acabava, e caminhões despejavam restos de construção ali. Luísa Vaz e o marido, Ademir Costa, registraram a cena e mobilizaram a vizinhança. Nasceu o Movimento Proparque, que entregou à Prefeitura um abaixo-assinado com mais de mil nomes pedindo o fim da obra."
+        ],
+        "fonte": [
+          {
+            "nome": "Eco Nordeste, 2026: movimentos sociais lutam pelos parques urbanos",
+            "url": "https://agenciaeconordeste.com.br/fortaleza-300-anos/movimentos-parques/"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: Parque Rio Branco, do esquecimento à promessa de reforma",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/parque-rio-branco-do-esquecimento-aos-impasses-da-nova-promessa-de-reforma-1.3334376"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1995",
+          "legenda": "nasce o Movimento Proparque"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Três nascentes",
+        "texto": [
+          "Dentro dos muros há quase 77 mil metros quadrados de verde, três nascentes e o riacho Rio Branco. A última reforma, de 2023 e 2024, dividiu opiniões. A Prefeitura prometia mais gente e mais segurança, sem dano ambiental. O Proparque critica o excesso de piso que não absorve água e a grama sintética na margem do riacho."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2023: Parque Rio Branco, do esquecimento à promessa de reforma",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/parque-rio-branco-do-esquecimento-aos-impasses-da-nova-promessa-de-reforma-1.3334376"
+          },
+          {
+            "nome": "Eco Nordeste, 2026: movimentos sociais lutam pelos parques urbanos",
+            "url": "https://agenciaeconordeste.com.br/fortaleza-300-anos/movimentos-parques/"
+          },
+          {
+            "nome": "O Povo, 2022: movimento em defesa do Parque Rio Branco completa 27 anos",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2022/12/04/movimento-em-defesa-do-parque-rio-branco-completa-27-anos.html"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O fim da linha do bonde",
+        "rotulo": "Mercado Joaquim Távora",
+        "lat": -3.75248,
+        "lng": -38.51644,
+        "texto": [
+          "Onde hoje está o mercado ficava uma ponta da primeira linha de bonde da Companhia Ferro Carril do Ceará, de 1880. Eram 4 quilômetros até o Centro. A Avenida Visconde do Rio Branco, a via mais antiga do bairro, era o caminho para Messejana, que na época era outro município."
         ],
         "fonte": [
           {
@@ -916,10 +950,35 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/22.pdf"
           },
           {
+            "nome": "Diário do Nordeste: o militar rebelde que virou nome de bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/a-historia-do-militar-rebelde-que-lutou-contra-o-governo-federal-e-virou-nome-de-bairro-em-fortaleza-1.3717591"
+          },
+          {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1880",
+          "legenda": "a primeira linha de bonde"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O rebelde do nome",
+        "texto": [
+          "O bairro se chamava Piedade. O nome atual lembra Joaquim Távora, militar nascido em Jaguaribe, no interior do Ceará, em 1891. Preso depois do levante de 1922, ele ajudou a articular a revolta de 1924, em São Paulo. Foi baleado em combate e morreu quatro dias depois, aos 33 anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: o militar rebelde que virou nome de bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/a-historia-do-militar-rebelde-que-lutou-contra-o-governo-federal-e-virou-nome-de-bairro-em-fortaleza-1.3717591"
+          }
+        ],
+        "destaque": {
+          "valor": "1924",
+          "legenda": "Joaquim Távora morre na revolta de São Paulo"
+        }
       }
     ]
   },
@@ -1494,23 +1553,86 @@
     ]
   },
   "36": {
+    "revisado": "2026-12",
+    "gancho": "A vila de pescadores tem hoje a nona maior renda da cidade, R$ 8.077, e 964 moradores a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Cinco casas de palha",
+        "titulo": "O tira-gosto que virou jantar",
         "texto": [
-          "“Varjota” é o diminutivo de várzea. A história começa em 1912, com cinco casas de palha de pescadores e estivadores. As mulheres vendiam a comida que preparavam, e daí nasceu a tradição.",
-          "Os primeiros restaurantes, como o Agulha Frita e o Garoto da Varjota, fizeram do bairro um polo gastronômico."
+          "Nos anos 1960, os homens do mar paravam no fim da tarde para tomar cachaça nos bares da Varjota, e as mulheres faziam iscas de peixe para acompanhar. O tira-gosto virou refeição, servida no alpendre, no balcão ou em marmita. Um dos pioneiros já estava aberto desde 1959: o Tia América, de uma família vinda de Parajuru."
         ],
         "fonte": [
+          {
+            "nome": "Simone Menezes Mendes, dissertação (UFC), 2018: o corredor gastronômico da Varjota",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/38707/3/disserta%C3%A7%C3%A3o_2018_smmendes.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/36.pdf"
           }
         ],
         "destaque": {
+          "valor": "1959",
+          "legenda": "abre o Tia América"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Cinco casas de palha",
+        "rotulo": "Rua Coronel Manuel Jesuíno",
+        "lat": -3.731633,
+        "lng": -38.485012,
+        "texto": [
+          "Os moradores contam que tudo começou em 31 de março de 1912, com cinco casas de palha de pescadores vindos da Volta da Jurema. A vila era uma rua só, de terra, que hoje leva o nome do antigo dono das terras, Manuel Jesuíno. No Riacho Maceió, as mulheres lavavam roupa e as crianças tomavam banho."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2012: o centenário da Varjota contado pelos moradores",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/historia-do-centenario-da-varjota-e-contada-pela-populacao-local-1.345216"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/36.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
           "valor": "1912",
-          "legenda": "as cinco casas de palha dos pescadores"
+          "legenda": "as primeiras cinco casas"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Empurrados da praia",
+        "texto": [
+          "Nos anos 1960, a construção da Avenida Beira-Mar acabou com as casas de pescadores na orla, e muitas famílias foram para a Varjota e o Mucuripe. Na mesma época, a Manuel Jesuíno ganhou calçamento, e os imóveis subiram de preço. No fim da década, a classe média começou a chegar, em prédios baixos, de três ou quatro andares."
+        ],
+        "fonte": [
+          {
+            "nome": "Simone Menezes Mendes, dissertação (UFC), 2018: o corredor gastronômico da Varjota",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/38707/3/disserta%C3%A7%C3%A3o_2018_smmendes.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O corredor",
+        "texto": [
+          "Em 2009, uma lei reconheceu a área como corredor gastronômico. Quatro anos depois, a Prefeitura contou 119 estabelecimentos em 90 quadras, que pegam também pedaços do Mucuripe, do Meireles e da Aldeota. A autora do estudo aponta o outro lado: com o custo de vida subindo, os restaurantes populares vão aos poucos cedendo lugar."
+        ],
+        "fonte": [
+          {
+            "nome": "Simone Menezes Mendes, dissertação (UFC), 2018: o corredor gastronômico da Varjota",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/38707/3/disserta%C3%A7%C3%A3o_2018_smmendes.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2009",
+          "legenda": "a lei do corredor gastronômico"
         }
       }
     ]
@@ -1653,28 +1775,91 @@
     ]
   },
   "42": {
+    "revisado": "2026-12",
+    "gancho": "O conjunto foi entregue em etapas, de 1977 a 1981. Nesta parte dele, 99% das casas têm esgoto ligado à rede.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Um conjunto de vanguarda",
+        "titulo": "A corrida de 1983",
         "texto": [
-          "O Conjunto Ceará foi construído em 1977, no governo de Adauto Bezerra, com 996 casas padronizadas, em terras da antiga Estiva. As primeiras famílias foram sorteadas pela Cohab, e o tipo de casa dependia da renda. O desenho era de vanguarda: 12 unidades de vizinhança, cada uma com a sua escola.",
-          "O conjunto pertencia ao Granja Portugal. Nos anos 1980, os moradores se organizaram para separá-lo, com José Barros Crisóstomo, dono da primeira farmácia, à frente do conselho. A lei que o fez bairro é de 11 de outubro de 1989. As 12 unidades foram depois reunidas em dois: Conjunto Ceará I e II."
+          "Em abril de 1983, moradores organizaram uma maratona porque, dizia o jornal, “o conjunto não tem divertimentos”. Queriam uma manhã de lazer e também mostrar às autoridades o estado das praças e das ruas. Teve prêmio para o vencedor, confusão entre torcidas e um atropelamento por moto: faltaram guardas de trânsito, polícia e jurados de fora."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/42.pdf"
+            "nome": "Angerlânia da Costa Barros, Fronteiras: Revista de História, 2021: o Conjunto Ceará e a habitação na ditadura",
+            "url": "https://www.redalyc.org/journal/5882/588272364009/html/"
+          }
+        ],
+        "destaque": {
+          "valor": "1983",
+          "legenda": "a maratona dos moradores"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quatro etapas",
+        "texto": [
+          "O Conjunto Ceará foi entregue aos pedaços, de 1977 a 1981, nas terras da antiga Estiva. A Cohab sorteava as famílias, e a renda definia o tipo de casa. A quarta etapa atrasou e, mesmo assim, chegou sem água, esgoto, iluminação nem calçamento. Hoje, na parte chamada Conjunto Ceará I, 99% das casas têm esgoto ligado à rede."
+        ],
+        "fonte": [
+          {
+            "nome": "Angerlânia da Costa Barros, Fronteiras: Revista de História, 2021: o Conjunto Ceará e a habitação na ditadura",
+            "url": "https://www.redalyc.org/journal/5882/588272364009/html/"
           },
           {
-            "nome": "Diário do Nordeste: Conjunto Ceará revê o passado",
+            "nome": "Diário do Nordeste, 2018: Conjunto Ceará revê o passado",
             "url": "https://diariodonordeste.verdesmares.com.br/metro/conjunto-ceara-reve-o-passado-a-base-de-luta-1.1959441"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/42.pdf"
           }
         ],
         "destaque": {
           "valor": "1977",
-          "legenda": "a entrega do Conjunto Ceará"
+          "legenda": "chegam as primeiras famílias"
         }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O prédio que ia a leilão",
+        "rotulo": "Centro Cultural Patativa do Assaré",
+        "lat": -3.7683027,
+        "lng": -38.6063233,
+        "texto": [
+          "Em 2018, prédios da antiga Cohab iam a leilão, entre eles o centro cultural usado pelos moradores. O movimento S.O.S. Conjunto Ceará reuniu 68 coletivos, derrubou o leilão e conseguiu do governo a promessa de reformar o polo de lazer. A construtora abandonou a obra, e a praça ficou às escuras. Em julho de 2021, os moradores marcaram um ato para cobrar."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2021: comunidade se organiza contra o descaso nas obras do polo de lazer",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2021/07/23/comunidade-do-conjunto-ceara-organiza-movimento-contra-descaso-em-obras-do-polo-de-lazer.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2018",
+          "legenda": "os moradores barram o leilão"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Tudo a pé",
+        "texto": [
+          "Em 2026, o polo era descrito como um dos principais pontos do conjunto, com comércio, eventos culturais e festas populares. Flávio Magalhães tem negócio ali há 30 anos. A professora Lívia Moraes, nascida e criada no lugar, conta que resolve tudo a pé: banco, escola e comércio."
+        ],
+        "citacao": {
+          "texto": "Foi aqui que eu nasci, foi aqui que eu cresci e é por aqui que eu trabalho.",
+          "autor": "Lívia Moraes, professora e moradora, em 2026"
+        },
+        "fonte": [
+          {
+            "nome": "GCMais, 2026: Conjunto Ceará, quase cinco décadas",
+            "url": "https://gcmais.com.br/noticias/2026/02/09/conjunto-ceara-completa-quase-cinco-decadas-de-criacao-e-integra-a-historia-urbana-de-fortaleza/"
+          }
+        ]
       }
     ]
   },
@@ -2565,20 +2750,96 @@
     ]
   },
   "70": {
+    "revisado": "2026-12",
+    "gancho": "São 10,92 km² de dunas, mangue e praia para 3.499 moradores. Só 14% das casas têm esgoto ligado à rede.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Comida de sabiá",
+        "titulo": "Nem eu sabia",
         "texto": [
-          "Sabiaguaba vem do tupi e quer dizer “comida de sabiá”. O bairro era isolado até a construção da ponte e da via da Sabiaguaba.",
-          "Tem mangue, praia, rios, lagoas entre dunas e duas áreas protegidas: a APA e o Parque Natural das Dunas da Sabiaguaba, cujas dunas guardam a água da chuva e recarregam o aquífero."
+          "Em 2015, conta o pescador Roniele Suíra, uma empresa entrou na Boca da Barra para demarcar as casas, dizendo que era a mando do Estado. Um tio dele, que sempre tinha negado a origem, reagiu: ia se reconhecer como indígena e acabar com aquilo. A cena levou Roniele a perguntar aos mais velhos, e ele encontrou medo e silêncio."
+        ],
+        "citacao": {
+          "texto": "Até então, nem eu sabia que era Suíra.",
+          "autor": "Roniele Suíra, pescador, em 2025"
+        },
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: identidades e lutas da Sabiaguaba",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/dunas-sabiaguaba/2025/04/09/muito-mais-que-areia-identidades-e-lutas-da-sabiaguaba.html"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Onde o Cocó encontra o mar",
+        "texto": [
+          "Na foz do Rio Cocó, a comunidade da Boca da Barra vive da pesca, do marisco e do mangue. Moradores falam em 350 anos de presença; um estudo recolheu relatos que vão até 1945. O número de famílias também muda com a fonte: cerca de 140, 150 ou mais de 660. O medo, diz Roniele, é um só: não poder continuar ali."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2025: identidades e lutas da Sabiaguaba",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/dunas-sabiaguaba/2025/04/09/muito-mais-que-areia-identidades-e-lutas-da-sabiaguaba.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2017: resistência marca comunidade na foz do rio",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/resistencia-marca-comunidade-na-foz-do-rio-1.1765321"
+          },
+          {
+            "nome": "Mapa de Conflitos (Fiocruz): a resistência do Rio Cocó",
+            "url": "https://mapadeconflitos.ensp.fiocruz.br/conflito/ce-a-resistencia-do-rio-coco-e-da-comunidade-ambientalista-a-destruicao-da-principal-regiao-de-mangue-de-fortaleza/"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Gente dentro da reserva",
+        "texto": [
+          "Em 2006, a Prefeitura criou a Área de Proteção Ambiental da Sabiaguaba. As dunas guardam a água da chuva e recarregam o aquífero, e o mangue é berçário de peixes. Só que a ideia inicial era desapropriar a Boca da Barra. A comunidade só ficou porque foi reconhecida como tradicional. Para Roniele, isso está no papel; na prática, o território segue ameaçado."
+        ],
+        "fonte": [
+          {
+            "nome": "Távila da Silva Rabelo e outros, Revista Conexão UEPG, 2019: ações com a comunidade Boca da Barra",
+            "url": "https://www.redalyc.org/journal/5141/514162319002/"
+          },
+          {
+            "nome": "O Povo, 2025: identidades e lutas da Sabiaguaba",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/dunas-sabiaguaba/2025/04/09/muito-mais-que-areia-identidades-e-lutas-da-sabiaguaba.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/70.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "2006",
+          "legenda": "é criada a área de proteção"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Uma duna, dois nomes",
+        "rotulo": "Duna da Baleia",
+        "lat": -3.79457,
+        "lng": -38.42942,
+        "texto": [
+          "Para quem vem de fora, é a Duna do Pôr do Sol. Para quem mora aqui, é a Duna da Baleia. Gleiciany Queiroz chegou com um ano de idade e cresceu ouvindo que teria de sair. Em 2019, ajudou a criar a Biblioteca Comunitária Sabiá. O bairro não esvaziou: ganhou 1.373 moradores entre 2010 e 2022."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: identidades e lutas da Sabiaguaba",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/dunas-sabiaguaba/2025/04/09/muito-mais-que-areia-identidades-e-lutas-da-sabiaguaba.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2019",
+          "legenda": "nasce a Biblioteca Sabiá"
+        }
       }
     ]
   },
@@ -2906,38 +3167,90 @@
     ]
   },
   "82": {
+    "revisado": "2026-12",
+    "gancho": "Ganhou 2.321 moradores desde 2010. A rede de esgoto subiu de 13% para 48% das casas.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Mar agitado",
+        "titulo": "14 mil assinaturas",
         "texto": [
-          "Maraponga quer dizer “mar agitado”, uma referência à grande lagoa do bairro. Nascido de sítios e vacarias, ainda tem jeito de cidade do Interior.",
-          "As confecções trouxeram desenvolvimento: aqui aconteceu o I Festival da Moda de Fortaleza, em 1980. As ruas têm nomes de países, como Mônaco, Itália e Noruega."
+          "Em outubro de 1990, a construtora OAS começou a desmatar a beira da lagoa para erguer 1.558 apartamentos. O projeto prometia “o reencontro do homem com a natureza”. Ecologistas denunciaram, o Ibama embargou a obra e houve protesto no terreno e na porta da Prefeitura. Mais de 14 mil pessoas assinaram pela preservação."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2020: os espelhos da Lagoa da Maraponga",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/ecossistemas-de-fortaleza/2020/12/21/os-espelhos-da-lagoa-da-maraponga.html"
+          },
+          {
+            "nome": "Leonardo Antônio Sousa Cabral, trabalho de graduação (UFC), 2025: a conservação do parque da Maraponga",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/80567/3/2025_tcc_lascabral.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1990",
+          "legenda": "começa o desmatamento na lagoa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O que ficou de pé",
+        "rotulo": "Lagoa da Maraponga",
+        "lat": -3.7892994,
+        "lng": -38.5688563,
+        "texto": [
+          "Em abril de 1991, uma lei municipal criou a área de proteção ambiental. Em maio, um decreto criou o parque. O condomínio parou em 614 apartamentos. As fontes discordam sobre o decreto, se foi da Prefeitura ou do estado, e um estudo de 2013 diz que essa dúvida deixou o parque sem gestão ativa. A lei só foi regulamentada em 2019."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2020: os espelhos da Lagoa da Maraponga",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/ecossistemas-de-fortaleza/2020/12/21/os-espelhos-da-lagoa-da-maraponga.html"
+          },
+          {
+            "nome": "Nayara Santos da Silva e outros, Uso Público em Unidades de Conservação (UFF), 2013: o parque da Lagoa da Maraponga",
+            "url": "https://periodicos.uff.br/uso_publico/article/download/28717/16660"
+          },
+          {
+            "nome": "Leonardo Antônio Sousa Cabral, trabalho de graduação (UFC), 2025: a conservação do parque da Maraponga",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/80567/3/2025_tcc_lascabral.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A estradinha dos viajantes",
+        "texto": [
+          "Antes havia sítios e vacarias, e a Avenida Godofredo Maciel era uma estradinha de terra por onde se ia a outros municípios. Depois vieram as confecções e, em 1980, o I Festival da Moda de Fortaleza. Nas placas, a viagem continua: há ruas chamadas Mônaco, Itália, Hungria, Holanda, Noruega e Suíça."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/82.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1980",
+          "legenda": "o I Festival da Moda de Fortaleza"
+        }
       },
       {
-        "tipo": "ponto",
-        "rotulo": "Lagoa da Maraponga",
-        "lat": -3.7892994,
-        "lng": -38.5688563,
-        "titulo": "Lagoa da Maraponga",
+        "tipo": "bairro",
+        "titulo": "Domingo na beira d’água",
         "texto": [
-          "A lagoa que deu nome ao bairro é protegida pelo Parque Ecológico da Maraponga."
+          "A professora Isorlanda Caracristi vive no bairro desde 1977 e lembra dos piqueniques em família, quando em volta só havia sítios. O lugar mudou, mas ainda guarda mata: em 2018, pesquisadores contaram 89 espécies de plantas na área, com pressa, por falta de segurança. Eles acham que há mais."
         ],
+        "citacao": {
+          "texto": "Dia de domingo, as pessoas vêm, montam barracas e aproveitam a lagoa, mesmo sendo imprópria para banho.",
+          "autor": "Isorlanda Caracristi, moradora, em 2020"
+        },
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/82.pdf"
-          },
-          {
-            "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "nome": "O Povo, 2020: os espelhos da Lagoa da Maraponga",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/ecossistemas-de-fortaleza/2020/12/21/os-espelhos-da-lagoa-da-maraponga.html"
           }
         ]
       }
@@ -3686,15 +3999,65 @@
     ]
   },
   "105": {
+    "revisado": "2026-12",
+    "gancho": "Já teve câmara própria, foi anexada a Fortaleza e, desde 2010, perdeu 2.732 moradores.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Beleza",
+        "tipo": "ponto",
+        "titulo": "A coroa que viaja",
+        "rotulo": "Matriz do Bom Jesus dos Aflitos",
+        "lat": -3.7748137,
+        "lng": -38.5637585,
         "texto": [
-          "Parangaba quer dizer “beleza” em tupi. Foi aldeia indígena, vila, distrito e, em 1921, virou bairro de Fortaleza; no caminho, chamou-se também Arronches e Porangaba.",
-          "Ainda tem jeito de cidade do Interior, e há quem diga que é “irmã” de Messejana."
+          "No segundo domingo de setembro, o padre tira a coroa de espinhos do Bom Jesus dos Aflitos e a põe numa urna. Por cerca de três meses, ela visita casas, hospitais e capelas, uma semana em cada comunidade. Em dezembro, volta em procissão de uns cinco quilômetros pela Avenida Osório de Paiva. Só retorna ao crucifixo em 6 de janeiro."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2026: a origem da Festa da Coroa do Bom Jesus dos Aflitos",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/09/18/conheca-a-origem-da-festa-da-coroa-do-bom-jesus-dos-aflitos.html"
+          },
+          {
+            "nome": "José Borzacchiello da Silva, Parangaba, 2013",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=4936bc38-0437-4d40-b08c-d78887d5c446"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A Festa dos Caboclos",
+        "texto": [
+          "Ninguém sabe ao certo quando a festa começou. A tradição fala do padre Francisco Pinto, jesuíta do século XVII, que teria levado uma coroa aos aldeamentos como sinal de paz entre os povos indígenas. Depois da morte dele, foram os indígenas e seus descendentes, chamados de caboclos, que mantiveram a viagem, a pé ou a cavalo, até cidades como Maranguape."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: a origem da Festa da Coroa do Bom Jesus dos Aflitos",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/09/18/conheca-a-origem-da-festa-da-coroa-do-bom-jesus-dos-aflitos.html"
+          },
+          {
+            "nome": "José Borzacchiello da Silva, Parangaba, 2013",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=4936bc38-0437-4d40-b08c-d78887d5c446"
+          },
+          {
+            "nome": "Diário do Nordeste: resgatada a história da Parangaba",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/resgatada-a-historia-da-parangaba-1.420433"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A cidade que virou bairro",
+        "texto": [
+          "Porangaba era um aldeamento indígena. Em 1759, virou vila, com o nome de Arronches. Teve câmara própria em dois períodos, o último de 1885 a 1921, quando foi anexada a Fortaleza. O trem chegou bem antes disso: em novembro de 1873, a locomotiva Fortaleza fez a primeira viagem entre a capital e Arronches."
+        ],
+        "fonte": [
+          {
+            "nome": "José Borzacchiello da Silva, Parangaba, 2013",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=4936bc38-0437-4d40-b08c-d78887d5c446"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/105.pdf"
@@ -3702,17 +4065,17 @@
         ],
         "destaque": {
           "valor": "1921",
-          "legenda": "Parangaba vira bairro de Fortaleza"
+          "legenda": "Parangaba é anexada a Fortaleza"
         }
       },
       {
         "tipo": "ponto",
+        "titulo": "A lagoa e a guerra",
         "rotulo": "Lagoa de Parangaba",
         "lat": -3.7692407,
         "lng": -38.5664461,
-        "titulo": "Lagoa de Parangaba",
         "texto": [
-          "É a lagoa com mais água de Fortaleza, com cerca de 36 hectares. Os antigos contam que ela secou na “Guerra dos Americanos”, quando os caminhões da base do Pici vinham buscar água em plena estiagem."
+          "É a maior lagoa de Fortaleza, com cerca de 36 hectares. Os antigos contam que ela secou na “Guerra dos Americanos”: em plena estiagem, caminhões da base do Pici vinham buscar água aqui. Hoje tem píer, pista de skate e prédios altos em volta. Mas só 43% das casas do bairro têm esgoto ligado à rede."
         ],
         "fonte": [
           {
@@ -3720,8 +4083,12 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/105.pdf"
           },
           {
+            "nome": "José Borzacchiello da Silva, Parangaba, 2013",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=4936bc38-0437-4d40-b08c-d78887d5c446"
+          },
+          {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       }
@@ -3876,20 +4243,88 @@
     ]
   },
   "109": {
+    "revisado": "2026-12",
+    "gancho": "O aeroporto mudou de lado, e gente também foi embora: são 1.847 moradores a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Do Barro Preto à Vila União",
+        "titulo": "Passeio no aeroporto",
         "texto": [
-          "O lugar se chamava Barro Preto. A dona das terras, Maria Conceição Jacinto, era de União (hoje Jaguaruana) e batizou o loteamento com o nome da sua cidade.",
-          "O antigo terminal do aeroporto ficava aqui, e as famílias iam à Praça do Vaqueiro ver os aviões. A sede da Prefeitura de Fortaleza já funcionou no bairro."
+          "Nos anos 1980, ir ao aeroporto era programa de família. Quem levava ou esperava um parente encontrava sorveteria, uma charrete puxada por cabritos e carrinhos a gasolina que iam da praça até a Lagoa do Opaia, onde havia pedalinho. Pela divisa oficial, a praça e a lagoa ficam no bairro vizinho, Aeroporto, mas muita gente as conta como parte da Vila União."
+        ],
+        "fonte": [
+          {
+            "nome": "Bruno Mapurunga Bessa e Solange Maria de Oliveira Schramm, Iplanfor, 2021: o entorno do antigo aeroporto",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=cb97a9e3-4afd-4e40-b6d4-ccb9f64dbccb"
+          },
+          {
+            "nome": "Diário do Nordeste, 2019: a Lagoa do Opaia nos anos 1980",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/lagoa-do-opaia-o-lt-i-gt-point-lt-i-gt-dos-anos-80-e-novela-real-de-abandono-1.2111265"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um vaqueiro no desembarque",
+        "texto": [
+          "O terminal de passageiros, aberto em 1966, trouxe junto a Avenida Luciano Carneiro e uma praça. Nela ficou o Monumento ao Vaqueiro, do pernambucano Corbiniano Lins, bem de frente para quem desembarcava. Em 1998, os passageiros passaram para o terminal novo, do outro lado da pista. Sem eles, a praça e a lagoa entraram em abandono."
+        ],
+        "fonte": [
+          {
+            "nome": "Bruno Mapurunga Bessa e Solange Maria de Oliveira Schramm, Iplanfor, 2021: o entorno do antigo aeroporto",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=cb97a9e3-4afd-4e40-b6d4-ccb9f64dbccb"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: 25 anos do terminal do aeroporto",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/igor-pires/invasao-de-muricocas-e-jumentos-obra-parada-e-modernizacao-25-anos-do-aeroporto-de-fortaleza-1.3333912"
+          }
+        ],
+        "destaque": {
+          "valor": "1966",
+          "legenda": "abre o terminal de passageiros"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "União de quem?",
+        "texto": [
+          "A Prefeitura conta que a dona das terras, Maria Conceição Jacinto, era da cidade de União, hoje Jaguaruana, e deu esse nome ao loteamento. Em 1983, um jornal do bairro registrou outras versões. Numa, o loteador era maçom e pedia união aos vizinhos. Noutra, o ônibus era do Chico União, e o povo perguntava se ia para a vila dele."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/109.pdf"
+          },
+          {
+            "nome": "Maria Auxiliadora Gadelha da Cruz, tese (UFC), 2009: jovens do entorno da Lagoa do Opaia",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/5843/1/2009_Tese_MAGCruz.pdf"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Luz, escola e polícia",
+        "rotulo": "Escola General Cordeiro Neto",
+        "lat": -3.76848,
+        "lng": -38.53327,
+        "texto": [
+          "Muita coisa aqui começou com os vizinhos. A primeira escola funcionou na casa de um morador, e o aluguel do posto policial saiu do bolso deles. A luz elétrica só chegou em 1957. Depois, uma comissão levou ao candidato a prefeito Cordeiro Neto o pedido de uma escola pública. Ele venceu, e ela foi instalada em 1964, com o nome dele."
+        ],
+        "fonte": [
+          {
+            "nome": "Maria Auxiliadora Gadelha da Cruz, tese (UFC), 2009: jovens do entorno da Lagoa do Opaia",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/5843/1/2009_Tese_MAGCruz.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1964",
+          "legenda": "a escola pública é instalada"
+        }
       }
     ]
   },
@@ -4085,13 +4520,39 @@
     ]
   },
   "115": {
+    "revisado": "2026-12",
+    "gancho": "Só um bairro de Fortaleza tem menos casas ligadas à rede de esgoto. Aqui são 13%.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Do Pantanal a Ayrton Senna",
+        "titulo": "Um enterro para o nome",
         "texto": [
-          "Em julho de 1990, cerca de quatro mil famílias, lideradas por Liege Costa, ocuparam um terreno ao lado do Conjunto José Walter. A ocupação foi chamada de Pantanal, como a novela da época.",
-          "O nome Planalto Ayrton Senna, em homenagem ao piloto, foi escolhido em votação pelos moradores. A ficha da Prefeitura data a votação de 2021, mas o bairro já aparece com esse nome no Censo de 2010. A feira da Rua Quixadá é o orgulho do lugar."
+          "Num domingo de 2003, o bairro teve festa e cortejo fúnebre ao mesmo tempo. De um lado, um torneio com 16 times comemorava o nome novo, Planalto Ayrton Senna. Do outro, um caixão preto percorria as ruas principais: era o enterro do nome antigo, Pantanal, e da história de luta que vinha com ele."
+        ],
+        "citacao": {
+          "texto": "O que levanta o moral da comunidade não é o seu nome, mas apoio social, saneamento, saúde e educação.",
+          "autor": "Antônio Célio de Souza, presidente da União dos Moradores, em 2003"
+        },
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2003: mudança de nome do Pantanal gera polêmica",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/mudanca-de-nome-do-pantanal-gera-polemica-1.333265"
+          },
+          {
+            "nome": "Robson da Silva Braga, Intercom Nordeste, 2008: a imagem do Pantanal ou Planalto Ayrton Senna",
+            "url": "http://www.intercom.org.br/papers/regionais/nordeste2008/resumos/R12-0279-1.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2003",
+          "legenda": "uma lei cria o bairro, com nome novo"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Três ônibus piratas",
+        "texto": [
+          "O Pantanal começou em julho de 1990, quando cerca de quatro mil famílias, a maioria vinda do Interior, ocuparam um terreno ao lado do Conjunto José Walter. Não havia água, energia nem calçamento. Em 1991, criaram a União dos Moradores. Para conseguir uma linha de ônibus, puseram três piratas para rodar. Quinze dias depois, a empresa apareceu."
         ],
         "fonte": [
           {
@@ -4099,14 +4560,64 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/116.pdf"
           },
           {
-            "nome": "IBGE, Censo 2010: agregados por setor censitário",
-            "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2010/Resultados_do_Universo/Agregados_por_Setores_Censitarios/"
+            "nome": "Robson da Silva Braga, Intercom Nordeste, 2008: a imagem do Pantanal ou Planalto Ayrton Senna",
+            "url": "http://www.intercom.org.br/papers/regionais/nordeste2008/resumos/R12-0279-1.pdf"
           }
         ],
         "destaque": {
           "valor": "1990",
-          "legenda": "começa a ocupação"
+          "legenda": "começa a ocupação do Pantanal"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Por que mudar",
+        "texto": [
+          "Em novembro de 1993, três adolescentes foram mortos a tiros perto dali, e “Pantanal” virou sinônimo de violência no noticiário. Em março de 2001, um grupo de moradores organizou um plebiscito popular para trocar o nome. A lei saiu em 2003. A ficha da Prefeitura e O Povo põem a votação em 2021, quando o bairro já tinha o nome atual havia quase vinte anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Robson da Silva Braga, Intercom Nordeste, 2008: a imagem do Pantanal ou Planalto Ayrton Senna",
+            "url": "http://www.intercom.org.br/papers/regionais/nordeste2008/resumos/R12-0279-1.pdf"
+          },
+          {
+            "nome": "O Povo, 2023: 30 anos da Chacina do Pantanal",
+            "url": "https://www.opovo.com.br/noticias/ceara/2023/11/20/ha-30-anos-chacina-do-pantanal-chocava-o-ceara.html"
+          },
+          {
+            "nome": "Lei municipal 8.699, de 2003 (Câmara Municipal de Fortaleza)",
+            "url": "https://sapl.fortaleza.ce.leg.br/norma/5451?display="
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/116.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O campo do Vila Nova",
+        "rotulo": "Areninha Planalto Ayrton Senna",
+        "lat": -3.8287,
+        "lng": -38.57121,
+        "texto": [
+          "O campo do Vila Nova, certeza de pelada no fim de semana, ganhou grama sintética e virou areninha no começo de 2017. Ali perto, a feira da Rua Quixadá é motivo de orgulho. O que o nome novo não resolveu está debaixo do chão: 13% das casas têm esgoto ligado à rede. Em Fortaleza, são 72%."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2017: Tô na Praça no Planalto Ayrton Senna",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/planalto-ayrton-senna-recebe-o-to-na-praca-1.1787874"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/116.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
       }
     ]
   },
