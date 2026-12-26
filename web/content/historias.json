@@ -791,15 +791,41 @@
     ]
   },
   "15": {
+    "revisado": "2026-12",
+    "gancho": "No papel é Farias Brito; na rua, Otávio Bonfim. São 10.268 moradores, 1.597 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Farias Brito ou Otávio Bonfim",
+        "titulo": "O curral ao lado do trem",
         "texto": [
-          "Em 1922, a Rede de Viação Cearense abriu aqui a Estação do Matadouro, perto de um abatedouro de gado, depois rebatizada de Otávio Bonfim, em homenagem a um engenheiro da ferrovia.",
-          "O nome oficial homenageia o filósofo cearense Raimundo de Farias Brito, mas muitos moradores ainda chamam o bairro de Otávio Bonfim."
+          "Em 1932, quem fugia da seca descia do trem na Estação Otávio Bonfim e ia direto para um campo de concentração. Um deles ficava às margens da estação, conta a historiadora Kênia Rios. A propaganda prometia comida e médico. O lugar era cercado, ninguém podia sair, e muita gente morreu."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2024: o vagão que restou da Estação Otávio Bonfim",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2024/05/28/vagao-que-restou-da-antiga-estacao-otavio-bonfim-esta-abandonado.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2024: o vagão queimado e a história da estação",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/vagao-de-trem-queimado-no-otavio-bonfim-era-ultimo-simbolo-de-estacao-construida-ha-mais-de-100-anos-1.3559099"
+          }
+        ],
+        "destaque": {
+          "valor": "1932",
+          "legenda": "a seca e o campo"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Uma estação, três nomes",
+        "texto": [
+          "A parada abriu no último dia de 1922 como Quilômetro 3. Depois foi Matadouro, por causa do abatedouro de gado vizinho, e por fim Otávio Bonfim, nome de um engenheiro da ferrovia. O bairro se chama Farias Brito, como o filósofo cearense, mas o nome da estação pegou mais."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o vagão queimado e a história da estação",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/vagao-de-trem-queimado-no-otavio-bonfim-era-ultimo-simbolo-de-estacao-construida-ha-mais-de-100-anos-1.3559099"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/15.pdf"
@@ -807,7 +833,60 @@
         ],
         "destaque": {
           "valor": "1922",
-          "legenda": "abre a Estação do Matadouro"
+          "legenda": "abre a estação"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A igreja e o cinema",
+        "rotulo": "Igreja de Nossa Senhora das Dores",
+        "lat": -3.73257,
+        "lng": -38.54307,
+        "texto": [
+          "A Igreja de Nossa Senhora das Dores foi construída por retirantes da seca. Ao lado dela funcionava o Cine Familiar. Outro cinema, o Nazaré, resistiu mais: em 2010, seu Vavá, de 79 anos, ainda passava filmes numa sala de 75 lugares, que dividia o espaço com uma oficina de eletrodomésticos."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: secas, migrações e campos de concentração",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/secas-migracoes-e-campos-de-concentracao-como-fortaleza-cresceu-entre-epocas-de-estiagem-e-chuvas-1.3643668"
+          },
+          {
+            "nome": "Diário do Nordeste, 2010: fé e amor à arte no Otávio Bonfim",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/fe-e-amor-a-arte-sao-marcas-do-otavio-bonfim-1.425926"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2010",
+          "legenda": "o cinema de seu Vavá"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O último vagão",
+        "texto": [
+          "O trem parou de passar em 2009, e a estação foi demolida. Sobrou um vagão, que a Prefeitura prometeu transformar em biblioteca. Em setembro de 2024, ele pegou fogo. Dois anos depois, o esqueleto continuava lá, no meio do mato, na Avenida José Jatahy."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o vagão queimado e a história da estação",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/vagao-de-trem-queimado-no-otavio-bonfim-era-ultimo-simbolo-de-estacao-construida-ha-mais-de-100-anos-1.3559099"
+          },
+          {
+            "nome": "O Povo, 2024: o vagão que restou da Estação Otávio Bonfim",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2024/05/28/vagao-que-restou-da-antiga-estacao-otavio-bonfim-esta-abandonado.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: o vagão segue abandonado",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/vagao-de-trem-historico-em-fortaleza-segue-abandonado-e-com-problemas-de-seguranca-1.3790525"
+          }
+        ],
+        "destaque": {
+          "valor": "2024",
+          "legenda": "o vagão pega fogo"
         }
       }
     ]
@@ -2223,18 +2302,97 @@
     ]
   },
   "43": {
+    "revisado": "2026-12",
+    "gancho": "Uma fábrica de tecidos cresceu junto com o bairro, que tem 12.387 moradores, 682 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O bispo dos vitrais",
+        "titulo": "A estrada do gado",
         "texto": [
-          "O bairro cresceu nas terras da família Pompeu, loteadas nos anos 1960. O nome homenageia Dom Antônio de Almeida Lustosa, arcebispo de Fortaleza a partir de 1941.",
-          "Dom Lustosa foi o autor dos vitrais da Catedral e deixou 30 paróquias, 45 escolas e 14 postos de saúde na periferia da cidade."
+          "Antes das casas, passava boi. Os rebanhos cruzavam estas terras pela estrada que ligava o Barro Vermelho, hoje Antônio Bezerra, a Parangaba. Um trecho dela virou a Avenida Coronel Matos Dourado. Famílias da cidade tinham sítios de veraneio aqui, entre elas a Pompeu, que loteou e vendeu as terras entre os anos 1960 e 1970."
         ],
         "fonte": [
           {
+            "nome": "UFC, 2014: a indústria têxtil no espaço de Fortaleza (tese de Alexsandra Maria Vieira Muniz)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/17642/1/2014_dis_amvmuniz.pdf"
+          },
+          {
+            "nome": "Fortaleza Nobre, 2011: o bairro Dom Lustosa",
+            "url": "http://www.fortalezanobre.com.br/2011/01/bairro-dom-lustosa.html"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/43.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Riachos que viraram ruas",
+        "rotulo": "Avenida Audízio Pinheiro",
+        "lat": -3.755016,
+        "lng": -38.586982,
+        "texto": [
+          "A fábrica de tecidos Unitêxtil ocupou um terreno de 55 mil metros quadrados. Com ela e as novas casas, a paisagem mudou: riachinhos foram canalizados e viraram ruas, como a Edgar de Arruda. A avenida da entrada leva o nome do antigo dono, Audízio Pinheiro. Uma tese de 2014 contou 278 trabalhadores na fábrica."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2014: a indústria têxtil no espaço de Fortaleza (tese de Alexsandra Maria Vieira Muniz)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/17642/1/2014_dis_amvmuniz.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2014",
+          "legenda": "278 trabalhadores na fábrica"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Do Parque Santa Lúcia ao bispo",
+        "texto": [
+          "O lugar se chamava Parque Santa Lúcia e pertencia ao Henrique Jorge. O conselho de moradores lutou para separar os dois, e em 1978 nasceu o bairro Dom Lustosa. O homenageado foi arcebispo de Fortaleza por quase 22 anos e autor dos vitrais da Catedral. Foi embora em maio de 1963, às seis da manhã, numa caminhonete rural."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza Nobre, 2011: o bairro Dom Lustosa",
+            "url": "http://www.fortalezanobre.com.br/2011/01/bairro-dom-lustosa.html"
+          },
+          {
+            "nome": "UFC, 2014: a indústria têxtil no espaço de Fortaleza (tese de Alexsandra Maria Vieira Muniz)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/17642/1/2014_dis_amvmuniz.pdf"
+          },
+          {
+            "nome": "Arquidiocese de Fortaleza: Dom Antônio de Almeida Lustosa",
+            "url": "https://www.arquidiocesedefortaleza.org.br/arquidiocese/historia/arcebispos-bispos-anteriores/04-dom-antonio-de-almeida-lustosa-1941-a-1963/"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/43.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1978",
+          "legenda": "o bairro se separa"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A capela no alto da ladeira",
+        "texto": [
+          "Nos anos 1980, os próprios moradores construíram a capela de Santa Luzia, num dos pontos mais altos do bairro. O lugar continuou a mudar: a rede de esgoto, que servia 47% das casas em 2010, chegou a 90% em 2022."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza Nobre, 2011: o bairro Dom Lustosa",
+            "url": "http://www.fortalezanobre.com.br/2011/01/bairro-dom-lustosa.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -2411,20 +2569,89 @@
     ]
   },
   "50": {
+    "revisado": "2026-12",
+    "gancho": "Um castelo de música do outro lado da divisa e 7.615 moradores, 852 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Uma palmeira da caatinga",
+        "titulo": "Um castelo para a música",
         "texto": [
-          "O nome vem de “aricori”, uma palmeira da caatinga. Para Thomaz Pompeu Sobrinho, pode vir de anga (alma) e cori (apressado), uma referência a superstições locais.",
-          "O frei Wilson Fernandes criou a Escola de Música do Ancuri, o “Castelo de Música”, para ensinar instrumentos aos jovens do bairro."
+          "Em 1989, o frei Wilson Fernandes abriu uma escola de música num prédio de três andares, o Castelo do Ancuri. Dali saía som de violino, violão e flauta. Um antigo funcionário lembra de 250 a 300 alunos, alguns vindos de outros municípios. O castelo fica do lado de Itaitinga, mas ensinava também os jovens de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2016: o cenário de degradação da Escola de Música",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/escola-de-musica-mantem-cenario-de-degradacao-1.1669525"
+          },
+          {
+            "nome": "Diário do Nordeste, 2018: a Escola de Música do Ancuri abandonada",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/escola-de-musica-do-ancuri-esta-abandonada-1.1996460"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/50.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1989",
+          "legenda": "abre a escola de música"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O frei sem escritura",
+        "texto": [
+          "O frei tinha comprado o terreno sem escritura, e a Prefeitura de Itaitinga concluiu que a área era pública. O convênio com Fortaleza foi suspenso, e as aulas pararam. Em 2018, havia lixo e entulho nas salas. “Eu fiz o que eu pude”, disse ele. Em março de 2023, foi assinada a ordem para reformar o prédio. Um portal local conta que a obra parou."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2016: o cenário de degradação da Escola de Música",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/escola-de-musica-mantem-cenario-de-degradacao-1.1669525"
+          },
+          {
+            "nome": "Diário do Nordeste, 2018: a Escola de Música do Ancuri abandonada",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/escola-de-musica-do-ancuri-esta-abandonada-1.1996460"
+          },
+          {
+            "nome": "Acontece Ceará: a reforma parada do Castelo de Música",
+            "url": "http://acontecece.com.br/news-219-elmano-mentiroso-camilo-mentiroso;-obras-do-castelo-de-mUsica-do-ancuri-segue-abandonada-pelo-governo-do-estado"
+          }
+        ],
+        "destaque": {
+          "valor": "2023",
+          "legenda": "a ordem para reformar"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Palmeira ou alma apressada",
+        "texto": [
+          "O nome tem duas explicações. Uma diz que Ancuri vem de “aricori”, palmeira que aguenta a seca da caatinga e serve de alimento. A outra é de Thomaz Pompeu Sobrinho, engenheiro e escritor: “anga”, sombra ou alma, com “cori”, apressado. Seria uma referência às superstições do lugar."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/50.pdf"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "De 7% a 51%",
+        "texto": [
+          "Em 2010, só 7% das casas do bairro tinham esgoto em rede. Em 2022, eram 51%, o 12º maior salto entre os 121 bairros. A renda média por pessoa, R$ 1.400 por mês, ainda é a sexta mais baixa da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2022",
+          "legenda": "esgoto em metade das casas"
+        }
       }
     ]
   },
@@ -2739,18 +2966,92 @@
     ]
   },
   "58": {
+    "revisado": "2026-12",
+    "gancho": "Já foi destino de famílias tiradas de favelas; hoje tem a 12ª renda da cidade e 21.780 moradores, 6.342 a mais que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O engenheiro que recusou a Nasa",
+        "tipo": "ponto",
+        "titulo": "Primeiro longe, depois caro",
+        "rotulo": "Conjunto Santa Luzia do Cocó",
+        "lat": -3.76969,
+        "lng": -38.49479,
         "texto": [
-          "A área era o Salineiro do Cocó, de pequenos sítios. O engenheiro Luciano Cavalcante instalou ali uma fábrica de canos de PVC e trouxe a primeira obra de infraestrutura.",
-          "Formado em aeronáutica nos Estados Unidos, onde foi premiado como melhor aluno, recusou trabalhar na Nasa para voltar a Fortaleza."
+          "Em 1969, a Prefeitura fez aqui 294 casas, o conjunto Santa Luzia do Cocó, para famílias retiradas de favelas em áreas mais valorizadas. Era a periferia distante. Décadas depois, o bairro ficou caro, e o caminho se inverteu: para duas comunidades que viviam na beira de lagoas daqui, foram construídas 1.126 moradias em outra ponta da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC e Observatório das Metrópoles, 2021: Direito à Cidade e Habitação em Fortaleza",
+            "url": "https://www.observatoriodasmetropoles.net.br/wp-content/uploads/2021/04/Relatorio-Final_Fortaleza_LEHAB_UFC.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "o conjunto Santa Luzia do Cocó"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O salineiro e o engenheiro",
+        "texto": [
+          "O lugar se chamava Salineiro do Cocó e era feito de pequenos sítios, onde moravam os caseiros. Luciano Cavalcante estudou aeronáutica nos Estados Unidos e, segundo a ficha da Prefeitura, recusou trabalho na Nasa para voltar. Abriu aqui uma fábrica de canos de PVC e trouxe a energia elétrica. Um blog do bairro data o nome novo de 1968."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/58.pdf"
+          },
+          {
+            "nome": "Blog Bairro Engenheiro Luciano Cavalcante: a história do bairro",
+            "url": "http://bairrolucianocavalcante.blogspot.com/p/h.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1968",
+          "legenda": "o bairro muda de nome"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Os vereadores de mudança",
+        "rotulo": "Câmara Municipal de Fortaleza",
+        "lat": -3.76792,
+        "lng": -38.4959,
+        "texto": [
+          "A Câmara Municipal funciona no bairro desde 2004, depois de passar pelo Centro e pelo Meireles. Já tem data para ir embora: a sede nova será no antigo Mucuripe Club, no Centro, com obra prevista para começar em 2027 e mudança em 2028."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: a nova sede da Câmara no antigo Mucuripe Club",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/nova-sede-da-camara-municipal-de-fortaleza-sera-no-antigo-mucuripe-club-1.3738630"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: as obras da nova sede da Câmara",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/obras-da-nova-sede-da-camara-de-fortaleza-devem-comecar-em-2027-com-conclusao-prevista-para-2028-1.3809845"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2004",
+          "legenda": "a Câmara chega"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Mais quatro a cada dez",
+        "texto": [
+          "A cada dez moradores de 2010, chegaram outros quatro até 2022: a população cresceu 41%. A rede de esgoto correu atrás. Servia 29% das casas e passou a 89%, o sexto maior salto da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -3283,18 +3584,85 @@
     ]
   },
   "74": {
+    "revisado": "2026-12",
+    "gancho": "Uma capela de 1918 deu o nome, e uma pracinha virou palco. São 37.209 moradores, 3.311 a menos que em 2010.",
     "capitulos": [
+      {
+        "tipo": "ponto",
+        "titulo": "Cinema no residencial",
+        "rotulo": "Residencial Juraci Magalhães",
+        "lat": -3.80909,
+        "lng": -38.60484,
+        "texto": [
+          "Em 2011, o Governo do Estado levou para o Residencial Juraci Magalhães dezenas de famílias que viviam à beira do Rio Maranguapinho. Ariadna da Silva Costa morou lá. Em 2016, ela e os amigos criaram o coletivo Favelart e, sem dinheiro, passaram a exibir filmes no residencial, para as crianças terem uma hora de paz."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o coletivo Favelart",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/terra-de-sabidos/favelart-com-acoes-de-arte-e-cultura-estudante-da-periferia-de-fortaleza-ajuda-a-melhorar-o-proprio-bairro-1.3595520"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2016",
+          "legenda": "nasce o Favelart"
+        }
+      },
       {
         "tipo": "bairro",
         "titulo": "O pequeno Canindé",
         "texto": [
-          "Em 1918, à beira da estrada entre o Siqueira e Parangaba, foi erguida a capela de São Francisco de Assis, o centro do bairro.",
-          "Como o padroeiro era o mesmo de Canindé e o lugar era pequeno, ficou Canindezinho. Canindé é uma arara azul e amarela e também um povo indígena cearense, os Kanindé."
+          "Em 1918, na beira da estrada de terra entre o Siqueira e Parangaba, foi erguida uma capela para São Francisco de Assis. O santo lembrava Canindé, a cidade das romarias. Como o lugar era pequeno, ficou Canindezinho. A capela virou paróquia, e a praça em frente ainda é o centro do bairro."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/74.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2017: a praça e a paróquia do Canindezinho",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/to-na-praca-chega-ao-bairro-canindezinho-1.1799317"
+          }
+        ],
+        "destaque": {
+          "valor": "1918",
+          "legenda": "a capela na estrada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um microfone na praça",
+        "texto": [
+          "O Favelart leva sarau, cineclube e roda de conversa para a praça. No começo, os jovens perguntavam por que havia tanta coisa perto do centro cultural do Bom Jardim, a uns 5 km, e nada ali. A mobilização deu resultado: em 2020, abriu o Centro Cultural do Canindezinho, pago por uma rede de atacarejo em troca de construir no bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o coletivo Favelart",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/terra-de-sabidos/favelart-com-acoes-de-arte-e-cultura-estudante-da-periferia-de-fortaleza-ajuda-a-melhorar-o-proprio-bairro-1.3595520"
+          },
+          {
+            "nome": "O Povo, 2019: o centro cultural do Canindezinho",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2019/03/118921-ate-setembro--canindezinho-tera-um-centro-cultural.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2020",
+          "legenda": "abre o centro cultural"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O que falta",
+        "texto": [
+          "A renda média por pessoa é de R$ 1.339 por mês, a segunda mais baixa da cidade. O esgoto em rede avançou, de 15% das casas em 2010 para 42% em 2022, mas ainda falta em mais da metade."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -3438,27 +3806,38 @@
     ]
   },
   "78": {
+    "revisado": "2026-12",
+    "gancho": "Os moradores ergueram a igreja pedindo de porta em porta. Hoje são 63.418, 10.948 a mais que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "A terra dos Cariocas",
+        "tipo": "ponto",
+        "titulo": "De porta em porta",
+        "rotulo": "Igreja de Santa Cecília",
+        "lat": -3.79042,
+        "lng": -38.61001,
         "texto": [
-          "Em 1963, a viúva Maria Alves Carioca e os filhos lotearam parte da fazenda da família, vendendo terrenos financiados a quem chegava à cidade. O loteamento ficou conhecido como Terras dos Cariocas.",
-          "A população construiu junta a igreja de Santa Cecília."
+          "Primeiro, a missa era na sala de casa. Para ter uma igreja, os moradores saíram a pé e de carro de som, pedindo a famílias, comerciantes e depósitos do bairro. O padre Oscar Peixoto conseguiu ajuda da Alemanha para terminar a obra. A capela de Santa Cecília foi inaugurada em 1972 e virou paróquia três anos depois."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+            "nome": "O Povo, 2025: Granja Lisboa nasceu de migrações e lutas comunitárias",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/12/29/bairros-de-fortaleza-granja-lisboa-nasceu-de-migracoes-e-lutas-comunitarias.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1972",
+          "legenda": "abre a capela"
+        }
       },
       {
-        "tipo": "marco",
-        "marco": "ccbj",
-        "titulo": "Centro Cultural Bom Jardim",
+        "tipo": "bairro",
+        "titulo": "Terras dos Cariocas",
         "texto": [
-          "O CCBJ, do Governo do Estado, é um centro cultural de base comunitária e uma referência na formação artística e digital dos jovens do Grande Bom Jardim."
+          "Em 1963, a viúva Maria Alves Carioca e os filhos dividiram parte da fazenda em lotes, vendidos a prazo a quem chegava à cidade. O povo chamava o lugar de Terras dos Cariocas, por causa do sobrenome. O bairro cresceu depressa, sem escola, hospital ou transporte suficientes."
         ],
         "fonte": [
           {
@@ -3466,8 +3845,51 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
           },
           {
+            "nome": "O Povo, 2025: Granja Lisboa nasceu de migrações e lutas comunitárias",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/12/29/bairros-de-fortaleza-granja-lisboa-nasceu-de-migracoes-e-lutas-comunitarias.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1963",
+          "legenda": "a fazenda vira lotes"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "ccbj",
+        "titulo": "O centro que voltou em cortejo",
+        "texto": [
+          "O Centro Cultural Bom Jardim, do Governo do Estado, leva o nome do bairro vizinho, mas fica aqui. Abriu em 2006. Dez anos depois, reabriu após um ano e um mês de reforma, e um cortejo percorreu as ruas para avisar. Oferece formação em arte aos jovens do Grande Bom Jardim."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Granja Lisboa nasceu de migrações e lutas comunitárias",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2025/12/29/bairros-de-fortaleza-granja-lisboa-nasceu-de-migracoes-e-lutas-comunitarias.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+          },
+          {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2006",
+          "legenda": "abre o centro cultural"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O terceiro mais populoso",
+        "texto": [
+          "A Granja Lisboa é o terceiro bairro com mais moradores de Fortaleza. Cresceu 21% entre 2010 e 2022, com quase 11 mil moradores novos, mas a rede de esgoto não acompanhou: passou de 26% para só 36% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -4262,20 +4684,93 @@
     ]
   },
   "99": {
+    "revisado": "2026-12",
+    "gancho": "O bairro onde um “cão” teria aparecido com um espeto na mão tem 10.544 moradores, 1.954 a menos que em 2010.",
     "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "O cão da Itaoca",
+        "texto": [
+          "Nos anos 1940, correu a notícia de que o diabo aparecia na casa de número 202 do beco da Itaoca, com um espeto na mão. A história saiu nos jornais e na rádio. “Teve até romaria para a Itaoca”, conta o historiador Raimundo Ximenes. O jornalista que a espalhou acabou se mudando para a Amazônia."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2011: Itaoca “imprensada” pelos vizinhos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/itaoca-imprensada-por-bairros-circunvizinhos-1.45760"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/99.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A melhor água da cidade",
+        "texto": [
+          "No mesmo beco ficava uma fonte famosa. Antes da rede da Cagece, a água saía dali em tonéis de madeira, puxados a burro, e corria a cidade. O beco virou a Rua Romeu Martins, em homenagem ao advogado que foi prefeito por alguns meses em 1946. No mapa oficial de hoje, a rua inteira fica no Montese."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2011: Itaoca “imprensada” pelos vizinhos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/itaoca-imprensada-por-bairros-circunvizinhos-1.45760"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/99.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1946",
+          "legenda": "o prefeito que virou rua"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Paramotoquinha",
+        "rotulo": "Estação Montese",
+        "lat": -3.77344,
+        "lng": -38.55295,
+        "texto": [
+          "“Minha conta de telefone vem Itaoca e a de luz vem Montese”, contou uma moradora em 2011. Muita gente daqui dizia morar no Montese, na Serrinha ou em Parangaba. Houve até quem juntasse tudo num apelido: “paramotoquinha”. A estação de VLT fica dentro da Itaoca, mas se chama Montese."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2011: Itaoca “imprensada” pelos vizinhos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/itaoca-imprensada-por-bairros-circunvizinhos-1.45760"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2011",
+          "legenda": "a queixa no jornal"
+        }
+      },
       {
         "tipo": "bairro",
         "titulo": "Casa de pedra",
         "texto": [
-          "Até os anos 1940, o lugar se chamava Santa Teresa e fazia parte da Pirocaia, o Grande Montese de hoje. Itaoca quer dizer “casa de pedra” em tupi.",
-          "Daqui saía água potável para toda a cidade, em tonéis de madeira puxados a burro, do antigo beco da Itaoca."
+          "Até os anos 1940, o lugar era Santa Teresa e fazia parte da antiga Pirocaia. Itaoca quer dizer “casa de pedra” em tupi, embora haja quem ligue o nome a uma formiga. O esgoto é a conta em aberto: em 2022, só 39% das casas tinham esgoto em rede."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/99.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
-        ]
+        ],
+        "disputado": true
       }
     ]
   },
@@ -4298,23 +4793,101 @@
     ]
   },
   "101": {
+    "revisado": "2026-12",
+    "gancho": "O hipódromo que deu nome ao bairro foi demolido. Ficaram 20.145 moradores, 907 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O primeiro jóquei do Nordeste",
+        "titulo": "A corrida do tesouro",
         "texto": [
-          "Nos anos 1930, um alemão comprou um sítio e o chamou de Glück-auf (“feliz regresso”). Ali foi construído, em 1947, o Jockey Club Cearense, o primeiro do Nordeste, com projeto do arquiteto húngaro Emílio Hinko.",
-          "Por volta de 1800, havia ali o cemitério indígena Marupiara; as botijas com armas encontradas na obra do jóquei fizeram muita gente sair caçando tesouro."
+          "Nos anos 1940, operários que aplainavam o terreno do futuro hipódromo bateram em potes enterrados. Correu pela cidade a notícia de um tesouro, e muita gente correu para lá. Eram peças de um cemitério indígena, o Marupiara, de por volta de 1800, onde os mortos eram enterrados com as armas de caça."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2009: no Jóquei Clube, um sítio marca a história",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/no-joquei-clube-um-sitio-marca-a-historia-1.627362"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/101.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Feliz regresso",
+        "texto": [
+          "Em 1932, o alemão Franz Wierzbicki, funcionário da ferrovia, assumiu a hipoteca de um sítio vizinho e o chamou de Glück-auf, “feliz regresso”. Criava gado holandês e vendia leite aos colegas. Segundo o bisneto dele, a pressão dos militares na Segunda Guerra o levou a vender a área onde se instalou o Jockey Club, em 1947."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2009: no Jóquei Clube, um sítio marca a história",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/no-joquei-clube-um-sitio-marca-a-historia-1.627362"
+          },
+          {
+            "nome": "Geosaberes, 2015: o “novo bairro” Jóquei Clube (artigo de Helania Martins de Souza)",
+            "url": "https://www.redalyc.org/pdf/5528/552856409030.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/101.pdf"
           }
         ],
         "destaque": {
-          "valor": "1947",
-          "legenda": "a construção do Jockey Club Cearense"
+          "valor": "1932",
+          "legenda": "o sítio Glück-auf"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O fim das corridas",
+        "rotulo": "Hospital da Mulher",
+        "lat": -3.76222,
+        "lng": -38.57371,
+        "texto": [
+          "O Jockey Club Cearense abriu com projeto do húngaro Emílio Hinko e valorizou a região. A partir dos anos 1990, foi ficando abandonado, e em 2008 fechou. A Prefeitura desapropriou uma parte para o Hospital da Mulher. O resto foi vendido, e vieram um shopping e condomínios."
+        ],
+        "fonte": [
+          {
+            "nome": "Geosaberes, 2015: o “novo bairro” Jóquei Clube (artigo de Helania Martins de Souza)",
+            "url": "https://www.redalyc.org/pdf/5528/552856409030.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/101.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2008",
+          "legenda": "fecha o hipódromo"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O leão do outro lado",
+        "rotulo": "Estádio Alcides Santos",
+        "lat": -3.76642,
+        "lng": -38.57279,
+        "texto": [
+          "O estádio Alcides Santos, casa do Fortaleza Esporte Clube desde 1962, é conhecido como Pici. Pelo mapa oficial, porém, fica no Jóquei Clube. Em 2022, quando fez 60 anos, ganhou uma camisa em homenagem e era o lugar de treino do time."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2022: os 60 anos do estádio Alcides Santos",
+            "url": "https://www.opovo.com.br/esportes/futebol/times/fortaleza/2022/10/18/amp/fortaleza-lanca-novo-uniforme-em-homenagem-ao-estadio-alcides-santos.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1962",
+          "legenda": "abre o estádio"
         }
       }
     ]
