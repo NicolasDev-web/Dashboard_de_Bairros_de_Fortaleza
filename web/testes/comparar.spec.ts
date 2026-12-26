@@ -95,6 +95,7 @@ test("só com o teclado: digita, escolhe, passa ao segundo, muda o assunto", asy
   await page.goto("/comparar");
   await lugar(page, "a").focus();
   await page.keyboard.type("messe");
+  await expect(page.getByRole("option").first()).toContainText("Messejana"); // ninguém desce por uma lista que ainda não apareceu
   await page.keyboard.press("ArrowDown");
   await expect(page.locator(".cmp-mapa .foco")).toHaveCount(1); // a opção da vez acende no mapa
   await page.keyboard.press("Enter");
@@ -115,6 +116,25 @@ test("só com o teclado: digita, escolhe, passa ao segundo, muda o assunto", asy
   await page.getByRole("button", { name: "O bairro", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".cmp-linha").first()).toContainText("Índice");
+});
+
+for (const lado of ["a", "b"] as const) test(`quem digita no lugar ${lado} antes de a página ligar não perde o texto nem o mapa`, async ({ page }) => {
+  let soltar = () => {};
+  const solto = new Promise<void>((r) => { soltar = r; });
+  await page.route("**/_next/static/**/*.js*", async (r) => { await solto; await r.continue(); });
+  await page.goto("/comparar", { waitUntil: "commit" });
+  await lugar(page, lado).click();
+  await page.keyboard.type("messe");
+  await page.locator(".cmp-mapa").evaluate((n) => { (n as HTMLElement).dataset.mesmo = "sim"; });
+  await expect(page.getByRole("option")).toHaveCount(0); // ainda sem JavaScript
+  soltar();
+  await expect(page.getByRole("option").first()).toContainText("Messejana");
+  await expect(lugar(page, lado)).toHaveValue("messe");
+  await expect(lugar(page, lado)).toBeFocused();
+  await expect(page.locator(".cmp-mapa")).toHaveAttribute("data-mesmo", "sim");
+  await page.keyboard.type("j");
+  await page.keyboard.press("Enter");
+  await endereco(page, `?${lado}=messejana`);
 });
 
 test("trocar o indicador pinta a cidade e muda a legenda", async ({ page }) => {

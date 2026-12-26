@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { Comparador, Quadro } from "@/components/Comparador";
+import { Comparador } from "@/components/Comparador";
 import { Ir } from "@/components/Ir";
 import { Menu } from "@/components/Menu";
 import { mapaDoComparador } from "@/lib/comparar/mapa";
@@ -20,7 +19,7 @@ export default function Comparar() {
       <Menu atual="/comparar" clara />
       <main>
         {/* o servidor já entrega o mapa e os atalhos; os bairros do endereço entram no navegador */}
-        <Suspense fallback={<Quadro mapa={MAPA} />}><Comparador mapa={MAPA} /></Suspense>
+        <Comparador mapa={MAPA} />
       </main>
       <footer className="rodape"><p>Bairros de Fortaleza. Tudo é dado público. Ruas e água: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p><Ir href="/#metodo">De onde vêm os números</Ir></footer>
     </div>

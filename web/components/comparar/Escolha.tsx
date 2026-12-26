@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { achar } from "@/lib/busca";
 import type { BairroMapa } from "@/lib/comparar/mapa";
 import type { Lado } from "./dados";
@@ -22,8 +22,12 @@ export function Escolha({ lado, valor, outro, bairros, armado, campo, aoArmar, a
   }
   function abrir() {
     if (aberto) return;
-    setTermo(""); setVez(-1); aoArmar(true);
+    // fechado, o campo mostra o nome do escolhido; outra coisa ali foi digitada antes de a página ligar
+    const escrito = campo.current?.value ?? "";
+    setTermo(escrito === (valor?.[1] ?? "") ? "" : escrito); setVez(-1); aoArmar(true);
   }
+  // quem chegou ao campo antes de a página ligar já está com ele aberto
+  useEffect(() => { if (campo.current && campo.current === document.activeElement) abrir(); }, []);
   function fechar() { setTermo(null); setVez(-1); aoFocar(null); }
   function levar(b: BairroMapa, peloTeclado = false) { fechar(); aoEscolher(b[0], peloTeclado); }
   /** a próxima opção que se pode escolher, pulando o bairro do outro lado */
