@@ -726,47 +726,152 @@
     ]
   },
   "12": {
+    "revisado": "2026-12",
+    "gancho": "Um padre belga, uma paróquia e o nome de um bairro inteiro. São 24.586 moradores, 2.072 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O padre do Pirambu",
+        "titulo": "Vinte e dois anos calado",
         "texto": [
-          "O fundador do bairro é considerado o padre Caetano Minette de Tillesse, que nos anos 1960 decidiu morar no Grande Pirambu.",
-          "Ele ajudou a criar 100 crianças, 46 delas registradas com o seu sobrenome. O bairro continua conhecido pelos projetos sociais."
+          "O belga Caetano Minette de Tillesse lutou na Segunda Guerra e depois entrou num mosteiro, onde viveu 22 anos em silêncio. Em 1968, veio para o Brasil e, em novembro, escolheu morar no Grande Pirambu, então uma das áreas mais pobres de Fortaleza. Ajudou a criar 100 crianças e registrou 46 delas em cartório com o próprio sobrenome."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2026: o padre que passou 22 anos em silêncio",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-um-padre-combatente-de-guerra-e-que-passou-22-anos-em-silencio-fundou-um-bairro-em-fortaleza-1.3809635"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/12.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1968",
+          "legenda": "o padre Caetano chega ao Pirambu"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Missa no ginásio",
+        "rotulo": "Paróquia Cristo Redentor",
+        "lat": -3.70716,
+        "lng": -38.56306,
+        "texto": [
+          "A Paróquia Cristo Redentor foi criada em janeiro de 1969, num pedaço tirado da paróquia do Pirambu. Reunia comunidades de nomes curiosos, como Japão, Arpoadores e Casas Novas. No começo, a missa era num ginásio. A campanha para erguer a igreja matriz, na comunidade do Japão, começou em 1972, e a obra foi até 1974."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: o padre que passou 22 anos em silêncio",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-um-padre-combatente-de-guerra-e-que-passou-22-anos-em-silencio-fundou-um-bairro-em-fortaleza-1.3809635"
+          },
+          {
+            "nome": "Assembleia Legislativa do Ceará, 2021: a homenagem ao padre Caetano (mensagem 8.777)",
+            "url": "https://www2.al.ce.gov.br/legislativo/legislacao5/leis2021/lei17810msg8777.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "nasce a paróquia"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A estátua que não veio",
+        "texto": [
+          "Em 1975, o padre pediu à Câmara Municipal que o bairro mudasse de nome, e uma lei daquele ano oficializou Cristo Redentor. O nome já era o da paróquia, do ginásio e do centro comunitário. Chegou a haver acordo com a Prefeitura para erguer uma estátua do Cristo num morro de duna daqui. Ela nunca foi feita."
+        ],
+        "fonte": [
+          {
+            "nome": "Assembleia Legislativa do Ceará, 2021: a homenagem ao padre Caetano (mensagem 8.777)",
+            "url": "https://www2.al.ce.gov.br/legislativo/legislacao5/leis2021/lei17810msg8777.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          }
+        ],
+        "destaque": {
+          "valor": "1975",
+          "legenda": "o bairro ganha o nome"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Gente em cada canto",
+        "texto": [
+          "São 20.564 pessoas por quilômetro quadrado, a segunda maior densidade da cidade, atrás apenas do vizinho Pirambu. O esgoto em rede chega a 98% das casas. A renda média de quem sustenta a casa, R$ 1.646 por mês, subiu 13% entre 2010 e 2022, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
     ]
   },
   "13": {
+    "revisado": "2026-12",
+    "gancho": "No caminho entre o Centro e Parangaba, uma casa com rampas para carros virou a cara do bairro. São 10.138 moradores, 424 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "As damas e a lagoa",
-        "texto": [
-          "O nome lembra as damas da aristocracia que, entre os anos 1930 e 1950, se refugiavam do agito do Centro nas chácaras daqui. Outra versão fala de uma lagoa onde quatro damas tomavam banho todo dia: a Lagoa das Damas.",
-          "O bairro nasceu do caminho entre o Centro e a antiga sede de Parangaba, que hoje é a Avenida João Pessoa."
-        ],
-        "fonte": [
-          {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/13.pdf"
-          }
-        ]
-      },
-      {
         "tipo": "ponto",
+        "titulo": "Quatrocentas lâmpadas",
         "rotulo": "Casa do Português",
         "lat": -3.7561294,
         "lng": -38.5532844,
-        "titulo": "Casa do Português",
         "texto": [
-          "Na Avenida João Pessoa, a Casa do Português é uma das referências de memória do bairro, ao lado do prédio do Imparh, da Prefeitura."
+          "Em 13 de junho de 1953, 400 lâmpadas iluminaram a casa nova do comerciante português José Maria Cardoso. Tinha vinte quartos, nove banheiros e duas rampas laterais, para os carros subirem até o último andar. O jornal O Povo comparou a cena às “Mil e uma noites”. É a Casa do Português, na Avenida João Pessoa."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista Desafios, 2022: de Vila Santo Antônio a Casa do Português (artigo de Yan de Abreu Gomes Vasconcelos)",
+            "url": "https://sistemas.uft.edu.br/periodicos/index.php/desafios/article/download/11019/20141/"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: a história de imóveis antigos fechados",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casas-abandonadas-conheca-a-historia-de-imoveis-antigos-que-estao-fechados-em-fortaleza-1.3255186"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1953",
+          "legenda": "a casa é inaugurada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "De boate a cortiço",
+        "texto": [
+          "Em 1962, o dono alugou dois andares para a Boate Portuguesa. Depois a casa foi repartição de assistência rural, oficina, estacionamento e cortiço. Em 2012, foi tombada em definitivo. Em 2022, tinha rachaduras e pichações, e só um vigilante tomava conta. Para os moradores, continua a ser o ponto de referência de quem vem de fora."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista Desafios, 2022: de Vila Santo Antônio a Casa do Português (artigo de Yan de Abreu Gomes Vasconcelos)",
+            "url": "https://sistemas.uft.edu.br/periodicos/index.php/desafios/article/download/11019/20141/"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: a história de imóveis antigos fechados",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casas-abandonadas-conheca-a-historia-de-imoveis-antigos-que-estao-fechados-em-fortaleza-1.3255186"
+          }
+        ],
+        "destaque": {
+          "valor": "1962",
+          "legenda": "abre a Boate Portuguesa"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quais damas?",
+        "texto": [
+          "Uma versão diz que eram as senhoras ricas que, entre os anos 1930 e 1950, descansavam nas chácaras daqui, longe do agito do Centro. Outra fala de quatro damas que tomavam banho todos os dias numa lagoa, chamada por isso de Lagoa das Damas."
         ],
         "fonte": [
           {
@@ -774,8 +879,33 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/13.pdf"
           },
           {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O Vozão treina aqui",
+        "rotulo": "Estádio Carlos de Alencar Pinto",
+        "lat": -3.74639,
+        "lng": -38.54534,
+        "texto": [
+          "A torcida do Ceará diz “Porangabuçu”, mas, pela divisa oficial, o Estádio Carlos de Alencar Pinto, onde o time treina, fica no Damas. A renda média de quem sustenta a casa no bairro é de R$ 4.265 por mês e subiu 11% entre 2010 e 2022, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: os estádios e campos de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/jogada/fortaleza-300-anos-confira-todos-os-estadios-e-campos-de-futebol-da-cidade-1.3755900"
+          },
+          {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -966,44 +1096,91 @@
     ]
   },
   "16": {
+    "revisado": "2026-12",
+    "gancho": "A visita de uma imagem mudou o nome de um bairro inteiro. São 23.136 moradores, 93 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "De Redenção a Fátima",
+        "titulo": "A santa que caiu",
         "texto": [
-          "Em 9 de outubro de 1952, a imagem peregrina de Nossa Senhora de Fátima chegou de Portugal com uma recepção nunca vista. O bairro ainda se chamava Redenção. O coronel Pergentino Ferreira e a esposa, Albertina, donos do Sítio Canadá, doaram o terreno da igreja, e um grupo de senhoras, as Operárias de Fátima, passou de porta em porta juntando dinheiro para a obra.",
-          "A paróquia foi criada em 1955. No ano seguinte, uma lei municipal trocou o nome do bairro de Redenção para Fátima."
+          "Em 9 de outubro de 1952, a imagem peregrina de Nossa Senhora de Fátima chegou de Portugal, e o comércio fechou ao meio-dia. Segundo O Povo, 60 mil pessoas foram saudá-la. Depois de uma bênção aos doentes, no Centro, a imagem caiu e se quebrou. Voltou a Portugal com a promessa de retornar no ano seguinte."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/16.pdf"
+            "nome": "Diário do Nordeste, 2025: a Igreja de Fátima completa 70 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/igreja-de-fatima-completa-70-anos-como-referencia-religiosa-cultural-e-patrimonial-de-fortaleza-1.3677326"
           },
           {
-            "nome": "Diário do Nordeste, 2025: Igreja de Fátima completa 70 anos",
-            "url": "https://diariodonordeste.verdesmares.com.br/ceara/igreja-de-fatima-completa-70-anos-como-referencia-religiosa-cultural-e-patrimonial-de-fortaleza-1.3677326"
+            "nome": "O Povo, 2026: da vida ao redor da 13 de Maio ao santuário",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/02/06/bairros-de-fortaleza-da-vida-ao-redor-da-13-de-maio-ao-santuario-de-fatima.html"
           }
         ],
         "destaque": {
           "valor": "1952",
-          "legenda": "a imagem peregrina de Fátima chega à cidade"
+          "legenda": "a imagem peregrina chega à cidade"
         }
       },
       {
         "tipo": "marco",
         "marco": "igrejaFatima",
-        "titulo": "A igreja de Fátima",
+        "titulo": "Uma igreja no Sítio Canadá",
         "texto": [
-          "O bairro cresceu em volta desta igreja, na Avenida Treze de Maio, que continua sendo o seu símbolo."
+          "O coronel Pergentino Ferreira e a esposa, Albertina, doaram parte do Sítio Canadá para a igreja. Um grupo de senhoras, as Operárias de Fátima, saiu por casas, lojas e fábricas juntando dinheiro. O santuário abriu em 1955. Segundo o pároco, 300 mil fiéis acompanham hoje a procissão de 13 de maio."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/16.pdf"
+            "nome": "Diário do Nordeste, 2025: a Igreja de Fátima completa 70 anos",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/igreja-de-fatima-completa-70-anos-como-referencia-religiosa-cultural-e-patrimonial-de-fortaleza-1.3677326"
           },
           {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1955",
+          "legenda": "a igreja é inaugurada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Dois treze de maio",
+        "texto": [
+          "Antes da santa, o bairro se chamava Redenção, e a Avenida Treze de Maio lembrava o fim da escravidão. Em 1956, um ano depois de a igreja abrir, a Prefeitura oficializou o nome Bairro de Fátima. A avenida não mudou de nome, mas a data ganhou outro sentido: virou o dia da santa."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: da vida ao redor da 13 de Maio ao santuário",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/02/06/bairros-de-fortaleza-da-vida-ao-redor-da-13-de-maio-ao-santuario-de-fatima.html"
+          },
+          {
+            "nome": "Diário do Nordeste: bangalôs, riacho e boemia na 13 de Maio (coluna de PA Damasceno)",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/pa-damasceno/bangalos-riacho-e-boemia-por-onde-passa-historia-da-av-13-de-maio-1.3384662"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/16.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1956",
+          "legenda": "Redenção vira Fátima"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Já teve lixo e mato",
+        "texto": [
+          "Em 1956, o jornal anunciava fábricas de sabão em obras no bairro novo. Em 1970, outra manchete reclamava: “No bairro de Fátima só tem lixo e mato”. Hoje o esgoto em rede chega a 99% das casas, e a renda média de quem sustenta a casa, R$ 7.399 por mês, é a 11ª mais alta da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: da vida ao redor da 13 de Maio ao santuário",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/02/06/bairros-de-fortaleza-da-vida-ao-redor-da-13-de-maio-ao-santuario-de-fatima.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -1728,18 +1905,81 @@
     ]
   },
   "28": {
+    "revisado": "2026-12",
+    "gancho": "O bairro nasceu da fama de uma água que diziam curar. São 6.178 moradores, 724 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "A água que curava",
+        "titulo": "Garrafas na cacimba",
         "texto": [
-          "Nos anos 1950, um poço de água tão limpa que diziam curar quem a bebesse fez uma imobiliária batizar o loteamento de Araxá, como a cidade mineira das águas termais.",
-          "Em tupi, “araxá” quer dizer “terreno elevado”."
+          "Nos anos 1950, vinha gente de longe à Rua José Sombra atrás da água de uma cacimba. Bebiam, passavam nos ferimentos e levavam em garrafas, porque diziam que ela curava. Uma imobiliária aproveitou a fama e vendeu os terrenos em volta como Loteamento Araxá, nome da cidade mineira das águas minerais."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2026: a cacimba que inspirou o bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/poderes-de-cura-em-agua-de-cacimba-misterio-inspirou-criacao-de-bairro-de-fortaleza-1.3810262"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/28.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Zé Crateús não era de Crateús",
+        "texto": [
+          "Antes dos lotes, quem cuidava das terras era um homem que andava montado no cavalo Pingo de Ouro e criava vacas holandesas. Chamavam-no de Zé Crateús, mas ele vinha de Prateús, perto de Pindoretama. Quando o dono dividiu o terreno, por volta de 1950, Zé comprou um lote. Em 2010, o filho mais novo ainda morava na casa."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2010: um Parque Araxá para amar",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/um-parque-araxa-para-amar-1.333045"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: a cacimba que inspirou o bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/poderes-de-cura-em-agua-de-cacimba-misterio-inspirou-criacao-de-bairro-de-fortaleza-1.3810262"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O último cinema de bairro",
+        "rotulo": "Cine Nazaré",
+        "lat": -3.732502,
+        "lng": -38.545788,
+        "texto": [
+          "Seu Vavá comprou o Cine Nazaré em 1970 e exibiu filmes ali por mais de quatro décadas. Foi o último cinema de bairro de Fortaleza. Ele morreu em 2022, aos 91 anos, querendo reabrir a sala. O prédio foi posto à venda. Os projetores e as poltronas foram para uma sala com o nome dele no Cineteatro São Luiz, no Centro, de onde as próprias poltronas tinham saído."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2024: um novo roteiro para o Cine Nazaré",
+            "url": "https://mais.opovo.com.br/colunistas/claudio-ribeiro/2024/10/04/um-novo-roteiro-para-o-cine-nazare-imovel-esta-a-venda-mas-ainda-nao-e-um-fim.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1970",
+          "legenda": "Seu Vavá compra o cinema"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Onde era a Lagoa da Onça",
+        "texto": [
+          "A lagoa que havia aqui foi aterrada ainda nos anos 1950, e várias casas alagam até hoje quando chove. O esgoto em rede chega a 99% das casas. A renda média de quem sustenta a casa é de R$ 3.113 por mês, 14% a menos que em 2010, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: a cacimba que inspirou o bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/poderes-de-cura-em-agua-de-cacimba-misterio-inspirou-criacao-de-bairro-de-fortaleza-1.3810262"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -2080,15 +2320,24 @@
     ]
   },
   "34": {
+    "revisado": "2026-12",
+    "gancho": "O bairro dos hospitais leva o nome do homem que vacinou Fortaleza. São 16.092 moradores, 3.076 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O homem que vacinou a cidade",
+        "titulo": "Vacina a cavalo",
         "texto": [
-          "Nos anos 1960, o Porangabuçu passou a homenagear Rodolfo Teófilo, sanitarista e escritor que, sem apoio do governo, fabricou a vacina contra a varíola e vacinou a população de graça, de casa em casa, entre 1901 e 1904.",
-          "O maior patrimônio natural do bairro é a Lagoa do Porangabuçu."
+          "Toda manhã, Rodolfo Teófilo montava a cavalo e levava aos bairros pobres de Fortaleza a vacina contra a varíola que fabricava em casa. Pagava do próprio bolso e batia de porta em porta. A campanha foi de 1901 a 1904. O governo não ajudou, e o jornal governista o chamou de “ignorante e pretensioso fármaco”."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2020: Rodolfo Teófilo e a epidemia",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/rodolfo-teofilo-ja-combateu-epidemia-em-fortaleza-relembre-trajetoria-do-farmaceutico-e-escritor-1.2228807"
+          },
+          {
+            "nome": "UFC, 2006: a escrita militante de Rodolfo Teófilo (dissertação de Isac Ferreira do Vale Neto)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/6130/1/2006-DIS-IFVNETO.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/34.pdf"
@@ -2100,24 +2349,77 @@
         }
       },
       {
+        "tipo": "bairro",
+        "titulo": "O nome que não foi embora",
+        "texto": [
+          "Até os anos 1960, o bairro se chamava Porangabuçu, como a lagoa. A troca homenageou Teófilo, mas o nome antigo continua em uso: está na lagoa, no campus da universidade e na estação de metrô vizinha, às vezes com “ç”, às vezes com “ss”."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2017: Espaço Cultural Rodolfo Teófilo (trabalho de Cibele Queiroz de Santiago)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/31736/1/2017_tcc_cqsantiago.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/34.pdf"
+          }
+        ]
+      },
+      {
         "tipo": "ponto",
+        "titulo": "O hospital inacabado",
         "rotulo": "Hospital Universitário",
         "lat": -3.7492902,
         "lng": -38.551573,
-        "titulo": "O polo de saúde",
         "texto": [
-          "O bairro é sinônimo de saúde: reúne o Hospital Universitário Walter Cantídio, o Hemoce, a Maternidade Escola Assis Chateaubriand e o Instituto do Câncer do Ceará."
+          "O governo do Estado começou a obra de um hospital aqui e parou por falta de dinheiro. O prédio foi cedido à Faculdade de Medicina, que se mudou do Centro em 1957. Dois anos depois, o presidente Juscelino Kubitschek inaugurou o Hospital das Clínicas, hoje Walter Cantídio. O bairro tem ainda maternidade-escola, Hemoce e Instituto do Câncer."
         ],
         "fonte": [
+          {
+            "nome": "UFC: a Faculdade de Medicina e sua ação renovadora (livro de J. C. Alencar Araripe)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/60966/1/A%20Faculdade%20de%20Medicina%20e%20sua%20A%c3%a7%c3%a3o%20Renovadora.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/34.pdf"
           },
           {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1957",
+          "legenda": "a Faculdade de Medicina chega"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O esgoto escondido na lagoa",
+        "rotulo": "Lagoa do Porangabuçu",
+        "lat": -3.7442088,
+        "lng": -38.550119,
+        "texto": [
+          "Até 2009, a Prefeitura fechou 1.812 ligações clandestinas que despejavam esgoto na lagoa. As margens ganharam quadras, anfiteatro e pista de skate, mas a água continuava imprópria. Em 2022, a rede de esgoto atendia 98% das casas do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Inventário Ambiental de Fortaleza, 2009: a lagoa é reurbanizada (reprodução de reportagem do O Povo)",
+            "url": "http://inventarioambientalfortaleza.blogspot.com/2009/04/lagoa-do-porangabussu-e-reurbanizada.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2009",
+          "legenda": "a margem é reurbanizada"
+        }
       }
     ]
   },
@@ -2806,42 +3108,194 @@
     ]
   },
   "44": {
+    "revisado": "2026-12",
+    "gancho": "À beira do Maranguapinho, a chuva forte ainda tira o sono. São 35.465 moradores, 4.861 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Genibaú",
+        "titulo": "Cinco da manhã, água na porta",
         "texto": [
-          "O bairro se formou nos anos 1980 às margens do rio Maranguapinho. Depois de anos de luta, os moradores conquistaram o reconhecimento do bairro e as primeiras escolas e postos de saúde.",
-          "É um dos bairros mais adensados de Fortaleza."
+          "Numa madrugada de março de 2025, o canal do rio Maranguapinho transbordou. Por volta das cinco, a água já estava dentro das casas, e uma costureira saiu pela rua acordando a vizinhança. “É desesperador porque a gente perde tudo”, contou. Segundo a Defesa Civil, muitas casas ficam abaixo do nível do rio."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2025: a cheia invade casas no Genibaú",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/cheia-do-rio-maranguapinho-transborda-canal-e-invade-casas-no-genibau-em-fortaleza-videos-1.3625846"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "a cheia de março"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Nem bairro era",
+        "rotulo": "Avenida Fernandes Távora",
+        "lat": -3.75454,
+        "lng": -38.60265,
+        "texto": [
+          "As primeiras famílias se instalaram na beira do rio. No começo faltavam água, luz e ônibus, e o lugar nem era reconhecido como bairro. “Havia briga por território”, lembrou em 2016 um morador da Avenida Fernandes Távora. O Genibaú fazia 35 anos, e no mesmo quarteirão da avenida já havia praça, escola e posto de saúde."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2016: os 35 anos do Genibaú",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/com-35-anos-de-historia-genibau-celebra-avancos-1.1662141"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/44.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Baú de jenipapo",
+        "texto": [
+          "O nome é indígena e, na tradução publicada pelo Diário do Nordeste, quer dizer “baú de jenipapo”: a fruta que dá tinta mais um depósito de coisas velhas. Um líder comunitário citado na Wikipédia conta outra versão, menos simpática: “jenipapo estragado”."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: os nomes indígenas dos bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/parangaba-mondubim-coco-saiba-o-significado-de-nomes-indigenas-de-bairros-de-fortaleza-1.3245090"
+          },
+          {
+            "nome": "Wikipédia: Genibaú",
+            "url": "https://pt.wikipedia.org/wiki/Geniba%C3%BA"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A menor renda da cidade",
+        "texto": [
+          "Quem sustenta a casa ganha em média R$ 1.271 por mês, o valor mais baixo entre os 121 bairros. O esgoto em rede chega a 71% das casas. Em março de 2026, o governo anunciou obras em seis canais que deságuam no Maranguapinho, em Fortaleza e Caucaia. Cerca de 350 famílias devem ser reassentadas."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "O Povo, 2026: famílias serão reassentadas nas obras do Maranguapinho",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/03/18/cerca-de-350-familias-serao-reassentadas-durante-acoes-de-urbanizacao-do-rio-maranguapinho.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2026",
+          "legenda": "o anúncio das obras nos canais"
+        }
       }
     ]
   },
   "45": {
+    "revisado": "2026-12",
+    "gancho": "Já foi sítio da família de Rachel de Queiroz e se chamou Casa Popular. São 24.526 moradores, 2.428 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "A primeira casa popular",
+        "tipo": "ponto",
+        "titulo": "A casa dos benjamins",
+        "rotulo": "Casa dos Benjamins, na Rua Antônio Ivo",
+        "lat": -3.758812,
+        "lng": -38.580808,
         "texto": [
-          "Em 1920, o pai da escritora Rachel de Queiroz comprou o Sítio Pici para veraneio. Em 1952, a Prefeitura doou terreno para o primeiro conjunto habitacional da cidade, a Casa Popular, com 456 casas, que deu o primeiro nome ao bairro.",
-          "Em 1960, o bairro passou a homenagear o maestro Henrique Jorge, fundador do Conservatório Alberto Nepomuceno."
+          "Foi numa casa daqui que Rachel de Queiroz escreveu “O Quinze”, de 1930. O pai dela tinha comprado o Sítio Pici, e a mãe plantou ali os fícus-benjamim que deram apelido à casa. O imóvel é tombado desde 2009. Em 2025, abrigava moradores e estava muito deteriorado, segundo o Diário do Nordeste."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: a casa onde Rachel de Queiroz escreveu “O Quinze”",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casa-dos-benjamins-conheca-onde-rachel-de-queiroz-escreveu-o-quinze-1.3701388"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/45.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1930",
+          "legenda": "Rachel escreve “O Quinze”"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "456 casas",
+        "texto": [
+          "Em 1952, a Prefeitura doou o terreno para um conjunto de 456 casas, a Casa Popular, que deu nome ao bairro. Muita gente o chama de primeiro conjunto habitacional de Fortaleza, mas um livro do IFCE registra outros já em 1950. Antes de a igreja ficar pronta, em 1959, as celebrações eram debaixo de uma mangueira."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/45.pdf"
+          },
+          {
+            "nome": "UFC, 2022: as capitais nas ruas do Henrique Jorge (resumo de Gleilson Angelo da Silva e José Borzacchiello da Silva)",
+            "url": "https://periodicos.ufc.br/eu/article/view/89504/243957"
+          },
+          {
+            "nome": "IFCE: mudanças e permanências na habitação social em Fortaleza (livro de Rérisson Máximo)",
+            "url": "https://editora.ifce.edu.br/index.php/edifce/catalog/download/111/58/2505?inline=1"
+          },
+          {
+            "nome": "GCMais, 2026: a história do Henrique Jorge",
+            "url": "https://gcmais.com.br/noticias/2026/06/11/bairro-henrique-jorge-guarda-casa-onde-raquel-de-queiroz-viveu-e-mantem-tradicao-religiosa-em-fortaleza"
           }
         ],
         "destaque": {
           "valor": "1952",
-          "legenda": "a doação do terreno da Casa Popular"
+          "legenda": "a doação do terreno"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Entra o violino",
+        "texto": [
+          "Henrique Jorge era violinista e maestro. Participou da Padaria Espiritual, o grupo de escritores e artistas do fim do século 19, e fundou em 1919 a Escola de Música Alberto Nepomuceno. O bairro trocou Casa Popular pelo nome dele em 1960, segundo a Prefeitura, ou em 1963, segundo reportagem do GCMais."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: quem dá nome a 31 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/do-castelao-ao-joao-xxiii-quem-foram-as-figuras-historicas-que-nomeiam-31-bairros-em-fortaleza-1.3238820"
+          },
+          {
+            "nome": "GCMais, 2026: a história do Henrique Jorge",
+            "url": "https://gcmais.com.br/noticias/2026/06/11/bairro-henrique-jorge-guarda-casa-onde-raquel-de-queiroz-viveu-e-mantem-tradicao-religiosa-em-fortaleza"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/45.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Esquina com Goiânia",
+        "texto": [
+          "As ruas do conjunto receberam nomes de capitais, como Goiânia e Florianópolis. Embaixo delas, a mudança foi grande: em 2010, 27% das casas tinham esgoto em rede e, em 2022, eram 95%. É o terceiro maior avanço da cidade. A renda média de quem sustenta a casa é de R$ 2.229 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2022: as capitais nas ruas do Henrique Jorge (resumo de Gleilson Angelo da Silva e José Borzacchiello da Silva)",
+            "url": "https://periodicos.ufc.br/eu/article/view/89504/243957"
+          },
+          {
+            "nome": "GCMais, 2026: a história do Henrique Jorge",
+            "url": "https://gcmais.com.br/noticias/2026/06/11/bairro-henrique-jorge-guarda-casa-onde-raquel-de-queiroz-viveu-e-mantem-tradicao-religiosa-em-fortaleza"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ]
       }
     ]
   },
@@ -4252,19 +4706,90 @@
     ]
   },
   "76": {
+    "revisado": "2026-12",
+    "gancho": "Foi fazenda com três lagoas antes de ser conjunto. São 12.719 moradores, 1.708 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Conjunto Esperança",
+        "tipo": "ponto",
+        "titulo": "As três lagoas da fazenda",
+        "rotulo": "Areninha do Conjunto Esperança",
+        "lat": -3.81454,
+        "lng": -38.58822,
         "texto": [
-          "Pequeno em área, o Conjunto Esperança fica na Regional 10, cercado pelo Canindezinho, Novo Mondubim, Mondubim, Aracapé e Parque Santa Rosa."
+          "A fazenda Esperança tinha uns 110 hectares e três lagoas. Era do advogado João Bastos Neto. Depois que ele morreu, a viúva, Julieta, vendeu as terras ao governo do Estado, que queria construir moradias. As lagoas sumiram. Onde ficava a Lagoa do Boi, hoje se joga bola na areninha."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/76.pdf"
+            "nome": "Escola Adalgisa Bonfim Soares: a história da fazenda e do conjunto",
+            "url": "https://sites.google.com/view/escolaadalgisa/in%C3%ADcio"
+          },
+          {
+            "nome": "O Povo, 2026: o Conjunto Esperança e os 40 anos de avanços",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/03/25/conjunto-esperanca-veja-como-o-bairro-de-fortaleza-mudou-em-40-anos.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Inscrição para casa, chave de apartamento",
+        "texto": [
+          "O conjunto foi inaugurado em 1º de maio de 1982, com o governador Virgílio Távora e cerca de cinco mil moradores. Em menos de um mês, já se falava em devolver imóveis. Muitos tinham se inscrito para morar em casa, mas, como não havia casas para todos, levaram apartamentos, que eram mais caros."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: o Conjunto Esperança e os 40 anos de avanços",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/03/25/conjunto-esperanca-veja-como-o-bairro-de-fortaleza-mudou-em-40-anos.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1982",
+          "legenda": "a inauguração do conjunto"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Pipa, bila e poeira",
+        "texto": [
+          "O pesquisador Rérisson Máximo nasceu aqui e lembra das ruas de terra que serviam de campo de futebol e de pista para pipa e bila. As valas abertas para o esgoto viravam “parque de diversões de uma ruma de pivetes descalços”. As ruas eram identificadas por letras, e tudo parecia igual."
+        ],
+        "fonte": [
+          {
+            "nome": "IFCE: mudanças e permanências na habitação social em Fortaleza (livro de Rérisson Máximo)",
+            "url": "https://editora.ifce.edu.br/index.php/edifce/catalog/download/111/58/2505?inline=1"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Enfim, a estação",
+        "rotulo": "Estação Esperança",
+        "lat": -3.81712,
+        "lng": -38.58579,
+        "texto": [
+          "A estação de metrô, esperada havia anos, abriu em junho de 2012. O bairro ganhou mercados e lojas, mas nem tudo avançou: a rede de esgoto ainda chega a só 66% das casas. A renda média de quem sustenta a casa, R$ 1.788 por mês, caiu 12% entre 2010 e 2022, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: o Conjunto Esperança e os 40 anos de avanços",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/03/25/conjunto-esperanca-veja-como-o-bairro-de-fortaleza-mudou-em-40-anos.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2012",
+          "legenda": "abre a estação de metrô"
+        }
       }
     ]
   },
