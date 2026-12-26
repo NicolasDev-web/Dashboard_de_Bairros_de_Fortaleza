@@ -40,20 +40,87 @@
     ]
   },
   "3": {
+    "revisado": "2026-12",
+    "gancho": "Aqui nasceu o Ferroviário, do futebol de operários. Hoje são 21.806 moradores em 1,42 km².",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O prefeito das flores",
+        "tipo": "ponto",
+        "titulo": "Matapasto contra Jurubeba",
+        "rotulo": "Oficinas do Urubu",
+        "lat": -3.71521,
+        "lng": -38.5686,
         "texto": [
-          "Os primeiros colonizadores encontraram ali uma floresta às margens do rio Ceará, e por isso o primeiro nome foi Floresta.",
-          "O nome atual homenageia Álvaro Weyne, comerciante e ex-prefeito lembrado como o “prefeito das flores”, que transformava as praças em jardins. Foi ele quem comprou a Casa de José de Alencar quando dirigia a Santa Casa."
+          "No começo dos anos 1930, os operários que consertavam trens tinham um intervalo entre o expediente e a hora extra da noite. Limparam um terreno, compraram uma bola e montaram dois times, batizados com as ervas que tinham arrancado: Matapasto e Jurubeba. Em 9 de maio de 1933, os dois viraram um só, o Ferroviário Atlético Clube."
         ],
         "fonte": [
+          {
+            "nome": "Brasil de Fato, 2020: a origem operária do Ferroviário",
+            "url": "https://www.brasildefato.com.br/2020/06/04/conheca-a-origem-operaria-do-clube-cearense-ferroviario-atletico-clube/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1933",
+          "legenda": "nasce o Ferroviário"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "As Oficinas do Urubu",
+        "texto": [
+          "As oficinas de trem abriram em 1930 na Estrada do Urubu, hoje Avenida Francisco Sá. O projeto é de Emílio Baumgart, o mesmo engenheiro do edifício A Noite, no Rio, que por um tempo foi o prédio mais alto da América Latina. Deixaram de funcionar no fim dos anos 1990, com a estatal dos trens. Hoje, a Transnordestina usa parte delas, também para reparar trens."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2022: as Oficinas do Urubu (dissertação de Tainah Rodrigues Façanha)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/70401/1/2022_dis_trfa%c3%a7anha.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1930",
+          "legenda": "abrem as oficinas"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A Floresta que trocou de nome",
+        "texto": [
+          "O bairro se chamava Floresta, por causa das árvores e dos poços de água potável. Em 1965, uma lei deu a ele o nome de Álvaro Weyne, que assumiu em 1928 como o primeiro prefeito da cidade eleito com voto secreto. Por causa de praças, jardins e arborização, ele era chamado de “prefeito das flores”. Um pedaço vizinho continuou Floresta."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o prefeito que virou bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-primeiro-prefeito-eleito-por-voto-secreto-em-fortaleza-da-nome-a-bairro-ha-60-anos-1.3691443"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/3.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1965",
+          "legenda": "a lei muda o nome"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Oitenta famílias a mais",
+        "texto": [
+          "Em 2011, 80 famílias que viviam junto ao açude João Lopes ganharam casa aqui, no conjunto Maria José Gomes. Na conta geral, porém, o bairro encolheu: entre 2010 e 2022, perdeu 2.210 moradores. A renda média ficou quase parada, com alta de 1,8% já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Vermelho, 2013: a inauguração no açude João Lopes",
+            "url": "https://vermelho.org.br/2013/06/07/prefeitura-de-fortaleza-inaugura-equipamentos-no-acude-joao-lopes/"
+          }
+        ],
+        "destaque": {
+          "valor": "2011",
+          "legenda": "as casas do Maria José Gomes"
+        }
       }
     ]
   },
@@ -297,20 +364,103 @@
     ]
   },
   "9": {
+    "revisado": "2026-12",
+    "gancho": "Nasceu em volta de uma fábrica de óleo. A fábrica fechou, e o bairro perdeu 5.425 moradores desde 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O primeiro bairro operário",
+        "tipo": "ponto",
+        "titulo": "O óleo de oiticica",
+        "rotulo": "Avenida Francisco Sá",
+        "lat": -3.717352,
+        "lng": -38.557521,
         "texto": [
-          "O nome homenageia Carlito Pamplona (1898–1947), diretor da fábrica de óleo Brasil Oiticica, na Avenida Francisco Sá. A fábrica, a ferrovia e a zona fabril fizeram dele o primeiro bairro operário da cidade.",
-          "Carlito Pamplona incentivou o plantio e a compra de castanha de caju no litoral e fechou os primeiros negócios do Ceará nesse mercado."
+          "A oiticica é uma planta brasileira, e o óleo dela serve para fazer tinta e verniz. Em 1934, abriu em Fortaleza a Brasil Oiticica, fábrica que beneficiava esse óleo e também a castanha de caju. Começou na Praia de Iracema e depois veio para a Avenida Francisco Sá, perto dos trilhos. Em volta dela, surgiu uma vila operária."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: o primeiro bairro operário",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/venda-de-oleo-e-castanha-impulsionou-criacao-do-1-bairro-operario-de-fortaleza-conheca-1.3809815"
+          },
+          {
+            "nome": "UFC, 2022: as Oficinas do Urubu (dissertação de Tainah Rodrigues Façanha)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/70401/1/2022_dis_trfa%c3%a7anha.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1934",
+          "legenda": "abre a Brasil Oiticica"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O dono do nome",
+        "texto": [
+          "Carlito Pamplona nasceu em Fortaleza em 1898 e foi diretor da fábrica. Incentivou o plantio e a compra de castanha no litoral. Morreu de infarto em 1947, e o vereador Sebastião Arraes propôs dar o nome dele ao lugar, que ficou conhecido como o primeiro bairro operário da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: o primeiro bairro operário",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/venda-de-oleo-e-castanha-impulsionou-criacao-do-1-bairro-operario-de-fortaleza-conheca-1.3809815"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/9.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1947",
+          "legenda": "a morte de Carlito Pamplona"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A fábrica parou",
+        "texto": [
+          "A Brasil Oiticica faliu e encerrou a produção em 1987. Uma pesquisa da Universidade Federal do Ceará, de 2022, descreve o conjunto como preservado, mas sem uso, atrás de muros extensos e com pouca relação com os vizinhos. O bairro também encolheu: eram 29.100 moradores em 2010 e 23.675 em 2022. Mesmo assim, só três em Fortaleza são mais adensados."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2022: as Oficinas do Urubu (dissertação de Tainah Rodrigues Façanha)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/70401/1/2022_dis_trfa%c3%a7anha.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1987",
+          "legenda": "a fábrica encerra a produção"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Do outro lado da divisa",
+        "texto": [
+          "A praça e a paróquia ligadas ao Carlito Pamplona ficam, pela divisa oficial, no Álvaro Weyne. É lá que O Povo situa também o mercado do mesmo nome, aberto em 1963. Os cerca de 100 permissionários trabalham em boxes de madeira, à espera de uma reforma que, em novembro de 2026, seguia sem data para acabar."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: a obra do Mercado do Carlito Pamplona",
+            "url": "https://mais.opovo.com.br/jornal/farol/2026/11/27/mercado-publico-do-carlito-pamplona-exibe-sujeira-mau-cheiro-e-acumulo-de-lixo.html"
+          },
+          {
+            "nome": "O Povo, 2025: a reforma dos mercados",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2025/09/06/mercados-sao-sebastiao-e-do-carlito-pamplona-passarao-por-reforma.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: o primeiro bairro operário",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/venda-de-oleo-e-castanha-impulsionou-criacao-do-1-bairro-operario-de-fortaleza-conheca-1.3809815"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1963",
+          "legenda": "abre o mercado"
+        }
       }
     ]
   },
@@ -1001,58 +1151,192 @@
     ]
   },
   "24": {
+    "revisado": "2026-12",
+    "gancho": "O bairro da Beira-Mar tem a quarta maior renda da cidade, R$ 11.843, e um campinho que quase foi a leilão.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Das jangadas à Beira-Mar",
+        "tipo": "ponto",
+        "titulo": "O campinho à venda",
+        "rotulo": "Campo do América",
+        "lat": -3.730621,
+        "lng": -38.502672,
         "texto": [
-          "O Meireles era terra de jangadeiros; a partir dos anos 1960, vieram as casas de veraneio. O nome já aparece na carta da Capitania do Ceará de 1818, mas ninguém sabe ao certo de onde vem: Meireles é um sobrenome português.",
-          "A Avenida Beira-Mar empurrou os pescadores para perto do farol do Mucuripe. O Campo do América resistiu à especulação imobiliária e segue sendo o lazer dos moradores mais pobres."
+          "Em novembro de 2010, o INSS anunciou o leilão do campo de futebol das ruas José Vilar e Tenente Benévolo. Eram 4.378 metros quadrados, com lance mínimo de R$ 6,2 milhões. Ali treinavam cerca de 120 crianças e adolescentes, e a comunidade foi à Câmara pedir ajuda. Não achamos registro de como o leilão acabou. O campo ficou, e em 2014 virou areninha."
+        ],
+        "fonte": [
+          {
+            "nome": "Vermelho, 2010: o leilão do Campo do América",
+            "url": "https://vermelho.org.br/?p=210750"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: memórias do Campo do América",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/serie-arena-da-vida-apresenta-memorias-do-campo-do-america-1.3306134"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/24.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2014",
+          "legenda": "o campo vira areninha"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A praia dos jangadeiros",
+        "texto": [
+          "Nos anos 1950, esta beira de praia tinha casas de jangadeiros. Em 1962, começou a obra do primeiro trecho da Avenida Beira-Mar, entre a Rua Frei Mansueto e o clube Náutico, sem plano para reassentar quem saía. Muitos foram para perto da Rua Manuel Jesuíno e do farol do Mucuripe. No lugar vieram casas de veraneio, hotéis e prédios de alto padrão."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2022: a incorporação imobiliária na orla (dissertação de Isabella Freires Tavares)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/70106/3/2022_dis_iftavares.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/24.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1962",
+          "legenda": "começa a Avenida Beira-Mar"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "palacioAbolicao",
+        "titulo": "O palácio e o mausoléu",
+        "texto": [
+          "A sede do governo do Ceará, projeto de Sérgio Bernardes, abriu em 1970. Dois anos depois, um mausoléu nos jardins recebeu os restos mortais de Castelo Branco, primeiro presidente da ditadura militar. Em 2025, as urnas saíram, e o mausoléu virou a Galeria da Liberdade, dedicada à memória e aos direitos humanos."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: do mausoléu à Galeria da Liberdade",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/ha-um-ano-ceara-retirou-restos-mortais-de-ditador-e-transformou-mausoleu-em-memorial-da-democracia-1.3794073"
+          },
+          {
+            "nome": "Diário do Nordeste, 2011: a reabertura do Palácio da Abolição",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/palacio-da-abolicao-vai-ser-reinaugurado-no-dia-25-1.99771"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "abre a Galeria da Liberdade"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um nome sem explicação",
+        "texto": [
+          "Meireles já aparece na carta da capitania de 1818. É um sobrenome português, de Trás-os-Montes, e a ficha da Prefeitura admite que não há registro do motivo de ele ter vindo parar aqui. Entre 2010 e 2022, o bairro ganhou 1.326 moradores. A renda média caiu 19%, já descontada a inflação, e ainda é a quarta maior de Fortaleza."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/24.pdf"
           }
-        ]
-      },
-      {
-        "tipo": "marco",
-        "marco": "palacioAbolicao",
-        "titulo": "Palácio da Abolição",
-        "texto": [
-          "A sede do governo do Ceará foi projetada por Sérgio Bernardes e inaugurada em 1970. O governo se mudou para o Cambeba em 1987 e voltou para cá em 2011."
-        ],
-        "fonte": [
-          {
-            "nome": "O Povo, 2023: o Palácio da Abolição",
-            "url": "https://www.opovo.com.br/noticias/fortaleza/2023/09/04/entidades-cearenses-apoiam-a-retirada-do-mausoleu-de-castelo-branco-do-palacio-da-abolicao.html"
-          },
-          {
-            "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
-          }
         ],
         "destaque": {
-          "valor": "1970",
-          "legenda": "a inauguração do palácio"
+          "valor": "1818",
+          "legenda": "o nome já está no mapa"
         }
       }
     ]
   },
   "25": {
+    "revisado": "2026-12",
+    "gancho": "O bairro das tertúlias tem 0,78 km², 11.267 moradores e nome de batalha.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "As tertúlias da lâmpada vermelha",
+        "titulo": "A lâmpada vermelha",
         "texto": [
-          "O nome lembra a batalha de Monte Castello, na Itália, onde lutaram soldados brasileiros. Antes, o bairro se chamava João Lopes, como o açude que o abastecia.",
-          "O Monte Castelo era famoso pelas tertúlias, festas em casa: uma lâmpada vermelha acesa na porta avisava que a festa já tinha começado."
+          "Uma lâmpada vermelha acesa na entrada avisava: a festa já começou. Eram as tertúlias, bailes em casa de família que deram fama ao Monte Castelo. Em 1960, elas eram moda em Fortaleza, animadas por grupos como o de Ivanildo. Outro personagem do bairro é o “senhor Alicate”, que abriu a primeira churrascaria no cruzamento da Sargento Hermínio com a Padre Anchieta."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/25.pdf"
+          },
+          {
+            "nome": "UFC, 2010: A Televisão no Ceará (livro de Gilmar de Carvalho)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/47532/1/2010_liv_fgccarvalho.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1960",
+          "legenda": "a moda das tertúlias"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O açude das lavadeiras",
+        "rotulo": "Canal João Lopes",
+        "lat": -3.72339,
+        "lng": -38.55738,
+        "texto": [
+          "O bairro se chamava João Lopes, como o açude que o abastecia e dava lazer aos moradores e renda às lavadeiras. Gente daqui e do Ellery pediu por uns 40 anos a urbanização da área, aprovada no Orçamento Participativo. Em 2013, a Prefeitura entregou, já do lado do Ellery, quadras, um centro de juventude e uma lavanderia comunitária."
+        ],
+        "fonte": [
+          {
+            "nome": "Vermelho, 2013: a inauguração no açude João Lopes",
+            "url": "https://vermelho.org.br/2013/06/07/prefeitura-de-fortaleza-inaugura-equipamentos-no-acude-joao-lopes/"
+          },
+          {
+            "nome": "Vermelho, 2008: a urbanização do açude João Lopes",
+            "url": "https://vermelho.org.br/?p=161316"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/25.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2013",
+          "legenda": "abre a lavanderia comunitária"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O sargento da avenida",
+        "texto": [
+          "O nome atual lembra a batalha de Monte Castelo, na Itália, em que brasileiros lutaram na Segunda Guerra. A avenida que passa pelo bairro lembra um deles: o sargento Hermínio Aurélio Sampaio, de Crateús, morto aos 36 anos. O Povo publicou duas versões. Numa, ele morre em Monte Castelo. Na outra, é ferido em Montese, a batalha que batizou outro bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2019: marcos da guerra em Fortaleza",
+            "url": "https://mais.opovo.com.br/reportagensexclusivas/2019/08/30/marcos-da-cidade-mantem-viva-memoria-da-segunda-guerra-em-fortaleza.html"
+          },
+          {
+            "nome": "O Povo, 2019: os seis cearenses mortos na guerra",
+            "url": "https://mais.opovo.com.br/reportagensexclusivas/2019/08/30/os-seis-cearenses-que-perderam-a-vida-na-segunda-guerra.html"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Dois bairros, duas contas",
+        "texto": [
+          "O Monte Castelo perdeu 1.857 moradores entre 2010 e 2022. No mesmo período, a rede de esgoto passou de 89% para 99% das casas, e a renda média subiu 6,5%, já descontada a inflação. No Montese, o outro bairro com nome de batalha da FEB, a renda fez o caminho contrário: caiu 17%."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -1535,20 +1819,95 @@
     ]
   },
   "35": {
+    "revisado": "2026-12",
+    "gancho": "Daqui saiu a luta pelo Parque do Cocó. O bairro tem 23.494 moradores, 5.193 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Lugar de barro amarelo",
+        "tipo": "ponto",
+        "titulo": "O piquenique de 1977",
+        "rotulo": "Parque Adahil Barreto",
+        "lat": -3.7543,
+        "lng": -38.50009,
         "texto": [
-          "Tauape quer dizer “lugar de barro amarelo” (tauá + pe). Por volta de 1910, os comboios do Interior paravam para descansar e vender mercadorias onde hoje se cruzam as avenidas Visconde do Rio Branco e Pontes Vieira.",
-          "O riacho Tauape é o atual Canal do Lagamar. As quermesses de São João Batista e de Nossa Senhora da Piedade mantêm o bairro festeiro."
+          "“Visite o parque antes que ele se acabe.” Com esse lema, em 1977, ambientalistas e artistas fizeram um piquenique contra a construção da sede do Banco do Nordeste à beira do Rio Cocó. Em 1980, a Prefeitura abriu ali a primeira parte do Parque do Cocó. Três anos depois, um decreto deu à área o nome de Parque Adahil Barreto."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2020: o começo da luta pelo Cocó",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2020/11/16/parque-adahil-barreto-foi-inicio-das-reivindicacoes-pelo-coco.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1977",
+          "legenda": "o piquenique pelo Cocó"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A parada dos comboios",
+        "texto": [
+          "Por volta de 1910, dezenas de comboios do Interior paravam todo dia onde hoje se cruzam as avenidas Visconde do Rio Branco e Pontes Vieira, para descansar e vender mercadorias. O ponto ficou conhecido como Tauape, “lugar de barro amarelo”. Em 1958, o jornal ainda citava o bairro entre os que mais tinham matadouro clandestino de gado."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/35.pdf"
+          },
+          {
+            "nome": "UFC, 2017: A Praça do Tauape (trabalho de Yuri Bravos)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/65972/1/2017_tcc_yabravos.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1910",
+          "legenda": "a parada dos comboios"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Três marchas pelo Lagamar",
+        "texto": [
+          "O Lagamar começou nos anos 1950, com famílias que fugiam da seca, em terras sujeitas às cheias do Cocó. Fica entre o Tauape e o Alto da Balança. Em 2009, fora da lista das Zeis prioritárias, a comunidade fez três marchas; na última, foi recebida pela prefeita, e acabou reconhecida. Depois, a obra do VLT removeu famílias, e muitas ainda esperavam moradia em 2023."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista da Casa da Geografia de Sobral, 2024: o VLT e a Zeis do Lagamar",
+            "url": "https://rcgs.uvanet.br/index.php/RCGS/article/download/956/684/3543"
+          },
+          {
+            "nome": "UFC, 2017: A Praça do Tauape (trabalho de Yuri Bravos)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/65972/1/2017_tcc_yabravos.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "2009",
+          "legenda": "as três marchas"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Bairro de quermesse",
+        "texto": [
+          "As quermesses do Tauape já saíam no jornal em 1948. As festas de São João Batista e de Nossa Senhora da Piedade continuam a reunir os moradores todo ano. São menos vizinhos, porém: 28.687 em 2010 e 23.494 em 2022. No mesmo período, a rede de esgoto passou de 82% para 95% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2017: A Praça do Tauape (trabalho de Yuri Bravos)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/65972/1/2017_tcc_yabravos.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/35.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1948",
+          "legenda": "a quermesse no jornal"
+        }
       }
     ]
   },
@@ -3959,24 +4318,96 @@
     ]
   },
   "103": {
+    "revisado": "2026-12",
+    "gancho": "Um soldado que não chegou a embarcar ajudou a batizar o bairro, que hoje tem 21.803 moradores.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Da Pirocaia a Montese",
+        "titulo": "A guerra acabou antes",
         "texto": [
-          "O lugar se chamava Pirocaia e tinha a água potável mais disputada da cidade. O nome atual homenageia a batalha de Montese, na Itália, que os brasileiros venceram na Segunda Guerra. Há duas versões de como chegou aqui. Numa, foi ideia de Raimundo Nonato Ximenes, soldado que treinava para embarcar quando a guerra acabou e ergueu uma casa de taipa na Estrada do Gado em 1946. Na outra, veio de uma campanha dos moradores, liderada por Manoel Marcelo de Oliveira. A lei que oficializou o nome é de 14 de abril de 1951.",
-          "Desde a estrada do gado, o bairro tem vocação para o comércio, hoje nas avenidas Alberto Magno e Gomes de Matos."
+          "Raimundo Nonato Ximenes tinha 21 anos quando deixou Groaíras, recrutado para a Segunda Guerra. Esperava em Fortaleza a ordem de embarcar quando a Alemanha se rendeu. Em 1946, ergueu uma casa de taipa na Estrada do Gado, num lugar chamado Pirocaia, e propôs outro nome, em homenagem aos colegas que lutaram em Montese, na Itália."
         ],
+        "citacao": {
+          "texto": "Foi um ato de gratidão aos companheiros da FEB.",
+          "autor": "Raimundo Nonato Ximenes, morador e ex-combatente"
+        },
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/103.pdf"
+            "nome": "O Povo, 2025: 80 anos da Batalha de Montese",
+            "url": "https://mais.opovo.com.br/jornal/politica/2025/04/18/batalha-de-montese-80-anos-da-vitoria-do-brasil-que-da-nome-a-bairro-em-fortaleza.html"
           },
           {
             "nome": "O Povo, 2026: Bairros de Fortaleza, Montese",
             "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1946",
+          "legenda": "a casa de taipa de Ximenes"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Três vezes 14 de abril",
+        "texto": [
+          "A batalha de Montese começou em 14 de abril de 1945. O bairro festeja o aniversário no mesmo dia, contando de 1946. Já a lei que oficializou o nome é de 14 de abril de 1951. Nessa segunda versão, a mudança veio de uma campanha de moradores, depois que o arcebispo recusou uma igreja chamada Nossa Senhora Aparecida de Pirocaia."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: Bairros de Fortaleza, Montese",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          },
+          {
+            "nome": "O Povo, 2025: 80 anos da Batalha de Montese",
+            "url": "https://mais.opovo.com.br/jornal/politica/2025/04/18/batalha-de-montese-80-anos-da-vitoria-do-brasil-que-da-nome-a-bairro-em-fortaleza.html"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O caminho dos bois",
+        "rotulo": "Igreja Nossa Senhora Aparecida",
+        "lat": -3.76817,
+        "lng": -38.55089,
+        "texto": [
+          "Pela Estrada do Gado passavam os rebanhos a caminho do matadouro e os burros que levavam água de beber para o Centro. A estrada virou Avenida 14 de Julho e, em 1969, Gomes de Matos, nome de um jurista. Em 2014, circulavam por ela 25 mil veículos por dia, entre lojas e bancos. A igreja de Nossa Senhora Aparecida fica numa das pontas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2014: gado e comércio na Gomes de Matos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/gado-e-comercio-marcam-historia-da-via-1.1022923"
+          },
+          {
+            "nome": "O Povo, 2026: Bairros de Fortaleza, Montese",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "vira Avenida Gomes de Matos"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Lama e protesto",
+        "texto": [
+          "Em 1977, o jornal registrava valas, buracos e lama no Montese. Em 1981, eram cerca de 35 mil habitantes para um posto de saúde. Em 1983, a comunidade protestou contra a desapropriação de umas mil casas para ampliar o aeroporto. Em 2022, a rede de esgoto chegava a 91% das casas, e o bairro tinha 1.578 moradores a menos que em 2010."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2026: Bairros de Fortaleza, Montese",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1983",
+          "legenda": "o protesto contra a desapropriação"
+        }
       }
     ]
   },
@@ -4095,40 +4526,84 @@
     ]
   },
   "106": {
+    "revisado": "2026-12",
+    "gancho": "Já teve dirigível americano no céu. Hoje tem um campus, 38.342 moradores e um bunker que virou casa.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Peri e Ceci",
+        "titulo": "A moça e o dirigível",
         "texto": [
-          "Há duas versões para o nome. Uma diz que vem do “PC” (Post Command) da base americana da Segunda Guerra. O memorialista Nirez diz que é bem mais antigo: por volta de 1870, o dono de um sítio leu José de Alencar e juntou Peri e Ceci, os protagonistas de “O Guarani”, em “Peci”.",
-          "A presença americana deixou lendas de aviões enterrados e de um tesouro escondido no subsolo."
+          "Todo dia, uma moça de Fortaleza vê passar um dirigível americano e sonha com um dos tripulantes. É o conto “Tangerine-Girl”, de Rachel de Queiroz, e o dirigível existiu. Na Segunda Guerra, os Estados Unidos tinham uma base no Pici e vigiavam a costa à procura de submarinos. Parte do terreno da base tinha sido do pai da escritora."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/106.pdf"
+            "nome": "O Povo, 2019: blimps, jazz e Cuba Libre",
+            "url": "https://mais.opovo.com.br/reportagensexclusivas/2019/08/29/blimps--jazz-e-cuba-libre--ha-80-anos--segunda-guerra-mundial-mudou-o-ceara.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2024: o campus que foi base na guerra",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-um-campus-da-ufc-em-fortaleza-serviu-de-base-na-ii-guerra-mundial-ha-mais-de-80-anos-1.3503003"
           }
         ]
       },
       {
         "tipo": "ponto",
+        "titulo": "O bunker que virou casa",
         "rotulo": "Campus do Pici",
         "lat": -3.7471688,
         "lng": -38.57703,
-        "titulo": "Campus do Pici",
         "texto": [
-          "Um dos campi da Universidade Federal do Ceará ocupa boa parte do bairro."
+          "Da base sobrou pouco. Em 2025, o Diário do Nordeste visitou uma casamata de paredes grossas, feita para guardar armas e munição, dentro do Campus do Pici, da Universidade Federal do Ceará. Uma família mora nela desde o fim dos anos 1940. Depois da guerra, a área passou ao Dnocs, órgão de obras contra a seca, e à universidade."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/106.pdf"
+            "nome": "Diário do Nordeste, 2025: o bunker do Pici",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/resquicios-da-ii-guerra-mundial-bairro-de-fortaleza-guarda-bunker-usado-por-militares-americanos-1.3648386"
           },
           {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Posto de comando ou Peri e Ceci",
+        "texto": [
+          "Muita gente diz que Pici vem de PC, “posto de comando” em inglês. Os historiadores contam que o nome é mais velho do que a base: por volta de 1870, já havia aqui um sítio chamado Pici. Uma das versões é que o dono gostava de José de Alencar e juntou Peri e Ceci, personagens de “O Guarani”."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2024: o campus que foi base na guerra",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-um-campus-da-ufc-em-fortaleza-serviu-de-base-na-ii-guerra-mundial-ha-mais-de-80-anos-1.3503003"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/106.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Dezesseis anos pela lei",
+        "texto": [
+          "Em 2009, o Plano Diretor criou as Zeis, zonas em que a prioridade é regularizar a moradia de quem tem baixa renda. A do Pici precisava de uma lei com as próprias regras, e ela só saiu em outubro de 2025. Entre 2010 e 2022, a rede de esgoto passou de 81% para 95% das casas, e o bairro perdeu 4.046 moradores."
+        ],
+        "fonte": [
+          {
+            "nome": "Lei Complementar 438/2025: Zeis Pici (Prefeitura de Fortaleza)",
+            "url": "https://zonasespeciais.fortaleza.ce.gov.br/storage/upload/zeis/files/LEI%20COMPLEMENTAR%20N%C2%BA%20438,%20DE%2024%20DE%20OUTUBRO%20DE%202025%20ZEIS%20PICI.pdf"
+          },
+          {
+            "nome": "O Povo, 2025: Câmara aprova as leis das Zeis",
+            "url": "https://mais.opovo.com.br/colunistas/vertical/2025/10/01/zeis-camara-aprova-projetos-regularizando-comunidades-historicas-de-fortaleza.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "sai a lei da Zeis Pici"
+        }
       }
     ]
   },
@@ -4382,23 +4857,86 @@
     ]
   },
   "111": {
+    "revisado": "2026-12",
+    "gancho": "Um conjunto de 1971 com a forma da taça Jules Rimet no miolo e 7.835 moradores em volta.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O futuro era o ano 2000",
+        "titulo": "Uma taça no mapa",
         "texto": [
-          "Construído em 1970 como bairro-dormitório para quem trabalhava no Centro e na Aldeota, ganhou o nome do ano que então simbolizava a modernidade.",
-          "Foi erguido sob protesto de ecologistas, só com casas baixas, mas a vegetação das dunas foi toda removida. As 46 quadras têm alamedas com nomes de flores."
+          "Olhe o miolo da Cidade 2000 no mapa: o desenho lembra a taça Jules Rimet. O conjunto abriu em 1971, na euforia do tricampeonato, com o nome do ano que parecia ser o futuro. O anúncio no jornal prometia “o bairro mais cosmopolita de Fortaleza”. Entre ele e a Aldeota, porém, havia mato e dunas, e a Avenida Santos Dumont acabava bem antes."
         ],
         "fonte": [
+          {
+            "nome": "UFC, 2015: os moradores da Cidade 2000 (dissertação de Lucíola Limaverde Ribeiro)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/13034/1/2015_dis_llribeiro.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1971",
+          "legenda": "abre o conjunto"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Água a um metro e meio",
+        "texto": [
+          "O conjunto foi construído sobre lagoas aterradas. Em 1976, o jornal contava mais de 300 casas vazias: as prestações subiam, e muita gente foi despejada. Nas chuvas de 1984, a água chegou a 1,5 metro em pelo menos 10 das 46 quadras, e o problema voltou nos anos seguintes. A drenagem só ficou pronta em 1987."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2015: os moradores da Cidade 2000 (dissertação de Lucíola Limaverde Ribeiro)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/13034/1/2015_dis_llribeiro.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1987",
+          "legenda": "termina a obra de drenagem"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Ruas com nome de flor",
+        "texto": [
+          "O arquiteto Rogério Fróes projetou o conjunto, deu nome às alamedas e plantou as árvores do meio das quadras. Há Violetas, Tulipas, Camélias e Girassóis. A ficha da Prefeitura conta o outro lado: a obra saiu sob protesto de ecologistas, com a condição de só ter casas baixas, e a vegetação que havia ali foi toda retirada."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2015: os moradores da Cidade 2000 (dissertação de Lucíola Limaverde Ribeiro)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/13034/1/2015_dis_llribeiro.pdf"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/111.pdf"
           }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A avenida que virou praça",
+        "rotulo": "Praça Central da Cidade 2000",
+        "lat": -3.74927,
+        "lng": -38.47134,
+        "texto": [
+          "Em setembro de 2017, a Prefeitura fechou aos carros um trecho da Avenida Central, pintou o asfalto e perguntou aos moradores o que fazer com o espaço. Foi o primeiro teste do tipo em Fortaleza. À noite, a praça se enche de mesas, trailers e barracas de comida. O bairro inteiro cabe em meio quilômetro quadrado."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2017: a avenida que virou praça",
+            "url": "https://mais.opovo.com.br/jornal/cotidiano/2017/09/fechado-pra-carros-trecho-de-avenida-da-cidade-2000-vira-em-praca.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: a Praça da Cidade 2000",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/praca-da-cidade-2000-movimenta-rotina-de-moradores-com-lazer-e-gastronomia-1.3717343"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
         ],
         "destaque": {
-          "valor": "1970",
-          "legenda": "a construção do bairro"
+          "valor": "2017",
+          "legenda": "o teste na Avenida Central"
         }
       }
     ]
