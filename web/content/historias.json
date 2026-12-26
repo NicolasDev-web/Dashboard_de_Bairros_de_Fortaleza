@@ -22,18 +22,92 @@
     ]
   },
   "2": {
+    "revisado": "2026-12",
+    "gancho": "O bairro dos palacetes perdeu o seu castelo e tem 42.537 moradores, só 272 a mais que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "A pequena aldeia",
+        "tipo": "ponto",
+        "titulo": "De bonde para ver o castelo",
+        "rotulo": "Praça Luiza Távora",
+        "lat": -3.73171,
+        "lng": -38.5098,
         "texto": [
-          "“Aldeota” é diminutivo de “aldeia”: lembra um aldeamento de indígenas que saíram das margens do rio Ceará para perto da nascente do riacho Pajeú.",
-          "Até os anos 1980 era só residencial, e por muito tempo morar na Aldeota foi o sonho de muita gente na cidade, a ponto de inspirar músicas e poesias. Hoje é também um grande centro de comércio e lazer."
+          "Aos domingos, gente do Centro pegava o bonde só para olhar uma casa. Era o Castelo do Plácido, erguido entre 1918 e 1921 por um comerciante para a esposa italiana, no estilo dos palácios de Florença. Foi demolido nos anos 1970. No terreno ficam hoje a Praça Luiza Távora e a central de artesanato."
         ],
         "fonte": [
           {
+            "nome": "UFC, 2016: usos e conflito em torno da Praça Portugal (dissertação de Tiago Araújo Cunha)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/63694/3/2016_dis_tacunha.pdf"
+          },
+          {
+            "nome": "O Povo, 2021: o mapa dos prédios históricos destruídos",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2021/08/31/mapa-de-predios-historicos-destruidos-em-fortaleza.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1921",
+          "legenda": "o castelo fica pronto"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Outeiro, Aldeiota, Aldeota",
+        "texto": [
+          "O bairro já foi Outeiro, nome também de uma linha de bonde que acabava na atual Avenida Barão de Studart. Depois virou Aldeiota e perdeu o “i”. A palavra é um diminutivo de aldeia: segundo a Prefeitura, lembra indígenas que saíram das margens do rio Ceará para perto da nascente do riacho Pajeú."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista do Instituto do Ceará, 2012: Fortaleza aniversaria",
+            "url": "https://www.institutodoceara.org.br/revista/Rev-apresentacao/RevPorAno/2012/12_Palestras_Fortalezaaniversaria.pdf"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/2.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A praça que quase virou cruzamento",
+        "rotulo": "Praça Portugal",
+        "lat": -3.73325,
+        "lng": -38.4974,
+        "texto": [
+          "A Praça Portugal foi autorizada em 1947 e só ficou pronta 21 anos depois, com ajuda da colônia portuguesa. Em 2014, a Prefeitura anunciou que trocaria o círculo central por um cruzamento. Houve protesto, ação na Justiça e pedido de tombamento. O círculo ficou, quatro metros mais curto no raio, e a obra foi entregue em 2016."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2016: usos e conflito em torno da Praça Portugal (dissertação de Tiago Araújo Cunha)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/63694/3/2016_dis_tacunha.pdf"
+          },
+          {
+            "nome": "O Povo, 2016: a Praça Portugal é entregue após as obras",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2016/09/praca-portugal-e-entregue-apos-obras-de-requalificacao.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2016",
+          "legenda": "a praça reabre redonda"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Rica, mas menos",
+        "texto": [
+          "A renda média de quem sustenta a casa é de R$ 10.579 por mês, a quinta mais alta de Fortaleza. Descontada a inflação, porém, ela caiu 11% entre 2010 e 2022. O esgoto em rede chega a 99% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -1212,20 +1286,103 @@
     ]
   },
   "23": {
+    "revisado": "2026-12",
+    "gancho": "Bairro de circo, quartel e maracatu, tem 8.541 moradores, 286 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O patriarca da Independência",
+        "tipo": "ponto",
+        "titulo": "O circo chegou aos Coelhos",
+        "rotulo": "Praça José Bonifácio",
+        "lat": -3.735602,
+        "lng": -38.529429,
         "texto": [
-          "O nome homenageia José Bonifácio, que teria aconselhado D. Pedro I a ficar no Brasil e a romper com Portugal em 1822.",
-          "A praça do bairro se chamava Praça dos Coelhos, pelos muitos coelhos (ou por uma família antiga). Ganhou o nome de José Bonifácio em 1931, com a construção do quartel da polícia."
+          "Nos anos 1920, os circos que lotavam em Fortaleza armavam a lona na Praça dos Coelhos. O nome viria dos bichos soltos no lugar ou de uma família antiga. Depois, um quartel de polícia tomou parte do terreno: em 1927, segundo uma dissertação da UFC, ou em 1931, segundo a Prefeitura. A praça passou a se chamar José Bonifácio."
         ],
         "fonte": [
           {
+            "nome": "UFC, 2015: as mudanças de usos da Praça Clóvis Beviláqua (dissertação de José Maria Almeida Neto)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/17043/1/2015_dis_jmalmeidaneto.pdf"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/23.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A avenida dos maracatus",
+        "rotulo": "Avenida Domingos Olímpio",
+        "lat": -3.73735,
+        "lng": -38.52866,
+        "texto": [
+          "Desde 1997, os desfiles de Carnaval passam pela Avenida Domingos Olímpio, com maracatus, afoxés, blocos e escolas de samba. Em 2026, a Prefeitura sugeriu levar a festa para o estacionamento do Castelão. Os grupos votaram em agosto, e a decisão foi ficar."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: os desfiles serão mantidos na Domingos Olímpio",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/desfiles-de-carnaval-serao-mantidos-na-domingos-olimpio-diz-evandro-1.3782063"
+          },
+          {
+            "nome": "O Povo, 2026: os desfiles continuam na Domingos Olímpio",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/08/07/desfiles-do-carnaval-de-fortaleza-continuam-na-domingos-olimpio-em-2027.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1997",
+          "legenda": "o Carnaval chega à avenida"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O patriarca exilado",
+        "texto": [
+          "José Bonifácio de Andrada e Silva ajudou a fazer a Independência e defendia o fim gradual da escravidão e escolas públicas. Em 1823, caiu em desgraça, foi banido do Brasil e viveu cerca de seis anos na Europa. O bairro já aparecia com o nome dele em plantas do começo dos anos 1950."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o patriarca que virou nome de bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-o-patriarca-da-independencia-que-virou-nome-de-bairro-em-fortaleza-1.3709629"
+          }
+        ],
+        "destaque": {
+          "valor": "1823",
+          "legenda": "o exílio do patriarca"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Lugar de passagem",
+        "texto": [
+          "A Avenida Aguanambi foi aberta em 1972. Com ela e a Domingos Olímpio, milhares de pessoas cruzam o bairro todos os dias. Morar, poucos moram: há cem bairros mais populosos na cidade. O esgoto em rede chega a 99% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "Artur Bruno e Airton de Farias, 2011: Fortaleza, uma breve história",
+            "url": "https://www.al.ce.gov.br/publicacoes-inesp/downloads/pelo-id/1243"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/23.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "1972",
+          "legenda": "abre a Aguanambi"
+        }
       }
     ]
   },
@@ -1589,18 +1746,85 @@
     ]
   },
   "29": {
+    "revisado": "2026-12",
+    "gancho": "A “terra dos parques” não tem nenhuma praça cadastrada. São 12.820 moradores, 1.314 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Terra de parques",
+        "tipo": "ponto",
+        "titulo": "Parque só no nome",
+        "rotulo": "Agência do INSS",
+        "lat": -3.73765,
+        "lng": -38.5597,
         "texto": [
-          "O nome nasceu de um loteamento dos anos 1950: “Parquelândia”, a terra dos parques, num jogo com o “land” do inglês que lembrava a Disneylândia. Antes, pelos coqueiros, o lugar se chamava Coqueirinho.",
-          "Curiosidade: a igreja redonda conhecida como Igreja da Parquelândia fica, na verdade, no Amadeu Furtado."
+          "O loteamento previa uma grande praça. Em 1951, porém, o terreno virou um conjunto de casas para trabalhadores da indústria, e o pedaço que sobrou recebeu a sede da Previdência Social. Em 2026, o levantamento da Prefeitura não registrava nenhuma praça no bairro."
         ],
         "fonte": [
           {
+            "nome": "UFC, 2011: plano de bairro para a Parquelândia e o Parque Araxá (trabalho de Luciana Moreira Bezerra)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/80979/1/2011_tcc_lmbezerra.pdf"
+          },
+          {
+            "nome": "O Povo, 2026: Parquelândia, 68 anos de história e transformação",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/02/25/bairros-de-fortaleza-parquelandia-68-anos-de-historia-e-transformacao.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1951",
+          "legenda": "casas no lugar da praça"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A cidade nova",
+        "texto": [
+          "Antes era Coqueirinho, pelos coqueiros. No fim dos anos 1940, famílias sem documento da terra foram retiradas. Em 1958, os lotes eram anunciados como “cidade nova”, com ruas largas e clima agradável. Atraiu militares e profissionais liberais. Em 1975, o jornal O Povo resumiu: “um bairro chic e com vários problemas”. Faltavam galerias para a chuva."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza Nobre, 2013: Parquelândia, antigo Coqueirinho",
+            "url": "http://www.fortalezanobre.com.br/2013/04/parquelandia-antigo-coqueirinho.html"
+          },
+          {
+            "nome": "O Povo, 2026: Parquelândia, 68 anos de história e transformação",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/02/25/bairros-de-fortaleza-parquelandia-68-anos-de-historia-e-transformacao.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1958",
+          "legenda": "a “cidade nova” à venda"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Redonda, triangular, quadrado",
+        "texto": [
+          "Dizem por aí que é um bairro geométrico: a igreja é redonda, o motel é triangular e o povo é quadrado. A piada tem um erro de endereço. A Igreja de Santo Afonso, a Igreja Redonda, fica no Amadeu Furtado, do outro lado da Avenida Jovita Feitosa."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza Nobre, 2013: Parquelândia, antigo Coqueirinho",
+            "url": "http://www.fortalezanobre.com.br/2013/04/parquelandia-antigo-coqueirinho.html"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/29.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A avenida de Jovita",
+        "texto": [
+          "Jovita Feitosa, cearense dos Inhamuns, se vestiu de homem para lutar na Guerra do Paraguai. Foi descoberta, insistiu e chegou a ser aceita, mas nunca a deixaram combater. Morreu em 1867, aos 19 anos. Em 2019, um levantamento encontrou só duas avenidas de Fortaleza com nome de mulher. A dela é uma."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2019: quem é Jovita Feitosa",
+            "url": "https://diariodonordeste.verdesmares.com.br/politica/jovita-feitosa-quem-e-a-mulher-que-da-nome-a-uma-avenida-na-capital-1.2073267"
           }
         ]
       }
@@ -2076,13 +2300,67 @@
     ]
   },
   "37": {
+    "revisado": "2026-12",
+    "gancho": "Quem saiu da beira da praia foi morar no ponto mais alto da cidade. São 46.151 moradores, 1.197 a mais que em 2010.",
     "capitulos": [
+      {
+        "tipo": "bairro",
+        "titulo": "Da praia para o morro",
+        "texto": [
+          "Em 1980, cerca de mil famílias receberam casas no alto do Morro Santa Terezinha. O conjunto foi feito para quem estava sendo tirado da praia do Mucuripe, onde a terra tinha ficado cara. A menor casa tinha cerca de 20 metros quadrados. Com o tempo, a valorização da vista empurrou moradores do entorno do mirante para as encostas."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2018: “Se essa rua fosse minha”, as crianças do Vicente Pinzón (livro de Ana Helena do Nascimento Barbosa)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/36555/1/2018_liv_ahnbarbosa.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2015: a urbanização do Morro Santa Terezinha segue sem prazo",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/urbanizacao-do-morro-santa-terezinha-segue-sem-prazo-1.1390656"
+          }
+        ],
+        "destaque": {
+          "valor": "1980",
+          "legenda": "chegam as primeiras famílias"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A noite do mirante",
+        "rotulo": "Morro de Santa Terezinha",
+        "lat": -3.7250856,
+        "lng": -38.4758994,
+        "texto": [
+          "Nos anos 1990, o ponto mais alto de Fortaleza virou lugar de sair à noite, com bares como Alô Brasil e Feitiço da Terra. Os assaltos e a concorrência da Praia de Iracema esvaziaram as mesas. Em janeiro de 2015, a chuva derrubou parte da encosta. Em 2018, o morro ganhou muros de contenção, praças e escadarias novas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2023: a moqueca do alto do Morro Santa Terezinha",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/do-alto-do-morro-santa-teresinha-a-moqueca-e-prato-principal-com-vista-privilegiada-de-fortaleza-1.3357110"
+          },
+          {
+            "nome": "Diário do Nordeste, 2015: a urbanização do Morro Santa Terezinha segue sem prazo",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/urbanizacao-do-morro-santa-terezinha-segue-sem-prazo-1.1390656"
+          },
+          {
+            "nome": "O Povo, 2018: a revitalização do morro é entregue",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2018/05/revitalizacao-do-morro-santa-tereza-e-entregue-em-fortaleza.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2018",
+          "legenda": "a encosta é refeita"
+        }
+      },
       {
         "tipo": "bairro",
         "titulo": "Antes de Cabral",
         "texto": [
-          "O nome homenageia o espanhol Vicente Yáñez Pinzón, da frota de Colombo, que chegou ao litoral brasileiro no começo de 1500, antes de Cabral, e batizou o lugar de Santa María de la Consolación. Onde foi isso é uma disputa antiga: a tradição cearense diz que ele ancorou aqui, na Ponta do Mucuripe; outros historiadores defendem o Cabo de Santo Agostinho, em Pernambuco.",
-          "O bairro sempre foi de pescadores, com comunidades como Santa Terezinha, São Pedro, Serviluz e Castelo Encantado."
+          "O nome homenageia o espanhol Vicente Yáñez Pinzón, da frota de Colombo, que chegou ao litoral brasileiro no começo de 1500, antes de Cabral. A tradição cearense diz que ele ancorou aqui perto, na Ponta do Mucuripe. Outros historiadores defendem o Cabo de Santo Agostinho, em Pernambuco."
         ],
         "fonte": [
           {
@@ -2093,25 +2371,23 @@
             "nome": "Revista de Historia Naval, 2026: Vicente Yáñez Pinzón (em espanhol)",
             "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2026/169/05N168ART2.pdf"
           }
-        ]
+        ],
+        "disputado": true
       },
       {
-        "tipo": "ponto",
-        "rotulo": "Morro de Santa Terezinha",
-        "lat": -3.7250856,
-        "lng": -38.4758994,
-        "titulo": "O mirante de Santa Terezinha",
+        "tipo": "bairro",
+        "titulo": "Nome de mapa",
         "texto": [
-          "Aqui fica o ponto mais alto de Fortaleza, com o Mirante de Santa Terezinha e uma das vistas mais bonitas da cidade."
+          "Para muitos moradores, o endereço é Castelo Encantado ou Santa Terezinha. Vicente Pinzón é o nome oficial, o dos mapas. Juntas, as comunidades formam o oitavo bairro mais populoso da cidade. A renda média de quem sustenta a casa, R$ 2.214 por mês, caiu 29% entre 2010 e 2022, já descontada a inflação."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/37.pdf"
+            "nome": "UFC, 2018: “Se essa rua fosse minha”, as crianças do Vicente Pinzón (livro de Ana Helena do Nascimento Barbosa)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/36555/1/2018_liv_ahnbarbosa.pdf"
           },
           {
-            "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -2135,20 +2411,84 @@
     ]
   },
   "39": {
+    "revisado": "2026-12",
+    "gancho": "Onde havia montanhas de sal, moradores ergueram as próprias casas. Hoje são 52.892, 8.687 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "A vila que envelheceu",
+        "titulo": "Montanhas de sal",
         "texto": [
-          "O coronel Antônio Joaquim de Carvalho construiu uma vila para os seus funcionários. Ele morreu, a vila ficou, envelheceu e virou a Vila Velha.",
-          "O bairro se debruça sobre o rio Ceará e hoje tem quatro etapas, com a Feira do Conjunto Polar e várias praças."
+          "Até o começo dos anos 1990, a paisagem aqui eram montes de sal. O terreno da salina Sal Norte passou ao governo como pagamento de uma dívida, e nele nasceu o Conjunto Vila Velha. “Me encantei com aquele sal, mas era muito sal”, lembrou uma moradora de 72 anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Uece, 2009: a questão da habitação no Conjunto Vila Velha (dissertação de Anna Emília Maciel Barbosa)",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=15e33484-a343-4064-9d28-706dc245fdd9"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Mutirão",
+        "rotulo": "Praça do Liceu do Vila Velha",
+        "lat": -3.71138,
+        "lng": -38.60042,
+        "texto": [
+          "A primeira etapa é de 1992, com famílias do Jardim Iracema, do Pirambu e de outros bairros. Nas três primeiras, foram os próprios moradores que levantaram as casas. No começo, não havia água encanada nem ônibus. Uma lagoa foi aterrada, e o lixo era jogado no terreno onde depois foi construído o Liceu."
+        ],
+        "fonte": [
+          {
+            "nome": "Uece, 2009: a questão da habitação no Conjunto Vila Velha (dissertação de Anna Emília Maciel Barbosa)",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=15e33484-a343-4064-9d28-706dc245fdd9"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1992",
+          "legenda": "começa o mutirão"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Velha por quê?",
+        "texto": [
+          "Moradores antigos contam que o coronel Antônio Joaquim de Carvalho fez uma vila para seus funcionários. Ele morreu, a vila ficou e envelheceu. O historiador Lucas Nogueira lembra outra oposição: o rio Ceará foi ponto de partida da ocupação, que depois se mudou para perto do riacho Pajeú. O nome, diz ele, se firmou em 1961."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/39.pdf"
+          },
+          {
+            "nome": "GCMais, 2026: Vila Velha e a história de luta por moradia",
+            "url": "https://gcmais.com.br/noticias/2026/12/07/bairro-vila-velha-tem-mais-de-52-mil-habitantes-e-historia-de-luta-por-moradia-em-fortaleza"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Casas no mangue",
+        "texto": [
+          "Em volta dos conjuntos, quem não tinha onde morar construiu sobre o mangue do rio Ceará. “Sei que estou morando em um mangue, que não devia estar aqui, mas não tenho outro lugar para ir”, disse um morador em 2011. Entre 2010 e 2022, o bairro perdeu 14% da população, a segunda maior queda da cidade em número de pessoas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2011: casas “sufocam” o mangue",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/casas-sufocam-o-mangue-1.81892"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2011",
+          "legenda": "o mangue no jornal"
+        }
       }
     ]
   },
@@ -2195,20 +2535,87 @@
     ]
   },
   "41": {
+    "revisado": "2026-12",
+    "gancho": "Um furto de animais batizou o lugar, hoje o terceiro mais adensado da cidade: 18.697 moradores, 2.400 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Alto do Bode, Caocá, Autran Nunes",
+        "titulo": "O sumiço dos bodes",
         "texto": [
-          "Já foi Alto do Bode e Caocá. O nome atual homenageia Autran Nunes, juiz do Trabalho e professor do Liceu do Ceará, lembrado pelas ações sociais em favor dos moradores.",
-          "Fica mais perto de Caucaia que do Centro, rodeado pelo rio Maranguapinho, com calçadão à beira do rio."
+          "Um criador do Antônio Bezerra deu falta de dois animais. Estavam amarrados no alto de um terreno vizinho, e ninguém achou o ladrão. Raimundo Gomes de Carvalho, o Gás, passou a chamar o lugar de Alto do Bode. O apelido pegou, e ele se arrependeu: pôs faixas e placas com “Alto do São Vicente”. Não adiantou."
         ],
         "fonte": [
+          {
+            "nome": "Blog Jangada ao Mar, 2008: Autran Nunes, onde os bodes se perderam (reprodução de reportagem do O Povo)",
+            "url": "http://juvando.blogspot.com/2008/08/autran-nunes-onde-os-bodes-se-perderam.html"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A bodega de Dona Calunga",
+        "rotulo": "Caic Raimundo Gomes de Carvalho",
+        "lat": -3.75341,
+        "lng": -38.59519,
+        "texto": [
+          "Quem contou essa história ao O Povo, em 2008, foi a viúva, Dona Calunga, de 82 anos. Quando ela chegou, “só tinha muito era cobra”. Nos anos 1960, quando a luz vinha de botijão de gás, sua bodega vendia 40 litros de refresco por dia. O marido virou nome de escola, o Caic do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Blog Jangada ao Mar, 2008: Autran Nunes, onde os bodes se perderam (reprodução de reportagem do O Povo)",
+            "url": "http://juvando.blogspot.com/2008/08/autran-nunes-onde-os-bodes-se-perderam.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2008",
+          "legenda": "a memória de Dona Calunga"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Da Beira-Mar para o Alto",
+        "texto": [
+          "Nem todos vieram por escolha. Um historiador do Antônio Bezerra conta que o prefeito Cordeiro Neto desapropriou casas e casebres para urbanizar a Beira-Mar e mandou os moradores para o Alto do Bode, então fora da cidade. O nome oficial é o de um juiz do Trabalho, Francisco Autran Nunes, professor do Liceu do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "Portal Bairro Antônio Bezerra: o Buraco da Gia",
+            "url": "https://www.bairroantoniobezerra.com.br/index.php/buraco-da-gia"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: as figuras que dão nome a 31 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/do-castelao-ao-joao-xxiii-quem-foram-as-figuras-historicas-que-nomeiam-31-bairros-em-fortaleza-1.3238820"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/41.pdf"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quando o rio entra em casa",
+        "texto": [
+          "Na madrugada de 4 de março de 2025, terça de Carnaval, o rio Maranguapinho transbordou e invadiu casas. Um morador já tinha feito guarda-roupa e cama de alvenaria, para a água não levar. O esgoto em rede atende 94% das casas, mas a renda média de quem sustenta a casa, R$ 1.424 por mês, é a nona mais baixa da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: vizinhos se salvam de alagamento no Autran Nunes",
+            "url": "https://www.opovo.com.br/noticias/ceara/2025/03/04/vizinhos-acordam-para-se-salvar-de-alagamento-no-bairro-autran-nunes.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "a cheia do Maranguapinho"
+        }
       }
     ]
   },
@@ -2640,7 +3047,7 @@
         "tipo": "bairro",
         "titulo": "De 7% a 51%",
         "texto": [
-          "Em 2010, só 7% das casas do bairro tinham esgoto em rede. Em 2022, eram 51%, o 12º maior salto entre os 121 bairros. A renda média por pessoa, R$ 1.400 por mês, ainda é a sexta mais baixa da cidade."
+          "Em 2010, só 7% das casas do bairro tinham esgoto em rede. Em 2022, eram 51%, o 12º maior salto entre os 121 bairros. A renda média de quem sustenta a casa, R$ 1.400 por mês, ainda é a sexta mais baixa da cidade."
         ],
         "fonte": [
           {
@@ -3524,32 +3931,95 @@
     ]
   },
   "72": {
+    "revisado": "2026-12",
+    "gancho": "Um bairro com museu próprio, feito com os moradores. São 33.720 moradores, 4.279 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Bom Jardim",
+        "tipo": "ponto",
+        "titulo": "“Vixe!”",
+        "rotulo": "Ponto de Memória do Grande Bom Jardim",
+        "lat": -3.793266,
+        "lng": -38.602511,
         "texto": [
-          "A área era uma grande fazenda, loteada pela família Gentil com o nome de Bom Jardim. Outra versão fala de uma casa de diversões cujas moças eram chamadas de rosas e flores.",
-          "A Rua Oscar Araripe foi a primeira via aberta e segue sendo o corredor do bairro."
+          "“Onde você mora?” “No Bom Jardim.” “Vixe!” Assim uma pesquisadora descreveu, em 2011, o preconceito com o bairro: havia quem escondesse o endereço e quem perdesse vaga de emprego por causa dele. Em agosto de 2012, abriu o Ponto de Memória, um museu feito com moradores e sobre eles, com grafites nas paredes e poucos objetos."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/72.pdf"
+            "nome": "Uece, 2011: acessibilidade e direito à cidade no Bom Jardim (dissertação de Cristiane Ferreira de Souza França)",
+            "url": "https://www.uece.br/propgeowp/wp-content/uploads/sites/60/2011/05/cristiane_franca_dissertacao.pdf"
+          },
+          {
+            "nome": "Revista Espacialidades, 2022: a exposição Jardim das Memórias (artigo de Matheus Bruno Lima de Freitas)",
+            "url": "https://periodicos.ufrn.br/espacialidades/article/download/28326/16498/105449"
+          },
+          {
+            "nome": "O Povo, 2019: um museu das memórias e lutas da gente do Grande Bom Jardim",
+            "url": "https://mais.opovo.com.br/reportagensexclusivas/2019/11/22/um-museu-das-memorias-e-lutas-da-gente-do-grande-bom-jardim.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2012",
+          "legenda": "abre o Ponto de Memória"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Fazenda em lotes",
+        "texto": [
+          "Até os anos 1950, não havia ruas, só mato e casas distantes. Na década seguinte, a imobiliária de João Gentil pôs as terras à venda em lotes. Quem não podia comprar ocupou as margens dos riachos. A partir dos anos 1970, as ocupações contaram com o apoio das comunidades de base da Igreja Católica."
+        ],
+        "fonte": [
+          {
+            "nome": "Uece, 2011: acessibilidade e direito à cidade no Bom Jardim (dissertação de Cristiane Ferreira de Souza França)",
+            "url": "https://www.uece.br/propgeowp/wp-content/uploads/sites/60/2011/05/cristiane_franca_dissertacao.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
+          {
+            "nome": "UFRN, 2020: o ensino de História no Grande Bom Jardim (dissertação de Littbarski de Castro Almeida)",
+            "url": "https://educapes.capes.gov.br/bitstream/capes/573945/2/Dissertao_de_Mestrado_Littbarski_Completa_Ajustada.pdf"
           }
         ]
       },
       {
-        "tipo": "marco",
-        "marco": "ccbj",
-        "titulo": "Centro Cultural Bom Jardim",
+        "tipo": "bairro",
+        "titulo": "Que jardim era esse?",
         "texto": [
-          "O CCBJ leva o nome do bairro e é a principal referência cultural e de formação artística do Grande Bom Jardim — pela malha oficial da Prefeitura, fica logo do outro lado da divisa, na Granja Lisboa."
+          "Há pelo menos três respostas. O jardim da sede da fazenda, da família Carioca. As flores e árvores frutíferas que havia no lugar. Ou uma casa de diversão cujas moças eram chamadas de rosas e flores."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
+          {
+            "nome": "Uece, 2011: acessibilidade e direito à cidade no Bom Jardim (dissertação de Cristiane Ferreira de Souza França)",
+            "url": "https://www.uece.br/propgeowp/wp-content/uploads/sites/60/2011/05/cristiane_franca_dissertacao.pdf"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/78.pdf"
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/72.pdf"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "marco",
+        "marco": "ccbj",
+        "titulo": "O centro cultural mora ao lado",
+        "texto": [
+          "O Centro Cultural Bom Jardim leva o nome do bairro, mas fica do outro lado da divisa, na Granja Lisboa. Aberto em 2006, tem teatro, biblioteca e cursos de fotografia e cinema. Segundo uma dissertação, um espaço assim já era pedido por moradores antes da obra."
+        ],
+        "fonte": [
+          {
+            "nome": "UFRN, 2020: o ensino de História no Grande Bom Jardim (dissertação de Littbarski de Castro Almeida)",
+            "url": "https://educapes.capes.gov.br/bitstream/capes/573945/2/Dissertao_de_Mestrado_Littbarski_Completa_Ajustada.pdf"
           },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
@@ -3557,11 +4027,26 @@
           },
           {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ],
-        "lat": -3.786635,
-        "lng": -38.607511
+        "destaque": {
+          "valor": "2006",
+          "legenda": "abre o centro cultural"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A conta que não fecha",
+        "texto": [
+          "O esgoto em rede avançou de 41% para 70% das casas entre 2010 e 2022. A renda não acompanhou: quem sustenta a casa ganha em média R$ 1.342 por mês, a terceira mais baixa entre os 121 bairros de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ]
       }
     ]
   },
@@ -3657,7 +4142,7 @@
         "tipo": "bairro",
         "titulo": "O que falta",
         "texto": [
-          "A renda média por pessoa é de R$ 1.339 por mês, a segunda mais baixa da cidade. O esgoto em rede avançou, de 15% das casas em 2010 para 42% em 2022, mas ainda falta em mais da metade."
+          "A renda média de quem sustenta a casa é de R$ 1.339 por mês, a segunda mais baixa da cidade. O esgoto em rede avançou, de 15% das casas em 2010 para 42% em 2022, mas ainda falta em mais da metade."
         ],
         "fonte": [
           {
@@ -4402,18 +4887,100 @@
     ]
   },
   "90": {
+    "revisado": "2026-12",
+    "gancho": "O bairro cresceu em volta de uma pista de pouso e tem 45.494 moradores, 11.378 a mais que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Grande Siqueira",
+        "tipo": "ponto",
+        "titulo": "Avião rente ao telhado",
+        "rotulo": "Aeródromo Feijó",
+        "lat": -3.80958,
+        "lng": -38.614683,
         "texto": [
-          "Na divisa com Maracanaú, o Siqueira dá nome a uma região inteira, o Grande Siqueira. É um dos poucos bairros com aeródromo, sonho do piloto Gerardo Feijó, que morreu antes da inauguração.",
-          "No bairro fica o Parque Urbano Lagoa da Viúva."
+          "O piloto Gerardo Feijó comprou 29 hectares quando quase ninguém morava aqui e começou uma pista de pouso em 1997. Morreu dois anos depois. A viúva e os filhos terminaram a obra, inaugurada em 2002. O bairro cercou o aeródromo, e em 2008 um vizinho contou que até a polícia já tinha mandado parar a construção de segundos andares."
         ],
         "fonte": [
           {
+            "nome": "Blog Hangar do Vinna, 2013: o Aeródromo Feijó, no Siqueira",
+            "url": "https://moraisvinna.blogspot.com/2013/08/o-aerodromo-feijo-localizado-no.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2008: o Aeródromo Feijó e a queixa dos vizinhos",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/aerodromo-esta-regularizado-1.272922"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/90.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2002",
+          "legenda": "a pista é inaugurada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O terminal é de outro bairro",
+        "texto": [
+          "Quem desce no Terminal do Siqueira ainda não chegou ao Siqueira: o terminal fica no Vila Peri, a mais de dois quilômetros. É que o nome se espalhou. Grande Siqueira é como muita gente chama também os bairros vizinhos."
+        ],
+        "fonte": [
+          {
+            "nome": "Blog Hangar do Vinna, 2013: o Aeródromo Feijó, no Siqueira",
+            "url": "https://moraisvinna.blogspot.com/2013/08/o-aerodromo-feijo-localizado-no.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/90.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A lagoa que entrou no mapa",
+        "rotulo": "Parque Lagoa da Viúva",
+        "lat": -3.80848,
+        "lng": -38.61807,
+        "texto": [
+          "Em 2012, moradores que fiscalizavam obras no rio Maranguapinho repararam numa área verde com duas lagoas e um carnaubal. Dois anos depois, a Prefeitura criou parques em volta de lagoas da cidade e deixou esta de fora. Eles fizeram passeios de bicicleta, trilhas e oficinas nas escolas. Em 2015, saiu o decreto do Parque Lagoa da Viúva."
+        ],
+        "fonte": [
+          {
+            "nome": "Revista Bitácora, 2024: a luta pela Lagoa da Viúva (artigo de Naggila Frota e Clarissa Freitas)",
+            "url": "https://revistas.unal.edu.co/index.php/bitacora/article/download/113265/93366/702553"
+          },
+          {
+            "nome": "UFC, 2018: planejamento urbano, do institucional ao insurgente (dissertação de Naggila Taissa Silva Frota)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/36558/1/2018_dis_ntsfrota.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2015",
+          "legenda": "o parque é criado"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um terço a mais",
+        "texto": [
+          "O Siqueira cresceu 33% entre 2010 e 2022, o quarto maior ganho de moradores da cidade. O esgoto em rede quase dobrou no período, de 24% para 46% das casas, e ainda falta em mais da metade delas."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
