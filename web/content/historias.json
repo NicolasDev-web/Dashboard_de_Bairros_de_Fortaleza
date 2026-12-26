@@ -3177,11 +3177,9 @@
         }
       },
       {
-        "tipo": "ponto",
+        "tipo": "marco",
+        "marco": "dunaDaBaleia",
         "titulo": "Uma duna, dois nomes",
-        "rotulo": "Duna da Baleia",
-        "lat": -3.79457,
-        "lng": -38.42942,
         "texto": [
           "Para quem vem de fora, é a Duna do Pôr do Sol. Para quem mora aqui, é a Duna da Baleia. Gleiciany Queiroz chegou com um ano de idade e cresceu ouvindo que teria de sair. Em 2019, ajudou a criar a Biblioteca Comunitária Sabiá. O bairro não esvaziou: ganhou 1.373 moradores entre 2010 e 2022."
         ],
@@ -3193,6 +3191,10 @@
           {
             "nome": "OpenStreetMap (localização)",
             "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "nome": "Dados Copernicus Sentinel, 2026 (posição e relevo da duna)",
+            "url": "https://dataspace.copernicus.eu/"
           }
         ],
         "destaque": {

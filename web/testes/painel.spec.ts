@@ -117,7 +117,7 @@ test("o painel de camadas diz o total da cidade e quantos há no bairro", async 
   await expect(page.locator("#paradas-sub")).toHaveText(`${PARADAS} na cidadeCentro: ${linhas.bairros["10"].paradas}`);
   await expect(page.locator("#pracas-sub")).toHaveText(`${pracas.cidade.n} na cidadeCentro: ${pracas.bairros["10"].n}`);
   await expect(page.locator("#hospitais-sub")).toHaveText(/^87 na cidadeCentro: [1-9]\d*$/);
-  await expect(page.locator("#marcos-sub")).toHaveText(/^30 na cidadeCentro: [1-9]\d*$/);
+  await expect(page.locator("#marcos-sub")).toHaveText(/^31 na cidadeCentro: [1-9]\d*$/);
 });
 
 test("de perto a grade vira pontos, e clicar numa parada mostra as linhas dela", async ({ page }) => {

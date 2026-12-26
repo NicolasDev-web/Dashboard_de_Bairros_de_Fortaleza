@@ -259,5 +259,13 @@
     "lng": -38.6097667,
     "altura": 16,
     "frente": 340
+  },
+  "dunaDaBaleia": {
+    "arquivo": "duna-da-baleia.glb",
+    "nome": "Duna da Baleia",
+    "lat": -3.78464,
+    "lng": -38.43896,
+    "altura": 8,
+    "frente": 235
   }
 }

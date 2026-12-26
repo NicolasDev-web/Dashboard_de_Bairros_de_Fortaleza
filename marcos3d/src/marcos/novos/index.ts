@@ -16,6 +16,7 @@ import { CasaAlencar, ALTURA_ETIQUETA as alturaCasaAlencar } from "./CasaAlencar
 import { MercadoAerolandia, ALTURA_ETIQUETA as alturaMercadoAerolandia } from "./MercadoAerolandia";
 import { CentroEventos, ALTURA_ETIQUETA as alturaCentroEventos } from "./CentroEventos";
 import { CentroCulturalBomJardim, ALTURA_ETIQUETA as alturaCentroCulturalBomJardim } from "./CentroCulturalBomJardim";
+import { DunaDaBaleia, ALTURA_ETIQUETA as alturaDunaDaBaleia } from "./DunaDaBaleia";
 
 /**
  * Registro dos marcos novos (agente Criador). Cada entrada segue o mesmo contrato de ../index.ts:
@@ -41,4 +42,5 @@ export const novos: Record<string, Marco> = {
   mercadoAerolandia: { Modelo: MercadoAerolandia, altura: alturaMercadoAerolandia, arquivo: "mercado-da-aerolandia.glb", nome: "Mercado da Aerolândia" },
   centroEventos: { Modelo: CentroEventos, altura: alturaCentroEventos, arquivo: "centro-de-eventos-do-ceara.glb", nome: "Centro de Eventos do Ceará" },
   ccbj: { Modelo: CentroCulturalBomJardim, altura: alturaCentroCulturalBomJardim, arquivo: "centro-cultural-bom-jardim.glb", nome: "Centro Cultural Bom Jardim" },
+  dunaDaBaleia: { Modelo: DunaDaBaleia, altura: alturaDunaDaBaleia, arquivo: "duna-da-baleia.glb", nome: "Duna da Baleia" },
 };

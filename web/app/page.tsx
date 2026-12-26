@@ -99,7 +99,7 @@ export default function Painel() {
                 <p className="camadas-sec">Sobre o mapa</p>
                 <label className="camada-item" id="chave-marcos">
                   <span className="camada-amostra amostra-marcos" aria-hidden="true" />
-                  <span className="camada-nome">Monumentos 3D<small id="marcos-sub">30 na cidade</small><small className="camada-dica">de perto, o retrato da maquete</small></span>
+                  <span className="camada-nome">Monumentos 3D<small id="marcos-sub">31 na cidade</small><small className="camada-dica">de perto, o retrato da maquete</small></span>
                   <input type="checkbox" id="ctl-marcos" defaultChecked />
                   <span className="chave-trilho" aria-hidden="true" />
                 </label>
@@ -315,7 +315,7 @@ export default function Painel() {
           <div className="bloco">
             <h3>Histórias e maquetes</h3>
             <p>
-              A história de cada bairro parte da ficha "História e curiosidades" do Fortaleza em Bairros, do Iplanfor, e as datas dos marcos foram conferidas em jornais e nas instituições citadas em cada capítulo, com a fonte ao pé do texto. Onde as fontes divergem, o texto diz. A maquete é o contorno oficial do bairro (Seuma) erguido em 3D; as 30 miniaturas de marcos são fora de escala, montadas a partir de formas do OpenStreetMap (ODbL) e de fotos públicas, e ficam o mais perto possível do ponto real, dentro do bairro.
+              A história de cada bairro parte da ficha "História e curiosidades" do Fortaleza em Bairros, do Iplanfor, e as datas dos marcos foram conferidas em jornais e nas instituições citadas em cada capítulo, com a fonte ao pé do texto. Onde as fontes divergem, o texto diz. A maquete é o contorno oficial do bairro (Seuma) erguido em 3D; as 31 miniaturas de marcos são fora de escala, montadas a partir de formas do OpenStreetMap (ODbL) e de fotos públicas (a Duna da Baleia usa também o relevo e as imagens de satélite do Copernicus), e ficam o mais perto possível do ponto real, dentro do bairro.
             </p>
           </div>
           <div className="bloco">
