@@ -199,20 +199,91 @@
     ]
   },
   "4": {
+    "revisado": "2026-12",
+    "gancho": "O “coração da Parquelândia” bate do lado de cá da divisa. São 9.668 moradores, 2.111 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "O médico dos pobres",
+        "tipo": "ponto",
+        "titulo": "Um coração furtado",
+        "rotulo": "Igreja Redonda",
+        "lat": -3.74116,
+        "lng": -38.56113,
         "texto": [
-          "O nome homenageia Amadeu Furtado, médico nascido em Ipu em 1888, que dedicou a vida a atender principalmente os pacientes mais pobres.",
-          "É no Amadeu Furtado, e não na Parquelândia, que fica a igreja redonda conhecida como Igreja da Parquelândia. O bairro também tem a biblioteca comunitária Chico Parafuso."
+          "A Igreja Redonda e a praça em volta dela são conhecidas como o “coração da Parquelândia”. Só que a divisa passa pela Avenida Jovita Feitosa, e a igreja ficou do lado do Amadeu Furtado. Um livro da Prefeitura brinca com o caso: o Amadeu teria “furtado” o coração do vizinho."
         ],
         "fonte": [
+          {
+            "nome": "Prefeitura de Fortaleza, 2015: Parquelândia, bairro com personalidade (livro de Carlos Vazconcelos)",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=ea75aa18-858a-42b0-a843-df9959c9f9c5"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Caiu e nasceu redonda",
+        "texto": [
+          "O nome da igreja é Santo Afonso de Ligório. Padres redentoristas e Prefeitura começaram pela escola ao lado, nos anos 1960. Depois veio o templo, mas parte da construção desabou. A obra recomeçou com outro projeto, de fachada circular, diferente das outras igrejas da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "Prefeitura de Fortaleza, 2015: Parquelândia, bairro com personalidade (livro de Carlos Vazconcelos)",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=ea75aa18-858a-42b0-a843-df9959c9f9c5"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Consulta até a noite",
+        "texto": [
+          "Amadeu Furtado, médico de Ipu, atendia os pobres de graça e muitas vezes entrava pela noite no consultório, no Centro. Foi também deputado e chegou a governar o Estado interinamente. Morreu em fevereiro de 1952. Dois meses depois, o bairro do Coqueirinho, que devia o nome aos coqueiros da região, passou a se chamar Amadeu Furtado."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o médico que dá nome ao Amadeu Furtado",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/a-historia-do-medico-filantropo-e-ex-deputado-que-empresta-o-nome-a-um-bairro-de-fortaleza-1.3721028"
+          },
+          {
+            "nome": "Prefeitura de Fortaleza, 2015: Parquelândia, bairro com personalidade (livro de Carlos Vazconcelos)",
+            "url": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=ea75aa18-858a-42b0-a843-df9959c9f9c5"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/4.pdf"
           }
-        ]
+        ],
+        "destaque": {
+          "valor": "1952",
+          "legenda": "o Coqueirinho muda de nome"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Livros que vão até a casa",
+        "texto": [
+          "Em 2017, nasceu no bairro a biblioteca comunitária Chico Parafuso. Voluntárias escolhiam vinte livros e levavam a sacola às casas das crianças. O bairro perdeu 18% dos moradores entre 2010 e 2022. No mesmo período, a renda média de quem sustenta a casa, hoje de R$ 3.648 por mês, caiu 15%, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Biblioteca Comunitária Chico Parafuso: portfólio (Mapa Cultural do Ceará)",
+            "url": "https://mapacultural.secult.ce.gov.br/files/agent/56679/portf%C3%93lio_biblioteca_comunit%C3%81ria_chico_parafuso.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/4.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2017",
+          "legenda": "nasce a biblioteca"
+        }
       }
     ]
   },
@@ -322,42 +393,112 @@
     ]
   },
   "6": {
+    "revisado": "2026-12",
+    "gancho": "Houve um tempo em que os aviões pousavam no rio. São 63.465 moradores, 8.864 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O bairro mais antigo de Fortaleza",
+        "titulo": "O rio era a pista",
         "texto": [
-          "Foi na Barra do Ceará, na foz do rio, que Pero Coelho fundou o Forte de São Tiago, em 1604, e onde funcionou a primeira Câmara Municipal. Por isso o bairro é considerado o mais antigo da cidade. Há quem diga que o espanhol Vicente Pinzón desembarcou por aqui antes de Cabral chegar à Bahia.",
-          "Nos anos 1930, o bairro teve um porto de hidroaviões. Um dos passageiros que desceram ali foi Antoine de Saint-Exupéry, autor de “O Pequeno Príncipe”."
+          "Entre 1929 e 1943, mais ou menos, os aviões que chegavam a Fortaleza podiam pousar na água, na foz do rio Ceará. O hidroporto recebia aviões da alemã Condor e da americana Panair. Entre os passageiros lembrados estão o cantor Francisco Alves e Antoine de Saint-Exupéry, autor de “O Pequeno Príncipe”."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2023: quando o rio Ceará era uma pista de pouso",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2023/06/23/quando-o-rio-ceara-era-uma-pista-de-pouso.html"
+          },
+          {
+            "nome": "Ministério Público do Ceará, 2023: Justiça determina o tombamento do hidroporto",
+            "url": "https://mpce.mp.br/?p=124237"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/6.pdf"
           }
         ],
         "destaque": {
-          "valor": "1604",
-          "legenda": "Pero Coelho funda o Forte de São Tiago"
+          "valor": "1929",
+          "legenda": "o hidroporto entra em operação"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Tomba ou não tomba?",
+        "rotulo": "Restaurante Albertu’s",
+        "lat": -3.69922,
+        "lng": -38.58776,
+        "texto": [
+          "O que restou do hangar ficou dentro de um motel. Em 2023, a Justiça mandou tombar o hidroporto e criar um museu. A Prefeitura tinha respondido que o prédio é particular e impossível de restaurar. Quem guarda a memória são os vizinhos, como o dono do restaurante Albertu’s, genro do “Raimundo da Panair”."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2023: quando o rio Ceará era uma pista de pouso",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2023/06/23/quando-o-rio-ceara-era-uma-pista-de-pouso.html"
+          },
+          {
+            "nome": "Ministério Público do Ceará, 2023: Justiça determina o tombamento do hidroporto",
+            "url": "https://mpce.mp.br/?p=124237"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2023",
+          "legenda": "a decisão da Justiça"
         }
       },
       {
         "tipo": "marco",
         "marco": "marcoZero",
-        "titulo": "O Marco Zero da cidade",
+        "titulo": "Foi aqui que começou?",
         "texto": [
-          "Onde ficava o forte está a Praça de Santiago, com o Marco Zero de Fortaleza: um cruzeiro com imagens de São Tiago, do Cristo Crucificado, de Nossa Senhora da Assunção e de São José, presente do governo da Espanha em lembrança de Pinzón."
+          "Em 1604, Pero Coelho ergueu na Barra o Forte de São Tiago. Por isso há historiadores que veem aqui o começo de Fortaleza, e um cruzeiro dado pela Espanha marca o lugar. A versão mais aceita é outra: a cidade teria crescido em volta do Forte Schoonenborch, no Centro."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2025: Barra do Ceará guarda origens da capital",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/02/amp/bairros-de-fortaleza-barra-do-ceara-guarda-origens-historicas-e-sociais-da-capital.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/6.pdf"
           },
           {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Do siri ao Cuca",
+        "rotulo": "Cuca Barra",
+        "lat": -3.70057,
+        "lng": -38.58778,
+        "texto": [
+          "Marcelo Araújo pegava siri, cozinhava e vendia no rio. Depois trabalhou na obra do Cuca Barra, aberto em 2009, e ficou como funcionário. O bairro é o segundo mais populoso da cidade. O esgoto em rede chega a 94% das casas, e a renda média de quem sustenta a casa é de R$ 1.599 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Barra do Ceará guarda origens da capital",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2025/12/02/amp/bairros-de-fortaleza-barra-do-ceara-guarda-origens-historicas-e-sociais-da-capital.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2009",
+          "legenda": "abre o Cuca Barra"
+        }
       }
     ]
   },
@@ -2262,50 +2403,19 @@
     ]
   },
   "33": {
+    "revisado": "2026-12",
+    "gancho": "As fábricas fecharam, o terreno ficou anos vazio e vieram as torres. São 22.693 moradores, 54 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "De Monte Picuí a Presidente Kennedy",
+        "titulo": "O tempo das fábricas",
         "texto": [
-          "O bairro surgiu nos anos 1950, com famílias vindas do Interior. Era conhecido como Monte Picuí e ganhou o nome do presidente americano John Kennedy.",
-          "É um bairro comercial, de fácil acesso ao Centro. Do lado ambiental, o destaque é o Parque Rachel de Queiroz, uma área degradada que foi recuperada e hoje é a segunda maior área verde de Fortaleza."
+          "Nos anos 1950, gente do Interior começou a se instalar aqui para trabalhar nas fábricas da região. O lugar era conhecido como Monte Picuí e foi rebatizado depois do assassinato do presidente americano John Kennedy, em 1963. Para os operários, o governo construiu um conjunto de 380 casas, em ruas largas de barro."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/33.pdf"
-          }
-        ]
-      },
-      {
-        "tipo": "marco",
-        "marco": "northShopping",
-        "titulo": "North Shopping Fortaleza",
-        "texto": [
-          "Inaugurado em outubro de 1991 na Avenida Bezerra de Menezes, o corredor que liga o Centro a Caucaia. A caixa quase cega da miniatura esconde um estacionamento de seis níveis; as faixas escuras da fachada são as lajes abertas."
-        ],
-        "fonte": [
-          {
-            "nome": "Diário do Nordeste: os shoppings do Ceará",
-            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/no-ceara-apenas-8-cidades-possuem-shoppings-veja-lista-1.3618830"
-          }
-        ],
-        "destaque": {
-          "valor": "1991",
-          "legenda": "a inauguração, em outubro"
-        }
-      },
-      {
-        "tipo": "marco",
-        "marco": "riomarKennedy",
-        "titulo": "RioMar Kennedy",
-        "texto": [
-          "O segundo RioMar da cidade abriu em 26 de outubro de 2016, no bairro. Com ele, o Presidente Kennedy passou a ter dois grandes shoppings a menos de um quilômetro um do outro."
-        ],
-        "fonte": [
-          {
-            "nome": "Diário do Nordeste, 2016: RioMar Kennedy será inaugurado",
-            "url": "https://diariodonordeste.verdesmares.com.br/negocios/riomar-kennedy-sera-inaugurado-nesta-quarta-feira-26-1.1639999"
+            "nome": "O Povo, 2025: Presidente Kennedy, de bairro operário a nova elite",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/10/13/presidente-kennedy-de-bairro-operario-a-nova-elite-urbana.html"
           },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
@@ -2313,8 +2423,84 @@
           }
         ],
         "destaque": {
+          "valor": "1963",
+          "legenda": "o assassinato de Kennedy"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "riomarKennedy",
+        "titulo": "Da fábrica ao shopping",
+        "texto": [
+          "Uma fábrica de roupas e a vila de operários da Tomaz Pompeu ocupavam um terreno do tamanho de 19 campos de futebol. Os negócios fecharam, e a área ficou parada até 2014, quando foi comprada pelo grupo dos shoppings RioMar. O RioMar Kennedy abriu em outubro de 2016."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Presidente Kennedy, de bairro operário a nova elite",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/10/13/presidente-kennedy-de-bairro-operario-a-nova-elite-urbana.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2016: RioMar Kennedy será inaugurado",
+            "url": "https://diariodonordeste.verdesmares.com.br/negocios/riomar-kennedy-sera-inaugurado-nesta-quarta-feira-26-1.1639999"
+          }
+        ],
+        "destaque": {
           "valor": "2016",
-          "legenda": "a inauguração, em 26 de outubro"
+          "legenda": "abre o RioMar Kennedy"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "northShopping",
+        "titulo": "Quem fica para trás?",
+        "texto": [
+          "O North Shopping já estava na Avenida Bezerra de Menezes desde 1991. Com os dois shoppings, chegaram os prédios altos. Uma educadora que vive no bairro há 35 anos gosta da mudança, mas teme que a população mais pobre acabe “empurrada” para as margens, como aconteceu em outros bairros."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: os shoppings do Ceará",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/victor-ximenes/no-ceara-apenas-8-cidades-possuem-shoppings-veja-lista-1.3618830"
+          },
+          {
+            "nome": "O Povo, 2025: Presidente Kennedy, de bairro operário a nova elite",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/10/13/presidente-kennedy-de-bairro-operario-a-nova-elite-urbana.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1991",
+          "legenda": "abre o North Shopping"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O terreno que dava medo",
+        "rotulo": "Parque Rachel de Queiroz",
+        "lat": -3.73354,
+        "lng": -38.569226,
+        "texto": [
+          "“Parecia cenário de filme de terror”, lembra a mesma moradora sobre o matagal onde hoje fica um trecho do Parque Rachel de Queiroz. A primeira etapa, entregue em 2022, tem nove pequenas lagoas com plantas que ajudam a limpar a água. A renda média de quem sustenta a casa no bairro, R$ 3.350 por mês, subiu 9% desde 2010."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: Presidente Kennedy, de bairro operário a nova elite",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/10/13/presidente-kennedy-de-bairro-operario-a-nova-elite-urbana.html"
+          },
+          {
+            "nome": "O Povo, 2022: a primeira etapa do Parque Rachel de Queiroz",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2022/02/16/regiao-oeste-de-fortaleza-recebe-primeira-etapa-de-requalificacao-do-parque-rachel-de-queiroz.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2022",
+          "legenda": "o parque é entregue"
         }
       }
     ]
@@ -2795,42 +2981,101 @@
     ]
   },
   "40": {
+    "revisado": "2026-12",
+    "gancho": "“Vermelho” virou palavra proibida, e o bairro ficou com outro nome. São 23.182 moradores, 2.650 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Do Bairro Vermelho a Antônio Bezerra",
+        "titulo": "Proibido dizer Barro Vermelho",
         "texto": [
-          "O bairro se chamava Bairro Vermelho, pela cor da terra da estrada para Caucaia. Em 1965, já na ditadura, o nome foi trocado porque os militares associavam “vermelho” ao comunismo.",
-          "O novo nome homenageia Antônio Bezerra, poeta, naturalista e historiador de Quixeramobim que atuou no movimento abolicionista do Ceará. Das chácaras e sítios de antes, sobrou a Chácara Salubre, de 1802, hoje do outro lado da divisa, no Padre Andrade."
+          "A cor da terra dava nome ao lugar: Barro Vermelho. Em 1965, contam a Prefeitura e um historiador local, os militares ligaram o “vermelho” ao comunismo. Houve campanha na igreja e nos colégios para que todos dissessem Antônio Bezerra. Só que o nome novo já circulava antes da ditadura: aparece num mapa de 1960."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
-          }
-        ],
-        "destaque": {
-          "valor": "1965",
-          "legenda": "o Bairro Vermelho muda de nome"
-        }
-      },
-      {
-        "tipo": "marco",
-        "marco": "terminalAntonioBezerra",
-        "titulo": "Terminal de Integração Antônio Bezerra",
-        "texto": [
-          "O terminal fica bem na divisa e, pela malha oficial, está no Padre Andrade, mas leva o nome do bairro vizinho. A miniatura mostra o “pente” de três coberturas longas sobre as baias dos ônibus."
-        ],
-        "fonte": [
+            "nome": "UFC, 2012: eleições e vida no Antônio Bezerra (monografia de Léo David Terto Facundo)",
+            "url": "https://cienciassociais.ufc.br/wp-content/uploads/2017/05/2012-leo-facundo.pdf"
+          },
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/47.pdf"
+            "nome": "Diário do Nordeste, 2025: o bairro rebatizado por medo do comunismo",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/abolicionista-da-nome-a-bairro-rebatizado-por-militares-receosos-com-o-comunismo-em-fortaleza-1.3719976"
           },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
           }
         ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O vizinho abolicionista",
+        "texto": [
+          "Antônio Bezerra viveu décadas no Barro Vermelho. Nascido em Quixeramobim, em 1841, foi poeta, historiador e abolicionista. Ajudou a fundar O Libertador, jornal que combatia a escravidão, e participou da Padaria Espiritual, movimento de escritores que surgiu em Fortaleza. Morreu em 1921, aos 80 anos."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o bairro rebatizado por medo do comunismo",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/abolicionista-da-nome-a-bairro-rebatizado-por-militares-receosos-com-o-comunismo-em-fortaleza-1.3719976"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/40.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1921",
+          "legenda": "morre Antônio Bezerra"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Trem, missa e feira",
+        "rotulo": "Paróquia Jesus, Maria e José",
+        "lat": -3.7399,
+        "lng": -38.58769,
+        "texto": [
+          "A estação de trem chegou em 1917, e a igreja, no ano seguinte. A feira livre começou em 1955 e virou ponto de encontro. Em 2012, uma pesquisa da UFC contava o que se achava nela: roupa, bicicleta e até galo de briga, além de candidato a vereador pedindo voto."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2012: eleições e vida no Antônio Bezerra (monografia de Léo David Terto Facundo)",
+            "url": "https://cienciassociais.ufc.br/wp-content/uploads/2017/05/2012-leo-facundo.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1955",
+          "legenda": "começa a feira livre"
+        }
+      },
+      {
+        "tipo": "marco",
+        "marco": "terminalAntonioBezerra",
+        "titulo": "Do lado de lá da divisa",
+        "texto": [
+          "O terminal de ônibus leva o nome do bairro, mas, pela malha oficial, fica no vizinho Padre Andrade. Em julho de 2026, o Antônio Bezerra foi o bairro que mais vendeu imóveis em Fortaleza: 106. O esgoto em rede chega a 92% das casas, e a renda média de quem sustenta a casa é de R$ 2.146 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: por que o Antônio Bezerra liderou as vendas de imóveis",
+            "url": "https://diariodonordeste.verdesmares.com.br/negocios/por-que-o-bairro-antonio-bezerra-liderou-vendas-e-disparou-em-lancamentos-de-imoveis-em-fortaleza-1.3787706"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2026",
+          "legenda": "o bairro lidera as vendas"
+        },
         "lat": -3.737,
         "lng": -38.5855
       }
@@ -3377,20 +3622,98 @@
     ]
   },
   "48": {
+    "revisado": "2026-12",
+    "gancho": "O nome é do homem que ajudou a eleger um bode vereador. São 30.335 moradores, 4.669 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "O advogado irreverente",
+        "titulo": "Um bode na Câmara",
         "texto": [
-          "O nome homenageia Quintino Cunha, advogado, poeta e escritor nascido em Itapajé, famoso pelas tiradas nas audiências, símbolo do humor cearense.",
-          "É um bairro grande, separado de Caucaia pelo rio Maranguapinho."
+          "Em 1922, Fortaleza elegeu um bode. Ioiô vivia pelo Centro, era conhecido de todo mundo e ganhou votos para vereador, num protesto contra a política da época. Nunca tomou posse, claro. Um dos que articularam a campanha foi Quintino Cunha, advogado e poeta de Itapajé, famoso pelas rimas e pelas respostas afiadas a juízes e promotores."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o irreverente deputado, poeta e advogado",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-o-irreverente-deputado-poeta-e-advogado-que-virou-nome-de-bairro-de-fortaleza-1.3702396"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/48.pdf"
           }
+        ],
+        "destaque": {
+          "valor": "1922",
+          "legenda": "o Bode Ioiô é eleito"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A última tirada",
+        "texto": [
+          "Quintino foi deputado estadual por pouco tempo e largou a política. Morreu em 1943, sem fortuna, mas deixou pronta a frase da própria lápide: “O Padre Eterno, segundo refere a História Sagrada, tirou o mundo do nada, e eu nada tirei do mundo”. A data exata em que o bairro recebeu o nome dele ninguém encontrou nos arquivos."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o irreverente deputado, poeta e advogado",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-o-irreverente-deputado-poeta-e-advogado-que-virou-nome-de-bairro-de-fortaleza-1.3702396"
+          }
+        ],
+        "destaque": {
+          "valor": "1943",
+          "legenda": "morre Quintino Cunha"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O rio que faz a divisa",
+        "rotulo": "Beira Rio",
+        "lat": -3.73526,
+        "lng": -38.60084,
+        "texto": [
+          "O Maranguapinho separa o bairro de Caucaia, e as famílias da beira do rio sofrem quando ele sobe. Muita casa daqui nasceu do trabalho dos próprios moradores: um estudo da UFC conta quatro mutirões, entre eles o Santa Edwirges e o da Muriçoca."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2023: violência urbana e comércio no Quintino Cunha (trabalho de Francisco Irlisson Ferreira Dias)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/76027/3/2023_tcc_fifdias.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/48.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
         ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Portas com grade",
+        "rotulo": "Avenida Mozart Pinheiro de Lucena",
+        "lat": -3.72827,
+        "lng": -38.5986,
+        "texto": [
+          "O comércio se junta em volta do cruzamento da Avenida Mozart Pinheiro de Lucena com a Rua Dona Lúcia Pinheiro. Ali, em 2023, o mesmo estudo encontrou padaria e lojas protegidas por grades. O esgoto em rede chega a 85% das casas do bairro. A renda média de quem sustenta a casa é de R$ 1.629 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2023: violência urbana e comércio no Quintino Cunha (trabalho de Francisco Irlisson Ferreira Dias)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/76027/3/2023_tcc_fifdias.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2023",
+          "legenda": "o estudo sobre o comércio"
+        }
       }
     ]
   },
@@ -3937,19 +4260,91 @@
     ]
   },
   "60": {
+    "revisado": "2026-12",
+    "gancho": "Já foi terra de sítios do outro lado do rio e hoje tem a maior renda da cidade. São 7.642 moradores, 2.405 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Estrondo de tambores",
+        "titulo": "Do outro lado do Cocó",
         "texto": [
-          "A região era parte da mata do Cocó. Depois de separada, ganhou o nome Guararapes, que em tupi significa “estrondo de tambores”."
+          "Até meados do século passado, quase ninguém morava aqui. O rio Cocó cortava o caminho para o resto da cidade, e o que havia eram sítios com roça e criação de gado. Em 1955, a Prefeitura aprovou o primeiro loteamento da área. O nome já fazia propaganda: Jardim Encantado."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2015: regulação e urbanidade no Guararapes (trabalho de Luciana Hinkelmann Linhares)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/81011/1/2015_tcc_lhlinhares.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1955",
+          "legenda": "o primeiro loteamento"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Barulho de tambor",
+        "texto": [
+          "A região era conhecida como Mata do Cocó. Quando virou bairro separado, ganhou o nome Guararapes, que em tupi quer dizer “estrondo de tambores”. Nos anos 1970, as primeiras casas subiram na parte norte. Muitas delas já deram lugar a torres, e a ocupação da parte sul veio bem depois."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/60.pdf"
+          },
+          {
+            "nome": "UFC, 2015: regulação e urbanidade no Guararapes (trabalho de Luciana Hinkelmann Linhares)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/81011/1/2015_tcc_lhlinhares.pdf"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Luxo com fossa",
+        "texto": [
+          "Em 2010, este já era um bairro caro, mas só 21% das casas tinham esgoto em rede. Em 2022, eram 97%, o maior avanço de Fortaleza. Nesse intervalo, a população cresceu 46%, enquanto a da cidade diminuiu."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "UFC, 2015: regulação e urbanidade no Guararapes (trabalho de Luciana Hinkelmann Linhares)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/81011/1/2015_tcc_lhlinhares.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Onze vezes o Genibaú",
+        "rotulo": "Avenida Miguel Dias",
+        "lat": -3.763878,
+        "lng": -38.487621,
+        "texto": [
+          "Quem sustenta a casa ganha em média R$ 14.794 por mês, o valor mais alto da cidade e mais de onze vezes o do Genibaú, o mais baixo. A Avenida Miguel Dias estava em 2025 entre as dez mais caras para comprar imóvel. Mas nem todo o bairro é igual: em 2010, a parte noroeste tinha maioria de baixa renda."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: o que faz do Guararapes o “mais rico”",
+            "url": "https://diariodonordeste.verdesmares.com.br/negocios/o-que-faz-do-bairro-guararapes-o-mais-rico-de-fortaleza-1.3678704"
+          },
+          {
+            "nome": "UFC, 2015: regulação e urbanidade no Guararapes (trabalho de Luciana Hinkelmann Linhares)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/81011/1/2015_tcc_lhlinhares.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "avenida entre as dez mais caras"
+        }
       }
     ]
   },
@@ -5721,31 +6116,159 @@
     ]
   },
   "96": {
+    "revisado": "2026-12",
+    "gancho": "O menor bairro de Fortaleza nasceu em volta de uma estação de trem. São 4.645 moradores, 495 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "A estação do Km 8",
+        "titulo": "Parada no quilômetro 8",
         "texto": [
-          "O bairro se formou em volta da estação ferroviária do Km 8, onde hoje há uma estação do VLT com o mesmo nome. A homenagem é ao engenheiro Henrique Couto Fernandes, que dirigiu a Rede de Viação Cearense de 1915 a 1922."
+          "O trem que saía do Centro parava aqui no oitavo quilômetro, e o lugar ficou conhecido como Km 8. Havia uma fábrica por perto, e a estação era movimentada. Em 1940, foi inaugurada a Estação Couto Fernandes, homenagem ao engenheiro que administrou a rede de trens do Ceará de 1915 a 1922. O bairro acabou ficando com o mesmo nome."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2023: os nomes antigos de 22 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/mata-galinha-pirocaia-km-8-saiba-os-nomes-antigos-de-22-bairros-de-fortaleza-1.3326221"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: como é viver no menor bairro de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-e-viver-no-menor-bairro-de-fortaleza-nascido-em-torno-de-uma-estacao-de-trem-1.3790307"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/96.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1940",
+          "legenda": "abre a Estação Couto Fernandes"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Laranja no espeto",
+        "texto": [
+          "Muitas das primeiras famílias trabalhavam na ferrovia. Um dos moradores mais antigos, o paraibano Josimar Fernandes, vendia churrasquinho no Clube dos Ferroviários e ficou famoso por outra invenção: laranja descascada no espeto. Dizia que fazia muito sucesso."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: como é viver no menor bairro de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-e-viver-no-menor-bairro-de-fortaleza-nascido-em-torno-de-uma-estacao-de-trem-1.3790307"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/96.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "“Não tem nada e tem tudo”",
+        "texto": [
+          "A estação antiga foi demolida em 2009, para a obra do metrô. A nova tem o mesmo nome, mas, pela divisa oficial, fica na Bela Vista. Quem cresceu aqui resume o bairro assim: “não tem nada e tem tudo”. Não há shopping nem grande supermercado, mas as avenidas João Pessoa e José Bastos ficam ao lado."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: como é viver no menor bairro de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-e-viver-no-menor-bairro-de-fortaleza-nascido-em-torno-de-uma-estacao-de-trem-1.3790307"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2009",
+          "legenda": "a estação antiga é demolida"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Uma porta aberta",
+        "rotulo": "Rua Tabuleiro do Norte",
+        "lat": -3.758157,
+        "lng": -38.560284,
+        "texto": [
+          "Em 0,32 quilômetro quadrado, cabe a Casa da Mulher Brasileira, que reúne delegacia, juizado e Defensoria para mulheres que sofrem violência. A rede de esgoto passou de 69% para 91% das casas em doze anos. A renda média de quem sustenta a casa, R$ 1.950 por mês, caiu 24%, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: como é viver no menor bairro de Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/como-e-viver-no-menor-bairro-de-fortaleza-nascido-em-torno-de-uma-estacao-de-trem-1.3790307"
+          },
+          {
+            "nome": "O Povo, 2022: os atendimentos da Casa da Mulher Brasileira",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2022/08/05/casa-da-mulher-brasileira-quase-20-mil-atendimentos-realizados-no-ceara-neste-ano.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       }
     ]
   },
   "97": {
+    "revisado": "2026-12",
+    "gancho": "O nome é de um jornalista que apanhou da polícia e fundou o próprio jornal. São 10.459 moradores, 530 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "De Marupiara a Demócrito Rocha",
+        "titulo": "A camisa ensanguentada",
         "texto": [
-          "Chamado de Marupiara, o bairro recebeu em 1967 o nome de Demócrito Rocha, jornalista, poeta, dentista e deputado nascido na Bahia e adotado pelo Ceará."
+          "Numa tarde de junho de 1927, oficiais da polícia cercaram Demócrito Rocha no Centro e bateram nele com bengalas e coronhas de revólver. Ele escrevia contra o governador Moreira da Rocha. Quando saiu da delegacia, uma multidão o levou até em casa, e ele discursou da sacada, com a camisa ensanguentada. Sete meses depois, lançou o jornal O Povo."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2020: Demócrito Rocha enfrenta o autoritarismo",
+            "url": "https://mais.opovo.com.br/jornal/vidaearte/2020/09/21/democrito-rocha-enfrenta-autoritarismo-no-inicio-do-seculo-xx-no-ceara.html"
+          },
+          {
+            "nome": "O Povo, 2023: Demócrito Rocha, 135 anos (coluna de Raymundo Netto)",
+            "url": "https://mais.opovo.com.br/colunistas/raymundo-netto/2023/04/10/democrito-rocha-135-anos.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1927",
+          "legenda": "o ataque ao jornalista"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Torneiro, telegrafista, dentista",
+        "texto": [
+          "Baiano de Caravelas, Demócrito perdeu os pais antes dos cinco anos e, aos doze, trabalhava numa oficina de locomotivas. Chegou a Fortaleza em 1912, aprovado num concurso dos Correios e Telégrafos. Aqui se formou dentista, virou professor, poeta e, mais tarde, deputado federal."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2023: Demócrito Rocha, 135 anos (coluna de Raymundo Netto)",
+            "url": "https://mais.opovo.com.br/colunistas/raymundo-netto/2023/04/10/democrito-rocha-135-anos.html"
+          },
+          {
+            "nome": "Instituto do Ceará: Demócrito Rocha",
+            "url": "https://www.institutodoceara.org.br/socio/democrito-rocha/"
+          }
+        ],
+        "destaque": {
+          "valor": "1912",
+          "legenda": "Demócrito chega a Fortaleza"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quando era Marupiara",
+        "texto": [
+          "O bairro se chamava Marupiara e fazia parte de Parangaba. Em 1967, trocou de nome em homenagem ao jornalista, que tinha morrido 24 anos antes. Hoje, um grupo de moradores mantém um projeto social que arrecada cestas básicas para as famílias que precisam."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2022: Regional 11, história e personagens (especial publicitário)",
+            "url": "https://www.opovo.com.br/noticias/especialpublicitario/nossafortaleza/2022/12/14/regional-11-historia-personagens-ilustres-e-foco-na-educacao.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/97.pdf"
@@ -5754,6 +6277,34 @@
         "destaque": {
           "valor": "1967",
           "legenda": "Marupiara vira Demócrito Rocha"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Uma estação em dois bairros",
+        "rotulo": "Estação Juscelino Kubitschek",
+        "lat": -3.76607,
+        "lng": -38.5601,
+        "texto": [
+          "Em maio de 2017, a Estação Juscelino Kubitschek foi noticiada como sendo em Parangaba. Pela divisa oficial, ela fica aqui. O bairro mudou também embaixo da terra: em 2010, 48% das casas tinham esgoto em rede e, em 2022, eram 96%. A renda média de quem sustenta a casa é de R$ 2.172 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2017: a nova estação do metrô",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/nova-estacao-do-metro-ja-esta-funcionando-1.1754312"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2017",
+          "legenda": "abre a estação de metrô"
         }
       }
     ]
