@@ -561,18 +561,85 @@
     ]
   },
   "8": {
+    "revisado": "2026-12",
+    "gancho": "Um sítio, uma santa de cimento e uma rua cheia de vestidos de noiva. São 5.258 moradores, 1.141 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Um sítio e uma igreja holandesa",
+        "titulo": "A santa do depósito",
         "texto": [
-          "Segundo menor bairro de Fortaleza, tem limites que se confundem com os do Montese. O nome vem do sítio da família de Sindulfo Serafim e Dulcinéia Gondim Chaves, que em 1939 doou o terreno para a Igreja de Nossa Senhora de Nazaré.",
-          "A planta da igreja copia uma igreja da Holanda a partir de um cartão-postal enviado aos padres."
+          "No sítio de José Chaves, uma imagem de Nossa Senhora de Nazaré ficava guardada num depósito ligado à criação de gado. Uma hóspede paraense, Júlia Rocha, pediu a peça para a igreja que estava em obras. Na restauração, descobriram que a santa era de cimento. Depois, ela seguiu em procissão até o altar."
+        ],
+        "fonte": [
+          {
+            "nome": "Arquidiocese de Fortaleza, 2013: histórico da Paróquia de Nazaré",
+            "url": "https://www.arquidiocesedefortaleza.org.br/wp-content/uploads/2011/03/Nazar%C3%A9-HISTORICO-DOS-MOVIMENTOS-E-PASTORAIS-2013.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Igreja de cartão-postal",
+        "texto": [
+          "O Bom Futuro era o sítio da família Chaves, que doou o terreno da igreja em 1939. A obra parou por falta de dinheiro, e a planta se perdeu. A nova foi desenhada a partir de um postal de uma igreja da Holanda. Pela divisão oficial, ela fica hoje logo depois do limite, no Parreão."
+        ],
+        "fonte": [
+          {
+            "nome": "Arquidiocese de Fortaleza, 2013: histórico da Paróquia de Nazaré",
+            "url": "https://www.arquidiocesedefortaleza.org.br/wp-content/uploads/2011/03/Nazar%C3%A9-HISTORICO-DOS-MOVIMENTOS-E-PASTORAIS-2013.pdf"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/8.pdf"
+          },
+          {
+            "nome": "O Povo, 2026: o Montese, entre a religião e o comércio",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1939",
+          "legenda": "a doação do terreno"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A rua das noivas",
+        "rotulo": "Lojas de noivas",
+        "lat": -3.759326,
+        "lng": -38.544912,
+        "texto": [
+          "Dulcinéa Gondim, que doou o terreno com o marido, Sindulfo, virou nome de rua. Nela e na vizinha Alberto Magno estão quase todas as 15 lojas com “noiva” no nome que o OpenStreetMap, mapa feito por voluntários, registra no bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "nome": "O Povo, 2026: o Montese, entre a religião e o comércio",
+            "url": "https://www.opovo.com.br/noticias/curiosidades/2026/04/13/bairros-de-fortaleza-montese-nome-ligado-a-guerra-forca-comercial-e-presenca-religiosa-na-cidade.html"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Confundido com o vizinho",
+        "texto": [
+          "É o segundo menor bairro de Fortaleza, e seus limites costumam ser confundidos com os do Montese. Entre 2010 e 2022, perdeu 18% dos moradores. O esgoto em rede chega a 98% das casas. A renda média de quem sustenta a casa é de R$ 3.410 por mês, 9% a mais que em 2010, já descontada a inflação."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/8.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -1450,20 +1517,96 @@
     ]
   },
   "19": {
+    "revisado": "2026-12",
+    "gancho": "O nome homenageia os Estados Unidos, e a história começa num ônibus de matadouro. São 10.289 moradores, 1.935 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Uma homenagem aos Estados Unidos",
+        "titulo": "O ônibus do matadouro",
         "texto": [
-          "O Jardim América foi planejado: as praças e os equipamentos públicos vieram antes das casas. A primeira foi a Praça Presidente Roosevelt, e o nome do bairro homenageia os EUA.",
-          "Antes, chamava-se Laguna, pelas cheias constantes, até que canais drenaram as lagoas nos anos 1950."
+          "Em 1926, o lugar se chamava Barro Preto e tinha um matadouro. A empresa pôs na rua um ônibus para levar os funcionários: um Dodge de 22 lugares, com luz elétrica, que ia até a Praça do Ferreira. O povo começou a usar também, e aquela virou a primeira linha de ônibus de Fortaleza."
         ],
         "fonte": [
+          {
+            "nome": "UFC, 2016: a chegada dos ônibus a Fortaleza (dissertação de Ana Carla Pereira da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/21863/1/2016_dis_acpsilva.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: como a formação dos bairros reconta Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/guerras-dinheiro-e-ferrovias-como-a-formacao-dos-bairros-reconta-a-fortaleza-de-299-anos-1.3639575"
+          }
+        ],
+        "destaque": {
+          "valor": "1926",
+          "legenda": "o ônibus começa a rodar"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quando era Laguna",
+        "texto": [
+          "O terreno recebia a água de várias lagoas e alagava tanto que o bairro ficou conhecido como Laguna. Na época da Segunda Guerra, o governo do Ceará conseguiu dinheiro dos americanos para nivelar a área. Os canais de drenagem vieram nos anos 1950."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/19.pdf"
           }
         ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A praça do presidente",
+        "texto": [
+          "O bairro começou por uma praça, batizada em 1945 com o nome de Franklin Roosevelt, presidente dos Estados Unidos. Os equipamentos públicos vieram antes das casas. O povo prefere chamá-la de Praça da Caixa d’Água. Pela divisão oficial, ela fica hoje no Damas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: os nomes curiosos de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/19.pdf"
+          },
+          {
+            "nome": "Tribunal de Justiça do Ceará, 2011: ação na Praça da Caixa d’Água",
+            "url": "https://www.tjce.jus.br/?p=23408"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1945",
+          "legenda": "a praça ganha o nome"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Era só areia",
+        "texto": [
+          "“Não tinha nada disso”, disse uma moradora em dezembro de 2025, na entrega da Praça do Campim reformada, com brinquedos e quadra. A renda média de quem sustenta a casa no bairro subiu 31% entre 2010 e 2022, para R$ 3.557 por mês, já descontada a inflação. O esgoto em rede chega a 97% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: a reforma da Praça do Campim",
+            "url": "https://mais.opovo.com.br/jornal/farol/2025/12/30/reforma-da-praca-do-campim-impulsiona-empreendedores-locais.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "a praça reabre"
+        }
       }
     ]
   },
@@ -1897,31 +2040,64 @@
     ]
   },
   "26": {
+    "revisado": "2026-12",
+    "gancho": "Jangadas na areia e, atrás delas, os prédios mais altos da cidade. São 13.774 moradores, 181 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Fazer alguém alegre",
+        "tipo": "ponto",
+        "titulo": "A igrejinha que não caiu",
+        "rotulo": "Igreja de São Pedro dos Pescadores",
+        "lat": -3.722299,
+        "lng": -38.48032,
         "texto": [
-          "Em tupi, Mucuripe quer dizer “fazer alguém alegre”. A ponta do Mucuripe já aparece nos mapas do Ceará de 1629, e há quem diga que Vicente Pinzón desembarcou por aqui antes de Cabral.",
-          "O bairro ainda vive da pesca: a igrejinha tem São Pedro como padroeiro. Nos anos 1940, foi escolhido para o porto da cidade. O cemitério de São Vicente de Paula, de 1912, é o menor de Fortaleza."
+          "Nos anos 1930, o bispo interditou a capela dos pescadores e mudou a paróquia para o alto da duna. A comunidade resistiu, e a igrejinha reabriu em 1937, dedicada a São Pedro. Em 2007, escapou de ser demolida. Na festa do santo, jangadas levam a imagem dele pelo mar."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+            "nome": "Diário do Nordeste, 2023: a história da Capela de São Pedro (coluna de PA Damasceno)",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/pa-damasceno/de-cabana-a-patrimonio-cultural-a-historia-da-capela-de-sao-pedro-dos-pescadores-em-fortaleza-1.3393736"
+          },
+          {
+            "nome": "O Povo, 2026: a procissão marítima de São Pedro",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2026/06/30/pescadores-celebram-procissao-maritima-a-sao-pedro-na-praia-do-mucuripe.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ],
         "destaque": {
-          "valor": "1629",
-          "legenda": "a ponta do Mucuripe já aparece nos mapas"
+          "valor": "1937",
+          "legenda": "a igrejinha reabre"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quatro homens numa jangada",
+        "texto": [
+          "Em 1941, quatro pescadores foram de jangada até o Rio de Janeiro cobrar direitos de Getúlio Vargas. O cineasta Orson Welles leu a história numa revista e, em 1942, veio filmar em Fortaleza, inclusive nas dunas do Mucuripe. O líder do grupo, Jacaré, morreu durante as filmagens no Rio."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2024: o Acervo Mucuripe",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2024/05/15/amp/acervo-mucuripe-faz-vaquinha-para-comprar-espaco-maior-para-preservar-historia-do-bairro.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: Orson Welles no Ceará",
+            "url": "https://diariodonordeste.verdesmares.com.br/verso/orson-welles-no-ceara-os-bastidores-da-passagem-de-um-icone-do-cinema-por-aqui-ha-80-anos-1.3247474"
+          }
+        ],
+        "destaque": {
+          "valor": "1941",
+          "legenda": "a viagem até o Rio"
         }
       },
       {
         "tipo": "marco",
         "marco": "iracemaMartim",
-        "titulo": "Iracema, Martim, Moacir e Japi",
+        "titulo": "Iracema e as torres",
         "texto": [
-          "No calçadão, o monumento homenageia Iracema, “a virgem dos lábios de mel”, com Martim Soares Moreno, o filho Moacir e o cão Japi, personagens de José de Alencar."
+          "O monumento no calçadão mostra Iracema, Martim, o filho Moacir e o cão Japi. Ali perto, na rua Senador Machado, as casas de uma comunidade foram compradas e demolidas por volta de 2015. O guia Diêgo di Paula, nascido no bairro, chama aquilo de remoção. No lugar estão os dois prédios mais altos de Fortaleza."
         ],
         "fonte": [
           {
@@ -1929,35 +2105,31 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
           },
           {
+            "nome": "O Povo, 2025: Mucuripe, entre a memória e o progresso",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/09/19/mucuripe-uma-comunidade-entre-a-memoria-e-o-progresso.html"
+          },
+          {
             "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       },
       {
         "tipo": "bairro",
-        "titulo": "O Farol Velho do Mucuripe",
+        "titulo": "O Beco dos Cará",
         "texto": [
-          "O Farol Velho leva o nome da ponta do Mucuripe. Pela divisão oficial da cidade, ele fica no Cais do Porto, onde a maquete está posicionada."
+          "Um portão se abre para a viela onde moraram mestres jangadeiros. “É um caminho aberto pelos nossos avós”, diz a artista Evânia Albuquerque. A renda média de quem sustenta a casa no bairro, R$ 8.120 por mês, é a oitava maior da cidade, mas caiu 29% desde 2010, já descontada a inflação."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/26.pdf"
+            "nome": "O Povo, 2025: Mucuripe, entre a memória e o progresso",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2025/09/19/mucuripe-uma-comunidade-entre-a-memoria-e-o-progresso.html"
           },
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/110.pdf"
-          },
-          {
-            "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
-        ],
-        "marcoEmOutroBairro": {
-          "id": 110,
-          "marco": "farolMucuripe"
-        }
+        ]
       }
     ]
   },
@@ -3718,26 +3890,78 @@
     ]
   },
   "49": {
+    "revisado": "2026-12",
+    "gancho": "O autor de “Iracema” nasceu num sítio daqui, que hoje é museu e área verde. São 14.654 moradores, 1.324 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Onde nasceu José de Alencar",
+        "tipo": "marco",
+        "marco": "casaAlencar",
+        "titulo": "A casinha do Alagadiço Novo",
         "texto": [
-          "O bairro se chamava Alagadiço Novo, como o sítio do antigo município de Messejana onde nasceu José de Alencar, autor de “O Guarani”, “Iracema” e “Senhora”."
+          "José de Alencar nasceu em 1829 no Sítio Alagadiço Novo, na região de Messejana, e viveu no Ceará até os nove anos. A casinha branca de quatro cômodos fez 200 anos em 2026, pela data que a UFC adota. A casa grande da família foi demolida."
         ],
         "fonte": [
           {
+            "nome": "Diário do Nordeste, 2026: os 200 anos da Casa de José de Alencar",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casa-de-jose-de-alencar-em-fortaleza-completa-200-anos-conheca-historia-e-ambiente-1.3810276"
+          },
+          {
+            "nome": "UFC, 2025: portfólio da Casa de José de Alencar",
+            "url": "https://casajosedealencar.ufc.br/wp-content/uploads/2026/03/portfolio-casa-jose-de-alencar-2025.pdf"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/49.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1829",
+          "legenda": "nasce José de Alencar"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Ângela",
+        "texto": [
+          "O testamento do senador Alencar, pai do escritor, cita Ângela, uma mulher escravizada que trabalhou para ele boa parte da vida. A equipe da casa encontrou a carta de alforria dela: a liberdade só veio depois dos 60 anos. Hoje, um dos cômodos é dedicado à sua história."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: os 200 anos da Casa de José de Alencar",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casa-de-jose-de-alencar-em-fortaleza-completa-200-anos-conheca-historia-e-ambiente-1.3810276"
           }
         ]
       },
       {
-        "tipo": "marco",
-        "marco": "casaAlencar",
-        "titulo": "Casa de José de Alencar",
+        "tipo": "bairro",
+        "titulo": "O engenho a vapor",
         "texto": [
-          "A casa onde o escritor nasceu pertence hoje à Universidade Federal do Ceará e é aberta à visitação."
+          "No terreno há ruínas de um engenho de açúcar e aguardente, apontado como o primeiro a vapor do Ceará e projetado por um engenheiro francês. Em 2000, uma escavação achou moedas, louças e cerâmicas. Havia o receio de que o sítio virasse loteamento, e em 1965 ele passou para a Universidade Federal do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2025: portfólio da Casa de José de Alencar",
+            "url": "https://casajosedealencar.ufc.br/wp-content/uploads/2026/03/portfolio-casa-jose-de-alencar-2025.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2026: os 200 anos da Casa de José de Alencar",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/casa-de-jose-de-alencar-em-fortaleza-completa-200-anos-conheca-historia-e-ambiente-1.3810276"
+          }
+        ],
+        "destaque": {
+          "valor": "1965",
+          "legenda": "o sítio passa para a UFC"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Renda alta, pouco esgoto",
+        "texto": [
+          "O bairro se chamava Alagadiço Novo, como o sítio. A renda média de quem sustenta a casa, R$ 4.758 por mês, está entre as vinte maiores da cidade. Já o esgoto em rede só chega a 14% das casas, a quarta menor cobertura entre os 121 bairros."
         ],
         "fonte": [
           {
@@ -3745,8 +3969,8 @@
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/49.pdf"
           },
           {
-            "nome": "OpenStreetMap (localização)",
-            "url": "https://www.openstreetmap.org/"
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -4645,14 +4869,20 @@
     ]
   },
   "69": {
+    "revisado": "2026-12",
+    "gancho": "De bairro quase vazio a casa de 17.129 moradores: são 15.757 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "As pedreiras",
+        "titulo": "A divisa passava pela casa",
         "texto": [
-          "Pedras passou a fazer parte de Fortaleza em 2017, por um acordo entre as prefeituras de Fortaleza e Itaitinga. O nome lembra as antigas pedreiras da região."
+          "Até 2017, havia casas em Pedras com um pedaço em Fortaleza e outro em Itaitinga. Naquele ano, os dois prefeitos assinaram um acordo para redesenhar a divisa. Um comerciante contou que a conta de luz já vinha da capital, mas que morar entre as cidades era complicado: “você não sabe de quem cobrar melhorias”."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2017: Pedras deverá fazer parte de Fortaleza",
+            "url": "https://mais.opovo.com.br/jornal/cotidiano/2017/07/bairro-pedras-devera-fazer-parte-de-fortaleza.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/69.pdf"
@@ -4660,8 +4890,70 @@
         ],
         "destaque": {
           "valor": "2017",
-          "legenda": "Pedras passa a ser de Fortaleza"
+          "legenda": "o acordo entre as duas cidades"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "De 1.372 a 17.129",
+        "texto": [
+          "Segundo moradores antigos, o nome lembra as pedreiras que funcionavam na região. Em 2010, o Censo contou só 1.372 pessoas, a menor população entre os bairros de Fortaleza. Em 2022, já era mais de doze vezes esse número."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/69.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "“Vou ali em Fortaleza”",
+        "rotulo": "Alameda das Palmeiras",
+        "lat": -3.87535,
+        "lng": -38.51637,
+        "texto": [
+          "O que mudou o bairro foi o Alameda das Palmeiras, conjunto do Minha Casa, Minha Vida com 4.992 moradias, entregues entre 2016 e 2018. No começo não havia escola, creche nem posto de saúde. O Centro fica tão longe que, segundo uma moradora, há quem avise antes de sair: “vou ali em Fortaleza”."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: a realidade dos conjuntos habitacionais",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/cidade-vulneravel/2025/05/05/da-promessa-ao-abandono-a-realidade-do-conjuntos-habitacionais-na-periferia-de-fortaleza.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2016",
+          "legenda": "chegam as primeiras famílias"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Com muita luta",
+        "texto": [
+          "É assim que a mesma moradora explica como vieram o posto, as creches, a escola e a linha de ônibus. Em 2024, o conjunto ganhou uma horta. O esgoto em rede, que atendia 1% das casas do bairro em 2010, chegou a 75%. A renda média de quem sustenta a casa é de R$ 1.558 por mês, entre as vinte menores da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: a realidade dos conjuntos habitacionais",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/cidade-vulneravel/2025/05/05/da-promessa-ao-abandono-a-realidade-do-conjuntos-habitacionais-na-periferia-de-fortaleza.html"
+          },
+          {
+            "nome": "O Povo, 2024: a horta do Alameda das Palmeiras",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2024/07/01/amp/prefeitura-de-fortaleza-inaugura-4-horta-social-no-residencial-alameda-das-palmeiras.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ]
       }
     ]
   },
@@ -5189,15 +5481,73 @@
     ]
   },
   "77": {
+    "revisado": "2026-12",
+    "gancho": "O presídio virou parque, e o bairro trocou de nome. São 13.430 moradores, 8.079 a mais que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Do Dendê a Rachel de Queiroz",
+        "tipo": "ponto",
+        "titulo": "Dinamite no muro",
+        "rotulo": "Parque Dom Aloísio Lorscheider",
+        "lat": -3.80805,
+        "lng": -38.555178,
         "texto": [
-          "Até março de 2023, o bairro se chamava Dendê. O nome mudou para homenagear a escritora cearense Rachel de Queiroz (1910–2003).",
-          "Ainda tem bastante verde, e parte do campus da Uece avança sobre ele."
+          "De 1978 a 2013 funcionou aqui o presídio IPPOO I. Em 1984, o muro foi derrubado com dinamite, pelo lado de fora, e 16 presos fugiram. Em 2022, o terreno reabriu como parque, com areninha, rampa de skate, quadras e biblioteca."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2020: o antigo presídio será transformado",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/antigo-presidio-do-ceara-sera-transformado-em-areninha-de-futebol-e-centro-cultural-em-fortaleza-1.2999690"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: as muralhas dão lugar à esperança (artigo de Socorro França)",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/socorro-franca/as-muralhas-dao-lugar-a-esperanca-1.3212046"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2022",
+          "legenda": "o parque é inaugurado"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O refém que voltou",
+        "texto": [
+          "O parque leva o nome de dom Aloísio Lorscheider, arcebispo de Fortaleza. Em março de 1994, ele visitava outro presídio, em Aquiraz, quando foi feito refém pelos presos. Quinze dias depois, voltou lá e celebrou o lava-pés com os internos."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2024: 30 anos do sequestro de dom Aloísio",
+            "url": "https://mais.opovo.com.br/reportagens-especiais/2024/03/15/sequestro-de-dom-alisio-30-anos-depois-o-que-mudou-no-sistema-penitenciario.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: as muralhas dão lugar à esperança (artigo de Socorro França)",
+            "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/socorro-franca/as-muralhas-dao-lugar-a-esperanca-1.3212046"
+          }
+        ],
+        "destaque": {
+          "valor": "1994",
+          "legenda": "dom Aloísio é feito refém"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Dendê, mas qual?",
+        "texto": [
+          "Até 2023, o bairro se chamava Dendê, como a comunidade mais conhecida do Edson Queiroz, e até aplicativo de viagem se confundia, segundo o vereador Danilo Lopes. Ele já tinha proposto o nome de Rachel de Queiroz em outros bairros, e os moradores recusaram. Aqui, houve audiência pública, e a Câmara aprovou."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2023: a Câmara aprova o nome Rachel de Queiroz",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/camara-de-fortaleza-aprova-mudanca-de-nome-do-bairro-dende-que-se-chamara-rachel-de-queiroz-1.3341604"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: o primeiro bairro com nome de mulher",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/fortaleza-pode-ter-primeiro-bairro-com-nome-de-mulher-1.3240684"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/77.pdf"
@@ -5205,7 +5555,35 @@
         ],
         "destaque": {
           "valor": "2023",
-          "legenda": "o Dendê ganha o nome da escritora"
+          "legenda": "o Dendê muda de nome"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Hospital novo, bairro cheio",
+        "rotulo": "Hospital Universitário do Ceará",
+        "lat": -3.800553,
+        "lng": -38.558769,
+        "texto": [
+          "O Hospital Universitário do Ceará, no campus da Uece, abriu em março de 2025. A população do bairro foi multiplicada por 2,5 entre 2010 e 2022, crescimento que só perde para o de Pedras. No mesmo período, o esgoto em rede passou de 13% para 49% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o Hospital Universitário é inaugurado",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/lula-inaugura-hoje-hospital-que-sera-o-maior-do-ceara-unidade-inicia-atendimentos-quinta-20-com-30-da-capacidade-1.3631451"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "o hospital abre"
         }
       }
     ]
@@ -6071,15 +6449,20 @@
     ]
   },
   "95": {
+    "revisado": "2026-12",
+    "gancho": "O estádio que entrou no nome do bairro quase foi construído em outro canto. São 12.328 moradores, 246 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "De Mata Galinha a Castelão",
+        "titulo": "O estádio era para ser no Alagadiço",
         "texto": [
-          "Antes do estádio, o lugar se chamava Boa Vista e, antes disso, Mata Galinha. Muita gente achou o estádio longe demais do Centro, mas as avenidas abertas para chegar até ele fizeram o entorno crescer rápido, e daí nasceu o bairro.",
-          "O nome vem do estádio, que homenageia Plácido Aderaldo Castelo, ex-prefeito de Fortaleza e ex-governador do Ceará. No bairro também ficam o Centro de Formação Olímpica e a sede do Condomínio Espiritual Uirapuru."
+          "O governador Plácido Castelo queria o estádio na zona oeste, mas desapropriar terrenos ali saía caro demais. Pici e Itaperi também foram estudados. No fim, o governo comprou 25 hectares da Santa Casa de Misericórdia aqui, e a distância do Centro deu muita polêmica. As avenidas abertas para chegar até ele fizeram o bairro crescer."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2026: a inauguração do Castelão",
+            "url": "https://mais.opovo.com.br/colunistas/opovo-e-historia/2026/11/15/gol-de-placa-inaugurado-o-estadio-castelao.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/125.pdf"
@@ -6089,12 +6472,15 @@
       {
         "tipo": "marco",
         "marco": "castelao",
-        "titulo": "Arena Castelão",
+        "titulo": "Festa sem gol",
         "texto": [
-          "O Castelão foi inaugurado em 11 de novembro de 1973, com um 0 a 0 entre Ceará e Fortaleza. Para a Copa de 2014, o anel inferior foi demolido e refeito e o estádio ganhou a cobertura branca com o vazio oval que a miniatura mostra; reaberto como Arena Castelão entre dezembro de 2012 e janeiro de 2013, para cerca de 63 mil pessoas.",
-          "Em 9 de julho de 1980, o papa João Paulo II falou no estádio, na abertura do Congresso Eucarístico Nacional: a única visita de um papa ao Ceará."
+          "Em 11 de novembro de 1973, dezenas de milhares de pessoas lotaram a inauguração, e Ceará e Fortaleza empataram em 0 a 0. O anel de cima só foi inaugurado em 1980. Para a Copa de 2014, o anel de baixo foi demolido e refeito, e o estádio ganhou a cobertura branca."
         ],
         "fonte": [
+          {
+            "nome": "O Povo, 2026: a inauguração do Castelão",
+            "url": "https://mais.opovo.com.br/colunistas/opovo-e-historia/2026/11/15/gol-de-placa-inaugurado-o-estadio-castelao.html"
+          },
           {
             "nome": "Diário do Nordeste: Castelão 50 anos",
             "url": "https://diariodonordeste.verdesmares.com.br/jogada/castelao-50-anos-palco-de-lembrancas-e-evolucao-do-futebol-cearense-1.3441847"
@@ -6102,15 +6488,73 @@
           {
             "nome": "Futdados: Arena Castelão",
             "url": "https://futdados.com/arena-castelao-estadio-governador-placido-castelo/"
-          },
-          {
-            "nome": "Vaticano: discurso de João Paulo II no Castelão, 9/7/1980",
-            "url": "https://www.vatican.va/content/john-paul-ii/pt/speeches/1980/july/documents/hf_jp-ii_spe_19800709_stadio-fortaleza.html"
           }
         ],
         "destaque": {
           "valor": "1973",
-          "legenda": "a inauguração, com um 0 a 0 entre Ceará e Fortaleza"
+          "legenda": "o Castelão é inaugurado"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Colchões na porta",
+        "texto": [
+          "Na noite de 8 de julho de 1980, famílias inteiras dormiram diante dos portões para ver o papa João Paulo II no dia seguinte. Mais de 120 mil pessoas encheram o estádio, e Luiz Gonzaga cantou para ele. Três mulheres morreram pisoteadas quando os portões foram arrombados."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: 45 anos da visita do papa",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2025/07/09/visita-do-papa-joao-paulo-ii-a-fortaleza-completa-45-anos.html"
+          }
+        ],
+        "destaque": {
+          "valor": "1980",
+          "legenda": "a visita do papa"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A fazenda que virou abrigo",
+        "rotulo": "Condomínio Espiritual Uirapuru",
+        "lat": -3.79694,
+        "lng": -38.52292,
+        "texto": [
+          "A antiga Fazenda Uirapuru foi doada à Igreja Católica pela família Macedo e hoje reúne mosteiros, capelas e casas de acolhida. Uma delas, a Casa Sol Nascente, cuida há 25 anos de pessoas com HIV."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2004: a construção do bairro Dias Macedo (dissertação de Daniele Costa da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/16629/1/2004_dis_dcsilva.pdf"
+          },
+          {
+            "nome": "O Povo, 2026: os 25 anos da Casa Sol Nascente",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2026/06/16/casa-sol-nascente-celebra-25-anos-de-acolhimento-e-cuidado-a-pessoas-vulneraveis.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O apelido venceu",
+        "texto": [
+          "O bairro era oficialmente Boa Vista, mas todo mundo o conhecia como Castelão. Em 1976, uma lei juntou os dois nomes. O esgoto em rede chega a apenas 24% das casas, a nona menor cobertura entre os 121 bairros."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o governador que fez de um estádio o símbolo de um bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-o-governador-que-fez-de-um-estadio-o-simbolo-de-um-bairro-1.3695839"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "1976",
+          "legenda": "a lei que mudou o nome"
         }
       }
     ]
@@ -6310,17 +6754,86 @@
     ]
   },
   "98": {
+    "revisado": "2026-12",
+    "gancho": "O bairro que foi para a rua com latas vazias pedir água. São 11.879 moradores, 533 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "As terras dos Macedo",
+        "titulo": "A Passeata da Lata Vazia",
         "texto": [
-          "O nome lembra a família Macedo, dona de grandes terras ali. A BR-116 ajudou o bairro a crescer, e a rua principal homenageia Pedro Dantas, um dos fundadores."
+          "Em 17 de janeiro de 1981, moradores saíram em passeata da favela do Papoquinho, atrás de um Fiat com alto-falante. Quase ninguém tinha água em casa, e a fila nos chafarizes começava de madrugada. O grito era: “Queremos chafarizes. Basta de promessa”. No mesmo ano nasceu a associação de moradores. Em 1982, veio o posto de saúde."
         ],
         "fonte": [
           {
-            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
-            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/98.pdf"
+            "nome": "UFC, 2004: a construção do bairro Dias Macedo (dissertação de Daniele Costa da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/16629/1/2004_dis_dcsilva.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1981",
+          "legenda": "a passeata pela água"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Quem matou as galinhas?",
+        "texto": [
+          "O lugar se chamava Mata Galinha, e há mais de uma explicação. Moradores antigos falam de um vendedor que perdeu as aves na correnteza do rio Cocó. O memorialista Nirez conta que o nome vem das festas de domingo da família Dantas, em que se matavam muitas galinhas."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2004: a construção do bairro Dias Macedo (dissertação de Daniele Costa da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/16629/1/2004_dis_dcsilva.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: os nomes antigos de 22 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/mata-galinha-pirocaia-km-8-saiba-os-nomes-antigos-de-22-bairros-de-fortaleza-1.3326221"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A árvore do amor",
+        "rotulo": "Paróquia São Francisco de Assis",
+        "lat": -3.78589,
+        "lng": -38.51762,
+        "texto": [
+          "Quinca Dantas era poeta e músico e montava peças na capelinha de São Francisco. Ao lado ficava uma barriguda enorme, com um buraco no tronco que escondia os namorados. A igreja nova foi erguida com leilões e bingos, e a madeira do telhado foi comprada a prestação. A árvore foi derrubada em 2002."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2004: a construção do bairro Dias Macedo (dissertação de Daniele Costa da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/16629/1/2004_dis_dcsilva.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2002",
+          "legenda": "a barriguda é derrubada"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um Macedo no nome",
+        "texto": [
+          "O bairro foi oficializado em 1959. Segundo a pesquisa da UFC, a homenagem é ao deputado Antônio Dias Macedo, morto pouco antes; o Diário do Nordeste cita José Dias de Macêdo. O esgoto em rede passou de 36% para 54% das casas, e a renda média de quem sustenta a casa é de R$ 1.643 por mês."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2004: a construção do bairro Dias Macedo (dissertação de Daniele Costa da Silva)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/16629/1/2004_dis_dcsilva.pdf"
+          },
+          {
+            "nome": "Diário do Nordeste, 2022: quem dá nome a 31 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/do-castelao-ao-joao-xxiii-quem-foram-as-figuras-historicas-que-nomeiam-31-bairros-em-fortaleza-1.3238820"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
