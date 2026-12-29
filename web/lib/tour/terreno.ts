@@ -5,11 +5,11 @@ import { type P, S } from "./forma";
 
 /* O que dá cara de maquete à laje: um desenho das ruas, praças e águas que cobre a tampa, e árvores de verdade em cima. */
 
-const GRADE = 4000; // unidade do arquivo: 1/4000 da maior extensão do bairro
+export const GRADE = 4000; // unidade do arquivo: 1/4000 da maior extensão do bairro
 /** largura real da rua (m) e a mínima na maquete, para o bairro grande não perder as ruas pequenas */
-const RUA = { l: [8, 0.42], c: [13, 0.8], a: [20, 1.25], e: [30, 1.7] } as const;
-const COR = { mato: "#cfe0c4", parque: "#a9d3a4", praca: "#8cc793", mata: "#86b98a", mangue: "#6fa58c", areia: "#f0dfbb", agua: "#7fb4e6", margem: "#5f9ad6" };
-const CAMADAS = ["mato", "parque", "praca", "mata", "mangue", "areia", "agua"] as const;
+export const RUA = { l: [8, 0.42], c: [13, 0.8], a: [20, 1.25], e: [30, 1.7] } as const;
+export const COR = { mato: "#cfe0c4", parque: "#a9d3a4", praca: "#8cc793", mata: "#86b98a", mangue: "#6fa58c", areia: "#f0dfbb", agua: "#7fb4e6", margem: "#5f9ad6" };
+export const CAMADAS = ["mato", "parque", "praca", "mata", "mangue", "areia", "agua"] as const;
 
 /** desenha o chão do bairro visto de cima, com o norte para cima; `metro` = unidades da cena por metro */
 export function pintarChao(d: Maquete, terra: string, metro: number, lado: number): HTMLCanvasElement {

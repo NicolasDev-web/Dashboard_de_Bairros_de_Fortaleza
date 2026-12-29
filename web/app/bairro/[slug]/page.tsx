@@ -6,6 +6,7 @@ import { Menu, type Secao } from "@/components/Menu";
 import { Contorno, Eixo } from "@/components/Miolo";
 import { Regua } from "@/components/Regua";
 import { CIDADE, eixos, paginaDo, parecidos, POR_SLUG, sintese, textoAis, textoFaixa } from "@/lib/bairro";
+import { textoFato } from "@/lib/cartao";
 import { BAIRROS, FORMAS } from "@/lib/dados/bairros";
 import { HISTORIAS, indiceMarcos } from "@/lib/dados/historias";
 import { PRACAS } from "@/lib/dados/pracas";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = meta({ titulo: `${p.nome}, Fortaleza: renda, segurança, preço e história`, descricao: `${p.nome}: ${sintese(p)[0].toLowerCase()}${sintese(p).slice(1)} Preço do m², ônibus, praças e a história do bairro.`, caminho: paginaDo(p) });
   // sem `images`: a prévia vem de opengraph-image.tsx
   const { images: _, ...og } = m.openGraph!;
-  return { ...m, openGraph: { ...og, title: `${p.nome}, Fortaleza`, description: sintese(p) } };
+  return { ...m, openGraph: { ...og, title: `${p.nome}, Fortaleza`, description: textoFato(p) } };
 }
 
 const forma = (p: Bairro) => FORMAS.find((f) => f.properties === p)!;
@@ -68,7 +69,7 @@ export default async function PaginaBairro({ params }: Props) {
               <Ir className="botao botao-claro" href={`/#b3d=${p.id}`}><span className="botao-icone" aria-hidden="true">◆</span>Conhecer em 3D</Ir>
               <Ir className="botao botao-contorno-claro" href={`/#b=${p.id}`}><span className="botao-icone" aria-hidden="true">+</span>Ver no mapa</Ir>
               <Ir className="botao botao-contorno-claro" href={`/comparar?a=${r.slug}`}><span className="botao-icone" aria-hidden="true">=</span>Comparar</Ir>
-              <Compartilhar titulo={`${p.nome}, Fortaleza`} classe="botao botao-contorno-claro" />
+              <Compartilhar titulo={`${p.nome}, Fortaleza`} bairro={{ nome: p.nome, caminho: paginaDo(p) }} classe="botao botao-contorno-claro" />
             </div>
           </div>
           <svg className="b-cidade" viewBox={`0 0 ${px.larg} ${px.alt}`} role="img" aria-label={`Onde fica ${p.nome} em Fortaleza`}>

@@ -69,6 +69,10 @@ O botão "Camadas" liga monumentos, paradas, praças, hospitais e o calor do Str
 
 `/bairro/<nome>` sai pronta do build, com título, descrição e imagem de prévia próprios, e entra no `sitemap.xml`. `/comparar?a=<nome>&b=<nome>` põe dois bairros lado a lado: escolhe-se tocando no mapa ou digitando, e troca-se um deles arrastando a placa, pela busca ou tocando num terceiro bairro. O resultado começa pela distância e pelo que mais separa os dois; escolher um número pinta a cidade por ele. O mapa é SVG, desenhado no build em `web/lib/comparar/mapa.ts` (contornos, mar, lagoas e avenidas simplificados), e os 12 números, com as regras de quem leva vantagem, ficam em `web/lib/comparar/indicadores.ts`. A busca do menu (atalho `/`) leva a qualquer bairro. As contas comuns a todas as páginas (índice, posição, faixa, frase-síntese, parecidos) ficam em `web/lib/bairro.ts`.
 
+### Compartilhar um bairro
+
+"Compartilhar", na página do bairro e na ficha do mapa, abre uma folha com a imagem do story (1080 × 1920): a maquete do bairro, o nome e uma linha da história. No celular, "Postar no Instagram" entrega a imagem à lista de apps e copia o link; a figurinha de link é colada à mão, porque o Instagram não deixa um site colocá-la. Onde o navegador não envia arquivos, dá para baixar a imagem. As 121 saem do build em `/bairro/<nome>/story.jpg`, e a prévia do link usa o mesmo desenho (`web/lib/cartao.tsx` e `web/lib/maquete-svg.ts`). A linha vem de `web/content/cartoes.json` ou, se o bairro não estiver lá, do primeiro destaque da história.
+
 ### Onde morar
 
 `/onde-morar` é um quiz de 10 perguntas (orçamento, trajeto, o peso de segurança, saúde, lazer, infraestrutura, mobilidade, escolas e comércio, e o ritmo do bairro). A cidade em pixels é o placar: quem não cabe no orçamento some, e os 10 da frente ficam cheios e mudam a cada resposta. No fim, o vencedor aparece no mesmo palco, com os motivos e o ponto fraco, e embaixo vêm o mapa e a lista. A primeira pergunta também se responde na página inicial, que leva ao quiz com `#r=renda&e=entrada&q=quartos`. O resultado fica no endereço da página, então dá para compartilhar o link.

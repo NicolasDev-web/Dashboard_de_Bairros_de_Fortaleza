@@ -1,7 +1,6 @@
 import type L from "leaflet";
 import { CIDADE, eixos, faixa, indice, paginaDo, parecidos, posicao, sintese, textoAis, textoFaixa, type Pesos } from "../bairro";
 import type { Ciclo } from "../ciclo";
-import { compartilhar } from "../compartilhar";
 import { BAIRROS, FORMAS, POR_ID } from "../dados/bairros";
 import { EQUIP } from "../dados/equipamentos";
 import { PRACAS } from "../dados/pracas";
@@ -10,6 +9,7 @@ import { STRAVA } from "../dados/rotas";
 import type { Bairro } from "../dados/tipos";
 import { el, porId, svg, type Filho } from "../dom";
 import { nf0, nf1, nfAte2, plural, reais, sinal, tempo } from "../formato";
+import { abrirFolhaCompartilhar } from "../folha-compartilhar";
 import { contorno } from "../geo";
 import { ms, rolar } from "../movimento";
 import * as Linhas from "../mapa/linhas";
@@ -184,12 +184,7 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
 
   function acoes(p: Bairro) {
     const bt = el("button", { type: "button", class: "botao botao-contorno", texto: "Compartilhar" });
-    bt.addEventListener("click", async () => {
-      const r = await compartilhar(`${p.nome}, Fortaleza`, location.origin + paginaDo(p));
-      if (!r) return;
-      bt.textContent = r;
-      setTimeout(() => { bt.textContent = "Compartilhar"; }, 2200);
-    });
+    bt.addEventListener("click", () => abrirFolhaCompartilhar({ nome: p.nome, caminho: paginaDo(p) }));
     return el("div", { class: "ficha-acoes" }, [
       el("a", { class: "botao botao-cheio", href: paginaDo(p), texto: "Página do bairro" }),
       el("a", { class: "botao botao-contorno", href: `/comparar?a=${paginaDo(p).split("/").pop()}`, texto: "Comparar" }), bt,

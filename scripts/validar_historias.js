@@ -78,6 +78,12 @@ for (const f of F) {
   }
 }
 const ids = new Set(F.map((f) => f.properties.id));
+// a linha escolhida para a imagem de compartilhar também não traz ano que a história não conte
+for (const [id, c] of Object.entries(ler("content/cartoes.json"))) {
+  if (!ids.has(+id)) erros.push(`cartoes.json: bairro ${id} não existe`);
+  else if (!c.texto || c.texto.length > 64) erros.push(`cartoes.json ${id}: frase vazia ou com mais de 64 letras`);
+  else if (c.valor && !H[id].capitulos.some((x) => [].concat(x.texto).join(" ").includes(c.valor))) erros.push(`cartoes.json ${id}: "${c.valor}" não aparece na história`);
+}
 for (const k of Object.keys(H)) if (!ids.has(+k)) erros.push(`historias.json, chave ${k}: não é bairro`);
 for (const [k, m] of Object.entries(M)) if (!Object.values(H).some((h) => h.capitulos.some((c) => c.marco === k))) avisos.push(`marco ${k} sem capítulo`);
 console.log(`${Object.keys(H).length} bairros (${revisados} no padrão novo), ${caps} capítulos (${destaques} com ano em destaque), ${pinos} pinos, ${Object.keys(M).length} marcos, ${chars} caracteres de texto`);
