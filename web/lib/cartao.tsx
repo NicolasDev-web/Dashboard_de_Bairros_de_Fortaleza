@@ -4,7 +4,6 @@ import { ImageResponse } from "next/og";
 import cartoes from "@/content/cartoes.json";
 import { paginaDo } from "./bairro";
 import { FORMAS } from "./dados/bairros";
-import { HISTORIAS } from "./dados/historias";
 import type { Bairro } from "./dados/tipos";
 import { nf0 } from "./formato";
 import { maqueteSvg } from "./maquete-svg";
@@ -13,15 +12,10 @@ import { PONTOS } from "./vizinhos";
 
 /* As imagens de compartilhar um bairro: o story (1080 × 1920) e a prévia do link (1200 × 630). Só roda no build. */
 
-export interface Fato { valor?: string; texto: string }
-/** Uma linha da história do bairro. content/cartoes.json tem as escolhidas a dedo, para o que não se entende fora da
-    página; no resto, vale o primeiro destaque da história sem disputa entre as fontes ou, sem nenhum, o primeiro título. */
-export function fato(p: Bairro): Fato {
-  const escolhido = (cartoes as Record<string, Fato>)[p.id];
-  if (escolhido) return escolhido;
-  const caps = HISTORIAS[p.id].capitulos, c = caps.find((x) => x.destaque && !x.disputado);
-  return c ? { valor: c.destaque!.valor, texto: c.destaque!.legenda } : { texto: caps[0].titulo };
-}
+interface Fato { valor?: string; texto: string }
+/** Uma linha da história do bairro, escolhida a dedo em content/cartoes.json: o destaque de um capítulo nem sempre se
+    entende fora da página, nem é o que alguém quer postar. scripts/validar_historias.js confere os anos. */
+const fato = (p: Bairro): Fato => (cartoes as Record<string, Fato>)[p.id];
 export const textoFato = (p: Bairro): string => { const f = fato(p); return f.valor ? `${f.valor}: ${f.texto}` : f.texto; };
 
 const fonte = readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"));
