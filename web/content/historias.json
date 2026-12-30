@@ -1395,17 +1395,81 @@
     ]
   },
   "17": {
+    "revisado": "2026-12",
+    "gancho": "Dizem que uma cobra gigante chamada Isaura mora na lagoa. São 24.371 moradores, 4.835 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Floresta",
+        "tipo": "ponto",
+        "titulo": "Isaura",
+        "rotulo": "Lagoa do Urubu",
+        "lat": -3.721796,
+        "lng": -38.576201,
         "texto": [
-          "O bairro nasceu de ocupações e hoje tem limites reconhecidos oficialmente. O nome lembra a mata que havia antes das casas, e que ainda aparece nas várias praças."
+          "Conta a lenda que uma cobra gigante vive na Lagoa do Urubu, e que o nome dela é Isaura. Na versão da artesã Laura Nobre e de outros moradores, um casal de idosos criava a cobra como bicho de estimação. Os dois morreram, e ela foi crescer na lagoa. Dizem também que, numa limpeza por volta de 2005, Isaura se enrolou num trator e espantou o operador."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: a lenda da cobra gigante",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/sexta-feira-13-lenda-de-cobra-gigante-dentro-de-lagoa-assombra-moradores-da-periferia-de-fortaleza-1.3230024"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Acharam um trechinho",
+        "texto": [
+          "Floresta já foi o nome do bairro ao lado. Em 1965, uma lei trocou aquele nome por Álvaro Weyne, homenagem a um ex-prefeito. O pesquisador Miguel Nirez lembra que outra parte ficou com o Padre Andrade: “como reclamaram muito, acharam um trechinho e colocaram o nome de Floresta”."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: o prefeito que deu nome a um bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/pontopoder/bau-da-politica-primeiro-prefeito-eleito-por-voto-secreto-em-fortaleza-da-nome-a-bairro-ha-60-anos-1.3691443"
+          },
+          {
+            "nome": "Diário do Nordeste, 2023: os nomes antigos de 22 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/mata-galinha-pirocaia-km-8-saiba-os-nomes-antigos-de-22-bairros-de-fortaleza-1.3326221"
+          }
+        ],
+        "destaque": {
+          "valor": "1965",
+          "legenda": "a antiga Floresta vira Álvaro Weyne"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Doze anos numa barraca",
+        "texto": [
+          "Robério Alves morou 12 anos numa barraca na beira da Lagoa do Urubu. Quando ela sangrava, no inverno, “tinha vezes que a água batia na cintura”. As famílias foram retiradas em 2023 e passaram para o aluguel social. Em 2025, ficaram prontas 64 casas para elas, mas em outro bairro, a Barra do Ceará."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo, 2025: casas para famílias da Lagoa do Urubu",
+            "url": "https://mais.opovo.com.br/jornal/cidades/2025/08/21/residencial-e-entregue-para-familias-ex-assentadas-em-fortaleza.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "as famílias recebem casas"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Menos vizinhos",
+        "texto": [
+          "Segundo a Prefeitura, o Floresta surgiu de ocupações, e o nome lembra a mata que havia antes das casas. De 2010 a 2022, o bairro perdeu 17% dos moradores. O esgoto em rede já chega a 95% das casas. A renda média de quem sustenta a casa, porém, é a 13ª menor da cidade: R$ 1.501 por mês."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/17.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -1628,20 +1692,101 @@
     ]
   },
   "21": {
+    "revisado": "2026-12",
+    "gancho": "Os moradores juntaram papéis para provar que o bairro existia. São 18.968 pessoas, 4.195 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Paulistinha, Santo Amaro, Jardim Iracema",
+        "titulo": "“É, sim, um bairro”",
         "texto": [
-          "A localidade se chamou Paulistinha e depois Sítio Santo Amaro. Por influência do professor e indigenista Osvaldo Risato, passou a homenagear Iracema, a personagem de José de Alencar.",
-          "Era uma área de riachos e hortas que abasteciam o Mercado São Sebastião."
+          "Maria do Nascimento da Silva chegou em 1971, quando não havia calçamento, água encanada nem luz. “Aqui era só mato”, contou. Em 2008, ela e outros moradores fizeram uma pesquisa “para provar que o Jardim Iracema é, sim, um bairro”. A data da oficialização muda conforme a fonte: 2007, 2008 ou 2010."
         ],
         "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2012: projeto resgata a história do bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/projeto-resgata-a-historia-do-bairro-1.572252"
+          },
+          {
+            "nome": "Fortaleza Nobre, 2025: Jardim Iracema, uma história além do papel",
+            "url": "http://www.fortalezanobre.com.br/2025/08/jardim-iracema-uma-historia-alem-do.html"
+          },
+          {
+            "nome": "Diário do Nordeste, 2025: como a formação dos bairros reconta Fortaleza",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/guerras-dinheiro-e-ferrovias-como-a-formacao-dos-bairros-reconta-a-fortaleza-de-299-anos-1.3639575"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A horta e os riachos",
+        "rotulo": "Paróquia Santo Antônio de Pádua",
+        "lat": -3.720679,
+        "lng": -38.58344,
+        "texto": [
+          "Antes das ruas havia riachos, onde se pescava, e hortas. “A grande atração era a horta comunitária”, lembrou Maria. O que os moradores plantavam ia para o Mercado São Sebastião. Entre os lugares mais antigos do bairro estão a capelinha da rua Tulipa e a Paróquia de Santo Antônio de Pádua."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2012: projeto resgata a história do bairro",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/projeto-resgata-a-historia-do-bairro-1.572252"
+          },
+          {
+            "nome": "Fortaleza Nobre, 2025: Jardim Iracema, uma história além do papel",
+            "url": "http://www.fortalezanobre.com.br/2025/08/jardim-iracema-uma-historia-alem-do.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/21.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Paulistinha",
+        "texto": [
+          "O lugar já foi Sítio Santo Amaro e Paulistinha, e as fontes não concordam sobre qual nome veio antes. Para uns, o apelido saiu das “casas tipo paulistas”, simples e iguais. Para outros, de famílias que tinham morado ou trabalhado em São Paulo. O nome atual homenageia a Iracema de José de Alencar."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza Nobre, 2025: Jardim Iracema, uma história além do papel",
+            "url": "http://www.fortalezanobre.com.br/2025/08/jardim-iracema-uma-historia-alem-do.html"
+          },
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/21.pdf"
           }
-        ]
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Uma loa para o bairro",
+        "texto": [
+          "No carnaval de 2003, estreou nas ruas o maracatu Nação Iracema, ligado ao bairro. Uma de suas loas agradece ao coronel Carvalho, de quem era o antigo sítio, e canta o “bairro sagrado do trabalhador”. Mesmo depois de perder 18% dos moradores, o Jardim Iracema é o quinto bairro mais denso de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Mapa Cultural do Ceará: o maracatu cearense (William Augusto Pereira)",
+            "url": "https://mapacultural.secult.ce.gov.br/files/agent/61310/o_maracatu_cearense_como_cultura_popular_tradicional_2.pdf"
+          },
+          {
+            "nome": "Fortaleza Nobre, 2025: Jardim Iracema, uma história além do papel",
+            "url": "http://www.fortalezanobre.com.br/2025/08/jardim-iracema-uma-historia-alem-do.html"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ],
+        "destaque": {
+          "valor": "2003",
+          "legenda": "a estreia do Nação Iracema"
+        }
       }
     ]
   },
@@ -5679,18 +5824,85 @@
     ]
   },
   "79": {
+    "revisado": "2026-12",
+    "gancho": "De fazenda a um dos vinte bairros mais populosos: são 36.624 moradores, 2.955 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Granja Portugal",
+        "titulo": "Portugal era o sobrenome",
         "texto": [
-          "Em 1962, a família Gentil comprou a fazenda Bom Jardim de José Augusto Torres Portugal e, dois anos depois, a loteou em quase 2,9 mil lotes.",
-          "Até 1970, havia ali três olarias e uma pedreira às margens do Maranguapinho."
+          "O Portugal do nome vem de um comerciante, José Augusto Torres Portugal, dono da fazenda Bom Jardim. Em 1962, a imobiliária da família Gentil comprou as terras. Dois anos depois, elas viraram o loteamento Granja Portugal, com quase 2,9 mil lotes."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2022: a origem do nome de 36 bairros",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/alto-da-balanca-parreao-damas-entenda-nomes-curiosos-de-36-bairros-de-fortaleza-1.3247994"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/79.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1962",
+          "legenda": "a fazenda é vendida"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O lado baixo do rio",
+        "rotulo": "Parque do Rio Maranguapinho",
+        "lat": -3.78869,
+        "lng": -38.59162,
+        "texto": [
+          "Até 1970, três olarias e a pedreira de Pedro Menino funcionavam às margens do Maranguapinho. O rio nasce na serra de Maranguape, percorre cerca de 48 quilômetros e separa a Granja Portugal do Bonsucesso. Um estudo de 2019 mostrou que a Granja fica mais baixa que a outra margem, e apontou nisso a principal causa do risco de alagamento."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/79.pdf"
+          },
+          {
+            "nome": "Geosaberes, 2019: as margens do Maranguapinho (Luan de Paula dos Santos e Henrique Eder Cavalcante Araújo)",
+            "url": "https://repositorio.ufc.br/ri/bitstream/riufc/54288/1/2019_art_ldpdsantos.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "“Não encontram outras casas”",
+        "texto": [
+          "As obras para urbanizar o rio já duram mais de dez anos. Em julho de 2025, o governo do Estado reservou para desapropriação um terreno de pouco mais de 4 mil m² no bairro. Segundo a liderança Marcos Arcanjo, há famílias que sofrem com as cheias e mesmo assim resistem a sair: com o que recebem, “não encontram outras casas com o mesmo valor”."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2025: 700 famílias e a urbanização do rio",
+            "url": "https://diariodonordeste.verdesmares.com.br/ceara/projeto-preve-desapropriar-700-familias-para-urbanizar-afluentes-de-um-dos-principais-rios-de-fortaleza-1.3679333"
+          }
+        ],
+        "destaque": {
+          "valor": "2025",
+          "legenda": "o decreto de desapropriação"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Conversa de calçada",
+        "texto": [
+          "Paula Roberta de Oliveira nasceu e se criou aqui. Fundou a Associação Queira Bem, que oferece balé, capoeira, jiu-jítsu e atendimento psicológico, e fica sabendo das novidades pelas “amigas do bate-papo na calçada”. O esgoto em rede subiu de 44% para 70% das casas desde 2010. A renda média de quem sustenta a casa, R$ 1.474 por mês, é a 12ª menor da cidade."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo e Fundação Demócrito Rocha, 2022: caderno da Regional 5",
+            "url": "https://issuu.com/opovodigital/docs/nossosbairros_5_flip"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -5715,18 +5927,116 @@
     ]
   },
   "81": {
+    "revisado": "2026-12",
+    "gancho": "A antiga casa da família Sátiro virou a sede de um clube de futebol. São 16.054 moradores, 2.129 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Manoel Sátiro",
+        "titulo": "O sítio na beira da lagoa",
         "texto": [
-          "O advogado e político Manoel Sátiro comprou vários lotes da região, inclusive o sítio que virou o bairro. A casa da família é hoje a sede do Floresta Esporte Clube.",
-          "A estação de metrô Manoel Sátiro foi inaugurada em 2015."
+          "Manoel Sátiro era advogado e político, nascido em 1885 onde hoje é Jaguaruana. Comprou terras na região e um sítio às margens da lagoa do Mondubim. Em 1940, uma filha dele abriu o loteamento. Até hoje não há acordo na grafia do nome: uns escrevem Manoel, outros, Manuel."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo e Fundação Demócrito Rocha, 2022: caderno da Regional 10",
+            "url": "https://issuu.com/opovodigital/docs/nossosbairros_10"
+          },
+          {
+            "nome": "O Povo, 2022: conheça a Regional 10 (especial publicitário)",
+            "url": "https://www.opovo.com.br/noticias/especialpublicitario/nossafortaleza/2022/12/12/regional-10-conheca-principais-equipamentos-de-lazer-e-curiosidades-historicas.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/81.pdf"
+          }
+        ],
+        "destaque": {
+          "valor": "1940",
+          "legenda": "a filha abre o loteamento"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Ás de Ouro, depois Floresta",
+        "rotulo": "Floresta Esporte Clube",
+        "lat": -3.803624,
+        "lng": -38.576037,
+        "texto": [
+          "O time do bairro nasceu em 1954, criado por Felipe Santiago. Chamou-se primeiro Ás de Ouro. O nome Floresta veio de longe: a inspiração foi o Nottingham Forest, da Inglaterra. Em 1965, a Prefeitura ergueu o estádio em terreno doado pela família Sátiro, e a antiga casa da família é hoje a sede do clube."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo e Fundação Demócrito Rocha, 2022: caderno da Regional 10",
+            "url": "https://issuu.com/opovodigital/docs/nossosbairros_10"
+          },
+          {
+            "nome": "O Povo, 2017: Floresta, campeão da Fares Lopes",
+            "url": "https://www.opovo.com.br/esportes/futebol/2017/11/conheca-floresta-time-da-vila-manoel-satiro-campeao-da-fares-lopes.html"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/81.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1954",
+          "legenda": "nasce o futuro Floresta"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A taça que levou 63 anos",
+        "texto": [
+          "Depois de muito tempo como amador, o Floresta voltou ao futebol profissional em 2015. Dois anos mais tarde, empatou a final com o Fortaleza e levou a Taça Fares Lopes de 2017, seu primeiro título estadual. Em 2020, garantiu vaga na Série C do Brasileiro. Em 2025, empatou o último jogo e deixou escapar a Série B."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2026: a base do Floresta",
+            "url": "https://diariodonordeste.verdesmares.com.br/jogada/quais-os-maiores-nomes-da-historia-da-base-do-floresta-1.3794012"
+          },
+          {
+            "nome": "O Povo, 2017: Floresta, campeão da Fares Lopes",
+            "url": "https://www.opovo.com.br/esportes/futebol/2017/11/conheca-floresta-time-da-vila-manoel-satiro-campeao-da-fares-lopes.html"
+          },
+          {
+            "nome": "Super Rádio Tupi, 2025: de amador a sensação nacional",
+            "url": "https://www.tupi.fm/esportes/de-amador-a-sensacao-nacional-equipe-flerta-com-acesso-historico-a-serie-b/"
+          },
+          {
+            "nome": "NE45, 2025: Floresta não conquista acesso",
+            "url": "https://ne45.com.br/2025/10/11/floresta-nao-conquista-acesso/"
+          }
+        ],
+        "destaque": {
+          "valor": "2017",
+          "legenda": "o primeiro título estadual"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O metrô chegou antes do esgoto",
+        "rotulo": "Estação Manoel Sátiro",
+        "lat": -3.79864,
+        "lng": -38.57488,
+        "texto": [
+          "A estação Manoel Sátiro abriu em 2015. O esgoto em rede anda mais devagar: atendia 8% das casas em 2010 e 29% em 2022, uma das menores coberturas da cidade. A renda média de quem sustenta a casa, R$ 1.770 por mês, caiu quase 15% no mesmo período, já descontada a inflação."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/81.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       }
@@ -5919,17 +6229,81 @@
     ]
   },
   "84": {
+    "revisado": "2026-12",
+    "gancho": "Fortaleza encolheu, mas aqui chegou gente: são 32.031 moradores, 5.219 a mais que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Parque Dois Irmãos",
+        "titulo": "Um fusca precisava de garagem",
         "texto": [
-          "Resultado de um loteamento dos anos 1970, é um bairro residencial cortado por dois corredores: as avenidas Bernardo Manuel e Presidente Costa e Silva."
+          "John Lennon de Sousa Coelho tinha 8 anos quando se mudou da Serrinha para cá. O motivo foi um fusca: o pai comprou o carro e precisava de uma casa com garagem. O bairro nasceu de um loteamento dos anos 1970, de lotes grandes, vendidos aos poucos. Hoje, John Lennon tem uma fábrica de açaí."
         ],
         "fonte": [
           {
+            "nome": "O Povo e Fundação Demócrito Rocha, 2022: caderno da Regional 8",
+            "url": "https://issuu.com/opovodigital/docs/nossosbairros_8"
+          },
+          {
+            "nome": "O Povo, 2022: conheça a Regional 8 (especial publicitário)",
+            "url": "https://www.opovo.com.br/noticias/especialpublicitario/nossafortaleza/2022/12/07/uece-castelao-cufa-e-mais-conheca-a-regional-8.html"
+          },
+          {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/84.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "“Eu moro no sem-terra”",
+        "texto": [
+          "Em 1992, famílias sem moradia, a maioria vinda da Serrinha, começaram a ocupar um terreno público e a erguer as casas coletivamente. Em 1996, chegou muito mais gente. O pesquisador Tiago Souza de Jesus foi criança ali. Quando perguntavam onde morava, respondia “eu moro no sem-terra”, porque na escola ninguém conhecia o nome novo do lugar."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2023: educação e vida urbana negra na Comunidade Rosalina (dissertação de Tiago Souza de Jesus)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/72914/3/2023_dis_tsjesus.pdf"
+          },
+          {
+            "nome": "Cadernos do CEAS, 2023: bairros negros (Tiago Souza de Jesus e Henrique Cunha Junior)",
+            "url": "https://portaldeperiodicos.ucsal.br/index.php/cadernosdoceas/article/download/1179/926/3517"
+          }
+        ],
+        "destaque": {
+          "valor": "1992",
+          "legenda": "começa a ocupação"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "O nome de uma menina",
+        "rotulo": "Escola Rosalina Rodrigues",
+        "lat": -3.80688,
+        "lng": -38.54893,
+        "texto": [
+          "O nome novo era Rosalina. Rosalina Rodrigues era filha de Carlão, um dos líderes da ocupação, e morreu em 1997, aos 7 anos, de uma doença. A comunidade resolveu se chamar como ela, e a escola municipal também leva seu nome. A partir de 2007, um conjunto habitacional recebeu cerca de 412 famílias, mas não coube todo mundo."
+        ],
+        "fonte": [
+          {
+            "nome": "UFC, 2023: educação e vida urbana negra na Comunidade Rosalina (dissertação de Tiago Souza de Jesus)",
+            "url": "https://repositorio.ufc.br/bitstream/riufc/72914/3/2023_dis_tsjesus.pdf"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "A rede não acompanhou",
+        "texto": [
+          "Entre 2010 e 2022, o Parque Dois Irmãos ganhou quase 20% de moradores, enquanto a cidade perdeu gente. O esgoto em rede mal saiu do lugar: passou de 31% para 33% das casas. A renda média de quem sustenta a casa é de R$ 2.206 por mês, 5% menor que em 2010, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
           }
         ]
       }
@@ -6427,24 +6801,91 @@
     ]
   },
   "94": {
+    "revisado": "2026-12",
+    "gancho": "Cresceu em volta de uma capela e de um mercado. São 14.658 moradores, 2.211 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Bela Vista",
+        "titulo": "A capela dos padres holandeses",
         "texto": [
-          "O bairro surgiu em 1937 em volta da Capela de Nossa Senhora de Salete, dos padres holandeses. Cresceu depois dos anos 1950 e sobretudo com o Mercado Público, nos anos 1960.",
-          "As avenidas José Bastos e João Pessoa levam rápido ao Centro."
+          "Em 1937, padres holandeses construíram a Capela de Nossa Senhora de Salete, e as casas foram chegando em volta. Em 1952, o arcebispo dom Antônio de Almeida Lustosa criou a paróquia, para atender a vila Bela Vista e outras do subúrbio. Um dos limites dela seguia o terreno da Base Aérea do Pici."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/94.pdf"
+          },
+          {
+            "nome": "Arquidiocese de Fortaleza: Paróquia Nossa Senhora de Salette",
+            "url": "https://www.arquidiocesedefortaleza.org.br/arquidiocese/regioes/regiao-episcopal-metropolitana-bom-jesus-dos-aflitos/paroquias-da-regiao/paroquia-nossa-senhora-de-sallete/"
           }
         ],
         "destaque": {
           "valor": "1937",
-          "legenda": "a capela de Nossa Senhora de Salete"
+          "legenda": "padres holandeses erguem a capela"
         }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O mercado que encheu as ruas",
+        "texto": [
+          "Os primeiros comércios apareceram depois de 1950, mas foi o Mercado Público, criado na década de 1960, que fez o bairro crescer. Em 2019, ele reabriu depois de uma reforma, com piso, coberta e banheiros novos. As avenidas José Bastos e João Pessoa levam rápido ao Centro."
+        ],
+        "fonte": [
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/94.pdf"
+          },
+          {
+            "nome": "Portal IN, 2019: o novo Mercado da Bela Vista",
+            "url": "https://www.portalin.com.br/?p=19411"
+          }
+        ],
+        "destaque": {
+          "valor": "2019",
+          "legenda": "o mercado reabre reformado"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Falta a mistura",
+        "texto": [
+          "Na pandemia, em maio de 2021, um movimento de trabalhadores e pastorais da Igreja abriram a Cozinha Popular. Cerca de 30 voluntários passaram a entregar umas 500 quentinhas por semana. Depois do Carnaval de 2023, as doações minguaram: havia arroz e feijão, mas não frango nem carne. “Está faltando a ‘mistura’”, disse Bruna Raquel, uma das líderes."
+        ],
+        "fonte": [
+          {
+            "nome": "Brasil de Fato, 2021: a Cozinha Popular",
+            "url": "https://www.brasildefato.com.br/2021/05/27/movimentos-sociais-inauguram-cozinha-popular-em-bairro-de-fortaleza-ce"
+          },
+          {
+            "nome": "O Povo, 2023: falta de alimentos na Cozinha Popular",
+            "url": "https://www.opovo.com.br/noticias/fortaleza/2023/02/22/cozinha-popular-sofre-com-falta-de-alimentos-em-fortaleza-apos-o-carnaval.html"
+          }
+        ],
+        "destaque": {
+          "valor": "2021",
+          "legenda": "abre a Cozinha Popular"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A estação com nome de vizinho",
+        "rotulo": "Estação Couto Fernandes",
+        "lat": -3.75728,
+        "lng": -38.55746,
+        "texto": [
+          "A estação de metrô daqui se chama Couto Fernandes, que é outro bairro. O esgoto em rede atende 93% das casas da Bela Vista. Mesmo bem servida, ela perdeu 13% dos moradores entre 2010 e 2022, e a renda média de quem sustenta a casa, R$ 2.157 por mês, caiu 14%, já descontada a inflação."
+        ],
+        "fonte": [
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          }
+        ]
       }
     ]
   },
@@ -6931,18 +7372,92 @@
     ]
   },
   "100": {
+    "revisado": "2026-12",
+    "gancho": "O bairro da Uece, onde nasceram cabras com remédio no leite. São 22.182 moradores, 668 a menos que em 2010.",
     "capitulos": [
       {
-        "tipo": "bairro",
-        "titulo": "Pequena aldeia na floresta",
+        "tipo": "ponto",
+        "titulo": "Remédio no leite de cabra",
+        "rotulo": "Faculdade de Veterinária da Uece",
+        "lat": -3.788168,
+        "lng": -38.553291,
         "texto": [
-          "Itaperi é palavra indígena para “pequena aldeia no meio da grande floresta” (ou “água de tapera”).",
-          "As ruas têm nomes de países, como Alemanha, Austrália e Suécia, em volta da praça Parque das Nações."
+          "Na Universidade Estadual do Ceará, a Uece, sete cabras transgênicas nasceram a partir de 2008, numa pesquisa pioneira no Brasil. Elas têm um gene humano que põe no leite uma proteína usada para reforçar a imunidade, inclusive depois da quimioterapia. Em 2015, ainda faltava uma empresa para testar o remédio em gente. “Vão passando os anos e isso não acontece”, lamentou o pesquisador Vicente José Freitas."
+        ],
+        "fonte": [
+          {
+            "nome": "Pesquisa Fapesp: as cabras transgênicas do Ceará",
+            "url": "https://revistapesquisa.fapesp.br/cabras-transgenicas/"
+          },
+          {
+            "nome": "Pesquisa Fapesp: alternativa animal",
+            "url": "https://revistapesquisa.fapesp.br/alternativa-animal/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "2008",
+          "legenda": "começam a nascer as cabras"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Antes da universidade",
+        "texto": [
+          "A ligação com os bichos é antiga. Funcionava ali o Posto de Criação do Itaperi, já extinto em 1969, quando uma lei estadual cedeu o terreno à Faculdade de Veterinária do Ceará. A faculdade faz parte da Uece, e o campus leva o nome do bairro."
+        ],
+        "fonte": [
+          {
+            "nome": "Assembleia Legislativa do Ceará: Lei 9.312, de 1969",
+            "url": "https://belt.al.ce.gov.br/index.php/legislacao-do-ceara/organizacao-tematica/trabalho-administracao-e-servico-publico/item/download/8527_bf7ff4d4500ed2a425c22ed8b8288b28"
+          },
+          {
+            "nome": "Diário do Nordeste, 2015: convivência com animais no campus",
+            "url": "https://diariodonordeste.verdesmares.com.br/regiao/uece-define-convivencia-com-animais-no-campus-do-itaperi-1.1206296"
+          }
+        ],
+        "destaque": {
+          "valor": "1969",
+          "legenda": "a Veterinária recebe o terreno"
+        }
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "Um santuário para 800 gatos",
+        "texto": [
+          "Em 2015, a universidade estimava que cerca de 800 gatos e 60 cães viviam no campus. Muitos tinham sido largados ali, e o abandono crescia, segundo a professora Adriana Pinho Pessoa. Para ensinar as pessoas a conviver com os animais, a Veterinária criou regras dentro de um programa chamado Santuário Itaperi."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste, 2015: convivência com animais no campus",
+            "url": "https://diariodonordeste.verdesmares.com.br/regiao/uece-define-convivencia-com-animais-no-campus-do-itaperi-1.1206296"
+          }
+        ]
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Ruas que são países",
+        "rotulo": "Praça Parque das Nações",
+        "lat": -3.78446,
+        "lng": -38.555769,
+        "texto": [
+          "Alemanha, Austrália, Suécia e Peru são ruas do Itaperi, e a praça se chama Parque das Nações. O nome do bairro é indígena, com duas traduções: “pequena aldeia no meio da grande floresta” ou “água de tapera”. O esgoto em rede dobrou desde 2010, mas ainda atende só 39% das casas."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/100.pdf"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       }
@@ -7143,18 +7658,101 @@
     ]
   },
   "104": {
+    "revisado": "2026-12",
+    "gancho": "Aqui, o Rio Grande do Sul faz esquina com o Amazonas. São 8.580 moradores, 249 a menos que em 2010.",
     "capitulos": [
       {
         "tipo": "bairro",
-        "titulo": "Pan-Americano",
+        "titulo": "Do Acre ao Piauí a pé",
         "texto": [
-          "A área era de sítios, depois loteados pela família Gentil. O nome veio depois da Segunda Guerra, pela vizinhança com a base militar americana do Pici.",
-          "Parte das ruas tem nomes de estados brasileiros, e a praça da igreja de São Pio X é o ponto de encontro."
+          "As ruas do Pan-Americano têm nomes de estados. Uma reportagem do Diário do Nordeste brincou que só aqui o Rio Grande do Sul e o Amazonas podem formar uma esquina, e que bastam poucos passos para ir do Acre ao Piauí. Esse Brasil inteiro cabe em um dos dez menores bairros de Fortaleza."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: “Tô na Praça” chega ao Pan-Americano",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/to-na-praca-chega-ao-bairro-pan-americano-1.1702564"
+          },
+          {
+            "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
+            "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/104.pdf"
+          }
+        ]
+      },
+      {
+        "tipo": "bairro",
+        "titulo": "O nome que veio da guerra",
+        "texto": [
+          "Na Segunda Guerra, os americanos montaram uma base aérea no Pici, bairro vizinho, e dela saiu o nome. Sobre o começo, as versões mudam. A Prefeitura fala em sítios da família Gentil, loteados, que ganharam o nome depois do conflito. Um especial do O Povo diz que o bairro surgiu ainda durante a guerra."
         ],
         "fonte": [
           {
             "nome": "Fortaleza em Bairros (Iplanfor, Prefeitura de Fortaleza)",
             "url": "https://fortalezaembairros.fortaleza.ce.gov.br/assets/files/pdf/104.pdf"
+          },
+          {
+            "nome": "O Povo, 2022: conheça a Regional 11 (especial publicitário)",
+            "url": "https://www.opovo.com.br/noticias/especialpublicitario/nossafortaleza/2022/12/14/regional-11-historia-personagens-ilustres-e-foco-na-educacao.html"
+          },
+          {
+            "nome": "Diário do Nordeste: “Tô na Praça” chega ao Pan-Americano",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/to-na-praca-chega-ao-bairro-pan-americano-1.1702564"
+          }
+        ],
+        "disputado": true
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "Atravessar o canal para ir à missa",
+        "rotulo": "Igreja de São Pio X",
+        "lat": -3.75649,
+        "lng": -38.5624,
+        "texto": [
+          "A praça da igreja de São Pio X virava lagoa na época das chuvas. Segundo o blog Fortaleza Nobre, era a lagoa de Parangaba que transbordava, e havia quem pescasse e tomasse banho ali. “Para ir à missa, a gente tinha que atravessar o canal”, contou a farmacêutica Verônica Queiroz. A igreja é de 1971. O canal agora corre debaixo da terra."
+        ],
+        "fonte": [
+          {
+            "nome": "Diário do Nordeste: “Tô na Praça” chega ao Pan-Americano",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/to-na-praca-chega-ao-bairro-pan-americano-1.1702564"
+          },
+          {
+            "nome": "Fortaleza Nobre, 2010: bairro Pan-Americano",
+            "url": "http://www.fortalezanobre.com.br/2010/10/panamericano.html"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "destaque": {
+          "valor": "1971",
+          "legenda": "a igreja de São Pio X"
+        }
+      },
+      {
+        "tipo": "ponto",
+        "titulo": "A casa da avó Maria Alice",
+        "rotulo": "Praça Mauá",
+        "lat": -3.7559,
+        "lng": -38.56792,
+        "texto": [
+          "Na rua Guanabara, a casa que foi da avó de Leidimarcia Frota abriga a associação comunitária que ela ajudou a fundar em 2003. Na mesma rua fica a Praça Mauá, onde os meninos jogam bila. O bairro é o 11º mais denso da cidade, e o esgoto em rede chega a 95% das casas."
+        ],
+        "fonte": [
+          {
+            "nome": "O Povo e Fundação Demócrito Rocha, 2022: caderno da Regional 11",
+            "url": "https://issuu.com/opovodigital/docs/nossosbairros_11"
+          },
+          {
+            "nome": "Diário do Nordeste: “Tô na Praça” chega ao Pan-Americano",
+            "url": "https://diariodonordeste.verdesmares.com.br/metro/to-na-praca-chega-ao-bairro-pan-americano-1.1702564"
+          },
+          {
+            "nome": "Censos 2010 e 2022 (IBGE)",
+            "url": "https://censo2022.ibge.gov.br/"
+          },
+          {
+            "nome": "OpenStreetMap (localização)",
+            "url": "https://www.openstreetmap.org/copyright"
           }
         ]
       }
