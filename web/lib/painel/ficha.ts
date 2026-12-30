@@ -184,7 +184,7 @@ export function criarFicha(ciclo: Ciclo, op: Opcoes) {
 
   function acoes(p: Bairro) {
     const bt = el("button", { type: "button", class: "botao botao-contorno", texto: "Compartilhar" });
-    bt.addEventListener("click", () => abrirFolhaCompartilhar({ nome: p.nome, caminho: paginaDo(p) }));
+    bt.addEventListener("click", () => abrirFolhaCompartilhar({ nome: p.nome, caminho: paginaDo(p), marcos: op.marcos[p.id] ?? 0 }));
     return el("div", { class: "ficha-acoes" }, [
       el("a", { class: "botao botao-cheio", href: paginaDo(p), texto: "Página do bairro" }),
       el("a", { class: "botao botao-contorno", href: `/comparar?a=${paginaDo(p).split("/").pop()}`, texto: "Comparar" }), bt,

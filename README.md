@@ -71,7 +71,7 @@ O botão "Camadas" liga monumentos, paradas, praças, hospitais e o calor do Str
 
 ### Compartilhar um bairro
 
-"Compartilhar", na página do bairro e na ficha do mapa, abre uma folha com a imagem do story (1080 × 1920): a maquete do bairro, o nome e uma linha da história. No celular, "Postar no Instagram" entrega a imagem à lista de apps e copia o link; a figurinha de link é colada à mão, porque o Instagram não deixa um site colocá-la. Onde o navegador não envia arquivos, dá para baixar a imagem. As 121 saem do build em `/bairro/<nome>/story.jpg`, e a prévia do link usa o mesmo desenho (`web/lib/cartao.tsx` e `web/lib/maquete-svg.ts`). A linha de cada bairro fica em `web/content/cartoes.json`; ao mudar uma história, confira se ela ainda vale.
+"Compartilhar", na página do bairro e na ficha do mapa, abre uma folha com a imagem do story (1080 × 1920): a maquete do bairro com as miniaturas dos marcos, o nome e uma linha da história. No celular, "Postar no Instagram" entrega a imagem à lista de apps e copia o link; a figurinha de link é colada à mão, porque o Instagram não deixa um site colocá-la. Onde o navegador não envia arquivos, dá para baixar a imagem. As 121 saem do build em `/bairro/<nome>/story.jpg`, e a prévia do link usa o mesmo desenho (`web/lib/cartao.tsx` e `web/lib/maquete-svg.ts`). A linha de cada bairro fica em `web/content/cartoes.json`; ao mudar uma história, confira se ela ainda vale.
 
 ### Onde morar
 
@@ -121,7 +121,7 @@ MAPBOX_TOKEN=pk.... .venv/Scripts/python scripts/15_lentidao.py  # lentidão nas
 .venv/Scripts/python scripts/17_relatorio_viario.py  # números do Relatório Anual de Segurança Viária 2023 (AMC) -> web/data/relatorio_viario.json
 .venv/Scripts/python scripts/18_mapa_base.py          # mar, água e avenidas do mapa (OpenStreetMap) -> web/public/dados/mapa_base.json
 .venv/Scripts/python scripts/19_maquete.py            # ruas, praças, mata, areia e água da laje 3D -> web/public/dados/maquete/<id>.json
-node scripts/20_retratos_marcos.mjs                    # retrato de cada maquete para o mapa (precisa do npm ci em web/) -> web/public/marcos/retratos/*.webp
+node scripts/20_retratos_marcos.mjs                    # fotos de cada maquete, para o mapa e para a imagem de compartilhar (precisa do npm ci em web/); refaça quando uma miniatura mudar -> web/public/marcos/retratos/*.webp e web/content/marcos-cartao/*.webp
 ```
 
 A etapa 6 lê a saída da 8: se mexer nas regionais, rode a 8 e depois a 6.

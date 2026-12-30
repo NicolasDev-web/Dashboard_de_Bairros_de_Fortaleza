@@ -106,6 +106,8 @@ test("compartilhar o bairro manda só a imagem ao Instagram e copia o link", asy
   await expect(folha.locator("img.pronta")).toBeVisible();
   await folha.getByRole("button", { name: "Postar no Instagram" }).click();
   await expect(folha.locator(".story-ajuda")).toContainText("O link foi copiado");
+  await expect(folha.locator(".story-ajuda li")).toHaveCount(3);
+  await expect(folha.locator(".story-quadro img")).toHaveAttribute("alt", /com 1 monumento,/);
   const w = await page.evaluate(() => { const x = window as unknown as { enviado: unknown[]; copiado: string[] }; return [x.enviado, x.copiado]; });
   expect(w).toEqual([[{ chaves: ["files", "title"], title: "", arquivos: [["image/jpeg", true]] }], [`${baseURL}/bairro/mucuripe`]]);
   await page.keyboard.press("Escape");

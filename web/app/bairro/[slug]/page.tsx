@@ -69,7 +69,7 @@ export default async function PaginaBairro({ params }: Props) {
               <Ir className="botao botao-claro" href={`/#b3d=${p.id}`}><span className="botao-icone" aria-hidden="true">◆</span>Conhecer em 3D</Ir>
               <Ir className="botao botao-contorno-claro" href={`/#b=${p.id}`}><span className="botao-icone" aria-hidden="true">+</span>Ver no mapa</Ir>
               <Ir className="botao botao-contorno-claro" href={`/comparar?a=${r.slug}`}><span className="botao-icone" aria-hidden="true">=</span>Comparar</Ir>
-              <Compartilhar titulo={`${p.nome}, Fortaleza`} bairro={{ nome: p.nome, caminho: paginaDo(p) }} classe="botao botao-contorno-claro" />
+              <Compartilhar titulo={`${p.nome}, Fortaleza`} bairro={{ nome: p.nome, caminho: paginaDo(p), marcos: n }} classe="botao botao-contorno-claro" />
             </div>
           </div>
           <svg className="b-cidade" viewBox={`0 0 ${px.larg} ${px.alt}`} role="img" aria-label={`Onde fica ${p.nome} em Fortaleza`}>

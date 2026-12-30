@@ -60,6 +60,7 @@ for (const f of F) {
       const m = M[c.marco];
       if (!m) { erros.push(`${id}: marco ${c.marco} não existe`); continue; }
       if (!fs.existsSync(path.join(dir, "public/marcos", m.arquivo))) erros.push(`${c.marco}: falta ${m.arquivo}`);
+      if (!fs.existsSync(path.join(dir, "content/marcos-cartao", m.arquivo.replace(/\.glb$/, ".webp")))) erros.push(`${c.marco}: falta a foto para a imagem de compartilhar (scripts/20_retratos_marcos.mjs)`);
       const b = onde(c.lat ?? m.lat, c.lng ?? m.lng);
       if (b !== id) avisos.push(`${id} ${nome}: marco ${c.marco} cai no bairro ${b}`);
     }

@@ -1,9 +1,16 @@
 import historias from "@/content/historias.json";
 import marcos from "@/content/marcos.json";
-import type { Historias, IndiceMarcos, Marcos } from "./tipos";
+import type { Capitulo, Historias, IndiceMarcos, Marcos } from "./tipos";
 
 export const HISTORIAS = historias as unknown as Historias;
 export const MARCOS = marcos as unknown as Marcos;
+
+/** os marcos que uma história conta, cada um com o seu primeiro capítulo */
+export function marcosDoBairro(caps: Capitulo[]) {
+  const vistos = new Map<string, Capitulo & { marco: string }>();
+  for (const c of caps) if (c.tipo === "marco" && c.marco && MARCOS[c.marco] && !vistos.has(c.marco)) vistos.set(c.marco, { ...c, marco: c.marco });
+  return [...vistos.values()];
+}
 
 /** Roda no build: a página recebe só este índice, e os textos ficam para quem abre o tour. */
 export function indiceMarcos(): IndiceMarcos {

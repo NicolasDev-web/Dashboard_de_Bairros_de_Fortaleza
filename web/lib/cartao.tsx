@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import cartoes from "@/content/cartoes.json";
 import { paginaDo } from "./bairro";
 import { FORMAS } from "./dados/bairros";
@@ -57,31 +58,37 @@ const Linha = ({ p, t, lado }: { p: Bairro; t: number; lado?: boolean }) => {
     </div>
   );
 };
-const maquete = (p: Bairro, larg: number, alt: number) => uri(maqueteSvg(FORMAS.find((f) => f.properties === p)!, larg, alt));
+/** a maquete vai pronta, em PNG: o next/og não desenha as fotos dos marcos de dentro de um SVG */
+const maquete = async (p: Bairro, larg: number, alt: number) =>
+  `data:image/png;base64,${(await sharp(Buffer.from(await maqueteSvg(FORMAS.find((f) => f.properties === p)!, larg, alt)), { unlimited: true }).png().toBuffer()).toString("base64")}`;
 const sobre = (p: Bairro) => `Regional ${p.regional} · ${nf0.format(p.pop_2022)} moradores`;
 const base = { width: "100%", height: "100%", display: "flex", background: "#2a31b8", color: "#fff", fontFamily: "Geist" } as const;
 const imagem = async (el: React.ReactElement, larg: number, alt: number) =>
   new ImageResponse(el, { width: larg, height: alt, fonts: [{ name: "Geist", data: await fonte, weight: 400, style: "normal" }] });
 
-/** O Instagram cobre uns 250 px em cima e 340 embaixo; entre o fato e o endereço sobra o lugar da figurinha de link. */
-export const story = (p: Bairro) => imagem(
+const CONVITE = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><path d="M17 4v25M7 19l10 10 10-10" fill="none" stroke="#fff" stroke-width="3.4"/></svg>`;
+
+/** O Instagram cobre uns 250 px em cima e 340 embaixo. A figurinha de link só entra à mão: a seta do convite aponta para o
+    vão que espera por ela e, sem figurinha, para o endereço. */
+export const story = async (p: Bairro) => imagem(
   <div style={base}>
     <Fundo larg={1080} alt={1920} x={540} y={930} />
-    <div style={{ position: "absolute", left: 80, top: 262, display: "flex" }}><Marca t={36} /></div>
-    <div style={{ position: "absolute", right: 80, top: 250, display: "flex" }}><Cidade p={p} alt={176} /></div>
-    <div style={{ position: "absolute", left: 80, top: 420, width: 920, height: 270, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+    <div style={{ position: "absolute", left: 80, top: 256, display: "flex" }}><Marca t={36} /></div>
+    <div style={{ position: "absolute", right: 80, top: 244, display: "flex" }}><Cidade p={p} alt={160} /></div>
+    <div style={{ position: "absolute", left: 80, top: 400, width: 920, height: 270, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
       <div style={{ display: "flex", fontSize: corpo(p.nome, 920, 184, 112), lineHeight: 0.96, letterSpacing: "-0.045em" }}>{p.nome}</div>
       <div style={{ display: "flex", marginTop: 22, fontSize: 36, color: "#dfe0f8" }}>{sobre(p)}</div>
     </div>
-    <img alt="" width={1040} height={560} style={{ position: "absolute", left: 20, top: 706 }} src={maquete(p, 1040, 560)} />
-    <div style={{ position: "absolute", left: 80, top: 1284, width: 920, height: 120, display: "flex", flexDirection: "column", justifyContent: "center" }}><Linha p={p} t={42} lado /></div>
+    <img alt="" width={1040} height={550} style={{ position: "absolute", left: 20, top: 680 }} src={await maquete(p, 1040, 550)} />
+    <div style={{ position: "absolute", left: 80, top: 1228, width: 920, height: 112, display: "flex", flexDirection: "column", justifyContent: "center" }}><Linha p={p} t={42} lado /></div>
+    <div style={{ position: "absolute", left: 80, top: 1382, display: "flex", alignItems: "center", fontSize: 34 }}>Conheça o bairro em 3D<img alt="" width={34} height={34} style={{ marginLeft: 14 }} src={uri(CONVITE)} /></div>
     <div style={{ position: "absolute", left: 80, top: 1546, display: "flex", fontSize: 28, color: "#dfe0f8" }}>{SITE.replace("https://", "") + paginaDo(p)}</div>
   </div>, 1080, 1920);
 
-export const previa = (p: Bairro) => imagem(
+export const previa = async (p: Bairro) => imagem(
   <div style={base}>
     <Fundo larg={1200} alt={630} x={860} y={300} />
-    <img alt="" width={640} height={520} style={{ position: "absolute", left: 540, top: 55 }} src={maquete(p, 640, 520)} />
+    <img alt="" width={640} height={520} style={{ position: "absolute", left: 540, top: 55 }} src={await maquete(p, 640, 520)} />
     <div style={{ position: "absolute", left: 56, top: 56, width: 500, height: 518, display: "flex", flexDirection: "column" }}>
       <Marca t={26} />
       <div style={{ display: "flex", marginTop: "auto", fontSize: corpo(p.nome, 500, 104, 84), lineHeight: 0.98, letterSpacing: "-0.045em" }}>{p.nome}</div>

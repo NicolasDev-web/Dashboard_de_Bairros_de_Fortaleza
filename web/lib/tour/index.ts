@@ -7,7 +7,7 @@ import { baixar } from "../baixar";
 import { sintese } from "../bairro";
 import type { Ciclo } from "../ciclo";
 import { BAIRROS, FORMAS, nomeBairro } from "../dados/bairros";
-import { HISTORIAS, MARCOS } from "../dados/historias";
+import { HISTORIAS, MARCOS, marcosDoBairro } from "../dados/historias";
 import type { Bairro, Capitulo, FormaBairro, Maquete } from "../dados/tipos";
 import { el, movimentoReduzido, rampa } from "../dom";
 import { nf0, plural } from "../formato";
@@ -377,12 +377,6 @@ export function criarTour(ciclo: Ciclo, dlg: HTMLDialogElement, noMapa: (id: num
       fonte: [{ nome: "IBGE, Censos 2010 e 2022; SSPDS (ver “De onde vêm os números”)", url: "#metodo" }],
     });
     return caps;
-  }
-
-  function marcosDoBairro(caps: Capitulo[]) {
-    const vistos = new Map<string, Capitulo & { marco: string }>();
-    for (const c of caps) if (c.tipo === "marco" && c.marco && MARCOS[c.marco] && !vistos.has(c.marco)) vistos.set(c.marco, { ...c, marco: c.marco });
-    return [...vistos.values()];
   }
 
   /** baixa three.js, chão e miniaturas; quem chama trata a falha */
