@@ -6,7 +6,7 @@ import { Menu, type Secao } from "@/components/Menu";
 import { Contorno, Eixo } from "@/components/Miolo";
 import { Regua } from "@/components/Regua";
 import { CIDADE, eixos, paginaDo, parecidos, POR_SLUG, sintese, textoAis, textoFaixa } from "@/lib/bairro";
-import { textoFato } from "@/lib/cartao";
+import { frase } from "@/lib/cartao";
 import { BAIRROS, FORMAS } from "@/lib/dados/bairros";
 import { HISTORIAS, indiceMarcos } from "@/lib/dados/historias";
 import { PRACAS } from "@/lib/dados/pracas";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = meta({ titulo: `${p.nome}, Fortaleza: renda, segurança, preço e história`, descricao: `${p.nome}: ${sintese(p)[0].toLowerCase()}${sintese(p).slice(1)} Preço do m², ônibus, praças e a história do bairro.`, caminho: paginaDo(p) });
   // sem `images`: a prévia vem de opengraph-image.tsx
   const { images: _, ...og } = m.openGraph!;
-  return { ...m, openGraph: { ...og, title: `${p.nome}, Fortaleza`, description: textoFato(p) } };
+  return { ...m, openGraph: { ...og, title: `${p.nome}, Fortaleza`, description: frase(p) } };
 }
 
 const forma = (p: Bairro) => FORMAS.find((f) => f.properties === p)!;

@@ -79,13 +79,14 @@ for (const f of F) {
   }
 }
 const ids = new Set(F.map((f) => f.properties.id));
-// a linha escolhida para a imagem de compartilhar também não traz ano que a história não conte
+// a frase da imagem de compartilhar descreve o bairro, cabe em duas linhas e não traz ano que a história não conte
 const cartoes = ler("content/cartoes.json");
 for (const id of ids) if (!cartoes[id]) erros.push(`cartoes.json: falta a frase do bairro ${id}`);
-for (const [id, c] of Object.entries(cartoes)) {
-  if (!ids.has(+id)) erros.push(`cartoes.json: bairro ${id} não existe`);
-  else if (!c.texto || c.texto.length > 64) erros.push(`cartoes.json ${id}: frase vazia ou com mais de 64 letras`);
-  else if (c.valor && !H[id].capitulos.some((x) => [].concat(x.texto).join(" ").includes(c.valor))) erros.push(`cartoes.json ${id}: "${c.valor}" não aparece na história`);
+for (const [id, frase] of Object.entries(cartoes)) {
+  if (!ids.has(+id)) { erros.push(`cartoes.json: bairro ${id} não existe`); continue; }
+  if (frase.length > 82) erros.push(`cartoes.json ${id}: frase com mais de 82 letras`);
+  const historia = H[id].capitulos.flatMap((c) => c.texto).join(" ");
+  for (const ano of frase.match(/\b\d{4}\b/g) ?? []) if (!historia.includes(ano)) erros.push(`cartoes.json ${id}: ${ano} não aparece na história`);
 }
 for (const k of Object.keys(H)) if (!ids.has(+k)) erros.push(`historias.json, chave ${k}: não é bairro`);
 for (const [k, m] of Object.entries(M)) if (!Object.values(H).some((h) => h.capitulos.some((c) => c.marco === k))) avisos.push(`marco ${k} sem capítulo`);

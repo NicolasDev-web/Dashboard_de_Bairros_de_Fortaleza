@@ -13,11 +13,8 @@ import { PONTOS } from "./vizinhos";
 
 /* As imagens de compartilhar um bairro: o story (1080 × 1920) e a prévia do link (1200 × 630). Só roda no build. */
 
-interface Fato { valor?: string; texto: string }
-/** Uma linha da história do bairro, escolhida a dedo em content/cartoes.json: o destaque de um capítulo nem sempre se
-    entende fora da página, nem é o que alguém quer postar. scripts/validar_historias.js confere os anos. */
-const fato = (p: Bairro): Fato => (cartoes as Record<string, Fato>)[p.id];
-export const textoFato = (p: Bairro): string => { const f = fato(p); return f.valor ? `${f.valor}: ${f.texto}` : f.texto; };
+/** Uma frase que diz como é o bairro, para quem não o conhece, escolhida a dedo em content/cartoes.json. */
+export const frase = (p: Bairro): string => (cartoes as Record<string, string>)[p.id];
 
 const fonte = readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"));
 const uri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
@@ -49,15 +46,7 @@ const Marca = ({ t }: { t: number }) => (
     <div style={{ width: t * 0.62, height: t * 0.62, background: "#fff", marginRight: t * 0.14 }} /><div style={{ width: t * 0.24, height: t * 0.62, background: "#fff", marginRight: t * 0.45 }} />Bairros de Fortaleza
   </div>
 );
-const Linha = ({ p, t, lado }: { p: Bairro; t: number; lado?: boolean }) => {
-  const { valor, texto } = fato(p);
-  return (
-    <div style={{ display: "flex", flexDirection: lado ? "row" : "column", alignItems: lado && valor ? "center" : "flex-start" }}>
-      {valor && <div style={{ display: "flex", fontSize: t * 2.3, lineHeight: 1, letterSpacing: "-0.045em", marginRight: t * 0.7 }}>{valor}</div>}
-      <div style={{ display: "flex", ...(lado && { flex: 1 }), fontSize: valor ? t : t * 1.2, lineHeight: 1.25, letterSpacing: "-0.02em", textWrap: "balance", marginTop: valor && !lado ? t * 0.3 : 0 }}>{texto}</div>
-    </div>
-  );
-};
+const Frase = ({ p, t }: { p: Bairro; t: number }) => <div style={{ display: "flex", fontSize: t, lineHeight: 1.25, letterSpacing: "-0.02em", textWrap: "balance" }}>{frase(p)}</div>;
 /** a maquete vai pronta, em PNG: o next/og não desenha as fotos dos marcos de dentro de um SVG */
 const maquete = async (p: Bairro, larg: number, alt: number) =>
   `data:image/png;base64,${(await sharp(Buffer.from(await maqueteSvg(FORMAS.find((f) => f.properties === p)!, larg, alt)), { unlimited: true }).png().toBuffer()).toString("base64")}`;
@@ -80,7 +69,7 @@ export const story = async (p: Bairro) => imagem(
       <div style={{ display: "flex", marginTop: 22, fontSize: 36, color: "#dfe0f8" }}>{sobre(p)}</div>
     </div>
     <img alt="" width={1040} height={550} style={{ position: "absolute", left: 20, top: 680 }} src={await maquete(p, 1040, 550)} />
-    <div style={{ position: "absolute", left: 80, top: 1228, width: 920, height: 112, display: "flex", flexDirection: "column", justifyContent: "center" }}><Linha p={p} t={42} lado /></div>
+    <div style={{ position: "absolute", left: 80, top: 1228, width: 920, height: 112, display: "flex", flexDirection: "column", justifyContent: "center" }}><Frase p={p} t={45} /></div>
     <div style={{ position: "absolute", left: 80, top: 1382, display: "flex", alignItems: "center", fontSize: 34 }}>Conheça o bairro em 3D<img alt="" width={34} height={34} style={{ marginLeft: 14 }} src={uri(CONVITE)} /></div>
     <div style={{ position: "absolute", left: 80, top: 1546, display: "flex", fontSize: 28, color: "#dfe0f8" }}>{SITE.replace("https://", "") + paginaDo(p)}</div>
   </div>, 1080, 1920);
@@ -93,6 +82,6 @@ export const previa = async (p: Bairro) => imagem(
       <Marca t={26} />
       <div style={{ display: "flex", marginTop: "auto", fontSize: corpo(p.nome, 500, 104, 84), lineHeight: 0.98, letterSpacing: "-0.045em" }}>{p.nome}</div>
       <div style={{ display: "flex", marginTop: 16, marginBottom: 36, fontSize: 24, color: "#dfe0f8" }}>{sobre(p)}</div>
-      <Linha p={p} t={28} />
+      <Frase p={p} t={33} />
     </div>
   </div>, 1200, 630);

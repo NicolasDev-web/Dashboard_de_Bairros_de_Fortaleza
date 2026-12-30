@@ -71,7 +71,7 @@ O botão "Camadas" liga monumentos, paradas, praças, hospitais e o calor do Str
 
 ### Compartilhar um bairro
 
-"Compartilhar", na página do bairro e na ficha do mapa, abre uma folha com a imagem do story (1080 × 1920): a maquete do bairro com as miniaturas dos marcos, o nome e uma linha da história. No celular, "Postar no Instagram" entrega a imagem à lista de apps e copia o link; a figurinha de link é colada à mão, porque o Instagram não deixa um site colocá-la. Onde o navegador não envia arquivos, dá para baixar a imagem. As 121 saem do build em `/bairro/<nome>/story.jpg`, e a prévia do link usa o mesmo desenho (`web/lib/cartao.tsx` e `web/lib/maquete-svg.ts`). A linha de cada bairro fica em `web/content/cartoes.json`; ao mudar uma história, confira se ela ainda vale.
+"Compartilhar", na página do bairro e na ficha do mapa, abre uma folha com a imagem do story (1080 × 1920): a maquete do bairro com as miniaturas dos marcos, o nome e uma frase que descreve o bairro. No celular, "Postar no Instagram" entrega a imagem à lista de apps e copia o link; a figurinha de link é colada à mão, porque o Instagram não deixa um site colocá-la. Onde o navegador não envia arquivos, dá para baixar a imagem. As 121 saem do build em `/bairro/<nome>/story.jpg`, e a prévia do link usa o mesmo desenho (`web/lib/cartao.tsx` e `web/lib/maquete-svg.ts`). A frase de cada bairro fica em `web/content/cartoes.json`; ao mudar uma história, confira se ela ainda vale.
 
 ### Onde morar
 

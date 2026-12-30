@@ -1,8 +1,8 @@
 import { POR_SLUG } from "@/lib/bairro";
 import { previa } from "@/lib/cartao";
 
-/* Prévia de cada bairro ao compartilhar o link: a maquete, o nome e uma linha da história. */
-export const alt = "A maquete do bairro, com o nome e uma linha da história";
+/* Prévia de cada bairro ao compartilhar o link: a maquete, o nome e uma frase sobre ele. */
+export const alt = "A maquete do bairro, com o nome e uma frase sobre ele";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamicParams = false;

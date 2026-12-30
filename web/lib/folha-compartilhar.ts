@@ -14,7 +14,7 @@ export function abrirFolhaCompartilhar({ nome, caminho, marcos }: BairroNaFolha)
   const url = location.origin + caminho, endereco = `${caminho}/story.jpg`, titulo = `${nome}, Fortaleza`;
   let imagem: File | null = null;
 
-  const foto = el("img", { alt: `Imagem para o story: a maquete de ${nome}${marcos ? ` com ${marcos} ${plural(marcos, "monumento")}` : ""}, o nome e uma linha da história` });
+  const foto = el("img", { alt: `Imagem para o story: a maquete de ${nome}${marcos ? ` com ${marcos} ${plural(marcos, "monumento")}` : ""}, o nome e uma frase sobre o bairro` });
   const aviso = el("div", { class: "story-aviso", role: "status" });
   const botao = (texto: string, classe: string) => el("button", { type: "button", class: `botao ${classe}`, texto });
   const postar = botao("Postar no Instagram", "botao-cheio"), enviar = botao("Enviar no WhatsApp ou Direct", "botao-contorno"), copiar = botao("Copiar o link", "botao-contorno");
